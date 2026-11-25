@@ -37,7 +37,7 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
 
 ## 🎛️ Hlavní Menu a Herní Smyčka (res://global.gd)
 
-- **Hlavní Scéna:** Projekt začíná na landing page `main_menu.tscn`, která obsahuje přehledný panel (ScrollContainer) s tlačítky pro Tutoriál a jednotlivé etapy hry (Sektor 1: Šachta, Sektor 2: Doly, Sektor 3: Reaktor).
+- **Hlavní Scéna:** Projekt začíná v `main_menu.tscn` (UI staví `main_menu.gd`). Nabídka Pokračovat / Nová hra / Výběr kapitoly / Lezení / Ukončit leží nad živým pozadím hry (`RoomDecor`, Severní stěna, padající sníh). Výběr kapitoly: seznam prologu, kapitol 1–7 a finále (šipky, kolečko myši, posuvník) a karta vybrané kapitoly s popisem, novými mechanikami a sebranými krystaly; pozadí se prolne do stylu kapitoly. Nová hra se při existujícím postupu ptá podruhé, protože maže uložení i krystaly.
 - **Statistiky na obrazovce (Autoload res://global.gd):**
   - **Počítadlo Smrtí (Death Count - vlevo nahoře):** Sleduje celkový počet úmrtí hráče.
   - **Počítadlo Zabití (Kill Count - vpravo nahoře):** Zobrazuje celkový počet zničených nepřátel.
