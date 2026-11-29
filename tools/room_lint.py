@@ -11,7 +11,7 @@ for rid, d in datas.items():
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
             below, above = at(x, y + 1), at(x, y - 1)
-            if c in "lfayxpgh@X!N12345678GTIS^e" and below not in SOL and not (c == "^" and below == "^"):
+            if c in "lfayxpgh@X!N12345678$GTIS^e" and below not in SOL and not (c == "^" and below == "^"):
                 out.append(f"{c}({x},{H-1-y}) nemá pod sebou pevnou dlaždici ('{below}')")
             if c in "vO" and above not in SOL:
                 out.append(f"{c}({x},{H-1-y}) nemá nad sebou pevnou dlaždici ('{above}')")
@@ -39,7 +39,7 @@ for rid, d in datas.items():
                 seen.add(n); todo.append(n)
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
-            if c in "!HXKCc12345678NE*+S" and (x, y) not in seen:
+            if c in "!HXKCc12345678$NE*+S" and (x, y) not in seen:
                 out.append(f"{c}({x},{H-1-y}) je v uzavřeném prostoru")
     room = lc.Room(rid, d)
     for a, b, c2, d2 in room.fields:

@@ -11,7 +11,9 @@ const PROGRESS_PATH = "user://progress.json"
 
 var current_save_data: Dictionary = {}
 var pending_load: bool = false
-var progress: Dictionary = {"crystals": {}, "grand": {}, "flags": {}}
+var progress: Dictionary = {"crystals": {}, "grand": {}, "flags": {}, "wallet": {}}
+## Velký krystal (GRAND) má v peněžence hodnotu pěti běžných.
+const GRAND_VALUE: int = 5
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -163,6 +165,20 @@ func record_crystal(id: String, grand: bool = false):
 	progress["grand" if grand else "crystals"][id] = true
 	_save_progress()
 
+## Krystaly k utracení v krámcích: sebrané (běžný 1, velký GRAND_VALUE) minus utracené.
+## Sbírka (záznamy krystalů, statistiky kapitol) se utrácením nemění.
+func wallet() -> int:
+	return progress.crystals.size() + progress.grand.size() * GRAND_VALUE - int(progress.get("wallet", {}).get("spent", 0))
+
+## Zaplatí z peněženky; bez dost krystalů nic nestrhne a vrátí false.
+func spend(amount: int) -> bool:
+	if amount < 0 or amount > wallet():
+		return false
+	var w: Dictionary = progress.get_or_add("wallet", {})
+	w["spent"] = int(w.get("spent", 0)) + amount
+	_save_progress()
+	return true
+
 func get_flag(key: String) -> bool:
 	return progress.flags.has(key)
 
@@ -170,9 +186,9 @@ func set_flag(key: String):
 	progress.flags[key] = true
 	_save_progress()
 
-## Nová hra: smaže sebrané krystaly i otevřené brány.
+## Nová hra: smaže sebrané krystaly, otevřené brány i utracené krystaly.
 func reset_progress():
-	progress = {"crystals": {}, "grand": {}, "flags": {}}
+	progress = {"crystals": {}, "grand": {}, "flags": {}, "wallet": {}}
 	_save_progress()
 
 func _save_progress():

@@ -466,7 +466,7 @@ D patrol_distance = 40.0
  5 ...Zlzz..rr...........rr..........l...UU
  4 ...zzzz..rr...........rr............UUUU
  3 ...zzzz..rr...........rr............UUUU
- 2 .@.z!Xz..rr.x......x..rr...x......xxUUUU
+ 2 .@.z!Xz$.rr.x......x..rr...x......xxUUUU
  1 UUUUUUUUUUUUUU...UUUUUUUUUUUU....UUUUUUU
  0 UUUUUUUUUUUUUU...UUUUUUUUUUUU....UUUUUUU
 ```
@@ -475,6 +475,7 @@ room checkpoint = true
 ! speaker_name = "Vrtná stanice 7"
 ! dialogue_pages = Array[String](["Opuštěná stanice. Ve skříni zůstala vrtná hlavice na gravitační cívku.", "Hlavice se nasadí na cívku sama, stačí ji mít v batohu. S ní prorazíš dashem popraskanou skálu a letíš dál."])
 X initial_items = Array[String](["drill", "health_pack"])
+$ dialogue_pages = Array[String](["I v dolech se dá obchodovat. Krystaly tu leží všude, jen je umět najít."])
 ```
 
 ### c6_c02 — the bore shaft

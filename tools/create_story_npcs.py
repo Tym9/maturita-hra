@@ -1,4 +1,4 @@
-"""Sprity (24x24) a portréty (32x32) nových postav kapitol 1-3 do assets/npc/ (styl jako create_npc_assets.py).
+"""Sprity (24x24) a portréty (32x32) nových postav kapitol 1-3 a kramáře Kvida do assets/npc/ (styl jako create_npc_assets.py).
 Spuštění: python tools/create_story_npcs.py"""
 import os
 from make_room_tiles import write_png
@@ -8,6 +8,7 @@ SKIN, SKIN_D = (240, 190, 150, 255), (195, 140, 100, 255)
 EYE = (30, 25, 35, 255)
 BRASS, BRASS_D = (210, 160, 50, 255), (140, 95, 25, 255)
 CLEAR = (0, 0, 0, 0)
+HAT = (62, 52, 72, 255)
 
 # name: (vlasy, kabát, doplněk, kalhoty, rám portrétu, styl)
 CHARS = {
@@ -16,6 +17,7 @@ CHARS = {
     "elda": ((190, 190, 200, 255), (106, 74, 138, 255), (120, 90, 60, 255), (95, 70, 50, 255), (106, 74, 138, 255), "elder"),
     "tobi": ((110, 75, 45, 255), (60, 95, 150, 255), (150, 100, 60, 255), (60, 95, 150, 255), (60, 95, 150, 255), "kid"),
     "hron": ((90, 85, 80, 255), (70, 78, 90, 255), (60, 55, 60, 255), (45, 45, 50, 255), (150, 60, 50, 255), "smith"), # lisař z Parního města
+    "kvido": ((125, 90, 65, 255), (78, 104, 64, 255), (150, 105, 60, 255), (60, 50, 45, 255), (210, 160, 50, 255), "merchant"), # potulný kramář (krámky)
 }
 
 
@@ -59,6 +61,15 @@ def sprite(hair, coat, acc, pants, style):
     if style == "elder": # hůl
         for y in range(11, 23):
             px[y][18] = acc
+    if style == "merchant": # cylindr s mosaznou páskou, krosna za zády s parní trubkou
+        for y in range(top - 3, top + 1):
+            for x in range(7, 17) if y == top else range(9, 15):
+                px[y][x] = BRASS if y == top - 1 else HAT
+        for y in range(top + 6, 18):
+            for x in range(3, 7):
+                px[y][x] = OUT if x == 3 or y in (top + 6, 17) else acc
+        for y in range(top + 2, top + 6):
+            px[y][4] = BRASS
     return [c for row in px for c in row]
 
 
@@ -93,6 +104,10 @@ def portrait(hair, coat, acc, frame, style):
                 px[y][x] = SKIN_D # pihy
             if style == "elder" and fy - 5 <= y <= fy - 3 and 12 <= x <= 19:
                 px[y][x] = hair # drdol
+    if style == "merchant": # cylindr
+        for y in range(1, 7):
+            for x in range(6, 26) if y == 6 else range(10, 22):
+                px[y][x] = BRASS if y == 5 else HAT
     if style == "commander": # mosazný monokl a jizva
         for y in range(11, 16):
             for x in range(16, 21):

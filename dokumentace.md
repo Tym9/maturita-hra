@@ -130,6 +130,13 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
   - Truhla obsahuje výchozí výstroj: Hasák, Hák, Gravity Coil, Lékárničku a Klíč od šachty.
   - Hráč může kliknutím vyzvednout libovolný předmět z truhly, libovolně jej natočit klávesou `[R]` a umístit do svého batohu.
 
+### 5. Krystaly jako měna a krámky kramáře Kvida (funkce navíc nad rámec zadání)
+- **Peněženka (`SaveManager.wallet()`):** krystaly k utracení = sebrané krystaly (velký krystal má hodnotu 5) minus utracené. Utracené krystaly se ukládají hned do `user://progress.json` (klíč `wallet.spent`). Utrácení **nemění sbírku**: statistiky kapitol, karta v menu i „Krystaly x / y“ počítají sebrané krystaly dál. Nová hra peněženku vynuluje. V pauze je řádek „K utracení: N“.
+- **Kramář Kvido (`npc/kvido.tscn`, skript `npc/shopkeeper.gd`, třída `Shopkeeper`):** potulný obchodník s cylindrem a krosnou, stojí v každé kapitole u jednoho checkpointu (c1_b01, c2_d01, c3_d01, c4_b01, c5_c01, c6_c01, c7_d01). Nad hlavou má odznak `[X] Krám`. Při prvním oslovení řekne svou větu pro danou kapitolu, pak (a při každém dalším `[X]`) otevře krám. V ASCII plánech místností je to znak `$`.
+- **Okno krámku (`ui/shop_window.gd`, třída `ShopWindow`):** postavené v kódu ve stylu hlavního menu (mosaz, patkové písmo). Ukazuje peněženku, zboží s cenou a popis. Nákup klikem nebo Enterem: předmět jde do batohu; bez dost krystalů nebo s plným batohem se nic nekoupí a okno napíše proč. Hra během nákupu stojí, `[Esc]` / `[X]` / `[E]` / `[Tab]` krám zavře (pauza se tím neotevře).
+- **Zboží a ceny:** zatím lékárnička za 3 krystaly (ceny v `ShopWindow.PRICES`). Pilulky přibudou v dalším kroku.
+- **Test:** `test/test_shop.gd` (peněženka, Kvido v každé kapitole, dialog → krám, nákup, nedostatek krystalů, plný batoh, Esc).
+
 ---
 
 ## 🔑 Celeste-style létající klíč & klíčový blok (CelesteKey & KeyBlock)

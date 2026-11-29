@@ -621,7 +621,7 @@ i2 offset = 1.0
  5 ............Z:::::::::::::.BB.........T.
  4 ...........................BB.......BBBB
  3 .........................ZZBB.......BBBB
- 2 ..@....!.&l....G.........ZZBB.l.....BBBB
+ 2 ..@..$.!.&l....G.........ZZBB.l.....BBBB
  1 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.....BBBB
  0 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.....BBBB
 ```
@@ -629,6 +629,7 @@ i2 offset = 1.0
 room checkpoint = true
 ! speaker_name = "Hlas Korporace"
 ! dialogue_pages = Array[String](["Narušitel v jádru komplexu. Strážce reaktoru aktivován. Všechny jednotky k šachtě reaktoru."])
+$ dialogue_pages = Array[String](["Dál už nejdu ani já. Za touhle bránou je reaktor. Kup, co uneseš, a hodně štěstí."])
 ```
 
 ### c7_d02 — the field cascade

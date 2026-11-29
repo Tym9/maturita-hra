@@ -130,6 +130,7 @@ const LEGEND := {
 	"6": {"scene": "res://npc/rusty.tscn", "anchor": "floor", "offset": Vector2(0, -8), "name": "Rusty"},
 	"7": {"scene": "res://npc/vesper.tscn", "anchor": "floor", "offset": Vector2(0, -8), "name": "Vesper"},
 	"8": {"scene": "res://npc/hron.tscn", "anchor": "floor", "offset": Vector2(0, -8), "name": "Hron"},
+	"$": {"scene": "res://npc/kvido.tscn", "anchor": "floor", "offset": Vector2(0, -8), "name": "Kvido"}, # kramář: krám (props "$ dialogue_pages", "$ stock")
 	"!": {"scene": "res://mechanics/event_trigger.tscn", "anchor": "floor", "offset": Vector2(0, -32), "name": "Event"},
 	"E": {"scene": "res://level_end.tscn", "name": "LevelEnd"},
 	# horský vítr v nárazech přes celou místnost (props "} direction = Vector2(1, 0)", "} offset = 1.0")

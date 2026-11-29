@@ -453,7 +453,7 @@ D patrol_distance = 24.0
  5 ....l....zz.BZZZZZZZZZZZZZB..z......l.l.
  4 .........zz..ZZZZZZZZZZZZZ...z..........
  3 ......zz.zz..................z.ZZ.......
- 2 ..@...zz.......................ZZ......T
+ 2 ..@..$zz.......................ZZ......T
  1 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUY...U
  0 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUY...U
 ```
@@ -461,6 +461,7 @@ D patrol_distance = 24.0
 room checkpoint = true
 Q rail = PackedVector2Array(0, 0, 192, 0)
 Q period = 4.0
+$ dialogue_pages = Array[String](["Ve slévárně je horko i na obchod. Kupuj, dokud se mi krosna nerozteče."])
 ```
 
 ### c5_c02 — saw shaft

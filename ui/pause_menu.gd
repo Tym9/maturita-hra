@@ -36,7 +36,11 @@ func _unhandled_input(event):
 				DialogueManager.close_dialogue()
 				get_viewport().set_input_as_handled()
 				return
-			# Otevřený batoh nebo truhla se zavře jako první, pauza až dalším Esc
+			# Otevřený krám, batoh nebo truhla se zavře jako první, pauza až dalším Esc
+			for w in get_tree().get_nodes_in_group("shop_windows"):
+				w.close()
+				get_viewport().set_input_as_handled()
+				return
 			for w in get_tree().get_nodes_in_group("backpack_windows"):
 				if w.visible:
 					w.close_backpack()
@@ -59,8 +63,9 @@ func toggle_pause():
 	if visible and crystals_label:
 		# Krystaly této kapitoly podle trvalých záznamů (velké tajemství zvlášť)
 		var s := CollectibleCrystal.scene_stats(get_tree())
-		crystals_label.text = "Krystaly: %d/%d" % [s.got, s.total] + ("   Velký: %d/%d" % [s.grand_got, s.grand_total] if s.grand_total > 0 else "")
-		crystals_label.visible = s.total + s.grand_total > 0
+		crystals_label.text = "Krystaly: %d/%d" % [s.got, s.total] + ("   Velký: %d/%d" % [s.grand_got, s.grand_total] if s.grand_total > 0 else "") \
+			+ "   K utracení: %d" % SaveManager.wallet()
+		crystals_label.visible = s.total + s.grand_total > 0 or SaveManager.wallet() > 0
 
 func _on_resume_pressed():
 	toggle_pause()

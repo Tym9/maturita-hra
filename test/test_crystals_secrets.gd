@@ -98,7 +98,7 @@ func _ready():
 	# 6. Menu pauzy a batoh: krystaly kapitoly sebrané/celkem
 	var pause = player.get_node("CanvasLayer/PauseMenu")
 	pause.toggle_pause()
-	_ok(pause.crystals_label.text == "Krystaly: 2/3   Velký: 0/1", "Menu pauzy: '%s'" % pause.crystals_label.text)
+	_ok(pause.crystals_label.text == "Krystaly: 2/3   Velký: 0/1   K utracení: %d" % SaveManager.wallet(), "Menu pauzy (i peněženka): '%s'" % pause.crystals_label.text)
 	pause.toggle_pause()
 	player.backpack_window.open_backpack()
 	_ok("Gravitační krystal: 2   Velké: 0" in player.backpack_window.info_label.text, "Batoh ukazuje krystaly jako typ předmětu")

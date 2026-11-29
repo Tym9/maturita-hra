@@ -255,13 +255,14 @@ X initial_items = Array[String](["wrench", "health_pack"])
  6 Z................f.l....RRRRR.......WWWW
  5 ..........a....RRRRRR...ZZZZZ...S...ZZZZ
  4 ........RRRRR..ZZZZZZ...ZZbZZ..RRR..ZZZZ
- 3 ..@y....ZZZZZ..ZbZoZZ...ZZoZZ..ZZZ..ZZZZ
+ 3 ..@y.$..ZZZZZ..ZbZoZZ...ZZoZZ..ZZZ..ZZZZ
  2 ______..ZZoZZ..ZZZZZZ...ZZZZZ..ZZZ..ZZZZ
  1 ZZZZZZ.xZZdZZx.ZZZZZZ^^^ZZZZZ^^ZZZ^^ZZZZ
  0 ZZZZZZ%%ZZZZZ%%ZZZZZZ%%%ZZZZZ%%ZZZ%%ZZZZ
 ```
 ```props
 room checkpoint = true
+$ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramář. Kam jdeš ty, tam už obvykle stojím já.", "Za krystaly ti prodám lékárničku. Platíš jen z toho, co máš k utracení; co jsi našel, ti v záznamech zůstane."])
 ```
 - Ledge -> H1: gap 2, +2. H1 -> H2: gap 2, +1. H2 -> H3: gap 3, +1 (spikes below). H3 -> H4: gap 2 +, -2. H4 spring (col 32) or jump -> walkway h6 (gap 2, +2).
 - Pits between safe houses are 4-5 deep (climb out); spikes only under the longer gaps.

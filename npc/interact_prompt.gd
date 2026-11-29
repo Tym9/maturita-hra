@@ -1,6 +1,8 @@
 extends Node2D
 
-## Vykresluje plovoucí pixel-art odznak [E] Mluvit nad hlavou NPC
+## Vykresluje plovoucí pixel-art odznak [X] Mluvit nad hlavou NPC (kramář si text mění)
+
+var text: String = "[X] Mluvit"
 
 func _draw():
 	var rect = Rect2(-18.0, -6.0, 36.0, 12.0)
@@ -14,4 +16,4 @@ func _draw():
 	# Text
 	var font = ThemeDB.get_fallback_font()
 	if font:
-		draw_string(font, Vector2(-15.0, 3.0), "[X] Mluvit", HORIZONTAL_ALIGNMENT_CENTER, -1, 7, Color(1.0, 0.9, 0.5))
+		draw_string(font, Vector2(-15.0, 3.0), text, HORIZONTAL_ALIGNMENT_CENTER, -1, 7, Color(1.0, 0.9, 0.5))

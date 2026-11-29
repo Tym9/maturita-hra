@@ -35,7 +35,7 @@ DRILL_RANGE = 28.0  # player.gd DRILL_RANGE
 GLIDE_SPEED = 300.0  # anomaly_wall.gd glide_speed
 
 SOLID = set("#BWZR%_&L~=PAJUYrn[]")  # P = těleso lisu (hlava je časovaná, ignoruje se); A sníh, J skála, U čedič, Y žhavá skála
-KNOWN = SOLID | set(". wzobdtqkFlfayxpgh@^v<>SVIOGTDMCc*KHXN!E12345678}mQu+ej:-i?")  # + kotva háku, r vrtatelná skála (pevná bez `kit drill`), e důlní lezec, j výdřeva (zadní vrstva); } vítr, Q pila, u záplava strusky (časované, ignorují se)
+KNOWN = SOLID | set(". wzobdtqkFlfayxpgh@^v<>SVIOGTDMCc*KHXN!E12345678$}mQu+ej:-i?")  # + kotva háku, r vrtatelná skála (pevná bez `kit drill`), e důlní lezec, j výdřeva (zadní vrstva); } vítr, Q pila, u záplava strusky (časované, ignorují se)
 
 
 # ---------- čtení .md (stejná pravidla jako tools/ascii_room_builder.gd) ----------
@@ -827,7 +827,7 @@ def render(path, w, seen, goals, k=4):
     col = {"#": (90, 96, 120), "A": (225, 230, 240), "J": (110, 100, 95), "B": (200, 160, 70), "W": (130, 85, 50), "Z": (130, 90, 70), "R": (150, 60, 45), "%": (120, 70, 200),
            "_": (110, 100, 70), "&": (120, 65, 50), "L": (90, 80, 130), "~": (80, 80, 80), "=": (190, 130, 60), "^": (230, 40, 50),
            "v": (230, 40, 50), "<": (230, 40, 50), ">": (230, 40, 50), "S": (60, 220, 200), "C": (120, 240, 255), "G": (230, 80, 230),
-           "T": (230, 80, 230), "D": (230, 80, 230), "E": (80, 255, 80), "@": (255, 255, 255), "N": (255, 230, 90), **{d: (255, 230, 90) for d in "12345678"},
+           "T": (230, 80, 230), "D": (230, 80, 230), "E": (80, 255, 80), "@": (255, 255, 255), "N": (255, 230, 90), **{d: (255, 230, 90) for d in "12345678$"},
            "V": (240, 150, 60), "I": (255, 90, 160), "O": (200, 120, 80), "K": (255, 240, 120), "F": (70, 76, 100), "P": (240, 90, 40), "c": (120, 240, 255),
            "U": (70, 62, 66), "Y": (150, 70, 40), "m": (255, 110, 20), "*": (90, 255, 230), "Q": (255, 60, 60), "+": (255, 220, 60), "r": (150, 130, 110), "e": (230, 80, 230),
            ":": (70, 40, 120), "-": (60, 60, 66), "n": (30, 110, 110), "[": (200, 120, 60), "]": (60, 120, 200), "i": (255, 240, 120), "?": (160, 60, 200)}
