@@ -128,9 +128,9 @@ func test_steam_vent_cycle():
 	var player_scene = preload("res://player.tscn")
 	var player = player_scene.instantiate()
 	add_child(player)
-	player.health = 3
+	player.health = player.max_health
 	vent._hit_player(player)
-	assert_true(player.health == 2, "Hráč zasažený párou utrpěl 1 poškození (HP: 3 -> 2)")
+	assert_true(player.health == player.max_health - Player.HIT_DAMAGE, "Hráč zasažený párou utrpěl běžný zásah (100 -> 75)")
 	assert_true(player.velocity.y != 0.0, "Hráč byl tlakem páry odhozen")
 	
 	vent.queue_free()

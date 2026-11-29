@@ -50,7 +50,7 @@ func _physics_process(delta):
 
 func _hit_player(player: CharacterBody2D):
 	if player.has_method("take_damage"):
-		player.take_damage(1, global_position)
+		player.take_damage(Player.HIT_DAMAGE, global_position)
 	player.velocity += blast_direction * 260.0
 
 func _draw():

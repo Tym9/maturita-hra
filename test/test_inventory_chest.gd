@@ -245,8 +245,11 @@ func test_equip_hotbar_slots_and_hook_range():
 	player.grid_inventory.add_item_auto(ItemData.create("health_pack"))
 	player.health = player.max_health
 	assert_true(not player.use_health_pack() and player.grid_inventory.has_item("health_pack"), "Při plném zdraví se lékárnička nespotřebuje")
-	player.health = 1
-	assert_true(player.use_health_pack() and player.health == 2 and not player.grid_inventory.has_item("health_pack"), "Lékárnička z batohu [Q] doplní srdíčko a spotřebuje se")
+	player.health = 30
+	assert_true(player.use_health_pack() and player.health == 70 and not player.grid_inventory.has_item("health_pack"), "Lékárnička z batohu [Q] doplní 40 životů a spotřebuje se")
+	player.grid_inventory.add_item_auto(ItemData.create("health_pack"))
+	player.health = 90
+	assert_true(player.use_health_pack() and player.health == player.max_health, "Lékárnička nepřeleze 100 životů")
 	player.health = player.max_health
 
 	# Staré uložení se třemi sloty: třetí nástroj se neztratí, skončí v batohu

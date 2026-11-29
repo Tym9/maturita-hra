@@ -8,23 +8,48 @@ func _ready():
 	var player = player_scene.instantiate()
 	add_child(player)
 	
-	assert(player.health == 3, "Player by měl začínat s 3 HP")
-	print("[PASS] Počáteční stav hráče: 3 HP, max 3 HP")
+	assert(player.health == 100 and player.max_health == 100, "Player by měl začínat se 100 životy")
+	print("[PASS] Počáteční stav hráče: 100 / 100 životů")
 	
-	player.take_damage(1, Vector2(100, 0))
-	assert(player.health == 2, "Player by měl mít po zásahu 2 HP")
+	player.take_damage(Player.HIT_DAMAGE, Vector2(100, 0))
+	assert(player.health == 75, "Běžný zásah ubere 25 životů")
 	assert(player.invulnerable_timer > 0.0, "i-frames by měly být aktivní")
-	print("[PASS] Poškození hráče: HP kleslo na 2, i-frames aktivní")
+	print("[PASS] Poškození hráče: 100 -> 75, i-frames aktivní")
 	
-	player.take_damage(1, Vector2(100, 0))
-	assert(player.health == 2, "Během i-frames nesmí hráč utrpět další poškození")
+	player.take_damage(Player.HIT_DAMAGE, Vector2(100, 0))
+	assert(player.health == 75, "Během i-frames nesmí hráč utrpět další poškození")
 	print("[PASS] i-frames ochrana: druhý úder během blikání ignorován")
 	
 	# 2. Test Lékárničky
-	var healed = player.heal(1)
+	var healed = player.heal(Player.HEALTH_PACK_HEAL)
 	assert(healed == true, "Hráč by měl být úspěšně vyléčen")
-	assert(player.health == 3, "HP hráče by mělo být opět 3")
-	print("[PASS] Lékárnička: úspěšně obnovila HP na maximum (3/3)")
+	assert(player.health == 100, "Léčení nepřeleze maximum (75 + 40 -> 100)")
+	assert(player.heal() == false, "Při plném zdraví se neléčí")
+	print("[PASS] Lékárnička: 75 -> 100, ne nad maximum")
+	
+	for i in 3:
+		player.invulnerable_timer = 0.0
+		player.take_damage()
+	assert(player.health == 25 and not player.is_dying, "Po 3 zásazích zbývá 25 životů")
+	player.invulnerable_timer = 0.0
+	player.take_damage()
+	assert(player.is_dying, "Čtvrtý zásah zabije")
+	print("[PASS] 4 běžné zásahy = smrt")
+	player.queue_free()
+	
+	# Starý save počítal srdíčka (max 3): přepočet na 100 životů, nic se nezapisuje na disk
+	var saved_data = SaveManager.current_save_data
+	SaveManager.current_save_data = {"player": {"health": 2, "max_health": 3}}
+	var loaded = player_scene.instantiate()
+	add_child(loaded)
+	SaveManager.apply_save_to_player(loaded)
+	assert(loaded.health == 67 and loaded.max_health == 100, "2 ze 3 srdíček -> 67 / 100 životů")
+	SaveManager.current_save_data = {"player": {"health": 40, "max_health": 100}}
+	SaveManager.apply_save_to_player(loaded)
+	assert(loaded.health == 40, "Nový save se načte beze změny")
+	SaveManager.current_save_data = saved_data
+	loaded.queue_free()
+	print("[PASS] Převod starého savu: 2/3 srdíček -> 67 životů")
 	
 	# 3. Test Typ 1: Pozemní stráž (Patrol Guard)
 	var patrol_scene = load("res://enemies/patrol_guard.tscn")

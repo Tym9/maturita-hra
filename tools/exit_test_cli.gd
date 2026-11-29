@@ -27,7 +27,7 @@ func _run():
 		ch.teleport_to(ab[0])
 		await wait(0.3)
 		deaths = 0
-		player.health = 3
+		player.health = player.max_health
 		player.global_position = Vector2(float(p[2]), float(p[3]))
 		player.velocity = Vector2.ZERO
 		if p[1] == "R":

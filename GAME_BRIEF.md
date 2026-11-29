@@ -6,7 +6,7 @@
 - Naming: snake_case scene+script pairs, Czech comments/UI, PascalCase `class_name`. Groups: `player`, `enemies`, `grapple_points`, `celeste_keys`, `spawn_points`, `room_reset`.
 - Layers (unnamed): 1 world+player, 2 enemies, 3 (bit 4) pickups/NPCs, 4 (bit 8) bullets. Triggers: layer 0, mask 1.
 - Legacy, ignore: `enemy`, `spikes`, `zip_block`, `moving_platform`.
-- New `class_name` → `godot --headless --import` before headless tests.
+- New `class_name` → `godot --headless --import` before headless tests. Godot: `C:/Users/Mat/Downloads/Godot_v4.6.1-stable_win64.exe/Godot_v4.6.1-stable_win64_console.exe`; test scenes `--headless --path . res://test/<name>.tscn`, tests without a .tscn with `-s res://test/<name>.gd`.
 
 ## Screen
 - Tile 16 px. 320×180 viewport (→1280×720), zoom 1 → **20×11.25 tiles/screen**.
@@ -16,7 +16,7 @@
 - Dash/hook/melee/drill need `gravity_coil`/`grapple_hook`/`wrench`/`drill` **in one of the 2 tool slots** (any tool in either slot, swapped in the backpack window (Tab, anywhere) or at a chest, so only two tools work at once; no room may need three). The drill (LMB, aimed at the mouse) freezes the player in place, even mid-air, shakes the screen for 2 s and breaks the cracked rock; a hit cancels it. `health_pack` is used with Q and works from the backpack; items come only from chests (`Chapter.start_items` = `SupplyChest` at the first room's respawn with the items the player lacks).
 - Player API: `refill_dash()`, `launch(v, lock)`, `set_lift_velocity(v)` (jump ≤0.1 s later adds it), `release_grapple()`, `set_abilities_blocked()`, `start/end_glide()`, `apply_wind(v)`.
 - Attacks (2 dmg each): wrench melee, hook hit, dash contact.
-- 3 HP, 1 s i-frames.
+- 100 HP (`Player.MAX_HEALTH`; player.gd is `class_name Player`), normal hit `Player.HIT_DAMAGE` 25 (4 hits = death; enemy contact, bullets, grid spikes, vents), health pack +40 (`HEALTH_PACK_HEAL`), 1 s i-frames. HUD health bar `ui/hearts_ui.gd` (name and `set_hearts(hp, max)` kept from the hearts). Instant kills (`HazardKill`, void) unchanged. Old saves (max 3) are scaled to 100 on load.
 - Hazards: `GridSpikes`, `steam_vent`, `crumbling_platform`, `piston_crusher`, `cog_saw`, `tesla_arc`, `falling_rock`, `molten_slag`, `crystal_spikes` (`HazardKill` overlap, `BeatClock` rhythm), void. Obstacles: `celeste_key`+`key_block`, `grapple_point`, `pressure_spring`, `dash_shard`, `mine_cart`, `conveyor_belt`, `bellows_wind` (`bellows = false` = mountain gusts), `rhythm_block`, `anomaly_wall`, `dampener_field`, `drillable_rock`. Secrets: `FakeWall` (builder draws it with the surrounding wall tile, ASCII `c` = crystal hidden under it), `GateSwitch`+`Gate`.
 - Enemies: `patrol_guard`, `shooter`, `drone` (sight → lock → charge → stun), `pressure_mine`, `cave_crawler`, `anomaly_echo`, boss `reactor_warden` (armoured; volley + piston slam, core exposed after a slam; phase 2 flips arena gravity; player death restarts the current phase); `take_hit`, `EnemyContact` (stomp = bounce + dash).
 - `crystal`: NORMAL/WINGED/HIDDEN/GRAND, trail, counts after 0.15 s on safe ground, id = room_id_index; 6×4 grid inventory, `chest`, `health_pack`, `mine_key`.
@@ -51,6 +51,7 @@
 - Story: a megacorporation monopolises the mining of magical gravity crystals. Reckless mining destabilises the planet's core and causes gravity anomalies. The hero, a resistance member, infiltrates the main mining complex to sabotage the reactor.
 - Assignment minimums: double jump, grappling hook, gravity swap (energy anomalies), 2+ attack types; 3+ levels; 3+ enemy types and 10+ placed enemies; a boss with 2+ attacks/phases; 3+ environmental hazards and 3+ movement/platform obstacles; 3+ item types + inventory UI; 3 NPCs, 5 dialogue scenes; menu (start/continue/quit), position saving, event triggers, end screen.
 - Also planned: dash, wall climbing, drill.
+- Extras beyond the assignment (teacher approved 2026-11-29): crystal currency + shops, pills with toxicity + comedown, 100 HP health bar, a miniboss per chapter. Plan + session order: `PLAN_EXTRAS.md` (read it each session until done).
 
 ## Session rules
 - Godot 4, typed GDScript, follow the existing conventions.

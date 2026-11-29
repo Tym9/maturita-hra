@@ -1,83 +1,82 @@
 extends Control
 
-# Vykresluje ukazatel životů (HP srdíčka) v retro pixel-art stylu.
-# Podporuje otřes při zásahu (shake) a zlaté/zelené bliknutí při vyléčení.
+# Ukazatel zdraví (0–100 životů) vlevo nahoře: mosazný rámeček jako u bosse, ryska po každém
+# běžném zásahu (25), ubraný kus chvíli svítí a dojíždí. Otřes při zásahu, zelený záblesk při léčení,
+# při nízkém zdraví výplň pulzuje. Jméno a metoda set_hearts zůstaly ze srdíček, ať se nemění volající.
 
-@export var max_hearts: int = 3
-var current_hearts: int = 3
+const BAR_W: float = 50.0
+const BAR_H: float = 5.0
+const LAG_DELAY: float = 0.4 # jak dlouho ubraný kus stojí, než začne dojíždět
+const LAG_SPEED: float = 60.0 # životů za sekundu
+const LOW_HEALTH: int = 25
+
+const COL_FRAME := Color(0.72, 0.55, 0.25)
+const COL_BACK := Color(0.08, 0.06, 0.1)
+const COL_FILL := Color(0.9, 0.3, 0.25)
+const COL_LAG := Color(1, 0.95, 0.8)
+const COL_HEAL := Color(0.45, 1.0, 0.6)
+const COL_TICK := Color(0.08, 0.06, 0.1, 0.55)
+
+var max_hearts: int = 100
+var current_hearts: int = 100
+var lag_value: float = 100.0
+var lag_timer: float = 0.0
 var shake_timer: float = 0.0
 var flash_timer: float = 0.0
-
-const HEART_SPACING: float = 14.0
+var pulse_time: float = 0.0
+var first_set: bool = true
 
 func set_hearts(current: int, maximum: int):
-	if current < current_hearts:
-		# Zásah: otřes a červený puls
+	current = maxi(current, 0)
+	if first_set: # načtení / start: bez otřesu a dojíždění
+		first_set = false
+		lag_value = current
+	elif current < current_hearts:
 		shake_timer = 0.25
+		lag_timer = LAG_DELAY
+		lag_value = maxf(lag_value, current_hearts) # rychlé zásahy za sebou se sčítají do jednoho kusu
 	elif current > current_hearts:
-		# Léčení: zlatý záblesk
 		flash_timer = 0.35
-		
+		lag_value = current
 	current_hearts = current
-	max_hearts = maximum
+	max_hearts = maxi(maximum, 1)
 	queue_redraw()
 
 func _process(delta):
-	var needs_redraw = false
+	var redraw := false
 	if shake_timer > 0:
 		shake_timer -= delta
-		needs_redraw = true
+		redraw = true
 	if flash_timer > 0:
 		flash_timer -= delta
-		needs_redraw = true
-	if needs_redraw:
+		redraw = true
+	if lag_value > current_hearts:
+		if lag_timer > 0:
+			lag_timer -= delta
+		else:
+			lag_value = move_toward(lag_value, current_hearts, LAG_SPEED * delta)
+		redraw = true
+	if current_hearts > 0 and current_hearts <= LOW_HEALTH:
+		pulse_time += delta
+		redraw = true
+	if redraw:
 		queue_redraw()
 
 func _draw():
-	var shake_offset = Vector2.ZERO
+	var o := Vector2(2, 2)
 	if shake_timer > 0:
-		shake_offset = Vector2(randf_range(-1.2, 1.2), randf_range(-1.2, 1.2))
-		
-	for i in range(max_hearts):
-		var pos = Vector2(i * HEART_SPACING + 7.0, 7.0) + shake_offset
-		var is_full = i < current_hearts
-		_draw_heart(pos, is_full)
-
-func _draw_heart(center: Vector2, full: bool):
-	var r: float = 3.2
-	var left_lobe = center + Vector2(-2.4, -1.6)
-	var right_lobe = center + Vector2(2.4, -1.6)
-	var bottom_tip = center + Vector2(0.0, 5.0)
-	var left_side = center + Vector2(-5.0, -0.6)
-	var right_side = center + Vector2(5.0, -0.6)
-	
-	var col_outline = Color(0.18, 0.05, 0.05, 0.95)
-	var col_fill = Color(0.95, 0.18, 0.22, 1.0)
-	var col_empty = Color(0.15, 0.12, 0.12, 0.4)
-	var col_empty_border = Color(0.42, 0.38, 0.38, 0.75)
-	
-	if flash_timer > 0 and full:
-		col_fill = Color(1.0, 0.88, 0.35, 1.0)
-		
-	if full:
-		# Obrys
-		draw_circle(left_lobe, r + 0.8, col_outline)
-		draw_circle(right_lobe, r + 0.8, col_outline)
-		draw_colored_polygon(PackedVector2Array([left_side + Vector2(-0.8, -0.6), right_side + Vector2(0.8, -0.6), bottom_tip + Vector2(0, 0.9)]), col_outline)
-		
-		# Výplň srdce
-		draw_circle(left_lobe, r, col_fill)
-		draw_circle(right_lobe, r, col_fill)
-		draw_colored_polygon(PackedVector2Array([left_side, right_side, bottom_tip]), col_fill)
-		
-		# Bílý pixelový odlesk
-		draw_circle(left_lobe + Vector2(-0.9, -0.9), 0.9, Color(1.0, 1.0, 1.0, 0.85))
-	else:
-		# Vyprázdněné srdce
-		draw_circle(left_lobe, r + 0.6, col_empty_border)
-		draw_circle(right_lobe, r + 0.6, col_empty_border)
-		draw_colored_polygon(PackedVector2Array([left_side, right_side, bottom_tip]), col_empty_border)
-		
-		draw_circle(left_lobe, r - 0.5, col_empty)
-		draw_circle(right_lobe, r - 0.5, col_empty)
-		draw_colored_polygon(PackedVector2Array([left_side + Vector2(0.8, 0), right_side + Vector2(-0.8, 0), bottom_tip + Vector2(0, -0.8)]), col_empty)
+		o += Vector2(randf_range(-1.2, 1.2), randf_range(-1.2, 1.2))
+	draw_rect(Rect2(o - Vector2(2, 2), Vector2(BAR_W + 4, BAR_H + 4)), COL_FRAME)
+	draw_rect(Rect2(o - Vector2(1, 1), Vector2(BAR_W + 2, BAR_H + 2)), COL_BACK)
+	var lag_w := BAR_W * lag_value / max_hearts
+	draw_rect(Rect2(o, Vector2(lag_w, BAR_H)), COL_LAG)
+	var fill := COL_FILL
+	if flash_timer > 0:
+		fill = COL_HEAL
+	elif current_hearts <= LOW_HEALTH:
+		fill = COL_FILL.lightened(0.35 * (sin(pulse_time * 8.0) + 1.0) * 0.5)
+	draw_rect(Rect2(o, Vector2(BAR_W * current_hearts / max_hearts, BAR_H)), fill)
+	var hp := 25
+	while hp < max_hearts:
+		draw_rect(Rect2(o + Vector2(roundf(BAR_W * hp / max_hearts), 0), Vector2(1, BAR_H)), COL_TICK)
+		hp += 25

@@ -9,7 +9,7 @@ enum { NONE, STOMP, HIT }
 
 const STOMP_BOUNCE := 280.0
 
-static func resolve(enemy: Node2D, area: Area2D, stomp_normal: Vector2 = Vector2.ZERO, harmful: bool = true, damage: int = 1) -> int:
+static func resolve(enemy: Node2D, area: Area2D, stomp_normal: Vector2 = Vector2.ZERO, harmful: bool = true, damage: int = Player.HIT_DAMAGE) -> int:
 	var player = HazardKill.player_in(area)
 	if player == null or player.is_dying:
 		return NONE

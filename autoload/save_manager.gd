@@ -118,9 +118,9 @@ func apply_save_to_player(player_node) -> bool:
 		
 	var pdata = current_save_data["player"]
 	if pdata.has("health"):
-		player_node.health = int(pdata["health"])
-	if pdata.has("max_health"):
-		player_node.max_health = int(pdata["max_health"])
+		# Přepočet na dnešní maximum: starší savy počítaly srdíčka (max 3), dnes je max 100 životů.
+		var saved_max: int = maxi(int(pdata.get("max_health", player_node.max_health)), 1)
+		player_node.health = ceili(int(pdata["health"]) * player_node.max_health / float(saved_max))
 	if pdata.has("crystals"):
 		player_node.crystals = int(pdata["crystals"])
 	if pdata.has("collected_crystal_ids"):

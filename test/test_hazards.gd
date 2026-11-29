@@ -228,7 +228,7 @@ func _ready():
 	_ok(vent1.current_state == vent1.State.WARN and player.health == player.max_health, "Tryska před výtryskem syčí (telegraf podle hodin)")
 	_set_phase(vent1, 2.0)
 	await _frames(3)
-	_ok(vent1.current_state == vent1.State.BLAST and player.health == player.max_health - 1, "Výtrysk páry ubere 1 HP")
+	_ok(vent1.current_state == vent1.State.BLAST and player.health == player.max_health - Player.HIT_DAMAGE, "Výtrysk páry ubere běžný zásah (25 životů)")
 	vent2.offset = vent1.offset
 	await _frames(2)
 	_ok(vent1.current_state == vent2.current_state, "Trysky se stejným posunem jdou synchronně (sdílené hodiny)")

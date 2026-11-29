@@ -26,8 +26,8 @@ var total_crystals: int = 0
 
 # Přenášení stavu hráče a inventáře mezi kapitolami
 var persistent_player_inventory: Array = []
-var persistent_player_health: int = 3
-var persistent_player_max_health: int = 3
+var persistent_player_health: int = 100
+var persistent_player_max_health: int = 100
 var persistent_player_crystals: int = 0
 var persistent_collected_crystal_ids: Array[String] = []
 var has_persistent_player: bool = false
@@ -237,8 +237,8 @@ func reset_all_stats():
 	last_stage_result.clear()
 	completed_stages.clear()
 	persistent_player_inventory.clear()
-	persistent_player_health = 3
-	persistent_player_max_health = 3
+	persistent_player_health = 100
+	persistent_player_max_health = 100
 	persistent_player_crystals = 0
 	persistent_collected_crystal_ids.clear()
 	has_persistent_player = false

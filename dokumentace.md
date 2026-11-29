@@ -109,7 +109,7 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
   - 🔧 **Hasák (Wrench):** $1 \times 2$ (vertikální obdélník) – zbraň na blízko (LMB/F, 2 poškození).
   - 🪝 **Přitahovací hák (Grapple Hook):** $2 \times 1$ (horizontální obdélník) – přitahování ke kotvám (RMB/LMB).
   - ⚡ **Gravitační cívka (Gravity Coil):** $2 \times 2$ (čtverec) – pohání bleskový Dash a uděluje průrazné poškození (2 poškození + knockback).
-  - ✚ **Lékárnička (Health Pack):** $1 \times 1$ – obnovuje 1 ztracené srdíčko.
+  - ✚ **Lékárnička (Health Pack):** $1 \times 1$ – obnovuje 40 ze 100 životů (běžný zásah ubere 25, takže 4 zásahy = smrt; zdraví ukazuje pruh vlevo nahoře).
   - 🗝 **Klíč od šachty (Mine Key):** $1 \times 2$ – odemyká bezpečnostní zábrany v dole.
 - **Rotace a manipulace:**
   - Klávesa **[R]** nebo **Pravé tlačítko myši (RMB)** prohodí šířku a výšku drženého předmětu (např. otočení hasáku z $1 \times 2$ na $2 \times 1$).

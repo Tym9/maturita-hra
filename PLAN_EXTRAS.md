@@ -1,0 +1,195 @@
+# PLAN_EXTRAS: funkce navíc nad rámec zadání
+
+Zadání je splněné (viz GAME_BRIEF „Assignment minimums“). Tento soubor je plán pro další sessions.
+Každá session: přečti GAME_BRIEF.md + PROGRESS.md + tento soubor, vezmi první krok z §4, který není DONE,
+dodělej ho a označ ho tady jako `DONE (datum)`.
+
+## 0. Co řekl vedoucí (Ing. Knotek, 2026-11-29)
+- Hra je zatím nejdál ze všech, co viděl.
+- Můžu přidat věci navíc a porota má ráda, když je ve hře něco, co není v zadání.
+- Konkrétně schválil:
+  1. **Pilulky na zrychlení** (speed boost).
+  2. **Psychedelika**: ukážou krystaly schované za zdmi (skryté krystaly za falešnými zdmi) a **šipku k nejbližšímu krystalu**.
+  3. **Miniboss v každé kapitole**.
+  4. **Krystaly jako herní měna**: dají se za ně koupit věci, např. léčení.
+
+## 0b. Co k tomu rozhodl Matěj (2026-11-29)
+- **Obchody jsou místa ve světě**: během hry narazíš na pár krámků, kde se dá nakupovat. Žádný automat v každé místnosti.
+- **Pilulky trvají jen pár sekund a smrt je ruší.**
+- **Životy místo srdíček: 100 HP, ukazatel zdraví (health bar).**
+- **Toxicita 0–100**: každá pilulka ji zvýší.
+  - Nad 50 začne ubírat životy každých pár sekund, a čím vyšší toxicita, tím víc.
+  - Na 100 hráč rovnou umře.
+  - Toxicita postupně klesá, ale ne dřív, než skončí účinek pilulky a pak ještě 10 s. Do té doby ubírá pořád stejně.
+- **Dojezd po stimulantu**: po skončení účinku se znatelně sníží rychlost i stamina na lezení. Po psychedeliku zatím bez dojezdu.
+
+## 1. Proč to drží pohromadě (věta pro porotu)
+Sbírej krystaly → utrať je v krámku za léčení a pilulky → psychedelikum ukáže skryté krystaly, stimulant
+zkrátí cestu → víc krystalů. Pilulky ale stojí toxicitu a dojezd, takže je to rozhodnutí, ne zadarmo.
+Minibossové za výhru dávají krystaly navíc. Jedna smyčka místo čtyř samostatných funkcí.
+
+## 2. Pravidla, která platí pro všechno níže
+- **Žádná místnost nesmí pilulku vyžadovat.** Pilulky jen zkracují cestu nebo ukazují tajemství; `tools/level_check.py` je nesimuluje a nemá.
+- **Utrácení nesnižuje sbírku.** Statistiky kapitol, karta v menu a „Krystaly x / y“ počítají sebraná id jako dosud. Peněženka je zvlášť: `peněženka = sebrané krystaly + odměny za bossy − utraceno`.
+- **Smrt vynuluje všechno z pilulek**: účinky, dojezd i toxicitu (jinak by hráč po respawnu dál umíral na toxicitu).
+- Minibossové používají jen výbavu, kterou hráč v té kapitole má: c1–c4 hasák + skoky + zdi, c5 + dash (cívka), c6 + hák + vrták, c7 + gravitační pole.
+- Každý útok má varování (telegraph) ≥ 0,4 s, stejně jako všechny hazardy. Smrtící = červená/oranžová, užitečné = tyrkysová/mosaz.
+- Hazardy, které zabíjejí hned (`HazardKill`: bodce v mřížce, struska, pily, propast…), zabíjejí dál hned. 100 HP se týká zásahů, ne okamžitých smrtí (styl Celeste).
+- Česky v UI i komentářích, typované GDScript, konvence z GAME_BRIEF.
+- Každý krok = hratelný stav + test v `test/` + zápis do PROGRESS.md + commit (bez AI atribuce).
+
+## 3. Funkce
+
+### A. Životy 100 HP + ukazatel zdraví
+- `player.gd`: `max_health` 3 → 100, `health` 100. `take_damage(amount)` zůstává, jen čísla jsou v HP.
+- Kdo zraňuje hráče (všechno předělat na HP):
+  - `enemies/enemy_contact.gd` (`damage`)
+  - `enemies/steam_bullet.gd` (`damage`, střílí ji i Správce)
+  - `mechanics/grid_spikes.gd` (1)
+  - `mechanics/steam_vent.gd` (1)
+  - ve `.tscn` hledat přepsané `damage =`
+- Výchozí hodnoty: běžný zásah 25 HP (4 zásahy = smrt), lékárnička +40 HP (`use_health_pack` v `player.gd`, popis v `item_data.gd`).
+- Ukazatel: přepsat `ui/hearts_ui.gd/.tscn` na pruh (červená výplň, mosazný rámeček, opožděný úbytek jako u bosse). Metoda `set_hearts(hp, max)` zůstane, ať se nemusí měnit volající. Pod ním pruh toxicity (viz C).
+- Uložení: `global.gd` (`persistent_player_health` / `_max_health`, výchozí 3 na řádcích ~29 a ~240) a `autoload/save_manager.gd` (`health`, `max_health`).
+  - Starý save s `max_health` 3 převést: `health = health * 100 / 3`.
+- Testy se staré hodnoty dotknou: `test_combat_hp_runner`, `test_enemies`, `test_hazards`, `test_elements`, `test_hook_damage`, `test_save_pause`, `test_inventory_chest`, `test_stage_transition_inventory`, `test_progressive_chapters`, `test_celeste_key_hazards`, `test_boss`. Projít `grep -rn "health" test/` a opravit. Nové testy: zásah = −25, lékárnička +40 a ne nad 100, převod starého savu.
+- Ukazatel Správce (`BAR_X` v `reactor_warden.gd`) počítá se srdíčky vlevo nahoře: zkontrolovat, že se s novým pruhem nepřekrývá.
+
+### B. Krystaly jako měna `DONE (2026-11-29)`
+- `autoload/save_manager.gd`: do `progress` přidat `"spent": 0`; funkce `wallet() -> int` a `spend(n) -> bool`.
+  Ukládá se do `user://progress.json` hned (jako krystaly), New Game vynuluje. Starý progress.json bez klíče `spent` = 0.
+- Hodnota: běžný krystal 1, GRAND 5, miniboss 5. Celkem ve hře ~82 běžných krystalů (3 + 7 + 6×12).
+- Zobrazení: v krámku a v pauze („Krystaly k utracení: N“). HUD počítadlo kapitoly zůstává, jak je.
+- Test: `test/test_wallet.gd` (sebrání zvýší peněženku, nákup sníží peněženku, ale ne počet sebraných; nákup bez peněz selže; záloha a obnovení `user://`).
+
+### C. Krámky (místa ve světě) `DONE (2026-11-29)`
+- **Jeden potulný kramář Kvido** (cylindr, krosna s parní trubkou) stojí v každé kapitole kousek od checkpointu. Running gag: vždycky je tam dřív než hráč. Jedna postava = jeden sprite, liší se jen jeho věta podle kapitoly.
+- Hotové soubory:
+  - `npc/kvido.tscn` + `npc/shopkeeper.gd` (`Shopkeeper` extends NPCBase, `stock`)
+  - `ui/shop_window.gd` (`ShopWindow`, `PRICES`, `buy(id)`, pozastaví hru, Esc zavře)
+  - znak `$` v builderu, checkeru a lintu
+  - sprite z `tools/create_story_npcs.py`
+  - test `test/test_shop.gd`
+- Ovládání: první [X] = jeho věta (`$ dialogue_pages` v `LEVEL_cN.md`), pak krám; další [X] rovnou krám.
+- Rozmístění:
+
+  | Kap. | Místnost | Kde |
+  |---|---|---|
+  | c1 | c1_b01 | střechy tábora odboje, u checkpointu |
+  | c2 | c2_d01 | stezka pod sesuvem |
+  | c3 | c3_d01 | brána citadely |
+  | c4 | c4_b01 | dolní stanice lanovky |
+  | c5 | c5_c01 | vchod do licí haly |
+  | c6 | c6_c01 | vrtná stanice |
+  | c7 | c7_d01 | galerie u brány do jádra (poslední před Správcem) |
+
+- Sortiment zatím všude jen lékárnička (3 ◆).
+- **Pro krok D:** pilulky přidat přes `$ stock = Array[String]([...])` v `LEVEL_c2.md` (+ stimulant) a od `LEVEL_c3.md` (+ psychedelikum), ceny do `ShopWindow.PRICES`. Kvidovu větu v c2 a c3 rozšířit o vysvětlení pilulek a toxicity. Místnosti pak přestavět (`tools/build_rooms_cli.gd`, diff má být jen Kvido).
+
+### D. Pilulky, toxicita, dojezd
+Nové typy v `mechanics/item_data.gd` (1×1, v batohu, použití klávesou jako lékárnička Q, i přímo z batohu):
+
+| Id | Název ve hře (návrh) | Klávesa | Účinek | Toxicita | Dojezd |
+|---|---|---|---|---|---|
+| `stim_pill` | Parní stimulant | R | 6 s: běh ×1,4, od c5 druhý dash ve vzduchu | +30 | 10 s: běh ×0,7, stamina na lezení ×0,5 |
+| `vision_pill` | Krystalový prach (psychedelikum) | V | 8 s: falešné zdi zprůhlední, skryté krystaly prosvítají zdí, šipka k nejbližšímu krystalu | +35 | žádný (zatím) |
+
+**Toxicita** (`player.gd`, `toxicity: float` 0–100):
+- Pilulka přičte svou hodnotu.
+- **Držení**: toxicita neklesá, dokud neskončí účinek poslední pilulky a pak ještě 10 s (`TOX_HOLD = 10.0`). Nová pilulka držení posune.
+- **Pokles**: potom −4 za sekundu (`TOX_DECAY`) až na 0.
+- **Poškození**: nad 50 každé 2 s (`TOX_TICK`) ubere `ceil((toxicita − 50) / 2)` HP. Při 60 je to 5 HP, při 90 už 20 HP za tik. Ubírá i během držení, dokud toxicita nezačne klesat pod 50.
+  - Jde mimo `take_damage`: bez odhození a bez neviditelnosti po zásahu, jen červené bliknutí.
+- **100 = okamžitá smrt** (`die()`).
+- Co to dělá v praxi (výchozí čísla):
+  - 1 pilulka je bezpečná.
+  - 2 stimulanty hned po sobě (60) stojí ~40 HP.
+  - 3 pilulky (90+) skoro jistě zabijí, 3× psychedelikum (105) zabije hned.
+- **Dojezd stimulantu** začne, když skončí účinek, a trvá stejných 10 s jako držení toxicity (jeden časovač pro obojí). Nový stimulant během dojezdu dojezd přeruší a po svém účinku přijde znovu.
+- Opakovaná pilulka stejného druhu během účinku: účinek začne znovu na plnou délku (nesčítá se), toxicita se přičte.
+- Smrt: účinky, dojezd i toxicita na 0.
+
+Technika:
+- Stav drží `player.gd` (časovače účinků a dojezdu, toxicita, tik poškození) v `_physics_process`.
+- Stimulant a dojezd: násobič rychlosti v místě, kde se počítá `current_speed`, a násobič `stamina_max` (`stamina` se při dojezdu ořízne). Druhý dash = počítadlo vedle `can_dash`.
+- Psychedelikum:
+  - `FakeWall`: přidat do skupiny `fake_walls`; metoda pro průhlednost (už má `_fade(alpha)`).
+  - `crystal.gd`: dočasně zvednout `z_index` nad zdi a přidat záři; HIDDEN krystaly (čekají na signál) jen jako obrys.
+  - Šipka: `ui/crystal_compass.gd` (CanvasLayer). Kreslí šipku u okraje obrazovky směrem k nejbližšímu krystalu ze skupiny `collectibles`, který ještě není sebraný (`SaveManager.has_crystal`) a nikoho nenásleduje. Kapitola má instancované všechny místnosti, takže najde krystal i v jiné místnosti. Když v kapitole nic nezbývá, šipka zmizí.
+- HUD:
+  - Pod ukazatelem zdraví pruh toxicity (zelená → fialová, ryska na 50, nad 50 bliká).
+  - Ikonky aktivních účinků a dojezdu se zbývajícím časem.
+  - Filtr obrazovky: stimulant teplý oranžový okraj, psychedelikum fialový posun barev a vlnění, dojezd lehce šedý obraz.
+- Kde je získat: krámky (C) + pár kusů v truhlách na krystalových odbočkách od c2, aby je hráč poznal i bez nakupování.
+- Příběh (dohodnuto dřív): korporace dává horníkům čip do hlavy; pilulky jsou z odboje. Obchodník v c2 vysvětlí toxicitu jednou větou.
+- Test: `test/test_pills.gd`:
+  - rychlost během účinku, během dojezdu a po něm; stamina při dojezdu
+  - držení toxicity přesně do konce účinku + 10 s, potom pokles
+  - poškození nad 50 roste s toxicitou, pod 50 žádné; 100 = smrt
+  - smrt vše vynuluje
+  - psychedelikum: alfa falešné zdi, šipka ukazuje na nejbližší nesebraný krystal a po sebrání přeskočí na další
+
+### E. Minibossové (jeden na kapitolu)
+**Společná sada (udělat jednou, s prvním bossem):**
+- `ui/boss_bar.gd`: vytáhnout ukazatel životů z `enemies/reactor_warden.gd` (konstanty `BAR_*`, rámeček, jméno, opožděný úbytek). Používá ho Správce i minibossové; Správce se nesmí rozbít (`test/test_boss.gd` 18/18).
+- `enemies/mini_boss.gd` (základ):
+  - HP, `take_hit`, ukazatel.
+  - Uzamčení arény: při vstupu se zavřou `Gate` na vstupu a výstupu, po porážce se otevřou.
+  - Vlajka porážky `progress.flags["boss_cN"]`: poražený se už neobjeví, brány zůstanou otevřené.
+  - Odměna +5 do peněženky + krátká hláška.
+  - Smrt hráče = boss se resetuje celý (běžný `room_reset`, HP bosse 8–10 zásahů, takže to nevadí).
+- Aréna = **existující místnost na hlavní cestě** překreslená v `LEVEL_cN.md` se stejnou velikostí a stejnými východy. Nic se tím v kapitole neposune. Kandidáty níže ověř podle blueprintu; aréna má být 1 obrazovka nebo 2×1, aby byl boj celý vidět. Krámek kapitoly ideálně stojí před arénou.
+- Poškození hráče v HP (běžný útok 25, silný 35).
+- Builder: znak legendy pro minibosse (návrh `B` + `boss = "c1"` v props).
+- Test: `test/test_mini_bosses.gd` (každý boss: dá se zranit jen v okně zranitelnosti, porážka otevře brány, uloží vlajku a připíše odměnu; po smrti hráče plné HP).
+
+**Seznam (2 útoky + slabé místo, každý staví na mechanice své kapitoly):**
+
+| Kap. | Boss | Útoky | Jak ho porazit | Znovu použít | Kandidát arény |
+|---|---|---|---|---|---|
+| c1 Základna | **Kapitán hlídky** (velký strážný se štítem) | výpad přes arénu (natahuje klíč 0,6 s), rána štítem do země (rázová vlna po podlaze) | štít vepředu: přeskočit, praštit hasákem zezadu, nebo dupnout po nárazu do zdi (omráčení) | `patrol_guard` stavový automat, `EnemyContact` | konec náletu c1_c0x |
+| c2 Smallville | **Matka dronů** | vypustí 2 malé drony, sama se zaměří a vyrazí | nechat ji narazit do zdi nebo zvonu → omráčená 1,5 s → zásah | `drone` (sight → lock → charge → stun) | zvonice c2_c02 |
+| c3 Parní město | **Věžní kanonýr** (dělo na kolejnici pod stropem) | salva 3 střel, parní ventily v podlaze do rytmu `BeatClock` | vyskákat po pružinách k jeho kotli a praštit, když přebíjí | `shooter`, `steam_vent`, `pressure_spring`, `mine_cart` (kolejnice) | bezpečnostní nádvoří c3_d02 (2×2) |
+| c4 Severní stěna | **Lanovková hlídka** (gondola s dělem na laně) | shazuje kameny, salvy; střídá se směr větru | když gondola zakotví u sloupu, vyšplhat a dupnout na střechu | `falling_rock`, `bellows_wind` (`bellows = false`), `shooter` | sekce c (hřeben), lanovka sekce b |
+| c5 Slévárna | **Struskový golem** | hází hroudy strusky obloukem, hladina strusky stoupá a klesá | když vychladne (šedý), prorazit dashem | `molten_slag` (stoupání), dash damage | sekce c, ne útěk d06 |
+| c6 Krystalové doly | **Krystalový červ** (obří `cave_crawler`) | prorazí stěnou s varováním (praskliny), krystalové bodce z podlahy | vrtákem rozbít krystalové pláty, hákem uhýbat po kotvách | `cave_crawler`, `crystal_spikes`, `drillable_rock`, `grapple_point` | c6_b05b nebo sekce c po vrtáku |
+| c7 Komplex | **Stín** (anomální ozvěna hráče) | opakuje hráčovu cestu se zpožděním, gravitační pole se přepínají | nalákat ho 3× do tesla oblouku (vlastní útoky ho neberou) | `anomaly_echo`, `tesla_arc`, `gravity_anomaly` s `size` | před c7_c05–c06 (honičky s ozvěnou) |
+
+Poznámka: c7 končí Správcem reaktoru (finální boss), takže c7 miniboss patří doprostřed kapitoly.
+
+## 4. Pořadí sessions
+1. `DONE (2026-11-29)` **A**: 100 HP, ukazatel zdraví, převod zdrojů poškození, lékárnička +40, převod starého savu, opravené testy. *(Základ pro toxicitu, proto první.)*
+2. `DONE (2026-11-29)` **B + C**: peněženka, obchodník + okno krámku, znak builderu + lint, krámky do c1–c7 (zatím jen lékárnička), testy.
+3. **D**: stimulant + psychedelikum + toxicita + dojezd + šipka + pruh toxicity + filtry + ikonky. Pak pilulky do sortimentu c2+, do pár truhel a repliky obchodníků v c2/c3. Testy.
+4. **E sada + c1 Kapitán hlídky**: `boss_bar`, `mini_boss`, brány, vlajka, odměna, aréna c1, testy, exit test kapitoly.
+5. **c2 Matka dronů**
+6. **c5 Struskový golem**
+7. **c6 Krystalový červ**
+8. **c3 Věžní kanonýr**
+9. **c4 Lanovková hlídka**
+10. **c7 Stín**
+    *(Pořadí 5–10: nejdřív bossové, kteří nejvíc znovu používají existující kód.)*
+11. **Vyvážení + dokumentace**:
+    - Ceny vs. počet krystalů: projít kapitolu bez odboček, musí stačit na 1–2 lékárničky před finálním bossem.
+    - Čísla toxicity a dojezdu podle playtestu.
+    - `dokumentace.md` + návrh řešení v `docs/` (nová kapitola „Funkce navíc“).
+    - Testovací protokol se 3 testery (povinné ze zadání), export .exe.
+
+Po každé změně místností: `python tools/level_check.py LEVEL_cN.md --room <room>`, `python tools/room_lint.py LEVEL_cN.md`, exit test kapitoly (`tools/exit_test_cli.gd` + `tools/room_exits.py`), `test_story_chapters`, `test_e2e_progression`.
+
+## 5. Odloženo (bylo v plánu dřív, až po bodech výše)
+- Zpětná vazba z playtestu c6/c7: pole v c7 a01, b05, d06 se dají obejít šplháním po zdi; gauntlet c6 b05b je krátký.
+- Správce, díl 5: úvodní dialog, fáze 3 útěk před struskou k ventilu, útok „čip táhne hráče k hazardu“.
+- Gravitační srdce (velké tajemství kapitoly, LEVEL_DESIGN §2).
+- Dojezd po psychedeliku (Matěj zatím neví; nápad: pár sekund rozmazaný obraz nebo prohozené ovládání vlevo/vpravo).
+- Třetí pilulka „Tlumič“ (průchod anomální zdí bez dashe).
+
+## 6. Výchozí čísla (rozhodnuto bez ptaní, mění se na jednom místě v kódu)
+- Klávesy: R stimulant, V psychedelikum, Q lékárnička.
+- Název psychedelika ve hře: „Krystalový prach“.
+- Zdraví 100, zásah 25, silný útok bosse 35, lékárnička +40.
+- Účinek: stimulant 6 s, psychedelikum 8 s.
+- Toxicita: stimulant +30, psychedelikum +35, držení 10 s po účinku, pokles 4/s, tik 2 s, poškození `ceil((tox − 50) / 2)`, smrt na 100.
+- Dojezd stimulantu: 10 s, běh ×0,7, stamina ×0,5.
+- Ceny: lékárnička 3, stimulant 4, psychedelikum 5; GRAND krystal = 5, miniboss = 5.
+- Jeden krámek na kapitolu (potulný kramář Kvido).

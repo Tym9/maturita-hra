@@ -126,7 +126,7 @@ func _damage_player(body: Node2D):
 	if body.name == "Player":
 		if body.velocity.y <= 0 or body.global_position.y > global_position.y - 8:
 			if body.has_method("take_damage"):
-				body.take_damage(1, global_position)
+				body.take_damage(Player.HIT_DAMAGE, global_position)
 			elif body.has_method("die"):
 				body.die()
 

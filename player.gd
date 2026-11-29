@@ -1,3 +1,4 @@
+class_name Player
 extends CharacterBody2D
 
 signal player_died
@@ -27,9 +28,13 @@ const GRAPPLE_MAX_TIME = 1.6
 @export var double_jump_enabled: bool = true
 @export var grapple_enabled: bool = true
 @export var hook_damage: int = 2
-@export var max_health: int = 3
+## Životy jsou body 0–100 (ukazatel zdraví), ne srdíčka.
+const MAX_HEALTH: int = 100
+const HIT_DAMAGE: int = 25 # běžný zásah (nepřítel, střela, bodce, pára): 4 zásahy = smrt
+const HEALTH_PACK_HEAL: int = 40
+@export var max_health: int = MAX_HEALTH
 
-var health: int = 3
+var health: int = MAX_HEALTH
 var invulnerable_timer: float = 0.0
 const INVULNERABILITY_TIME: float = 1.0
 
@@ -232,11 +237,11 @@ func is_item_ready(item_id: String) -> bool:
 				return true
 	return false
 
-## Lékárnička z batohu [Q]: doplní 1 srdíčko a spotřebuje se.
+## Lékárnička z batohu [Q]: doplní HEALTH_PACK_HEAL životů a spotřebuje se.
 func use_health_pack() -> bool:
 	for item in grid_inventory.items:
 		if item["data"].id == "health_pack":
-			if not heal(1):
+			if not heal(HEALTH_PACK_HEAL):
 				_show_missing_item_popup("Zdraví je plné")
 				return false
 			grid_inventory.remove_item(item)
@@ -783,7 +788,7 @@ func respawn():
 	is_dying = false
 	Global.room_reset.emit()
 
-func take_damage(amount: int = 1, from_pos: Vector2 = Vector2.ZERO):
+func take_damage(amount: int = HIT_DAMAGE, from_pos: Vector2 = Vector2.ZERO):
 	if invulnerable_timer > 0 or is_dying:
 		return
 	health -= amount
@@ -811,7 +816,7 @@ func take_damage(amount: int = 1, from_pos: Vector2 = Vector2.ZERO):
 	if health <= 0:
 		die()
 
-func heal(amount: int = 1) -> bool:
+func heal(amount: int = HEALTH_PACK_HEAL) -> bool:
 	if health >= max_health:
 		return false
 	health = min(health + amount, max_health)

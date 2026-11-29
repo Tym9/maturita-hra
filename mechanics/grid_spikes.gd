@@ -44,7 +44,7 @@ func _ready():
 func _on_body_entered(body):
 	if body.name == "Player" or body.is_in_group("player"):
 		if body.has_method("take_damage"):
-			body.take_damage(1, global_position)
+			body.take_damage(Player.HIT_DAMAGE, global_position)
 		if body.has_method("die"):
 			body.die()
 

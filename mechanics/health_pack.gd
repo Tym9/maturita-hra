@@ -1,7 +1,7 @@
 extends Area2D
 
 # Lékárnička / steampunková souprava první pomoci
-# Obnovuje 1 srdíčko hráči, jemně se vznáší a po sebrání zmizí se zábleskem.
+# Obnovuje hráči Player.HEALTH_PACK_HEAL životů, jemně se vznáší a po sebrání zmizí se zábleskem.
 
 var hover_time: float = 0.0
 var base_y: float = 0.0
@@ -48,7 +48,7 @@ func _on_body_entered(body):
 		return
 	if body.name == "Player":
 		if body.has_method("heal"):
-			var healed = body.heal(1)
+			var healed = body.heal(Player.HEALTH_PACK_HEAL)
 			if healed:
 				is_collected = true
 				_play_pickup_fx()

@@ -4,7 +4,7 @@ extends Area2D
 # Lze se mu vyhnout, nebo ho zničit seknutím hasáku - to hráči obnoví dash.
 
 @export var speed: float = 175.0
-@export var damage: int = 1
+@export var damage: int = Player.HIT_DAMAGE
 @export var lifetime: float = 3.5
 
 var direction: Vector2 = Vector2.RIGHT
