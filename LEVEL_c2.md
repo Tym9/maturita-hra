@@ -599,7 +599,8 @@ room checkpoint = true
 ```
 ```props
 room checkpoint = true
-$ dialogue_pages = Array[String](["Zase já! Než se ta suť sesype úplně, vezmi si něco na cestu."])
+$ dialogue_pages = Array[String](["Zase já! Než se ta suť sesype úplně, vezmi si něco na cestu.", "Nově vedu parní stimulant od odboje: [R] a pár vteřin běžíš jako vítr. Po účinku přijde dojezd, chvíli budeš pomalejší a na zdi vydržíš míň.", "A pozor, je to jed. Každá pilulka přidá toxicitu: nad polovinou ti ubírá životy, plná tě zabije. Jedna je v pohodě, tři ne."])
+$ stock = Array[String](["health_pack", "stim_pill"])
 ```
 - Entry h1 (floor cols 0-5, `@` col 2, row 0 solid / rows 1-4 open). Beat 1: low overhang (cols 6-14) with two scree rocks that shake loose when you walk under (keep moving). Beat 2: step to h4, then a 8-tile crumbling bridge (grates h4, cols 19-26) over a trench of erupting crystal spikes (cols 20-25): cross at a run, the grates drop 0.5 s after landing. A fall lands on the trench floor (h1, cols 19 and 26 are free of spikes) and the h4 ledge is a DJ/wall jump away.
 - Beat 3: ledge h4 with one more rock (col 29), then a step down to h3 and a 3-wide crystal-spike patch (cols 34-36) on the trail: bait it, wait out the 2 s retract, or double jump over. Exit R at h3 (rows 3-7 open, cols 37-39 safe floor, lamp col 38) into d02.

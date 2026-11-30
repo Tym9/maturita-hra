@@ -86,7 +86,8 @@ Minibossové za výhru dávají krystaly navíc. Jedna smyčka místo čtyř sam
 - Sortiment zatím všude jen lékárnička (3 ◆).
 - **Pro krok D:** pilulky přidat přes `$ stock = Array[String]([...])` v `LEVEL_c2.md` (+ stimulant) a od `LEVEL_c3.md` (+ psychedelikum), ceny do `ShopWindow.PRICES`. Kvidovu větu v c2 a c3 rozšířit o vysvětlení pilulek a toxicity. Místnosti pak přestavět (`tools/build_rooms_cli.gd`, diff má být jen Kvido).
 
-### D. Pilulky, toxicita, dojezd
+### D. Pilulky, toxicita, dojezd `DONE (2026-11-30)`
+- Odchylky od plánu: šipka obíhá hráče (ne u okraje obrazovky, na 320×180 čitelnější); ochutnávky pilulek jsou v první truhle c5 (stimulant) a c6 (prach) místo nových truhel na odbočkách c2+.
 Nové typy v `mechanics/item_data.gd` (1×1, v batohu, použití klávesou jako lékárnička Q, i přímo z batohu):
 
 | Id | Název ve hře (návrh) | Klávesa | Účinek | Toxicita | Dojezd |
@@ -160,7 +161,7 @@ Poznámka: c7 končí Správcem reaktoru (finální boss), takže c7 miniboss pa
 ## 4. Pořadí sessions
 1. `DONE (2026-11-29)` **A**: 100 HP, ukazatel zdraví, převod zdrojů poškození, lékárnička +40, převod starého savu, opravené testy. *(Základ pro toxicitu, proto první.)*
 2. `DONE (2026-11-29)` **B + C**: peněženka, obchodník + okno krámku, znak builderu + lint, krámky do c1–c7 (zatím jen lékárnička), testy.
-3. **D**: stimulant + psychedelikum + toxicita + dojezd + šipka + pruh toxicity + filtry + ikonky. Pak pilulky do sortimentu c2+, do pár truhel a repliky obchodníků v c2/c3. Testy.
+3. `DONE (2026-11-30)` **D**: stimulant + psychedelikum + toxicita + dojezd + šipka + pruh toxicity + filtry + ikonky. Pak pilulky do sortimentu c2+, do pár truhel a repliky obchodníků v c2/c3. Testy.
 4. **E sada + c1 Kapitán hlídky**: `boss_bar`, `mini_boss`, brány, vlajka, odměna, aréna c1, testy, exit test kapitoly.
 5. **c2 Matka dronů**
 6. **c5 Struskový golem**

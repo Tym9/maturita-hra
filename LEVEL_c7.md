@@ -630,6 +630,7 @@ room checkpoint = true
 ! speaker_name = "Hlas Korporace"
 ! dialogue_pages = Array[String](["Narušitel v jádru komplexu. Strážce reaktoru aktivován. Všechny jednotky k šachtě reaktoru."])
 $ dialogue_pages = Array[String](["Dál už nejdu ani já. Za touhle bránou je reaktor. Kup, co uneseš, a hodně štěstí."])
+$ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
 ```
 
 ### c7_d02 — the field cascade

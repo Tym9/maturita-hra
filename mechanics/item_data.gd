@@ -32,6 +32,10 @@ static func create(item_id: String) -> RefCounted:
 			return new("gravity_coil", "Gravitační cívka", 2, 2, Color(0.65, 0.35, 0.95), "Gravity Coil [Mezerník]: bleskový výpad (Dash), který prorazí nepřátele (2 poškození).", "⚡")
 		"health_pack":
 			return new("health_pack", "Lékárnička", 1, 1, Color(0.25, 0.85, 0.45), "Lékárnička [Q]: doplní 40 životů. Stačí ji mít v batohu.", "✚")
+		"stim_pill":
+			return new("stim_pill", "Parní stimulant", 1, 1, Color(1.0, 0.55, 0.2), "Stimulant [R]: 6 s rychlejší běh (s cívkou i druhý dash ve vzduchu). Toxicita +30, pak 10 s dojezd: pomalejší běh, půl staminy.", "▲")
+		"vision_pill":
+			return new("vision_pill", "Krystalový prach", 1, 1, Color(0.75, 0.4, 1.0), "Krystalový prach [V]: 8 s vidíš skrz falešné zdi, skryté krystaly prosvítají a šipka ukáže nejbližší krystal. Toxicita +35.", "◉")
 		"mine_key":
 			return new("mine_key", "Klíč od šachty", 1, 2, Color(1.0, 0.85, 0.35), "Mosazný klíč: otevírá bezpečnostní zábrany.", "🗝")
 		"drill":

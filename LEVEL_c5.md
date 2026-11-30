@@ -150,7 +150,7 @@ Travel: ↓ and →; the chapter descends 23 screens to the crystal mines.
 room checkpoint = true
 1 dialogue_pages = Array[String](["Matěji! Ty jsi vážně prošel hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Nabije se, až se dotkneš země.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru."])
 1 repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Ve vzduchu jednou, na zemi se cívka nabije."])
-X initial_items = Array[String](["gravity_coil", "health_pack"])
+X initial_items = Array[String](["gravity_coil", "health_pack", "stim_pill"])
 ```
 
 ### c5_a02 — the shaft lip
@@ -462,6 +462,7 @@ room checkpoint = true
 Q rail = PackedVector2Array(0, 0, 192, 0)
 Q period = 4.0
 $ dialogue_pages = Array[String](["Ve slévárně je horko i na obchod. Kupuj, dokud se mi krosna nerozteče."])
+$ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
 ```
 
 ### c5_c02 — saw shaft

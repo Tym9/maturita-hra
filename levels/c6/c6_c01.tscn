@@ -10,96 +10,96 @@
 [ext_resource type="PackedScene" path="res://mechanics/chest.tscn" id="8_ovy0s"]
 [ext_resource type="PackedScene" path="res://npc/kvido.tscn" id="9_m0ca4"]
 
-[node name="c6_c01" type="Node2D" unique_id=502169854]
+[node name="c6_c01" type="Node2D" unique_id=707321280]
 script = ExtResource("1_bb5u0")
 room_id = "c6_c01"
 screens = Vector2i(2, 1)
 checkpoint = true
 
-[node name="Background" type="ColorRect" parent="." unique_id=1533857571]
+[node name="Background" type="ColorRect" parent="." unique_id=37424150]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=1378235755]
+[node name="Decor" type="Node2D" parent="." unique_id=1679574106]
 script = ExtResource("2_jnogg")
 style = 5
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1770827518]
+[node name="Back" type="TileMapLayer" parent="." unique_id=536453988]
 z_index = -2
 tile_map_data = PackedByteArray("AAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAADAAYAAAABAAEAAAAEAAYAAAABAAEAAAAFAAYAAAABAAEAAAAGAAYAAAABAAEAAAADAAcAAAABAAEAAAAEAAcAAAABAAEAAAAFAAcAAAABAAEAAAAGAAcAAAABAAEAAAADAAgAAAABAAEAAAAEAAgAAAABAAEAAAAFAAgAAAABAAEAAAAGAAgAAAABAAEAAAAHAAgAAAABAAEAAAA=")
 tile_set = ExtResource("3_yj1f4")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=694444754]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1409388254]
 tile_map_data = PackedByteArray("AAANAAAAAAACAAIAAAAOAAAAAAACAAIAAAAPAAAAAAACAAIAAAAQAAAAAAACAAIAAAARAAAAAAACAAIAAAASAAAAAAACAAIAAAATAAAAAAACAAIAAAAUAAAAAAACAAIAAAALAAEAAAACAAIAAAAMAAEAAAACAAIAAAANAAEAAAACAAIAAAAOAAEAAAACAAIAAAAPAAEAAAACAAIAAAAQAAEAAAACAAIAAAARAAEAAAACAAIAAAASAAEAAAACAAIAAAATAAEAAAACAAIAAAAUAAEAAAACAAIAAAAVAAEAAAACAAIAAAAWAAEAAAACAAIAAAAKAAIAAAACAAIAAAALAAIAAAACAAIAAAAMAAIAAAACAAIAAAANAAIAAAACAAIAAAAOAAIAAAACAAIAAAAPAAIAAAACAAIAAAAQAAIAAAACAAIAAAARAAIAAAACAAIAAAASAAIAAAACAAIAAAATAAIAAAACAAIAAAAUAAIAAAACAAIAAAAVAAIAAAACAAIAAAAWAAIAAAACAAIAAAAXAAIAAAACAAIAAAAJAAMAAAACAAIAAAAKAAMAAAACAAIAAAALAAMAAAACAAIAAAAMAAMAAAACAAIAAAANAAMAAAACAAIAAAAOAAMAAAACAAIAAAAPAAMAAAACAAIAAAAQAAMAAAACAAIAAAARAAMAAAACAAIAAAASAAMAAAACAAIAAAATAAMAAAACAAIAAAAUAAMAAAACAAIAAAAVAAMAAAACAAIAAAAWAAMAAAACAAIAAAAXAAMAAAACAAIAAAAYAAMAAAACAAIAAAADAAQAAAABAAAAAAAEAAQAAAABAAAAAAAFAAQAAAABAAAAAAAGAAQAAAABAAAAAAAIAAQAAAACAAIAAAAJAAQAAAACAAIAAAAKAAQAAAACAAIAAAALAAQAAAACAAIAAAAMAAQAAAACAAIAAAANAAQAAAACAAIAAAAOAAQAAAACAAIAAAAPAAQAAAACAAIAAAAQAAQAAAACAAIAAAARAAQAAAACAAIAAAASAAQAAAACAAIAAAATAAQAAAACAAIAAAAUAAQAAAACAAIAAAAVAAQAAAACAAIAAAAWAAQAAAACAAIAAAAXAAQAAAACAAIAAAAYAAQAAAACAAIAAAAZAAQAAAACAAIAAAADAAUAAAADAAAAAAAmAAUAAAACAAIAAAAnAAUAAAACAAIAAAAkAAYAAAACAAIAAAAlAAYAAAACAAIAAAAmAAYAAAACAAIAAAAnAAYAAAACAAIAAAAkAAcAAAACAAIAAAAlAAcAAAACAAIAAAAmAAcAAAACAAIAAAAnAAcAAAACAAIAAAAkAAgAAAACAAIAAAAlAAgAAAACAAIAAAAmAAgAAAACAAIAAAAnAAgAAAACAAIAAAAAAAkAAAACAAIAAAABAAkAAAACAAIAAAACAAkAAAACAAIAAAADAAkAAAACAAIAAAAEAAkAAAACAAIAAAAFAAkAAAACAAIAAAAGAAkAAAACAAIAAAAHAAkAAAACAAIAAAAIAAkAAAACAAIAAAAJAAkAAAACAAIAAAAKAAkAAAACAAIAAAALAAkAAAACAAIAAAAMAAkAAAACAAIAAAANAAkAAAACAAIAAAARAAkAAAACAAIAAAASAAkAAAACAAIAAAATAAkAAAACAAIAAAAUAAkAAAACAAIAAAAVAAkAAAACAAIAAAAWAAkAAAACAAIAAAAXAAkAAAACAAIAAAAYAAkAAAACAAIAAAAZAAkAAAACAAIAAAAaAAkAAAACAAIAAAAbAAkAAAACAAIAAAAcAAkAAAACAAIAAAAhAAkAAAACAAIAAAAiAAkAAAACAAIAAAAjAAkAAAACAAIAAAAkAAkAAAACAAIAAAAlAAkAAAACAAIAAAAmAAkAAAACAAIAAAAnAAkAAAACAAIAAAAAAAoAAAACAAIAAAABAAoAAAACAAIAAAACAAoAAAACAAIAAAADAAoAAAACAAIAAAAEAAoAAAACAAIAAAAFAAoAAAACAAIAAAAGAAoAAAACAAIAAAAHAAoAAAACAAIAAAAIAAoAAAACAAIAAAAJAAoAAAACAAIAAAAKAAoAAAACAAIAAAALAAoAAAACAAIAAAAMAAoAAAACAAIAAAANAAoAAAACAAIAAAARAAoAAAACAAIAAAASAAoAAAACAAIAAAATAAoAAAACAAIAAAAUAAoAAAACAAIAAAAVAAoAAAACAAIAAAAWAAoAAAACAAIAAAAXAAoAAAACAAIAAAAYAAoAAAACAAIAAAAZAAoAAAACAAIAAAAaAAoAAAACAAIAAAAbAAoAAAACAAIAAAAcAAoAAAACAAIAAAAhAAoAAAACAAIAAAAiAAoAAAACAAIAAAAjAAoAAAACAAIAAAAkAAoAAAACAAIAAAAlAAoAAAACAAIAAAAmAAoAAAACAAIAAAAnAAoAAAACAAIAAAA=")
 tile_set = ExtResource("3_yj1f4")
 
-[node name="Lantern" type="Node2D" parent="." unique_id=1755398142]
+[node name="Lantern" type="Node2D" parent="." unique_id=1467029784]
 position = Vector2(72, 96)
 script = ExtResource("4_lo51p")
 
-[node name="DrillRock" parent="." unique_id=1797189907 instance=ExtResource("5_cuqum")]
+[node name="DrillRock" parent="." unique_id=423046853 instance=ExtResource("5_cuqum")]
 position = Vector2(144, 80)
 size = Vector2i(1, 4)
 
-[node name="DrillRock2" parent="." unique_id=1615771735 instance=ExtResource("5_cuqum")]
+[node name="DrillRock2" parent="." unique_id=652499598 instance=ExtResource("5_cuqum")]
 position = Vector2(160, 80)
 size = Vector2i(1, 4)
 
-[node name="DrillRock3" parent="." unique_id=1348037026 instance=ExtResource("5_cuqum")]
+[node name="DrillRock3" parent="." unique_id=932530315 instance=ExtResource("5_cuqum")]
 position = Vector2(352, 80)
 size = Vector2i(1, 4)
 
-[node name="DrillRock4" parent="." unique_id=1405509208 instance=ExtResource("5_cuqum")]
+[node name="DrillRock4" parent="." unique_id=827735331 instance=ExtResource("5_cuqum")]
 position = Vector2(368, 80)
 size = Vector2i(1, 4)
 
-[node name="Lantern2" type="Node2D" parent="." unique_id=81789276]
+[node name="Lantern2" type="Node2D" parent="." unique_id=346861993]
 position = Vector2(552, 96)
 script = ExtResource("4_lo51p")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1080333963]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=68686376]
 position = Vector2(24, 135)
 script = ExtResource("6_3prts")
 
-[node name="Event" parent="." unique_id=1441848126 instance=ExtResource("7_d2kh5")]
+[node name="Event" parent="." unique_id=2065191254 instance=ExtResource("7_d2kh5")]
 position = Vector2(72, 112)
 speaker_name = "Vrtná stanice 7"
 dialogue_pages = Array[String](["Opuštěná stanice. Ve skříni zůstala vrtná hlavice na gravitační cívku.", "Hlavice se nasadí na cívku sama, stačí ji mít v batohu. S ní prorazíš dashem popraskanou skálu a letíš dál."])
 
-[node name="Chest" parent="." unique_id=362467260 instance=ExtResource("8_ovy0s")]
+[node name="Chest" parent="." unique_id=651352977 instance=ExtResource("8_ovy0s")]
 position = Vector2(88, 134)
 initial_items = Array[String](["drill", "health_pack"])
 
-[node name="Kvido" parent="." unique_id=352776831 instance=ExtResource("9_m0ca4")]
+[node name="Kvido" parent="." unique_id=1581407271 instance=ExtResource("9_m0ca4")]
 position = Vector2(120, 136)
-stock = Array[String](["health_pack"])
+stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
 dialogue_pages = Array[String](["I v dolech se dá obchodovat. Krystaly tu leží všude, jen je umět najít."])
 
-[node name="Blight" type="Node2D" parent="." unique_id=336462085]
+[node name="Blight" type="Node2D" parent="." unique_id=1864090490]
 position = Vector2(200, 144)
 script = ExtResource("4_lo51p")
 kind = 4
 
-[node name="Blight2" type="Node2D" parent="." unique_id=983764999]
+[node name="Blight2" type="Node2D" parent="." unique_id=553810153]
 position = Vector2(312, 144)
 script = ExtResource("4_lo51p")
 kind = 4
 
-[node name="Blight3" type="Node2D" parent="." unique_id=446988817]
+[node name="Blight3" type="Node2D" parent="." unique_id=151317379]
 position = Vector2(440, 144)
 script = ExtResource("4_lo51p")
 kind = 4
 
-[node name="Blight4" type="Node2D" parent="." unique_id=122367289]
+[node name="Blight4" type="Node2D" parent="." unique_id=1975235324]
 position = Vector2(552, 144)
 script = ExtResource("4_lo51p")
 kind = 4
 
-[node name="Blight5" type="Node2D" parent="." unique_id=847163435]
+[node name="Blight5" type="Node2D" parent="." unique_id=274120291]
 position = Vector2(568, 144)
 script = ExtResource("4_lo51p")
 kind = 4

@@ -38,6 +38,8 @@ var home_position: Vector2 = Vector2.ZERO
 var flown: bool = false
 var safe_time: float = 0.0 # jak dlouho hráč s tímto krystalem stojí na bezpečné zemi
 var motion_tween: Tween = null
+var unrevealed: bool = false # HIDDEN, dokud nepřišel signál
+var vision: bool = false # psychedelikum: krystal prosvítá zdí, neodhalený HIDDEN jen jako obrys
 
 @onready var col_shape = get_node_or_null("CollisionShape2D")
 
@@ -57,6 +59,7 @@ func _ready():
 		modulate.a = GHOST_ALPHA
 	Global.room_reset.connect(_on_room_reset)
 	if variant == Variant.HIDDEN:
+		unrevealed = true
 		visible = false
 		monitoring = false
 		var source := get_node_or_null(reveal_source)
@@ -179,13 +182,22 @@ func _fly_away():
 	motion_tween.parallel().tween_property(self, "modulate:a", 0.0, 1.0)
 
 func _reveal():
-	if visible:
+	if not unrevealed:
 		return
+	unrevealed = false
 	show()
 	set_deferred("monitoring", true)
 	scale = Vector2.ZERO
 	create_tween().tween_property(self, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_sparkle()
+
+## Psychedelikum (Player._set_vision): krystal se vykreslí nad zdmi se září.
+func set_vision(on: bool):
+	vision = on
+	z_index = 5 if on else 0
+	if unrevealed:
+		visible = on # jen obrys, sebrat nejde (monitoring zůstává vypnutý)
+	queue_redraw()
 
 func collect(player_node):
 	if is_collected:
@@ -244,6 +256,13 @@ func _draw():
 	var glow_pulse = 1.0 + sin(time * 5.0) * 0.12
 	var r = 6.0 * glow_pulse * (1.6 if variant == Variant.GRAND else 1.0)
 	var col := _color()
+	if vision and not is_collected:
+		draw_circle(Vector2.ZERO, r + 7.0, Color(0.8, 0.5, 1.0, 0.18))
+		draw_arc(Vector2.ZERO, r + 7.0, 0.0, TAU, 20, Color(0.85, 0.6, 1.0, 0.6), 1.0)
+	if unrevealed:
+		var o := PackedVector2Array([Vector2(0.0, -r * 1.35), Vector2(-r, 0.0), Vector2(0.0, r * 1.35), Vector2(r, 0.0), Vector2(0.0, -r * 1.35)])
+		draw_polyline(o, Color(col, 0.8), 1.0)
+		return
 
 	# 0. Křídla (WINGED): mosazné trojúhelníky, které mávají
 	if variant == Variant.WINGED:

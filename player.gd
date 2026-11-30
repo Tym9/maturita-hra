@@ -101,7 +101,8 @@ var awaiting_room_spawn: bool = false
 const DEATH_FADE_TIME: float = 0.25
 var is_dying: bool = false
 var death_fade := ColorRect.new()
-var stamina_max: float = 8.0
+const BASE_STAMINA: float = 8.0
+var stamina_max: float = BASE_STAMINA
 var stamina: float = 8.0
 
 var crystals: int = 0
@@ -130,6 +131,53 @@ var wind_frame: int = -1
 var collected_crystal_ids: Array[String] = []
 var is_talking: bool = false
 
+# Pilulky (PLAN_EXTRAS D): účinek pár sekund, toxicita 0–100 (nad 50 ubírá životy, 100 = smrt),
+# po stimulantu dojezd. Toxicita neklesá, dokud trvá účinek a pak ještě TOX_HOLD. Smrt vše vynuluje.
+const STIM_TIME: float = 6.0
+const VISION_TIME: float = 8.0
+const STIM_TOX: float = 30.0
+const VISION_TOX: float = 35.0
+const TOX_HOLD: float = 10.0 # držení toxicity po účinku = i délka dojezdu stimulantu
+const TOX_DECAY: float = 4.0 # za sekundu
+const TOX_TICK: float = 2.0
+const TOX_LIMIT: float = 50.0
+const TOX_MAX: float = 100.0
+const STIM_SPEED: float = 1.4
+const COMEDOWN_SPEED: float = 0.7
+const COMEDOWN_STAMINA: float = 0.5
+const CrystalCompass = preload("res://ui/crystal_compass.gd")
+const PILL_SHADER := """
+shader_type canvas_item;
+uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
+uniform float stim = 0.0;
+uniform float vision = 0.0;
+uniform float comedown = 0.0;
+vec3 hue(vec3 c, float a) {
+	vec3 k = vec3(0.57735);
+	return c * cos(a) + cross(k, c) * sin(a) + k * dot(k, c) * (1.0 - cos(a));
+}
+void fragment() {
+	vec2 uv = SCREEN_UV;
+	uv.x += sin(uv.y * 40.0 + TIME * 4.0) * 0.004 * vision;
+	vec3 c = texture(screen_tex, uv).rgb;
+	vec3 trip = hue(c, 0.45 * sin(TIME * 1.5 + uv.y * 6.0)) * vec3(1.05, 0.7, 1.3); // vlnící se posun barev do fialova
+	c = mix(c, trip, 0.65 * vision);
+	c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))), 0.5 * comedown);
+	float edge = smoothstep(0.3, 0.75, distance(UV, vec2(0.5)));
+	c = mix(c, vec3(1.0, 0.45, 0.1), edge * 0.5 * stim);
+	COLOR = vec4(c, 1.0);
+}
+"""
+var toxicity: float = 0.0
+var stim_timer: float = 0.0
+var vision_timer: float = 0.0
+var comedown_timer: float = 0.0
+var tox_hold_timer: float = 0.0
+var tox_tick_timer: float = 0.0
+var stim_air_dashes: int = 0 # stimulant: dash navíc ve vzduchu (jen s cívkou, tedy od c5)
+var pill_filter := ColorRect.new()
+var crystal_compass: Node2D = CrystalCompass.new()
+
 const GridInventory = preload("res://mechanics/grid_inventory.gd")
 const ItemData = preload("res://mechanics/item_data.gd")
 var grid_inventory = GridInventory.new(6, 4, true)
@@ -157,6 +205,17 @@ func _ready():
 	death_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	if has_node("CanvasLayer"):
 		$CanvasLayer.add_child(death_fade)
+		# Filtr pilulek: první v HUD vrstvě, takže zabarví svět, ale ne ukazatele nad ním
+		pill_filter.visible = false
+		pill_filter.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		pill_filter.set_anchors_preset(Control.PRESET_FULL_RECT)
+		var mat := ShaderMaterial.new()
+		mat.shader = Shader.new()
+		mat.shader.code = PILL_SHADER
+		pill_filter.material = mat
+		$CanvasLayer.add_child(pill_filter)
+		$CanvasLayer.move_child(pill_filter, 0)
+	add_child(crystal_compass)
 
 func _init_ui():
 	var crystal_stats := CollectibleCrystal.scene_stats(get_tree()) if is_inside_tree() else {"total": 0}
@@ -202,8 +261,14 @@ func _unhandled_input(event):
 			select_hotbar_slot(1)
 		elif event.keycode == KEY_F:
 			perform_melee_attack()
+		elif event.keycode in [KEY_Q, KEY_R, KEY_V] and get_tree().get_nodes_in_group("chests").any(func(c): return c.is_window_active):
+			return # v otevřené truhle R otáčí předmět; pilulky ani lékárnička se tam nepoužijí
 		elif event.keycode == KEY_Q:
 			use_health_pack()
+		elif event.keycode == KEY_R:
+			use_pill("stim_pill")
+		elif event.keycode == KEY_V:
+			use_pill("vision_pill")
 
 func cycle_hotbar(_delta_idx: int):
 	select_hotbar_slot(1 - active_slot) # dva sloty: kolečko přepíná mezi nimi
@@ -250,6 +315,123 @@ func use_health_pack() -> bool:
 			return true
 	_show_missing_item_popup("Chybí lékárnička!")
 	return false
+
+## Pilulka z batohu [R] stimulant / [V] Krystalový prach: spustí účinek a spotřebuje se.
+func use_pill(item_id: String) -> bool:
+	for item in grid_inventory.items:
+		if item["data"].id == item_id:
+			grid_inventory.remove_item(item)
+			if is_instance_valid(inventory_ui) and inventory_ui.has_method("update_ui"):
+				inventory_ui.update_ui()
+			take_pill(item_id)
+			return true
+	_show_missing_item_popup("Chybí %s!" % ItemData.create(item_id).name)
+	return false
+
+## Účinek pilulky: stejný druh během účinku začne znovu na plnou délku, toxicita se přičte vždy.
+func take_pill(item_id: String):
+	if item_id == "stim_pill":
+		stim_timer = STIM_TIME
+		stim_air_dashes = 1
+		comedown_timer = 0.0 # nový stimulant dojezd přeruší, přijde znovu po jeho účinku
+		stamina_max = BASE_STAMINA
+		toxicity += STIM_TOX
+	elif item_id == "vision_pill":
+		if vision_timer <= 0.0:
+			_set_vision(true)
+		vision_timer = VISION_TIME
+		toxicity += VISION_TOX
+	else:
+		return
+	tox_hold_timer = TOX_HOLD
+	_update_pill_hud()
+	if toxicity >= TOX_MAX:
+		die()
+
+## Časovače účinků, dojezdu a toxicity (volá _physics_process každý snímek).
+func _process_pills(delta: float):
+	if toxicity <= 0.0 and stim_timer <= 0.0 and vision_timer <= 0.0 and comedown_timer <= 0.0:
+		return
+	if stim_timer > 0.0:
+		stim_timer -= delta
+		if stim_timer <= 0.0:
+			stim_timer = 0.0
+			stim_air_dashes = 0
+			comedown_timer = TOX_HOLD
+			stamina_max = BASE_STAMINA * COMEDOWN_STAMINA
+			stamina = minf(stamina, stamina_max)
+	elif comedown_timer > 0.0:
+		comedown_timer -= delta
+		if comedown_timer <= 0.0:
+			comedown_timer = 0.0
+			stamina_max = BASE_STAMINA
+	if vision_timer > 0.0:
+		vision_timer -= delta
+		if vision_timer <= 0.0:
+			vision_timer = 0.0
+			_set_vision(false)
+	if stim_timer > 0.0 or vision_timer > 0.0:
+		tox_hold_timer = TOX_HOLD
+	elif tox_hold_timer > 0.0:
+		tox_hold_timer -= delta
+	else:
+		toxicity = maxf(toxicity - TOX_DECAY * delta, 0.0)
+	if toxicity > TOX_LIMIT:
+		tox_tick_timer += delta
+		if tox_tick_timer >= TOX_TICK:
+			tox_tick_timer -= TOX_TICK
+			_toxic_damage(ceili((toxicity - TOX_LIMIT) / 2.0))
+	else:
+		tox_tick_timer = 0.0
+	_update_pill_hud()
+
+## Násobič rychlosti běhu: stimulant 1,4, dojezd 0,7.
+func pill_speed_multiplier() -> float:
+	if stim_timer > 0.0:
+		return STIM_SPEED
+	return COMEDOWN_SPEED if comedown_timer > 0.0 else 1.0
+
+## Toxicita nad 50 ubírá životy mimo take_damage: bez odhození a bez neviditelnosti, jen bliknutí.
+func _toxic_damage(amount: int):
+	health -= amount
+	if hearts_ui and hearts_ui.has_method("set_hearts"):
+		hearts_ui.set_hearts(health, max_health)
+	if sprite:
+		var tw = create_tween()
+		tw.tween_property(sprite, "modulate", Color(2.2, 0.5, 1.4), 0.1)
+		tw.tween_property(sprite, "modulate", Color.WHITE, 0.15)
+	if health <= 0:
+		die()
+
+## Psychedelikum: falešné zdi zprůhlední, krystaly prosvítají, šipka k nejbližšímu krystalu.
+func _set_vision(on: bool):
+	get_tree().call_group("fake_walls", "set_vision", on)
+	get_tree().call_group("collectibles", "set_vision", on)
+	crystal_compass.visible = on
+
+## Smrt (respawn) ruší účinky, dojezd i toxicitu.
+func clear_pills():
+	if vision_timer > 0.0:
+		_set_vision(false)
+	toxicity = 0.0
+	stim_timer = 0.0
+	vision_timer = 0.0
+	comedown_timer = 0.0
+	tox_hold_timer = 0.0
+	tox_tick_timer = 0.0
+	stim_air_dashes = 0
+	stamina_max = BASE_STAMINA
+	_update_pill_hud()
+
+func _update_pill_hud():
+	if hearts_ui and hearts_ui.has_method("set_pills"):
+		hearts_ui.set_pills(toxicity, stim_timer, vision_timer, comedown_timer)
+	var mat := pill_filter.material as ShaderMaterial
+	pill_filter.visible = stim_timer > 0.0 or vision_timer > 0.0 or comedown_timer > 0.0
+	if mat and pill_filter.visible:
+		mat.set_shader_parameter("stim", minf(stim_timer, 1.0)) # poslední sekundu účinek slábne
+		mat.set_shader_parameter("vision", minf(vision_timer, 1.0))
+		mat.set_shader_parameter("comedown", minf(comedown_timer, 1.0))
 
 func toggle_hook_equip():
 	select_hotbar_slot(1 - active_slot)
@@ -327,6 +509,9 @@ func _physics_process(delta):
 		if sprite and sprite is AnimatedSprite2D and sprite.animation != "idle":
 			sprite.play("idle")
 		return
+	_process_pills(delta)
+	if is_dying:
+		return # toxicita mohla právě zabít
 
 	if is_gliding:
 		velocity = glide_velocity # anomální zeď: rovný let bez gravitace a ovládání
@@ -429,6 +614,7 @@ func _physics_process(delta):
 	else:
 		coyote_timer = COYOTE_TIME
 		can_dash = true
+		stim_air_dashes = 1 if stim_timer > 0.0 else 0
 		if velocity.y * gravity_dir >= 0.0: # vymrštění ze země (pružina, vozík) unášení neruší
 			momentum_lock = 0.0
 		air_jumps_left = MAX_AIR_JUMPS
@@ -452,6 +638,7 @@ func _physics_process(delta):
 	var current_speed = SPEED
 	if is_crouching:
 		current_speed = SPEED * 0.4
+	current_speed *= pill_speed_multiplier()
 		
 	if momentum_lock > 0.0:
 		momentum_lock -= delta # unášená rychlost (pružina, vozík) - vstup ani tření ji hned neuberou
@@ -679,7 +866,10 @@ func perform_dash():
 	if not is_item_ready("gravity_coil"):
 		_show_missing_item_popup("Cívka není ve slotu! Batoh: [Tab]")
 		return
-	if can_dash and dash_cooldown <= 0 and not is_crouching:
+	var stim_dash := not can_dash and stim_air_dashes > 0
+	if (can_dash or stim_dash) and dash_cooldown <= 0 and not is_crouching:
+		if stim_dash:
+			stim_air_dashes -= 1
 		is_dashing = true
 		momentum_lock = 0.0
 		can_dash = false
@@ -764,6 +954,7 @@ func die():
 
 ## Návrat na checkpoint po smrti; nakonec globální room_reset (nepřátelé, plošiny, krystaly).
 func respawn():
+	clear_pills()
 	end_glide()
 	ability_blocks.clear()
 	set_gravity_dir(1.0)

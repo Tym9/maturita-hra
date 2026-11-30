@@ -1,7 +1,7 @@
 extends Control
 
 ## Hotbar v HUD: dva sloty výstroje [1] [2]. V každém může být kterýkoli nástroj (hasák, hák, cívka);
-## LMB použije nástroj ve vybraném slotu. Nápověda ukazuje i počet lékárniček v batohu [Q].
+## LMB použije nástroj ve vybraném slotu. Nápověda ukazuje i počet lékárniček [Q] a pilulek [R] [V] v batohu.
 
 @onready var slot_btns: Array = [$HBoxContainer/Slot1, $HBoxContainer/Slot2]
 @onready var hint_label = $HintLabel
@@ -45,5 +45,9 @@ func update_ui():
 			btn.add_theme_color_override("font_color", Color(0.65, 0.65, 0.65) if item else Color(0.4, 0.4, 0.4))
 			btn.modulate = Color(0.75, 0.75, 0.75) if item else Color(0.5, 0.5, 0.5)
 	if hint_label and inv:
-		var packs: int = inv.items.filter(func(it): return it["data"].id == "health_pack").size()
-		hint_label.text = "[1-2]: slot | LMB: použít | RMB: hák | Tab: batoh" + (" | Q: lékárnička ×%d" % packs if packs > 0 else "")
+		var text := "[1-2]: slot | LMB: použít | RMB: hák | Tab: batoh"
+		for use in [["health_pack", "Q: lékárnička"], ["stim_pill", "R: stimulant"], ["vision_pill", "V: prach"]]:
+			var n: int = inv.items.filter(func(it): return it["data"].id == use[0]).size()
+			if n > 0:
+				text += " | %s ×%d" % [use[1], n]
+		hint_label.text = text

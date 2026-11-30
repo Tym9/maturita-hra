@@ -313,6 +313,7 @@ room checkpoint = true
 ! speaker_name = "Hlas Korporace"
 ! dialogue_pages = Array[String](["Pozor, provoz lanovky. Nepovolaným osobám vstup zakázán.", "Náklad krystalů pro Hlavní sídlo odjíždí každých dvanáct minut. Korporace děkuje za vaši přesnost."])
 $ dialogue_pages = Array[String](["Lanovkou jsem tu byl dřív než ty. Nahoře fouká, vezmi si něco na cestu."])
+$ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
 ```
 - Enter L at h2 fixed (rows 0-1 solid at col 0, rows 2-6 open), `@` col 3 on the h2 ground cols 0-9, `!` loudspeaker col 7. Rock steps h3/h4, then the station deck h5 (cols 16-37, belts cols 18-21 and 28-34 along the travel direction) on stone pillars over a visible pit; guard on the yard (cols 16-21), crates (cols 22-23) up to the open-front canopy roof h9 (cols 24-36).
 - Turret on the roof (col 31): cover = the crate pair cols 27-28 (crouch behind it), then 3 tiles to hop/stomp/slash it. Exit: jump up through the top over the roof cols 32-34 (b02 hole cols 12-14). Sky open on top; the right outcrop (cols 38-39) is plain rock.

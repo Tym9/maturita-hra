@@ -151,7 +151,7 @@ Travel: ↓ and →; the chapter descends 23 screens to the gate of the mining c
 room checkpoint = true
 6 dialogue_pages = Array[String](["Tak ty jsi ten, co prošel slévárnou. Vesper hlásila, že přijdeš. Vítej v dolech, Matěji.", "Tyhle štoly kopali naši dědové, než přišla Korporace. Teď tu roste krystal přímo ze skály. A skála kvůli němu praská.", "Tady máš hornický hák. Miř myší a pravým tlačítkem ho vystřel na mosazný kruh. Přitáhne tě a vrátí ti cívku i druhý skok.", "Vezmi si ho z truhly a dej ho do slotu místo hasáku. V rukou uneseš naráz jen dva nástroje, vyměníš je kdykoli v batohu klávesou Tab. Cívku si nech.", "Kruhy jsme natloukli všude, kam se dalo."])
 6 repeat_dialogue_pages = Array[String](["Hák: pravé tlačítko myši na mosazný kruh. Skokem se z něj odrazíš dřív."])
-X initial_items = Array[String](["grapple_hook", "health_pack"])
+X initial_items = Array[String](["grapple_hook", "health_pack", "vision_pill"])
 ```
 
 ### c6_a02 — the broken gallery
@@ -476,6 +476,7 @@ room checkpoint = true
 ! dialogue_pages = Array[String](["Opuštěná stanice. Ve skříni zůstala vrtná hlavice na gravitační cívku.", "Hlavice se nasadí na cívku sama, stačí ji mít v batohu. S ní prorazíš dashem popraskanou skálu a letíš dál."])
 X initial_items = Array[String](["drill", "health_pack"])
 $ dialogue_pages = Array[String](["I v dolech se dá obchodovat. Krystaly tu leží všude, jen je umět najít."])
+$ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
 ```
 
 ### c6_c02 — the bore shaft

@@ -677,7 +677,8 @@ room checkpoint = true
 P reach = 4
 P2 reach = 4
 P2 offset = 0.6
-$ dialogue_pages = Array[String](["Psst, tady u brány citadely. Korporace sem nevidí a zboží je pořád poctivé."])
+$ dialogue_pages = Array[String](["Psst, tady u brány citadely. Korporace sem nevidí a zboží je pořád poctivé.", "Novinka: Krystalový prach. [V] a chvíli vidíš skrz falešné zdi, schované krystaly prosvítají a cítíš, kterým směrem leží ten nejbližší.", "Taky jed jako stimulant, toxicita se sčítá. Dva najednou nepolykej."])
+$ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
 ```
 - Entry h1 (floor cols 0-5, `@` col 2, row 0 solid / rows 1-4 open at col 0) in the forecourt under the banners; then the gateway under the citadel wall (tunnel cols 6-24, 4 high). Two blast-door presses (`P` cols 10-11 and 19-20, reach 4, period 2.0): head down 0.4-0.85 s into each cycle, so run through right after a slam; P2 offset 0.6 slams just after P1, so follow the wave. Safe tiles: 3 before P1 (cols 7-9), 7 between (12-18), 5+ after (21-24).
 - Past the gate the turret (col 31, on the slab of the right tower, floor under it) covers the yard: step out, duck behind the 2-high crate (cols 27-28), hop it and run under the slab (cols 31-37), where it cannot see you. The last 6 tiles of floor are one tile higher (h2): exit R at h2 (rows 2-5 open at col 39) drops 12 px into d02.
