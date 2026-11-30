@@ -167,7 +167,7 @@ Poznámka: c7 končí Správcem reaktoru (finální boss), takže c7 miniboss pa
 5. `DONE (2026-11-30)` **c2 Matka dronů** (aréna loď kostela c2_c01 místo zvonice c2_c02: zvonice má 1×3 obrazovky, znak `0`)
 6. `DONE (2026-11-30)` **c5 Struskový golem** (aréna pravá půlka stavidlové galerie c5_d01 místo strážných a věže, znak `s`)
 7. `DONE (2026-11-30)` **c6 Krystalový červ** (aréna pravá půlka galerie c6_d01, znak `;`; vrtání plátů vynecháno: vrták v enginu umí jen `DrillableRock`, zranit ho jde čímkoli, když mu uvízne hlava)
-8. **c3 Věžní kanonýr**
+8. `DONE (2026-11-30)` **c3 Věžní kanonýr** (aréna vnitřní nádvoří c3_d01 hned za Kvidem místo nádvoří c3_d02 2×2, znak `(`; bez vozíku)
 9. **c4 Lanovková hlídka**
 10. **c7 Stín**
     *(Pořadí 5–10: nejdřív bossové, kteří nejvíc znovu používají existující kód.)*

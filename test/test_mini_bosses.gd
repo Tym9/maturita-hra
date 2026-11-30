@@ -14,6 +14,7 @@ const BOSSES := [
 	{"chapter": "res://levels/c2/chapter2.tscn", "room": "c2_c01", "id": "c2", "title": "MATKA DRONŮ", "enter": Vector2(136, 151), "stun": 4, "cap": 6},
 	{"chapter": "res://levels/c5/chapter5.tscn", "room": "c5_d01", "id": "c5", "title": "STRUSKOVÝ GOLEM", "enter": Vector2(360, 119), "stun": 4, "cap": 8},
 	{"chapter": "res://levels/c6/chapter6.tscn", "room": "c6_d01", "id": "c6", "title": "KRYSTALOVÝ ČERV", "enter": Vector2(376, 135), "stun": 3, "cap": 6},
+	{"chapter": "res://levels/c3/chapter3.tscn", "room": "c3_d01", "id": "c3", "title": "VĚŽNÍ KANONÝR", "enter": Vector2(488, 151), "stun": 3, "cap": 6},
 ]
 const CAPTAIN_LUNGE := 3
 
@@ -121,6 +122,7 @@ func _test_boss(spec: Dictionary):
 		"c2": await _mother_extra(boss)
 		"c5": await _golem_extra(boss)
 		"c6": await _worm_extra(boss)
+		"c3": await _gunner_extra(boss)
 
 	var old := boss
 	var old_drones: Array = boss.drones.duplicate() if tag == "c2" else []
@@ -256,3 +258,31 @@ func _worm_extra(boss: Node):
 	boss.set_physics_process(false)
 	_ok(player.health == player.max_health, "c6: na pilíři bodce nezraní")
 	player.global_position = room.global_position + Vector2(376, 135)
+
+## Věžní kanonýr: salva 3 střel, pak přebíjí; z pružiny se k němu hráč dostane na dosah hasáku.
+func _gunner_extra(boss: Node):
+	call_group("enemy_projectiles", "queue_free")
+	await _frames(1)
+	player.global_position = room.global_position + Vector2(26 * 16 + 8, 151) # stranou, ať střely neschytá hned
+	var fired := [0]
+	var count_shot := func(n: Node): if n.scene_file_path.ends_with("steam_bullet.tscn"): fired[0] += 1
+	node_added.connect(count_shot)
+	boss._set_state(1, 0.0) # AIM -> FIRE
+	boss.set_physics_process(true)
+	for i in 90:
+		await physics_frame
+		if boss.state == 3:
+			break
+	boss.set_physics_process(false)
+	node_added.disconnect(count_shot)
+	_ok(boss.state == 3 and fired[0] == 3, "c3: salva 3 střel, pak přebíjí (stav %d, střel %d)" % [boss.state, fired[0]])
+	call_group("enemy_projectiles", "queue_free")
+	var spring: Node2D = room.get_children().filter(func(n): return n.name.begins_with("Spring"))[0]
+	player.global_position = spring.global_position + Vector2(0, -12)
+	var top := INF
+	for i in 90:
+		await physics_frame
+		top = minf(top, player.global_position.y)
+	_ok(top - boss.global_position.y < 40.0, "c3: pružina vynese hráče na dosah hasáku (%.0f px pod dělo)" % (top - boss.global_position.y))
+	player.global_position = room.global_position + Vector2(488, 151)
+	await _frames(30)

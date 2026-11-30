@@ -107,7 +107,7 @@ Fixed section boundaries: **a07 → b01**, **b07 → c01** and **c06 → d01** a
 | c3_c04 | 1×1 | c03 (floor hole) → c05 (R) | Breather on the tower gallery: Vesper on the radio (`!`), health pack, the citadel above. | `!`, `H` | 1 | — | — |
 | c3_c05 | 1×1 | c04 (L) → c06 (top) | Cable gantry over the abyss: belts on narrow gantries, crumbling grates, pits into the void (nothing below). | belts, grates, pits | 3 | **Key/backtrack** | — |
 | c3_c06 | 1×1 | c05 (floor hole) → d01 (R, h1 fixed) | Top of the inner wall: a guard on the wall walk, a searchlight pylon; short. | guard | 2 | — | — |
-| c3_d01 | 2×1 | c06 (L, h1 fixed) → d02 (R) | Citadel gate under sirens: blast-door presses in the gateway, a turret. | presses, turret | 3 | — | ✔ |
+| c3_d01 | 2×1 | c06 (L, h1 fixed) → d02 (R) | Citadel gate under sirens: blast-door presses in the gateway, Kvido; then the **miniboss Věžní kanonýr** (`(`) on a ceiling rail over the inner court, springs, vents; arena gates `|`. | presses, Kvido, miniboss, springs, vents | 3 | — | ✔ |
 | c3_d02 | 2×2 | d01 (L, bottom-left screen) → d03 (top, top-right screen) | Security court: climb a two-screen courtyard of pillars and balconies; two drones, a guard, cover pillars to bait the drones into. | drones ×2, guard | 3 | **Secret passage**: hidden pocket behind a balcony wall (`F` + `c`). | — |
 | c3_d03 | 1×2 | d02 (floor hole) → d04 (R, top screen) | Press shaft: climb a narrow shaft past presses that slam over every ledge; faster rhythm (period 1.6–1.8), wave offsets. | presses, wall jumps | 3 | **Skill detour** | — |
 | c3_d04 | 1×1 | d03 (L) → d05 (top) | Breather: an abandoned control room, the drill log terminal (`!` Deník vrtu), health pack. | `!`, `H` | 1 | — | — |
@@ -661,15 +661,15 @@ P4 offset = 0.5
 ```
    0123456789012345678901234567890123456789
 10 ########################################
- 9 #qqqqq###################qqqqqqqqqqqqq##
+ 9 #qqqqq###################qqqqqq(qqqqqq##
  8 #qqqqq###################qqqqqqqqqqqqq##
- 7 #qqqqq###################qqqqqqTqqqqqq##
- 6 #qqoqo###################qqqqoqBBBBBBB##
- 5 #qqqqq####PP#######PP####qqqqqqqqqqqqqq.
- 4 .qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq.
- 3 .qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq.
- 2 .qqqqqqqqqqqqqqqqqqqqqqqqqqZZqqqqqqqgqq.
- 1 .q@lgq$qpqqqqqlqqqqqqqgqqqlZZqqqqq######
+ 7 #qqqqq###################qqqqqqqqqqqqq##
+ 6 #qqoqo###################qqqqoqBBBBqqq##
+ 5 #qqqqq####PP#######PP####qqqqqqqqqqqqqq|
+ 4 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqq|
+ 3 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqq|
+ 2 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqSqq|
+ 1 .q@lgq$qpqqqqqlqqqqqqqgq|qlSqVqqVq######
  0 ########################################
 ```
 ```props
@@ -681,6 +681,7 @@ $ dialogue_pages = Array[String](["Psst, tady u brány citadely. Korporace sem n
 $ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
 ```
 - Entry h1 (floor cols 0-5, `@` col 2, row 0 solid / rows 1-4 open at col 0) in the forecourt under the banners; then the gateway under the citadel wall (tunnel cols 6-24, 4 high). Two blast-door presses (`P` cols 10-11 and 19-20, reach 4, period 2.0): head down 0.4-0.85 s into each cycle, so run through right after a slam; P2 offset 0.6 slams just after P1, so follow the wave. Safe tiles: 3 before P1 (cols 7-9), 7 between (12-18), 5+ after (21-24).
+- **Miniboss Věžní kanonýr** (`(`, steam cannon on a rail under the ceiling of the inner court, row 9; was a turret on a long brass platform): arena gates `|` at col 24 (end of the gateway tunnel, rows 1-4) and col 39 (the exit, rows 2-5). Kvido sells right before it. The cannon tracks the player, aims (orange beam 0.6 s) and fires 3 shots (5 below half HP), then reloads 2.2 s with its boiler open (teal): reach it from the springs (col 27 on the floor, col 36 on the raised step) or the brass ledge (row 6, cols 31-34) and hit it (max 6 per reload). Two floor vents (cols 29, 32) puff on the beat. Beating it opens both gates (flag `boss_c3`, +5 crystals).
 - Past the gate the turret (col 31, on the slab of the right tower, floor under it) covers the yard: step out, duck behind the 2-high crate (cols 27-28), hop it and run under the slab (cols 31-37), where it cannot see you. The last 6 tiles of floor are one tile higher (h2): exit R at h2 (rows 2-5 open at col 39) drops 12 px into d02.
 
 ### c3_d02 — security court
