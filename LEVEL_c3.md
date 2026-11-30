@@ -668,7 +668,7 @@ P4 offset = 0.5
  5 #qqqqq####PP#######PP####qqqqqqqqqqqqqq|
  4 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqq|
  3 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqq|
- 2 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqSqq|
+ 2 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqgqq|
  1 .q@lgq$qpqqqqqlqqqqqqqgq|qlSqVqqVq######
  0 ########################################
 ```
@@ -681,7 +681,7 @@ $ dialogue_pages = Array[String](["Psst, tady u brány citadely. Korporace sem n
 $ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
 ```
 - Entry h1 (floor cols 0-5, `@` col 2, row 0 solid / rows 1-4 open at col 0) in the forecourt under the banners; then the gateway under the citadel wall (tunnel cols 6-24, 4 high). Two blast-door presses (`P` cols 10-11 and 19-20, reach 4, period 2.0): head down 0.4-0.85 s into each cycle, so run through right after a slam; P2 offset 0.6 slams just after P1, so follow the wave. Safe tiles: 3 before P1 (cols 7-9), 7 between (12-18), 5+ after (21-24).
-- **Miniboss Věžní kanonýr** (`(`, steam cannon on a rail under the ceiling of the inner court, row 9; was a turret on a long brass platform): arena gates `|` at col 24 (end of the gateway tunnel, rows 1-4) and col 39 (the exit, rows 2-5). Kvido sells right before it. The cannon tracks the player, aims (orange beam 0.6 s) and fires 3 shots (5 below half HP), then reloads 2.2 s with its boiler open (teal): reach it from the springs (col 27 on the floor, col 36 on the raised step) or the brass ledge (row 6, cols 31-34) and hit it (max 6 per reload). Two floor vents (cols 29, 32) puff on the beat. Beating it opens both gates (flag `boss_c3`, +5 crystals).
+- **Miniboss Věžní kanonýr** (`(`, steam cannon on a rail under the ceiling of the inner court, row 9; was a turret on a long brass platform): arena gates `|` at col 24 (end of the gateway tunnel, rows 1-4) and col 39 (the exit, rows 2-5). Kvido sells right before it. The cannon tracks the player, aims (orange beam 0.6 s) and fires 3 shots (5 below half HP), then reloads 2.2 s with its boiler open (teal): reach it from the floor spring (col 27) or the brass ledge (row 6, cols 31-34); no spring by the exit, players coming back from d02 walk in over the raised step and hit it (max 6 per reload). Two floor vents (cols 29, 32) puff on the beat. Beating it opens both gates (flag `boss_c3`, +5 crystals).
 - Past the gate the turret (col 31, on the slab of the right tower, floor under it) covers the yard: step out, duck behind the 2-high crate (cols 27-28), hop it and run under the slab (cols 31-37), where it cannot see you. The last 6 tiles of floor are one tile higher (h2): exit R at h2 (rows 2-5 open at col 39) drops 12 px into d02.
 
 ### c3_d02 — security court

@@ -38,7 +38,10 @@ func _walk(player, dir: float, n: int) -> bool:
 
 func _ready():
 	var save_backup: String = FileAccess.get_file_as_string(SaveManager.SAVE_PATH) if SaveManager.has_save_file() else ""
+	var progress_backup: String = FileAccess.get_file_as_string(SaveManager.PROGRESS_PATH) if FileAccess.file_exists(SaveManager.PROGRESS_PATH) else ""
 	BeatClock.process_mode = Node.PROCESS_MODE_DISABLED # žádné páry ani poryvy během chůze
+	for n in 7: # švy vedou i arénami minibossů: poražený boss brány nezavře
+		SaveManager.progress.flags["boss_c%d" % (n + 1)] = true
 	for c in CASES:
 		var chapter: Chapter = load(c[0]).instantiate()
 		add_child(chapter)
@@ -69,6 +72,11 @@ func _ready():
 		chapter.queue_free()
 		await _frames(2)
 	# Checkpoint místnosti cestou uložily hru: vrátit hráčovo skutečné uložení (user:// sdílí test i hra)
+	for n in 7:
+		SaveManager.progress.flags.erase("boss_c%d" % (n + 1))
+	if not progress_backup.is_empty():
+		FileAccess.open(SaveManager.PROGRESS_PATH, FileAccess.WRITE).store_string(progress_backup)
+		SaveManager.progress = JSON.parse_string(progress_backup)
 	if save_backup.is_empty():
 		SaveManager.delete_save()
 	else:
