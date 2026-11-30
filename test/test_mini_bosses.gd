@@ -1,16 +1,19 @@
 extends SceneTree
 
-## Minibossové (PLAN_EXTRAS E): aréna se zavře, když hráč vejde mezi brány; štít Kapitána hlídky (c1)
-## odrazí ránu zepředu, rána do zad a omráčení po nárazu do zdi zraní (omráčení nejvýš 6); rána štítem
-## pošle 2 rázové vlny; smrt hráče postaví bosse znovu s plnými životy a otevře brány; porážka otevře
-## brány, uloží příznak a připíše 5 krystalů; poražený se po novém načtení už neobjeví.
-## Zálohuje a vrací user://save.json a progress.json.
+## Minibossové (PLAN_EXTRAS E). Pro každého z tabulky BOSSES: brány arény jsou otevřené a zavřou se,
+## když hráč vejde mezi ně; mimo okno zranitelnosti zásah neprojde, v okně nejvýš 6; smrt hráče postaví
+## bosse znovu s plnými životy a otevře brány; porážka otevře brány, uloží příznak a připíše 5 krystalů;
+## poražený se po novém načtení neobjeví. Navíc zvlášť: štít, rána do zad, výpad a rázové vlny Kapitána
+## (c1), malé drony Matky dronů (c2). Zálohuje a vrací user://save.json a progress.json.
 ## Spuštění: godot --headless --path . -s res://test/test_mini_bosses.gd
 
-const CHAPTER := "res://levels/c1/chapter1.tscn"
-const ROOM := "c1_c04"
-const STUN := 4 # GuardCaptain.State.STUN (třídy se v -s skriptu kompilují před autoloady, proto číslo)
-const LUNGE := 3
+## enter = kde hráč stojí v aréně (px v místnosti); stun = číslo stavu okna zranitelnosti (třídy se v -s
+## skriptu kompilují před autoloady, proto čísla)
+const BOSSES := [
+	{"chapter": "res://levels/c1/chapter1.tscn", "room": "c1_c04", "id": "c1", "title": "KAPITÁN HLÍDKY", "enter": Vector2(136, 119), "stun": 4},
+	{"chapter": "res://levels/c2/chapter2.tscn", "room": "c2_c01", "id": "c2", "title": "MATKA DRONŮ", "enter": Vector2(136, 151), "stun": 4},
+]
+const CAPTAIN_LUNGE := 3
 
 var fails := 0
 var SaveManager: Node
@@ -38,17 +41,17 @@ func _frames(n: int):
 	for i in n:
 		await physics_frame
 
-func _load():
-	change_scene_to_file(CHAPTER)
+func _load(spec: Dictionary):
+	change_scene_to_file(spec.chapter)
 	for i in 120:
 		await process_frame
-		if current_scene and current_scene.scene_file_path == CHAPTER:
+		if current_scene and current_scene.scene_file_path == spec.chapter:
 			break
 	await _frames(4)
-	current_scene.teleport_to(ROOM)
+	current_scene.teleport_to(spec.room)
 	await _frames(6)
 	player = current_scene.get_node("Player")
-	room = current_scene.find_child(ROOM, true, false)
+	room = current_scene.find_child(spec.room, true, false)
 
 func _boss() -> Node:
 	for n in room.get_children():
@@ -59,17 +62,24 @@ func _boss() -> Node:
 func _gates() -> Array:
 	return room.get_children().filter(func(n): return n.is_in_group("arena_gates"))
 
-## Hráč do arény (sloupec 8, vlevo od Kapitána) a počkat, až se souboj spustí.
-func _enter_arena() -> Node:
-	player.global_position = room.global_position + Vector2(8 * 16 + 8, 119)
+## Hráč do arény a počkat, až se souboj spustí; pak boss stojí (dál krokuje test).
+func _enter_arena(spec: Dictionary) -> Node:
+	player.global_position = room.global_position + spec.enter
 	var boss := _boss()
 	for i in 20:
 		await physics_frame
 		if boss.fighting:
 			break
-	boss.set_physics_process(false) # dál krokuje test, ať boss neútočí
+	boss.set_physics_process(false)
 	await _frames(2)
 	return boss
+
+func _window_hits(boss: Node, spec: Dictionary, hits: int):
+	boss._set_state(spec.stun, 1.5)
+	boss.window_damage = 0
+	for i in hits:
+		boss.hit_cooldown = 0.0
+		boss.take_hit(2, (boss.global_position - player.global_position).normalized())
 
 func _init():
 	call_deferred("_run")
@@ -79,85 +89,103 @@ func _run():
 	var save_backup := _read(SaveManager.SAVE_PATH)
 	var progress_backup := _read(SaveManager.PROGRESS_PATH)
 	SaveManager.reset_progress()
-	await _load()
-
-	# --- Před soubojem ---
-	var boss := _boss()
-	var gates := _gates()
-	_ok(boss != null and boss.title == "KAPITÁN HLÍDKY" and boss.hp == boss.max_hp, "V %s stojí Kapitán hlídky s plnými životy" % ROOM)
-	_ok(gates.size() == 2 and gates.all(func(g): return g.is_open()), "Dvě brány arény jsou otevřené")
-	_ok(not boss.fighting and not boss.bar.visible, "Před vstupem do arény souboj neběží, ukazatel skrytý")
-
-	# --- Vstup do arény ---
-	boss = await _enter_arena()
-	_ok(boss.fighting and boss.bar.visible, "Hráč vešel mezi brány: souboj začal, ukazatel je vidět")
-	_ok(gates.all(func(g): return not g.is_open()), "Brány se zavřely")
-
-	# --- Štít a rána do zad (hráč vlevo, Kapitán kouká vlevo) ---
-	boss.facing = -1
-	boss.take_hit(2, Vector2.RIGHT)
-	_ok(boss.hp == boss.max_hp, "Rána zepředu: štít ji odrazí")
-	boss.take_hit(2, Vector2.LEFT)
-	_ok(boss.hp == boss.max_hp - 2, "Rána do zad: -2")
-	boss.take_hit(2, Vector2.LEFT)
-	_ok(boss.hp == boss.max_hp - 2, "Hned další rána nic (krátká ochrana po zásahu)")
-
-	# --- Omráčení ---
-	boss._set_state(STUN, 1.6)
-	boss.stun_damage = 0
-	for i in 4:
-		boss.hit_cooldown = 0.0
-		boss.take_hit(2, Vector2.RIGHT)
-	_ok(boss.hp == boss.max_hp - 8, "Omráčený: zraní i rána zepředu, ale nejvýš 6 za omráčení (hp %d)" % boss.hp)
-
-	# --- Výpad do brány = omráčení ---
-	player.global_position = room.global_position + Vector2(16 * 16 + 8, 119) # vpravo, za ním
-	boss.facing = -1
-	boss._set_state(LUNGE, 3.0)
-	boss.set_physics_process(true)
-	var stunned := false
-	for i in 120:
-		await physics_frame
-		if boss.state == STUN:
-			stunned = true
-			break
-	boss.set_physics_process(false)
-	_ok(stunned and boss.position.x < 7 * 16, "Výpad doleva skončí o bránu a Kapitán je omráčený (x %.0f)" % boss.position.x)
-
-	# --- Rána štítem ---
-	var before := get_nodes_in_group("enemy_projectiles").size()
-	boss._shockwave()
-	_ok(get_nodes_in_group("enemy_projectiles").size() == before + 2, "Rána štítem pošle 2 rázové vlny po podlaze")
-
-	# --- Smrt hráče ---
-	var old := boss
-	player.die()
-	await create_timer(0.8).timeout
-	boss = _boss()
-	_ok(boss != null and boss != old and boss.hp == boss.max_hp and not boss.fighting, "Po smrti hráče je Kapitán znovu s plnými životy")
-	await _frames(2)
-	_ok(gates.all(func(g): return g.is_open()), "Po smrti hráče jsou brány zase otevřené (hráč je u vchodu)")
-	_ok(get_nodes_in_group("enemy_projectiles").is_empty(), "Rázové vlny po smrti zmizely")
-
-	# --- Porážka ---
-	boss = await _enter_arena()
-	var wallet: int = SaveManager.wallet()
-	boss.facing = -1
-	boss.hp = 2
-	boss.take_hit(2, Vector2.LEFT)
-	await _frames(2)
-	_ok(boss.dead and SaveManager.get_flag("boss_c1"), "Porážka: Kapitán padl, příznak boss_c1 je uložený")
-	_ok(SaveManager.wallet() == wallet + 5, "Odměna +5 krystalů do peněženky (%d -> %d)" % [wallet, SaveManager.wallet()])
-	_ok(SaveManager.progress.crystals.is_empty(), "Odměna nemění sbírku krystalů")
-	_ok(gates.all(func(g): return g.is_open()), "Po porážce se brány otevřou")
-
-	# --- Znovu načtená kapitola ---
-	await _load()
-	await _frames(2)
-	_ok(_boss() == null, "Poražený Kapitán se po novém načtení neobjeví")
-	_ok(_gates().all(func(g): return g.is_open()), "Brány arény zůstanou otevřené")
-
+	for spec in BOSSES:
+		await _test_boss(spec)
 	_restore(SaveManager.SAVE_PATH, save_backup)
 	_restore(SaveManager.PROGRESS_PATH, progress_backup)
 	print("FAILS: ", fails)
 	quit(1 if fails else 0)
+
+func _test_boss(spec: Dictionary):
+	var tag: String = spec.id
+	await _load(spec)
+	var boss := _boss()
+	var gates := _gates()
+	_ok(boss != null and boss.title == spec.title and boss.hp == boss.max_hp, "%s: v %s je %s s plnými životy" % [tag, spec.room, spec.title])
+	_ok(gates.size() == 2 and gates.all(func(g): return g.is_open()), "%s: dvě brány arény jsou otevřené" % tag)
+	_ok(not boss.fighting and not boss.bar.visible, "%s: před vstupem do arény souboj neběží, ukazatel skrytý" % tag)
+
+	boss = await _enter_arena(spec)
+	_ok(boss.fighting and boss.bar.visible, "%s: hráč vešel mezi brány, souboj začal, ukazatel je vidět" % tag)
+	_ok(gates.all(func(g): return not g.is_open()), "%s: brány se zavřely" % tag)
+
+	boss.take_hit(2, (boss.global_position - player.global_position).normalized())
+	_ok(boss.hp == boss.max_hp, "%s: zásah zepředu / mimo okno zranitelnosti neprojde" % tag)
+	_window_hits(boss, spec, 4)
+	_ok(boss.hp == boss.max_hp - 6, "%s: v okně zranitelnosti projde nejvýš 6 (hp %d)" % [tag, boss.hp])
+
+	match tag:
+		"c1": await _captain_extra(boss)
+		"c2": await _mother_extra(boss)
+
+	var old := boss
+	var old_drones: Array = boss.drones.duplicate() if tag == "c2" else []
+	player.die()
+	await create_timer(0.8).timeout
+	boss = _boss()
+	_ok(boss != null and boss != old and boss.hp == boss.max_hp and not boss.fighting, "%s: po smrti hráče je boss znovu s plnými životy" % tag)
+	await _frames(2)
+	_ok(gates.all(func(g): return g.is_open()), "%s: po smrti hráče jsou brány otevřené (hráč je u vchodu)" % tag)
+	_ok(get_nodes_in_group("enemy_projectiles").is_empty(), "%s: střely po smrti zmizely" % tag)
+	if tag == "c2":
+		await _frames(2)
+		_ok(old_drones.size() == 2 and old_drones.all(func(d): return not is_instance_valid(d)), "c2: malé drony po smrti hráče zmizely")
+
+	boss = await _enter_arena(spec)
+	var wallet: int = SaveManager.wallet()
+	var collected: int = SaveManager.progress.crystals.size()
+	boss.hp = 2
+	_window_hits(boss, spec, 1)
+	await _frames(2)
+	_ok(boss.dead and SaveManager.get_flag("boss_" + tag), "%s: porážka, příznak boss_%s je uložený" % [tag, tag])
+	_ok(SaveManager.wallet() == wallet + 5 and SaveManager.progress.crystals.size() == collected, "%s: +5 krystalů do peněženky, sbírka beze změny" % tag)
+	_ok(gates.all(func(g): return g.is_open()), "%s: po porážce se brány otevřou" % tag)
+
+	await _load(spec)
+	await _frames(2)
+	_ok(_boss() == null, "%s: poražený boss se po novém načtení neobjeví" % tag)
+	_ok(_gates().all(func(g): return g.is_open()), "%s: brány arény zůstanou otevřené" % tag)
+
+## Kapitán: štít jen vepředu, rána do zad, výpad do brány = omráčení, rázové vlny.
+func _captain_extra(boss: Node):
+	boss._set_state(0, 1.0)
+	boss.facing = -1
+	var hp: int = boss.hp
+	boss.hit_cooldown = 0.0
+	boss.take_hit(2, Vector2.LEFT)
+	_ok(boss.hp == hp - 2, "c1: rána do zad projde")
+	boss.take_hit(2, Vector2.LEFT)
+	_ok(boss.hp == hp - 2, "c1: hned další rána ne (krátká ochrana po zásahu)")
+	player.global_position = room.global_position + Vector2(16 * 16 + 8, 119) # vpravo, za ním
+	boss.facing = -1
+	boss._set_state(CAPTAIN_LUNGE, 3.0)
+	boss.set_physics_process(true)
+	var stunned := false
+	for i in 120:
+		await physics_frame
+		if boss.state == 4:
+			stunned = true
+			break
+	boss.set_physics_process(false)
+	_ok(stunned and boss.position.x < 7 * 16, "c1: výpad doleva skončí o bránu omráčením (x %.0f)" % boss.position.x)
+	var before := get_nodes_in_group("enemy_projectiles").size()
+	boss._shockwave()
+	_ok(get_nodes_in_group("enemy_projectiles").size() == before + 2, "c1: rána štítem pošle 2 rázové vlny")
+
+## Matka dronů: vypustí 2 malé drony, náraz do zdi = omráčení.
+func _mother_extra(boss: Node):
+	boss._spawn_drones()
+	await _frames(1)
+	_ok(boss.drones.size() == 2 and boss.drones.all(func(d): return d.is_in_group("enemies")), "c2: vypustí 2 malé drony")
+	boss._set_state(3, 0.0) # CHARGE
+	boss.charge_dir = Vector2.UP # do klenby
+	boss.charged = 0.0
+	boss.set_physics_process(true)
+	var stunned := false
+	for i in 90:
+		await physics_frame
+		if boss.state == 4:
+			stunned = true
+			break
+	boss.set_physics_process(false)
+	_ok(stunned, "c2: nálet do klenby ji omráčí")

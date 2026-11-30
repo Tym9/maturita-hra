@@ -35,7 +35,7 @@ DRILL_RANGE = 28.0  # player.gd DRILL_RANGE
 GLIDE_SPEED = 300.0  # anomaly_wall.gd glide_speed
 
 SOLID = set("#BWZR%_&L~=PAJUYrn[]")  # P = těleso lisu (hlava je časovaná, ignoruje se); A sníh, J skála, U čedič, Y žhavá skála
-KNOWN = SOLID | set(". wzobdtqkFlfayxpgh@^v<>SVIOGTDMCc*KHXN!E12345678$}mQu+ej:-i?9|")  # 9 miniboss c1, | brána arény (začíná otevřená)  # + kotva háku, r vrtatelná skála (pevná bez `kit drill`), e důlní lezec, j výdřeva (zadní vrstva); } vítr, Q pila, u záplava strusky (časované, ignorují se)
+KNOWN = SOLID | set(". wzobdtqkFlfayxpgh@^v<>SVIOGTDMCc*KHXN!E12345678$}mQu+ej:-i?9|0")  # 9 / 0 minibossové c1 / c2, | brána arény (začíná otevřená)  # + kotva háku, r vrtatelná skála (pevná bez `kit drill`), e důlní lezec, j výdřeva (zadní vrstva); } vítr, Q pila, u záplava strusky (časované, ignorují se)
 
 
 # ---------- čtení .md (stejná pravidla jako tools/ascii_room_builder.gd) ----------

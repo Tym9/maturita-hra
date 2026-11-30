@@ -164,7 +164,7 @@ Poznámka: c7 končí Správcem reaktoru (finální boss), takže c7 miniboss pa
 2. `DONE (2026-11-29)` **B + C**: peněženka, obchodník + okno krámku, znak builderu + lint, krámky do c1–c7 (zatím jen lékárnička), testy.
 3. `DONE (2026-11-30)` **D**: stimulant + psychedelikum + toxicita + dojezd + šipka + pruh toxicity + filtry + ikonky. Pak pilulky do sortimentu c2+, do pár truhel a repliky obchodníků v c2/c3. Testy.
 4. `DONE (2026-11-30)` **E sada + c1 Kapitán hlídky**: `boss_bar`, `mini_boss`, brány, vlajka, odměna, aréna c1, testy, exit test kapitoly.
-5. **c2 Matka dronů**
+5. `DONE (2026-11-30)` **c2 Matka dronů** (aréna loď kostela c2_c01 místo zvonice c2_c02: zvonice má 1×3 obrazovky, znak `0`)
 6. **c5 Struskový golem**
 7. **c6 Krystalový červ**
 8. **c3 Věžní kanonýr**

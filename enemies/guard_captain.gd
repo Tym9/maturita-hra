@@ -22,7 +22,6 @@ const ATTACK_GAP := 1.3 # chůze mezi útoky
 const RECOVER_TIME := 0.8
 const WAVE_SPEED := 150.0
 const LUNGE_RANGE := 64.0 # hráč dál = výpad, blíž = rána štítem (a každý třetí útok je rána štítem)
-const HIT_COOLDOWN := 0.3
 
 const COL_IRON := Color(0.34, 0.35, 0.42)
 const COL_DARK := Color(0.12, 0.11, 0.15)
@@ -32,9 +31,7 @@ const COL_WARN := Color(1.0, 0.45, 0.1)
 var state: State = State.WALK
 var timer: float = 0.0
 var facing: int = -1
-var stun_damage: int = 0
 var attacks: int = 0
-var hit_cooldown: float = 0.0
 var clock: float = 0.0
 var hurt_area: Area2D = null
 
@@ -70,7 +67,6 @@ func _on_fight_started():
 
 func _fight(delta: float):
 	clock += delta
-	hit_cooldown = maxf(hit_cooldown - delta, 0.0)
 	timer -= delta * _speed()
 	velocity.y += ProjectSettings.get_setting("physics/2d/default_gravity") * delta
 	var dx: float = player.global_position.x - global_position.x
@@ -108,7 +104,7 @@ func _fight(delta: float):
 	move_and_slide()
 	if state == State.LUNGE and (is_on_wall() or timer <= 0.0):
 		velocity.x = 0.0
-		stun_damage = 0
+		window_damage = 0
 		say("BUM!", 0.5)
 		_set_state(State.STUN, STUN_TIME)
 	# Dotyk: zraní (výpad silněji); omráčený ne. Dupnutí shora zraní jen omráčeného, jinak přilba odrazí.
@@ -137,12 +133,7 @@ func take_hit(amount: int = 1, from_dir: Vector2 = Vector2.ZERO):
 		say("ŠTÍT!", 0.4)
 
 func _stun_hit(amount: int):
-	if stun_damage >= STUN_DAMAGE or hit_cooldown > 0.0:
-		return
-	hit_cooldown = HIT_COOLDOWN * 0.5
-	stun_damage += amount
-	damage(amount)
-	if stun_damage >= STUN_DAMAGE and not dead:
+	if window_hit(amount, STUN_DAMAGE) and window_damage >= STUN_DAMAGE and not dead:
 		timer = minf(timer, 0.3) # vydržel nejvíc, probírá se
 
 func _shockwave():

@@ -87,7 +87,7 @@ Fixed section boundaries: **a07 → b01**, **b07 → c01** and **c06 → d01** a
 | c2_b05b | 1×1 | b05 (floor hole) ↔ b05 | Side gauntlet: the leaning clock attic — wall jumps, spikes, crystal spikes; crystal at the end; drop back down the hole. Left, right and top walls closed. | wall jumps, spikes, crystal spikes | 4 | **Side gauntlet** | — |
 | c2_b06 | 1×2 | b05 (L bottom) → b07 (top) | Chimney stack climb: chimneys vent steam upward (time the climb), wall jumps between stacks. Left wall of the top screen closed (b05b is there). | vents, wall jumps | 3 | **Secret passage**: hidden attic in a chimney (`F` + `c`). | — |
 | c2_b07 | 1×1 | b06 (floor hole) → c01 (R, h1 fixed) | Churchyard: a turret on the church roof covers the yard; gravestones and a wall as cover. | turret | 2 | — | — |
-| c2_c01 | 1×1 | b07 (L, h1 fixed) → c02 (R) | Church nave: quiet, pews, a few grates up to the tower door. | grates | 1 | — | ✔ |
+| c2_c01 | 1×1 | b07 (L, h1 fixed) → c02 (R) | Church nave: pews, a grate up to the tower door; **miniboss Matka dronů** (`0`) under the vault, arena gates `|`. | grates, miniboss | 1 | — | ✔ |
 | c2_c02 | 1×3 | c01 (L bottom) → c03 (top) | Bell tower: climb the inside on beams (grates) and wall-jump ladders; a rest floor every screen; a fall lands on the floor below. Left walls of the two upper screens closed. | grates, wall jumps | 3 | **Skill detour**: crystal off the beams near the top, guarded by spikes. | — |
 | c2_c03 | 1×1 | c02 (floor hole) → c04 (R) | Bell platform: Elda (dialogue), health pack; open arches show the mountain and the city lights above. | Elda `4`, `H` | 1 | — | — |
 | c2_c04 | 2×1 | c03 (L) → c05 (top, right screen) | Out of the belfry onto the roof ridge, crumbling slates, then a leap to the cliff; the void below kills (no room under it). | grates, pits | 3 | **Key/backtrack**: key on the spire, caged crystal on the cliff ledge. | — |
@@ -444,25 +444,26 @@ room checkpoint = true
 ```
 - Arrive through the hole cols 2-5, ledge cols 6-8 (@) is hidden from the turret by the wall (cols 9-10, h5). Turret on the church cantilever (col 14, h8) covers the yard; gravestone col 12 as cover, portico under the overhang is safe. Exit right h1 (rows 1-4).
 
-### c2_c01 — church nave
+### c2_c01 — church nave (miniboss arena: Matka dronů)
 ```
    01234567890123456789
 10 &&&&&&&&&&&&&&&&&&&&
- 9 &qqqqqqqqqqqqqqqqqq&
- 8 &qqoqqqqqoqqqqqoqqq.
- 7 &qqoqqqqqoqqqqqoqqq.
- 6 &qqqqqqqqqqqqqqqqqq.
- 5 &qqqqqqqqqqqqqqqqqq.
- 4 .qqqqqqqqqqqqqq&&&&&
- 3 .qqqqqqq====qqq&&&&&
- 2 .qqqqqqqqqqqqqq&&d&&
- 1 .l@qqWWWqqlqqxq&&&&&
+ 9 &qq|qqqqqqqqqqqqqqq&
+ 8 &qq|qqqqqoqqqqqoqqq|
+ 7 &qq|qqqqq0qqqqqoqqq|
+ 6 &qq|qqqqqqqqqqqqqqq|
+ 5 &qq|qqqqqqqqqqqqqqq|
+ 4 .qq|qqqqqqqqqqq&&&&&
+ 3 .qq|qqqq====qqq&&&&&
+ 2 .qq|qqqqqqqqqqq&&d&&
+ 1 .l@|qWWWqqlqqxq&&&&&
  0 &&&&&&&&&&&%%%&&&&&&
 ```
 ```props
 room checkpoint = true
 ```
-- Enter L at h1 (cols 0-4 flat, `@` col 2, lamp), pew h2 (cols 5-7), grate h4 (cols 8-11), gap 3 to the gallery h5 (cols 15-19) = the tower door; exit R at h5 (rows 5-8 open). Blight bursts through the nave floor (cols 11-13); a fall just lands on the floor.
+- Enter L at h1 (cols 0-2 flat, `@` col 2, lamp), pew h2 (cols 5-7), grate h4 (cols 8-11), gap 3 to the gallery h5 (cols 15-19) = the tower door; exit R at h5 (rows 5-8 open). Blight bursts through the nave floor (cols 11-13); a fall just lands on the floor.
+- **Miniboss Matka dronů** (`0`, hovers at row 7 under the vault): arena gates `|` at col 3 (floor to ceiling, the checkpoint `@` stays outside) and col 19 (the exit, rows 5-8). She launches two small drones every other cycle, then locks on (red beam) and rams: dodge so she hits the wall, floor, gallery block or a gate, then hit her while she lies stunned (1.5 s). Beating her opens both gates (flag `boss_c2`, +5 crystals).
 
 ### c2_c02 — bell tower
 ```

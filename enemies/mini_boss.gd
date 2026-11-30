@@ -11,6 +11,7 @@ signal defeated
 
 const REWARD := 5
 const STRONG_DAMAGE := 35 # silný útok (běžný zásah je Player.HIT_DAMAGE = 25)
+const HIT_COOLDOWN := 0.3 # po zásahu krátká ochrana (hasák má cooldown 0.28 s)
 
 @export var boss_id: String = "c1"
 @export var title: String = "MINIBOSS"
@@ -24,6 +25,9 @@ var bar: BossBar = null
 var gates: Array = []
 var arena_x := Vector2(-INF, INF) # vnitřek arény mezi branami (x v souřadnicích místnosti)
 var flash: float = 0.0
+var hit_cooldown: float = 0.0
+var hovering: bool = false # létající boss: před soubojem visí ve vzduchu, padá až poražený
+var window_damage: int = 0 # poškození v aktuálním okně zranitelnosti (omráčení apod.)
 var msg: String = ""
 var msg_timer: float = 0.0
 
@@ -48,6 +52,7 @@ func _ready():
 
 func _physics_process(delta):
 	flash = maxf(flash - delta, 0.0)
+	hit_cooldown = maxf(hit_cooldown - delta, 0.0)
 	msg_timer = maxf(msg_timer - delta, 0.0)
 	queue_redraw()
 	if not is_instance_valid(player):
@@ -58,7 +63,10 @@ func _physics_process(delta):
 			start_fight()
 	if dead or not fighting:
 		velocity.x = 0.0
-		velocity.y += ProjectSettings.get_setting("physics/2d/default_gravity") * delta
+		if dead or not hovering:
+			velocity.y += ProjectSettings.get_setting("physics/2d/default_gravity") * delta
+		else:
+			velocity.y = 0.0
 		move_and_slide()
 		return
 	_fight(delta)
@@ -73,6 +81,16 @@ func start_fight():
 	if is_instance_valid(player):
 		add_collision_exception_with(player) # hráč a boss se míjejí, zraňuje dotyk přes HurtArea
 	_on_fight_started()
+
+## Zásah v okně zranitelnosti: nejvýš `cap` poškození za okno (potomek nuluje window_damage, když okno
+## otevře), mezi ranami HIT_COOLDOWN. Vrací true, když zásah prošel.
+func window_hit(amount: int, cap: int) -> bool:
+	if dead or window_damage >= cap or hit_cooldown > 0.0:
+		return false
+	hit_cooldown = HIT_COOLDOWN
+	window_damage += amount
+	damage(amount)
+	return true
 
 ## Ubere životy (už po kontrole štítu / okna zranitelnosti v potomkovi).
 func damage(amount: int):

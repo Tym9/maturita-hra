@@ -110,6 +110,7 @@ const LEGEND := {
 	"A": {"scene": "res://enemies/reactor_warden.tscn", "name": "Warden"}, # boss: Správce reaktoru
 	# minibossové (PLAN_EXTRAS E): aréna mezi branami | (od podlahy ke stropu; zavřou se, když hráč vejde mezi ně)
 	"9": {"scene": "res://enemies/guard_captain.tscn", "anchor": "floor", "offset": Vector2(0, -16), "name": "Captain"}, # c1 Kapitán hlídky
+	"0": {"scene": "res://enemies/drone_mother.tscn", "name": "DroneMother"}, # c2 Matka dronů (střed buňky, visí ve vzduchu)
 	"|": {"type": "StaticBody2D", "script": "res://mechanics/gate.gd", "bbox": true, "props": {"arena": true}, "name": "ArenaGate"},
 	"?": {"scene": "res://enemies/anomaly_echo.tscn", "anchor": "top_left", "name": "Echo"},
 	"G": {"scene": "res://enemies/patrol_guard.tscn", "anchor": "floor", "offset": Vector2(0, -12), "name": "Guard"},
