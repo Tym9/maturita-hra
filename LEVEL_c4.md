@@ -116,7 +116,7 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 | c4_c04 | 1×1 | c03 (L) → c05 (R) | Breather: a cave through the ridge, out of the storm (rock above, mouths open on both sides), Vesper on the radio (`!`), health pack. | `!`, `H` | 1 | — | — |
 | c4_c05 | 2×1 | c04 (L) → c06 (top, right screen) | Blighted ridge: blight crystals burst out of the crest (`I`), a drone hunting over it with boulders to bait it into, gusts ←. | crystal spikes, drone, wind | 3 | **Secret passage**: pocket inside a boulder (`F` + `c`, drawn as rock). | — |
 | c4_c06 | 1×2 | c05 (floor) → c07 (R, top screen) | Summit buttress: climb the last pillar to the cornice; crumbling cornice grates at the top; gusts ←. | wall climb, grates, wind | 4 | **Mechanic trick**: an angled spring on a side ledge launches you to a crystal on a cornice tip (checker-reachable). | — |
-| c4_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | The saddle: a short safe walk, the HQ in the cliff across (`!` Hlavní sídlo); descend a little to the h2 exit. | `!` | 1 | — | — |
+| c4_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | The saddle: the HQ in the cliff across (`!` Hlavní sídlo), then the **miniboss Lanovková hlídka** (`)`): a gondola on a cable, rocks, salvos, flipping wind; stomp it when it docks by the pylon. | `!`, miniboss, wind | 1 | — | — |
 | c4_d01 | 2×1 | c07 (L, h2 fixed) → d02 (top, right screen) | Outer fortifications on the cliff: carved stone ramparts and brass, searchlight pylons, two guards on the ramparts, a turret on a bastion (cover), `!` alarm. | guards ×2, turret, `!` | 3 | — | ✔ |
 | c4_d02 | 1×2 | d01 (floor) → d03 (R, top screen) | Lift shaft cut into the cliff: pneumatic springs and vents up the shaft, windows open to the sky on the outer side, a turret on a landing with cover. | springs, vents, turret | 3 | **Skill detour**: crystal in a window niche off the climb. | — |
 | c4_d03 | 1×1 | d02 (L) → d04 (R) | Searchlight walkway: an outer walkway on the cliff, two drones, pillars to bait them into. | drones ×2 | 3 | — | — |
@@ -625,26 +625,29 @@ S direction = Vector2(1, -1)
 - Falling from any shelf drops into c05 (no death). Exit RIGHT: col 19 solid up to row 14 (= c07 rows 0-3), open from row 15 (= c07 row 4+).
 - Trick crystal `C`: the angled spring `S` (↗) on L2's far-left end (col 5) flings you up and right to the cornice tip crystal.
 
-### c4_c07 — The saddle
+### c4_c07 — The saddle (miniboss arena: Lanovková hlídka)
 ```
    01234567890123456789
-10 ....................
- 9 ....................
- 8 ....................
- 7 ....................
- 6 ....................
- 5 ....................
- 4 .@.............JJ...
- 3 JJJJJJJ..!.....JJ...
- 2 JJJJJJJJJJJJJ..JJ...
+10 ...|...............|
+ 9 ...|...............|
+ 8 ...|.....).........|
+ 7 ...|...........JJ..|
+ 6 ...|...........JJ..|
+ 5 ...|...........JJ..|
+ 4 .@!|...........JJ..|
+ 3 JJJJJJJ........JJ..|
+ 2 JJJJJJJJJJJJJ..JJ..|
  1 JJJJJJJJJJJJJJJJJJJJ
  0 JJJJJJJJJJJJJJJJJJJJ
 ```
 ```props
 ! speaker_name = "Hlavní sídlo"
-! dialogue_pages = Array[String](["Za sedlem se zvedá skalní stěna a v ní, vytesané do hory, sídlo korporace: mosazné brány, reflektory, lanovka mizící ve skále.", "Někde pod tím vším bije reaktor."])
+! dialogue_pages = Array[String](["Za sedlem se zvedá skalní stěna a v ní, vytesané do hory, sídlo korporace: mosazné brány, reflektory, lanovka mizící ve skále.", "Někde pod tím vším bije reaktor.", "Po laně nad sedlem se šine hlídková gondola. Bez boje se tudy neprojde."])
+) ride_from = 88.0
+) dock_x = 224.0
 ```
-- Enter LEFT at h4 (rows 0-3 solid at col 0, rows 4-8 open), `@` col 1; walk down: cols 0-6 h4, cols 7-12 h3, cols 13-19 h2. Exit RIGHT at h2 fixed (rows 0-1 solid at col 19, rows 2-6 open) into d01. A little outcrop (cols 15-16) for the silhouette. No wind, no hazards. `!` Hlavní sídlo at col 9.
+- Enter LEFT at h4 (rows 0-3 solid at col 0, rows 4-8 open), `@` col 1, `!` Hlavní sídlo at col 2 (before the arena); walk down: cols 0-6 h4, cols 7-12 h3, cols 13-19 h2. Exit RIGHT at h2 fixed (rows 0-1 solid at col 19, rows 2-6 open) into d01.
+- **Miniboss Lanovková hlídka** (`)`, an armoured gondola on a cable at row 8): arena gates `|` at col 3 (rows 4-10) and col 19 (rows 2-10); both reach the open top, so their collision also covers the 24 px band above the room. The gondola rides between x 88 and the pylon (the outcrop raised to a pylon, cols 15-16 up to row 7), drops rocks on the way (hatch flashes first), fires a 3-shot salvo at each far end, and every second ride docks by the pylon for 2.5 s (teal steam): jump from the pylon top (or double jump from the h4 edge) onto its roof: stomp 4, wrench 2, max 8 per dock. The mountain wind over the saddle flips with every ride. Beating it opens both gates (flag `boss_c4`, +5 crystals).
 
 ### c4_d01 — outer fortifications
 ```

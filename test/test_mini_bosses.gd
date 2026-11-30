@@ -15,6 +15,7 @@ const BOSSES := [
 	{"chapter": "res://levels/c5/chapter5.tscn", "room": "c5_d01", "id": "c5", "title": "STRUSKOVÝ GOLEM", "enter": Vector2(360, 119), "stun": 4, "cap": 8},
 	{"chapter": "res://levels/c6/chapter6.tscn", "room": "c6_d01", "id": "c6", "title": "KRYSTALOVÝ ČERV", "enter": Vector2(376, 135), "stun": 3, "cap": 6},
 	{"chapter": "res://levels/c3/chapter3.tscn", "room": "c3_d01", "id": "c3", "title": "VĚŽNÍ KANONÝR", "enter": Vector2(488, 151), "stun": 3, "cap": 6},
+	{"chapter": "res://levels/c4/chapter4.tscn", "room": "c4_c07", "id": "c4", "title": "LANOVKOVÁ HLÍDKA", "enter": Vector2(152, 119), "stun": 3, "cap": 8},
 ]
 const CAPTAIN_LUNGE := 3
 
@@ -123,6 +124,7 @@ func _test_boss(spec: Dictionary):
 		"c5": await _golem_extra(boss)
 		"c6": await _worm_extra(boss)
 		"c3": await _gunner_extra(boss)
+		"c4": await _gondola_extra(boss)
 
 	var old := boss
 	var old_drones: Array = boss.drones.duplicate() if tag == "c2" else []
@@ -286,3 +288,41 @@ func _gunner_extra(boss: Node):
 	_ok(top - boss.global_position.y < 40.0, "c3: pružina vynese hráče na dosah hasáku (%.0f px pod dělo)" % (top - boss.global_position.y))
 	player.global_position = room.global_position + Vector2(488, 151)
 	await _frames(30)
+
+## Lanovková hlídka: cestou shodí kámen, u sloupu zakotví, dupnutí na střechu ubere 4, vítr se otočí.
+func _gondola_extra(boss: Node):
+	boss.position.x = boss.dock_x - 30.0
+	boss.dir = 1.0
+	boss.passes = 1 # další dojezd ke sloupu = zakotvení
+	boss.drop_timer = 0.05
+	boss._set_state(0, 0.0) # RIDE
+	var wind_before: Vector2 = boss.wind.direction
+	var rocks := [0]
+	var count_rock := func(n: Node): if n is Area2D and n.get("rock") == true: rocks[0] += 1
+	node_added.connect(count_rock)
+	boss.set_physics_process(true)
+	for i in 120:
+		await physics_frame
+		if boss.state == 3:
+			break
+	node_added.disconnect(count_rock)
+	_ok(rocks[0] >= 1, "c4: cestou shodí kámen")
+	_ok(boss.state == 3 and boss.wind.direction != wind_before, "c4: u sloupu zakotví a vítr se otočí")
+	for i in 30:
+		await physics_frame # dosedne níž ke sloupu
+	boss.set_physics_process(false)
+	call_group("enemy_projectiles", "queue_free")
+	var hp: int = boss.hp
+	boss.window_damage = 0
+	boss.hit_cooldown = 0.0
+	player.global_position = boss.global_position + Vector2(0, -24)
+	player.velocity = Vector2(0, 120)
+	await _frames(1)
+	boss.set_physics_process(true)
+	for i in 20:
+		await physics_frame
+		if boss.hp < hp:
+			break
+	boss.set_physics_process(false)
+	_ok(boss.hp == hp - 4, "c4: dupnutí na střechu zakotvené gondoly ubere 4 (hp %d)" % boss.hp)
+	player.global_position = room.global_position + Vector2(152, 119)

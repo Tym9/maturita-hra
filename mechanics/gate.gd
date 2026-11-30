@@ -17,6 +17,10 @@ func _ready():
 	col.shape = RectangleShape2D.new()
 	col.shape.size = size
 	col.position = size / 2.0
+	if arena and position.y < 1.0:
+		# brána až k hornímu okraji otevřené místnosti: nad okrajem je 24 px volného pásu, kolize sahá i tam
+		col.shape.size.y += 32.0
+		col.position.y -= 16.0
 	add_child(col)
 	if arena:
 		add_to_group("arena_gates")

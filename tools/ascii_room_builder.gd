@@ -114,6 +114,7 @@ const LEGEND := {
 	"s": {"scene": "res://enemies/slag_golem.tscn", "anchor": "floor", "offset": Vector2(0, -20), "name": "Golem"}, # c5 Struskový golem
 	";": {"scene": "res://enemies/crystal_worm.tscn", "anchor": "floor", "name": "Worm"}, # c6 Krystalový červ (povrch podlahy, žije pod ní)
 	"(": {"scene": "res://enemies/tower_gunner.tscn", "name": "Gunner"}, # c3 Věžní kanonýr (střed buňky, kolejnice pod stropem)
+	")": {"scene": "res://enemies/cable_patrol.tscn", "name": "Gondola"}, # c4 Lanovková hlídka (střed kabiny; props ") ride_from", ") dock_x")
 	"|": {"type": "StaticBody2D", "script": "res://mechanics/gate.gd", "bbox": true, "props": {"arena": true}, "name": "ArenaGate"},
 	"?": {"scene": "res://enemies/anomaly_echo.tscn", "anchor": "top_left", "name": "Echo"},
 	"G": {"scene": "res://enemies/patrol_guard.tscn", "anchor": "floor", "offset": Vector2(0, -12), "name": "Guard"},
