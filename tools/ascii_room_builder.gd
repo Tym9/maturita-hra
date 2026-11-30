@@ -108,6 +108,9 @@ const LEGEND := {
 	"]": {"scene": "res://mechanics/rhythm_block.tscn", "bbox": true, "size_tiles": true, "props": {"set_b": true}, "name": "RhythmB"},
 	"i": {"scene": "res://mechanics/tesla_arc.tscn", "run": "hv", "span_prop": "length", "dir_prop": "direction", "name": "Tesla"},
 	"A": {"scene": "res://enemies/reactor_warden.tscn", "name": "Warden"}, # boss: Správce reaktoru
+	# minibossové (PLAN_EXTRAS E): aréna mezi branami | (od podlahy ke stropu; zavřou se, když hráč vejde mezi ně)
+	"9": {"scene": "res://enemies/guard_captain.tscn", "anchor": "floor", "offset": Vector2(0, -16), "name": "Captain"}, # c1 Kapitán hlídky
+	"|": {"type": "StaticBody2D", "script": "res://mechanics/gate.gd", "bbox": true, "props": {"arena": true}, "name": "ArenaGate"},
 	"?": {"scene": "res://enemies/anomaly_echo.tscn", "anchor": "top_left", "name": "Echo"},
 	"G": {"scene": "res://enemies/patrol_guard.tscn", "anchor": "floor", "offset": Vector2(0, -12), "name": "Guard"},
 	"T": {"scene": "res://enemies/shooter.tscn", "name": "Turret"},

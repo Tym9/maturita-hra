@@ -30,7 +30,7 @@ var flash_timer: float = 0.0
 var pulse_time: float = 0.0
 var first_set: bool = true
 var toxicity: float = 0.0
-var pill_text: String = "" # aktivní účinky a dojezd se zbývajícím časem, vpravo od ukazatele
+var pill_text: String = "" # aktivní účinky a dojezd se zbývajícím časem, vedle počtu smrtí (nahoře je ukazatel bosse)
 
 ## Stav pilulek od hráče (každý snímek, dokud nějaký účinek nebo toxicita trvá).
 func set_pills(tox: float, stim: float, vision: float, comedown: float):
@@ -108,4 +108,4 @@ func _draw():
 		draw_rect(Rect2(o.x, ty, BAR_W * minf(toxicity, 100.0) / 100.0, 2), tox_col)
 		draw_rect(Rect2(o.x + BAR_W * TOX_LIMIT / 100.0, ty - 1, 1, 4), COL_FRAME)
 	if not pill_text.is_empty():
-		draw_string(ThemeDB.fallback_font, o + Vector2(BAR_W + 6, BAR_H + 1), pill_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, COL_TOX_HIGH.lightened(0.3))
+		draw_string(ThemeDB.fallback_font, Vector2(52, 23), pill_text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, COL_TOX_HIGH.lightened(0.3))

@@ -56,8 +56,8 @@ func _run():
 	# --- Stimulant a dojezd ---
 	player.take_pill("stim_pill")
 	_ok(player.toxicity == 30.0 and player.pill_speed_multiplier() == 1.4, "Stimulant: toxicita 30, běh ×1,4")
-	_step(6.0)
-	_ok(player.stim_timer == 0.0 and player.comedown_timer > 0.0, "Po 6 s účinek skončí a začne dojezd")
+	_step(player.STIM_TIME)
+	_ok(player.stim_timer == 0.0 and player.comedown_timer > 0.0, "Po %d s účinek skončí a začne dojezd" % player.STIM_TIME)
 	_ok(player.pill_speed_multiplier() == 0.7 and player.stamina_max == 4.0 and player.stamina <= 4.0, "Dojezd: běh ×0,7, stamina na lezení 4 s místo 8")
 	_step(9.75)
 	_ok(player.toxicity == 30.0, "Toxicita drží do konce účinku + 10 s (po 9,75 s pořád 30)")
@@ -71,7 +71,7 @@ func _run():
 	player.take_pill("stim_pill")
 	_step(3.0)
 	player.take_pill("stim_pill")
-	_ok(player.stim_timer == 6.0 and player.toxicity == 60.0, "Druhý stimulant: účinek znovu na plných 6 s, toxicita se sečte (60)")
+	_ok(player.stim_timer == player.STIM_TIME and player.toxicity == 60.0, "Druhý stimulant: účinek znovu na plnou délku, toxicita se sečte (60)")
 	player.clear_pills()
 
 	# --- Dash navíc ve vzduchu (jen s cívkou) ---

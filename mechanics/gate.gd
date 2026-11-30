@@ -2,11 +2,14 @@ class_name Gate
 extends StaticBody2D
 
 ## Mosazná brána otevíraná přepínačem (GateSwitch). Počátek = levý horní roh.
-## Otevřená brána ztratí kolizi a zasune se nahoru.
+## Otevřená brána ztratí kolizi a zasune se nahoru. Brána arény (`arena`, ASCII `|`) začíná otevřená:
+## miniboss ji zavře, když hráč vejde do arény, a po porážce zase otevře.
 
 @export var size: Vector2 = Vector2(16, 48)
+@export var arena: bool = false
 
 var col: CollisionShape2D = null
+var tween: Tween = null
 
 func _ready():
 	collision_layer = 1
@@ -15,15 +18,33 @@ func _ready():
 	col.shape.size = size
 	col.position = size / 2.0
 	add_child(col)
+	if arena:
+		add_to_group("arena_gates")
+		open(false)
+
+func is_open() -> bool:
+	return col.disabled
 
 func open(animate: bool = true):
 	col.set_deferred("disabled", true)
+	if tween:
+		tween.kill()
 	if not animate:
 		hide()
 		return
-	var tw := create_tween()
-	tw.tween_property(self, "scale:y", 0.05, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-	tw.tween_callback(hide)
+	tween = create_tween()
+	tween.tween_property(self, "scale:y", 0.05, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	tween.tween_callback(hide)
+
+## Zavře bránu (aréna minibosse): vysune se dolů, kolize hned.
+func close():
+	col.set_deferred("disabled", false)
+	if tween:
+		tween.kill()
+	show()
+	scale.y = 0.05
+	tween = create_tween()
+	tween.tween_property(self, "scale:y", 1.0, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func _draw():
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.2, 0.14, 0.08))

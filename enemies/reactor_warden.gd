@@ -15,10 +15,6 @@ const MAX_HP := 16
 const PHASE2_HP := 8
 const WINDOW_DAMAGE := 4
 const FOOT := 16.0 # od jádra k patě pístů
-const BAR_X := 70.0 # ukazatel životů: mezi srdci vlevo a počtem zabití vpravo
-const BAR_Y := 12.0
-const BAR_W := 180.0
-const BAR_H := 5.0
 const BULLET := preload("res://enemies/steam_bullet.tscn")
 const CYCLES := {1: [State.VOLLEY, State.SLAM_AIM], 2: [State.FLIP, State.VOLLEY, State.SLAM_AIM, State.VOLLEY, State.SLAM_AIM]}
 
@@ -41,24 +37,21 @@ var msg_timer := 0.0
 var clock := 0.0
 var start_pos := Vector2.ZERO
 var player: Node2D = null
-var hp_fill: ColorRect = null
-var hp_lag: ColorRect = null
+var bar: BossBar = null
 
 @onready var hurt_area: Area2D = $HurtArea
 
 func _ready():
 	start_pos = position
 	Global.room_reset.connect(_reset)
-	_build_hp_bar()
+	bar = BossBar.create(self, "SPRÁVCE REAKTORU", MAX_HP, [PHASE2_HP])
 
 func _physics_process(delta):
 	clock += delta
 	flash = maxf(flash - delta, 0.0)
 	msg_timer = maxf(msg_timer - delta, 0.0)
 	queue_redraw()
-	hp_fill.size.x = BAR_W * hp / MAX_HP
-	hp_fill.color = Color(0.9, 0.3, 0.25) if phase == 1 else Color(0.75, 0.4, 0.95)
-	hp_lag.size.x = maxf(hp_fill.size.x, hp_lag.size.x - 40.0 * delta)
+	bar.set_hp(hp, BossBar.COL_FILL if phase == 1 else Color(0.75, 0.4, 0.95))
 	if not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("player")
 		if player == null:
@@ -231,46 +224,6 @@ func _die():
 	if is_instance_valid(player):
 		player.set_gravity_dir(1.0)
 	_say("JÁDRO ZNIČENO", 2.2)
-
-func _build_hp_bar():
-	# Nahoře uprostřed (ve stropě sálu): dole by ho zakryly sloty výstroje.
-	var layer := CanvasLayer.new()
-	add_child(layer)
-	var title := Label.new()
-	title.text = "SPRÁVCE REAKTORU"
-	title.position = Vector2(BAR_X, 0)
-	title.size = Vector2(BAR_W, 10)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 8)
-	title.add_theme_color_override("font_color", Color(1, 0.9, 0.5))
-	title.add_theme_color_override("font_outline_color", Color(0.08, 0.06, 0.1))
-	title.add_theme_constant_override("outline_size", 3)
-	layer.add_child(title)
-	var frame := ColorRect.new()
-	frame.color = Color(0.72, 0.55, 0.25)
-	frame.position = Vector2(BAR_X - 2, BAR_Y - 2)
-	frame.size = Vector2(BAR_W + 4, BAR_H + 4)
-	layer.add_child(frame)
-	var back := ColorRect.new()
-	back.color = Color(0.08, 0.06, 0.1)
-	back.position = Vector2(BAR_X - 1, BAR_Y - 1)
-	back.size = Vector2(BAR_W + 2, BAR_H + 2)
-	layer.add_child(back)
-	hp_lag = ColorRect.new() # právě ubraný kus: chvíli svítí bíle a dojíždí
-	hp_lag.color = Color(1, 0.95, 0.8)
-	hp_lag.position = Vector2(BAR_X, BAR_Y)
-	hp_lag.size = Vector2(BAR_W, BAR_H)
-	layer.add_child(hp_lag)
-	hp_fill = ColorRect.new()
-	hp_fill.color = Color(0.9, 0.3, 0.25)
-	hp_fill.position = Vector2(BAR_X, BAR_Y)
-	hp_fill.size = Vector2(BAR_W, BAR_H)
-	layer.add_child(hp_fill)
-	var mark := ColorRect.new() # hranice fáze 2
-	mark.color = Color(1, 1, 1, 0.8)
-	mark.position = Vector2(BAR_X + BAR_W * PHASE2_HP / MAX_HP, BAR_Y - 1)
-	mark.size = Vector2(1, BAR_H + 2)
-	layer.add_child(mark)
 
 func _draw():
 	var brass := Color(0.72, 0.55, 0.25) if phase == 1 else Color(0.62, 0.42, 0.7)

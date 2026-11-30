@@ -139,11 +139,16 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
 
 ### 6. Pilulky a toxicita (funkce navíc nad rámec zadání)
 - **Předměty (`mechanics/item_data.gd`, $1 	imes 1$):** ▲ **Parní stimulant** `[R]` a ◉ **Krystalový prach** `[V]` (psychedelikum). Stačí je mít v batohu, jako lékárničku. Získají se v krámku a po jednom kusu v první truhle c5 (stimulant) a c6 (prach). Žádná místnost pilulku nevyžaduje.
-- **Stimulant:** 6 s běh ×1,4, s gravitační cívkou navíc druhý dash ve vzduchu. Pak 10 s **dojezd**: běh ×0,7 a jen polovina staminy na lezení. Nový stimulant dojezd přeruší.
+- **Stimulant:** 10 s běh ×1,4, s gravitační cívkou navíc druhý dash ve vzduchu. Pak 10 s **dojezd**: běh ×0,7 a jen polovina staminy na lezení. Nový stimulant dojezd přeruší.
 - **Krystalový prach:** 8 s falešné zdi zprůhlední (`FakeWall.set_vision`), krystaly se kreslí nad zdmi se září a neodhalené skryté krystaly jako obrys (`CollectibleCrystal.set_vision`); kolem hráče obíhá fialová šipka k nejbližšímu nesebranému krystalu v kapitole (`ui/crystal_compass.gd`).
 - **Toxicita 0–100 (`player.gd`):** stimulant +30, prach +35. Neklesá, dokud trvá účinek a ještě 10 s potom, pak klesá 4 za sekundu. Nad 50 každé 2 s ubere `ceil((toxicita − 50) / 2)` životů (bez odhození a bez neviditelnosti), na 100 hráč hned umře. Smrt vynuluje účinky, dojezd i toxicitu.
 - **HUD a obraz:** pod ukazatelem zdraví pruh toxicity (zelená → fialová, ryska na 50, nad 50 bliká), vpravo zbývající čas účinků a dojezdu. Filtr obrazovky (shader nad světem, pod HUD): stimulant oranžový okraj, prach fialový posun barev a vlnění, dojezd šedší obraz.
 - **Test:** `test/test_pills.gd` (rychlost a stamina, držení a pokles toxicity, poškození, smrt na 100 a vynulování, dash navíc, falešné zdi, krystaly, šipka, sortiment).
+
+### 7. Minibossové (funkce navíc nad rámec zadání)
+- **Společný základ (`enemies/mini_boss.gd`, třída `MiniBoss`):** životy, ukazatel nahoře uprostřed (`ui/boss_bar.gd`, třída `BossBar`, stejný jako u Správce reaktoru), uzamčení arény a odměna. Aréna = část místnosti mezi branami `|` (třída `Gate` s `arena`): brány jsou otevřené, a když hráč vejde mezi ně, zavřou se a ukáže se ukazatel. Porážka se uloží jako příznak `boss_<id>` do `user://progress.json`, brány se otevřou a do peněženky přibude 5 krystalů (`SaveManager.reward`, sbírka se nemění). Poražený boss se při dalším načtení kapitoly neobjeví. Když hráč umře, `room_reset` postaví bosse znovu s plnými životy a ten brány otevře (hráč se objeví u vchodu).
+- **Kapitola 1: Kapitán hlídky (`enemies/guard_captain.gd`, ASCII znak `9`, místnost c1_c04):** velký hodinový strážný s mosazným štítem vepředu, 16 životů (8 ran hasákem). Útoky: **výpad** přes arénu (0,6 s natahuje klíček a svítí oranžově, pak se řítí až do zdi; zásah 35) a **rána štítem** (zvedne štít nad hlavu, pak pošle po podlaze dvě rázové vlny do stran). Štít odrazí ránu zepředu; zranit ho jde **zezadu** (přeskočit a praštit do zad) nebo když je po nárazu do zdi **omráčený** (1,6 s, pak i zepředu a dupnutím, nejvýš 6 poškození). Od půlky životů je o 30 % rychlejší. Brann před arénou hráči poradí, jak na něj.
+- **Test:** `test/test_mini_bosses.gd` (brány, štít, rána do zad, omráčení, výpad do brány, rázové vlny, reset po smrti, porážka, příznak, odměna, nové načtení).
 
 ---
 

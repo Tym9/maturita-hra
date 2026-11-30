@@ -133,7 +133,7 @@ var is_talking: bool = false
 
 # Pilulky (PLAN_EXTRAS D): účinek pár sekund, toxicita 0–100 (nad 50 ubírá životy, 100 = smrt),
 # po stimulantu dojezd. Toxicita neklesá, dokud trvá účinek a pak ještě TOX_HOLD. Smrt vše vynuluje.
-const STIM_TIME: float = 6.0
+const STIM_TIME: float = 10.0
 const VISION_TIME: float = 8.0
 const STIM_TOX: float = 30.0
 const VISION_TOX: float = 35.0

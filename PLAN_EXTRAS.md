@@ -92,7 +92,7 @@ Nové typy v `mechanics/item_data.gd` (1×1, v batohu, použití klávesou jako 
 
 | Id | Název ve hře (návrh) | Klávesa | Účinek | Toxicita | Dojezd |
 |---|---|---|---|---|---|
-| `stim_pill` | Parní stimulant | R | 6 s: běh ×1,4, od c5 druhý dash ve vzduchu | +30 | 10 s: běh ×0,7, stamina na lezení ×0,5 |
+| `stim_pill` | Parní stimulant | R | 10 s: běh ×1,4, od c5 druhý dash ve vzduchu | +30 | 10 s: běh ×0,7, stamina na lezení ×0,5 |
 | `vision_pill` | Krystalový prach (psychedelikum) | V | 8 s: falešné zdi zprůhlední, skryté krystaly prosvítají zdí, šipka k nejbližšímu krystalu | +35 | žádný (zatím) |
 
 **Toxicita** (`player.gd`, `toxicity: float` 0–100):
@@ -131,6 +131,7 @@ Technika:
   - psychedelikum: alfa falešné zdi, šipka ukazuje na nejbližší nesebraný krystal a po sebrání přeskočí na další
 
 ### E. Minibossové (jeden na kapitolu)
+- `DONE (2026-11-30)`: společná sada + c1 Kapitán hlídky. Odchylky: písmena v legendě jsou všechna obsazená (`B` = mosaz), takže každý boss má vlastní znak (c1 = `9`, další třeba `0`, `s`, `;`), brána arény je znak `|`; ukazatel bosse je `ui/boss_bar.gd` (třída `BossBar`); odměna jde do `progress.wallet.bonus` (`SaveManager.reward`). Aréna c1 = c1_c04 (popel), Brann a lékárnička stojí před ní.
 **Společná sada (udělat jednou, s prvním bossem):**
 - `ui/boss_bar.gd`: vytáhnout ukazatel životů z `enemies/reactor_warden.gd` (konstanty `BAR_*`, rámeček, jméno, opožděný úbytek). Používá ho Správce i minibossové; Správce se nesmí rozbít (`test/test_boss.gd` 18/18).
 - `enemies/mini_boss.gd` (základ):
@@ -162,7 +163,7 @@ Poznámka: c7 končí Správcem reaktoru (finální boss), takže c7 miniboss pa
 1. `DONE (2026-11-29)` **A**: 100 HP, ukazatel zdraví, převod zdrojů poškození, lékárnička +40, převod starého savu, opravené testy. *(Základ pro toxicitu, proto první.)*
 2. `DONE (2026-11-29)` **B + C**: peněženka, obchodník + okno krámku, znak builderu + lint, krámky do c1–c7 (zatím jen lékárnička), testy.
 3. `DONE (2026-11-30)` **D**: stimulant + psychedelikum + toxicita + dojezd + šipka + pruh toxicity + filtry + ikonky. Pak pilulky do sortimentu c2+, do pár truhel a repliky obchodníků v c2/c3. Testy.
-4. **E sada + c1 Kapitán hlídky**: `boss_bar`, `mini_boss`, brány, vlajka, odměna, aréna c1, testy, exit test kapitoly.
+4. `DONE (2026-11-30)` **E sada + c1 Kapitán hlídky**: `boss_bar`, `mini_boss`, brány, vlajka, odměna, aréna c1, testy, exit test kapitoly.
 5. **c2 Matka dronů**
 6. **c5 Struskový golem**
 7. **c6 Krystalový červ**
@@ -189,7 +190,7 @@ Po každé změně místností: `python tools/level_check.py LEVEL_cN.md --room 
 - Klávesy: R stimulant, V psychedelikum, Q lékárnička.
 - Název psychedelika ve hře: „Krystalový prach“.
 - Zdraví 100, zásah 25, silný útok bosse 35, lékárnička +40.
-- Účinek: stimulant 6 s, psychedelikum 8 s.
+- Účinek: stimulant 10 s (Matěj 2026-11-30: dřív 6 s), psychedelikum 8 s.
 - Toxicita: stimulant +30, psychedelikum +35, držení 10 s po účinku, pokles 4/s, tik 2 s, poškození `ceil((tox − 50) / 2)`, smrt na 100.
 - Dojezd stimulantu: 10 s, běh ×0,7, stamina ×0,5.
 - Ceny: lékárnička 3, stimulant 4, psychedelikum 5; GRAND krystal = 5, miniboss = 5.

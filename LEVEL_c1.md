@@ -16,7 +16,7 @@ After the surface prologue the hero (Matěj) reaches the resistance outpost: a c
 - **b05** `3` Brann dialogue_pages `Array[String](["Hasák od Otise? Ten starý blázen ti dal svůj nejlepší kus. Opatruj ho.", "Vezmi si lékárničku. A drž se dál od fialových prasklin — co vyroste z nákazy, řeže jako sklo."])`, repeat_dialogue_pages `Array[String](["Drž se, kluku."])`
 - **b06** `!` at the tower top, speaker_name `"Hlídková věž"`, dialogue_pages `Array[String](["Na obzoru se zvedá prach. Kolona korporátních strojů míří přímo k táboru!", "Stráže už jsou u brány. Někdo nás prozradil..."])`
 - **c01** `!` speaker_name `"Mira (vysílačka)"`, dialogue_pages `Array[String](["Matěji! Prorazili bránu. Nečekej na nás — utíkej po střechách k cestě do Smallville!"])`
-- **c04** `3` Brann dialogue_pages `Array[String](["Tábor je ztracený... ale lidi stihli utéct do skal.", "Jdi do Smallville. Starostka Elda ví, kudy do Parního města. Řekni jí, že tě posílá odboj."])`, repeat_dialogue_pages `Array[String](["Běž! Dokud hoří, stráže tě v kouři nevidí."])`
+- **c04** `3` Brann: lines in the c1_c04 props (warns about the Captain: shield only in front, stunned after hitting a wall).
 - **c05** `E` next_level `"res://levels/c2/chapter2.tscn"`, stage_title `"KAPITOLA 1: ZÁKLADNA ODBOJE"`, stage_index `1`, max_stage_crystals `7`
 - **a01, b01, c01**: `room checkpoint = true`
 
@@ -68,7 +68,7 @@ c1_c05 22 -4
 | c1_c02 | 1×1 | c01 (L) → c03 (R); branch up to c02b | **Steam turret** intro: a corp turret on a pole covers the square; move between cover (house walls, crates). A guard below. | turret, guard | 2 | — | — |
 | c1_c02b | 1×1 | c02 (floor hole) ↔ c02 | Side gauntlet: burning attic above the square — debris, fire spikes, grates; crystal at the end, drop back to c02. | debris, spikes, grates | 4 | **Side gauntlet** | — |
 | c1_c03 | 2×1 | c02 (L) → c04 (R) | Collapsing scaffolds: grates fall under you, debris from above, two guards on the planks, springs to the high scaffold. | grates, debris, guards ×2, springs | 3 | — | — |
-| c1_c04 | 1×1 | c03 (L) → c05 (R) | Breather in the ashes: Brann again (dialogue), health pack. | Brann `3`, `H` | 1 | — | — |
+| c1_c04 | 1×1 | c03 (L) → c05 (R) | Breather in the ashes: Brann again (dialogue), health pack; then the **miniboss Kapitán hlídky** (`9`) in the burnt hall, arena gates `|`. | Brann `3`, `H`, miniboss | 1 | — | — |
 | c1_c05 | 3×1 | c04 (L) → E (R) | Escape run over the outer roofs: springs, grates, debris, a turret, two guards, vents; the cliff road and `E` at the end. | everything | 3 | **Skill detour**: high roof line with the crystal (harder jumps). | — |
 
 Enemies: guards a04, a05, a06, a07 ×2, c02, c03 ×2, c05 ×2 = 10; turrets c02, c05.
@@ -477,27 +477,28 @@ decor burning = true
 - Ledge -> scaffold 1 (h3, guard): gap 2, +1. Scaffold -> grate cols 15-16: gap 2. Grate -> scaffold 2 (h4): gap 2, +1; debris O over cols 19-21.
 - Spring (col 23): 4+5.6, capped 7.9 -> high scaffold h7 (guard), 3 right. High scaffold -> ground ledge: gap 3, -5.
 
-### c1_c04 — ashes
+### c1_c04 — ashes (miniboss arena: Kapitán hlídky)
 ```
    01234567890123456789
 10 ZZZZZZZZZZZZZZZZZZZZ
- 9 Z..................Z
- 8 Z....RRR...........Z
- 7 Z...RRRRR..........Z
- 6 Z......qqqqqqq.....Z
- 5 ......qqqqqqqqq.....
- 4 .....qqbqqkqqqbq....
- 3 .@xy.qqqq3qqHqqyaxp.
+ 9 Z...|..............Z
+ 8 Z...|..............Z
+ 7 Z...|..............Z
+ 6 Z...|.WWW.....WWW..Z
+ 5 ....|.qqqqqqqqqqq..|
+ 4 ....|.qbqqkqqqbqq..|
+ 3 .@3H|.qqqq9qqqqyax.|
  2 ____________________
  1 ZZZZZZZZZZZZZZZZZZZZ
  0 ZZZZZZZZZZZZZZZZZZZZ
 ```
 ```props
 decor burning = true
-3 dialogue_pages = Array[String](["Tábor je ztracený... ale lidi stihli utéct do skal.", "Jdi do Smallville. Starostka Elda ví, kudy do Parního města. Řekni jí, že tě posílá odboj."])
-3 repeat_dialogue_pages = Array[String](["Běž! Dokud hoří, stráže tě v kouři nevidí."])
+3 dialogue_pages = Array[String](["Tábor je ztracený... ale lidi stihli utéct do skal.", "Jenže v síni za mnou čeká Kapitán hlídky. Štít drží jen vepředu: přeskoč ho a vraž mu hasák do zad.", "A když se rozběhne a narazí do zdi, je chvíli omráčený. Pak ho klidně mlať, i shora.", "Pak jdi do Smallville. Starostka Elda ví, kudy do Parního města. Řekni jí, že tě posílá odboj."])
+3 repeat_dialogue_pages = Array[String](["Štít má jen vepředu. Do zad, nebo když narazí do zdi!"])
 ```
-- Breather in the ashes: burnt hall (scorched brick back tiles), Brann, health pack, no hazards.
+- Breather in the ashes, then the c1 miniboss: Brann + health pack by the entry (`@` col 1), arena gates `|` at col 4 (floor to ceiling) and col 19 (the right exit, rows 3-5). Crossing past col 5 closes both; beating the Captain opens them for good (flag `boss_c1`, +5 crystals).
+- Arena cols 5-18 (14 tiles), floor h2, ceiling row 10: lunges cross it in under a second, so jump over (3 tiles is enough) or step onto the plank ledges (cols 6-8 and 14-16, top row 6, DJ / wall jump off the gate).
 
 ### c1_c05 — escape over the roofs
 ```
