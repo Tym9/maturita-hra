@@ -125,7 +125,7 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 | c7_c05 | 2×1 | c04 (L) → c06 (bottom, right screen) | **Echo chase 1**: `?` at the entrance. A flowing run: floor, a field ceiling walk over spikes, an anomaly plug, a drop to the exit. Nothing to wait for. | **echo**, field, anomaly wall, spikes | 3 | **Skill detour**: crystal on a higher line through the room (taken on the run, rejoining the path forward, never back). | — |
 | c7_c06 | 1×2 | c05 (top) → c07 (R, bottom screen) | **Echo chase 2**: `?` at the landing. A zig-zag descent that never doubles back on itself: ledges, a field toss, a dash through an anomaly floor, a shard. | echo, field, anomaly wall, shard | 4 | — | — |
 | c7_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | Gantry over the reactor shaft: a drone over the gantry, a field under its roof, an anomaly block in the roof. | drone, field, anomaly wall | 3 | **Mechanic trick**: ride the field up under the gantry roof and dash up through the anomaly block to the crystal on top. | — |
-| c7_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | The core gate gallery: alarm `!`, two guards on the gallery floor, a turret on a buttress (cover); a field under the gallery roof as the high road, in the turret's sight. | guards ×2, turret, field, `!` | 3 | — | ✔ |
+| c7_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | The core gate gallery: alarm `!`, Kvido, a guard; then the **miniboss Stín** (`{`): your echo chases you through two tesla arcs, lure it into them 3×; arena gates `|`. | `!`, Kvido, guard, miniboss, tesla arcs | 3 | — | ✔ |
 | c7_d02 | 1×2 | d01 (top) → d03 (R, bottom screen) | The field cascade: stepped shelves, each with a field that tosses you up to the next ceiling; ceiling spikes, a tesla arc, a crawler on a hanging block. | fields, ceiling spikes, tesla, crawler | 3 | — | — |
 | c7_d03 | 2×1 | d02 (L) → d04 (bottom, right screen) | The coolant hall: everything combined over a spike channel: a ceiling walk, anomaly blocks, two rhythm blocks, a dampener, a crawler. | field, anomaly walls, rhythm blocks, dampener, crawler, spikes | 4 | **Winged**: reachable with `--nodash` from the entrance. | — |
 | c7_d04 | 1×1 | d03 (top) → d05 (R) | Breather: the reactor control booth, health pack, `!` Protokol reaktoru. | `!`, `H` | 1 | — | — |
@@ -613,16 +613,16 @@ i2 offset = 1.0
 ### c7_d01 — the core gate gallery
 ```
    0123456789012345678901234567890123456789
-10 &&&&&.ZZ....ZZZZZZZZZZZZZZZZ......ZZ.BBB
- 9 &&&&&.ZZ....ZZZZZZZZZZZZZZZZ......ZZ.BBB
- 8 &&&&&.......Z:::::::::::::.......l...BBB
- 7 ............Z:::::::::::::...........BBB
- 6 ............Z:::::::::::::..............
- 5 ............Z:::::::::::::.BB.........T.
- 4 ...........................BB.......BBBB
- 3 .........................ZZBB.......BBBB
- 2 ..@..$.!.&l....G.........ZZBB.l.....BBBB
- 1 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.....BBBB
+10 &&&&&.ZZ....ZZZZZZZZZZZZZZZZZZZZZZZZZBBB
+ 9 &&&&&.ZZ....ZZZZZZZZZZZZZZZZZZZZZZZZZBBB
+ 8 &&&&&.......Z:::::::::::::|..........BBB
+ 7 ............Z:::::::::::::|..i......iBBB
+ 6 ............Z:::::::::::::|..i......i..B
+ 5 ............Z:::::::::::::|..i......i..B
+ 4 ..........................|..i......iBBB
+ 3 .........................Z|..i......iBBB
+ 2 ..@..$.!.&l....G.........Z|{.i......iBBB
+ 1 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&|||||BBBB
  0 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.....BBBB
 ```
 ```props
@@ -632,6 +632,7 @@ room checkpoint = true
 $ dialogue_pages = Array[String](["Dál už nejdu ani já. Za touhle bránou je reaktor. Kup, co uneseš, a hodně štěstí."])
 $ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
 ```
+- **Miniboss Stín** (`{`, the player's own anomaly echo; was two guards' end of the gallery, a pillar and a turret): arena gates `|` at col 26 (rows 2-8, under a ceiling that now closes the right half) and over the exit hole (row 1, cols 31-35). Two tesla arcs (`i` cols 29 and 36, rows 2-7; the arc beam really covers the lower half of the run down to the floor, so it can be jumped over, and the shadow then jumps it too; col 36 stands on the buttress foot so no beam reaches the exit hole). The shadow replays your path 1.2 s late (0.9 s on its last life); touching it hurts, your attacks pass through it. Cross an arc while it is off and the shadow reaches it 1.2 s later, usually while it fires: 3 zaps and it is gone. Wait on the buttress (cols 37-38, top row 4) or between the arcs (cols 30-35). Beating it opens the gates and the hole down to d02 (flag `boss_c7`, +5 crystals). Kvido sells right before it.
 
 ### c7_d02 — the field cascade
 ```

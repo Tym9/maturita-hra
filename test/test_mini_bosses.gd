@@ -16,6 +16,7 @@ const BOSSES := [
 	{"chapter": "res://levels/c6/chapter6.tscn", "room": "c6_d01", "id": "c6", "title": "KRYSTALOVÝ ČERV", "enter": Vector2(376, 135), "stun": 3, "cap": 6},
 	{"chapter": "res://levels/c3/chapter3.tscn", "room": "c3_d01", "id": "c3", "title": "VĚŽNÍ KANONÝR", "enter": Vector2(488, 151), "stun": 3, "cap": 6},
 	{"chapter": "res://levels/c4/chapter4.tscn", "room": "c4_c07", "id": "c4", "title": "LANOVKOVÁ HLÍDKA", "enter": Vector2(152, 119), "stun": 3, "cap": 8},
+	{"chapter": "res://levels/c7/chapter7.tscn", "room": "c7_d01", "id": "c7", "title": "STÍN", "enter": Vector2(456, 135), "zap": true, "cap": 2, "last": 1},
 ]
 const CAPTAIN_LUNGE := 3
 
@@ -79,6 +80,11 @@ func _enter_arena(spec: Dictionary) -> Node:
 	return boss
 
 func _window_hits(boss: Node, spec: Dictionary, hits: int):
+	if spec.get("zap", false): # Stín: zraní ho jen tesla oblouk
+		for i in hits:
+			boss.hit_cooldown = 0.0
+			boss.zap()
+		return
 	boss._set_state(spec.stun, 1.5)
 	boss.window_damage = 0
 	for i in hits:
@@ -125,6 +131,7 @@ func _test_boss(spec: Dictionary):
 		"c6": await _worm_extra(boss)
 		"c3": await _gunner_extra(boss)
 		"c4": await _gondola_extra(boss)
+		"c7": await _shadow_extra(boss)
 
 	var old := boss
 	var old_drones: Array = boss.drones.duplicate() if tag == "c2" else []
@@ -142,7 +149,7 @@ func _test_boss(spec: Dictionary):
 	boss = await _enter_arena(spec)
 	var wallet: int = SaveManager.wallet()
 	var collected: int = SaveManager.progress.crystals.size()
-	boss.hp = 2
+	boss.hp = spec.get("last", 2)
 	_window_hits(boss, spec, 1)
 	await _frames(2)
 	_ok(boss.dead and SaveManager.get_flag("boss_" + tag), "%s: porážka, příznak boss_%s je uložený" % [tag, tag])
@@ -326,3 +333,34 @@ func _gondola_extra(boss: Node):
 	boss.set_physics_process(false)
 	_ok(boss.hp == hp - 4, "c4: dupnutí na střechu zakotvené gondoly ubere 4 (hp %d)" % boss.hp)
 	player.global_position = room.global_position + Vector2(152, 119)
+
+## Stín: opakuje hráčovu cestu se zpožděním, útoky jím projdou, zapnutý tesla oblouk ho zraní.
+func _shadow_extra(boss: Node):
+	var hp: int = boss.hp
+	boss.hit_cooldown = 0.0
+	boss.take_hit(2, Vector2.RIGHT)
+	_ok(boss.hp == hp, "c7: útoky hráče stínem projdou")
+	boss.set_physics_process(true)
+	var start: Vector2 = player.global_position
+	for i in 10:
+		await physics_frame
+	player.global_position = start + Vector2(48, 0) # hráč se přesune, stín zůstane na staré stopě
+	for i in 30:
+		await physics_frame
+	var lag: float = boss.global_position.distance_to(player.global_position)
+	for i in 60:
+		await physics_frame
+	boss.set_physics_process(false)
+	_ok(lag > 30.0 and boss.global_position.distance_to(player.global_position) < 4.0, "c7: stín jde po hráčově stopě se zpožděním (odstup %.0f px, pak dorazí)" % lag)
+	var arc: Node2D = room.get_children().filter(func(n): return n.name.begins_with("Tesla"))[0]
+	boss.global_position = arc.global_position + arc.direction * 16.0
+	arc.dangerous = true # oblouk stojí (test krokuje ručně), stav jde nastavit napřímo
+	var hit_on: bool = boss._in_arc()
+	arc.dangerous = false
+	var hit_off: bool = boss._in_arc()
+	boss.global_position = arc.global_position + Vector2(40, 0)
+	arc.dangerous = true
+	var hit_beside: bool = boss._in_arc()
+	_ok(hit_on and not hit_off and not hit_beside, "c7: zapnutý oblouk ho zasáhne, vypnutý ani vedle ne")
+	player.health = player.max_health
+	player.invulnerable_timer = 0.0

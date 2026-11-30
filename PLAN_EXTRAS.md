@@ -169,7 +169,7 @@ Poznámka: c7 končí Správcem reaktoru (finální boss), takže c7 miniboss pa
 7. `DONE (2026-11-30)` **c6 Krystalový červ** (aréna pravá půlka galerie c6_d01, znak `;`; vrtání plátů vynecháno: vrták v enginu umí jen `DrillableRock`, zranit ho jde čímkoli, když mu uvízne hlava)
 8. `DONE (2026-11-30)` **c3 Věžní kanonýr** (aréna vnitřní nádvoří c3_d01 hned za Kvidem místo nádvoří c3_d02 2×2, znak `(`; bez vozíku)
 9. `DONE (2026-11-30)` **c4 Lanovková hlídka** (aréna sedlo c4_c07 před sídlem, výchoz zvednutý na sloup, znak `)`)
-10. **c7 Stín**
+10. `DONE (2026-11-30)` **c7 Stín** (aréna pravá půlka galerie u brány do jádra c7_d01 hned za Kvidem, znak `{`; přepínání gravitačních polí vynecháno). Při tom opravena kotva tesla oblouku v builderu (počátek = první cívka) a přestavěny místnosti c7 s oblouky
     *(Pořadí 5–10: nejdřív bossové, kteří nejvíc znovu používají existující kód.)*
 11. **Vyvážení + dokumentace**:
     - Ceny vs. počet krystalů: projít kapitolu bez odboček, musí stačit na 1–2 lékárničky před finálním bossem.

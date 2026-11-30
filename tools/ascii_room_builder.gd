@@ -106,7 +106,7 @@ const LEGEND := {
 	"n": {"scene": "res://mechanics/anomaly_wall.tscn", "bbox": true, "name": "AnomalyWall"},
 	"[": {"scene": "res://mechanics/rhythm_block.tscn", "bbox": true, "size_tiles": true, "name": "RhythmA"},
 	"]": {"scene": "res://mechanics/rhythm_block.tscn", "bbox": true, "size_tiles": true, "props": {"set_b": true}, "name": "RhythmB"},
-	"i": {"scene": "res://mechanics/tesla_arc.tscn", "run": "hv", "span_prop": "length", "dir_prop": "direction", "name": "Tesla"},
+	"i": {"scene": "res://mechanics/tesla_arc.tscn", "run": "hv", "span_prop": "length", "dir_prop": "direction", "anchor": "top_left", "offset": Vector2(8, 8), "name": "Tesla"}, # počátek = první cívka (střed první buňky běhu)
 	"A": {"scene": "res://enemies/reactor_warden.tscn", "name": "Warden"}, # boss: Správce reaktoru
 	# minibossové (PLAN_EXTRAS E): aréna mezi branami | (od podlahy ke stropu; zavřou se, když hráč vejde mezi ně)
 	"9": {"scene": "res://enemies/guard_captain.tscn", "anchor": "floor", "offset": Vector2(0, -16), "name": "Captain"}, # c1 Kapitán hlídky
@@ -115,6 +115,7 @@ const LEGEND := {
 	";": {"scene": "res://enemies/crystal_worm.tscn", "anchor": "floor", "name": "Worm"}, # c6 Krystalový červ (povrch podlahy, žije pod ní)
 	"(": {"scene": "res://enemies/tower_gunner.tscn", "name": "Gunner"}, # c3 Věžní kanonýr (střed buňky, kolejnice pod stropem)
 	")": {"scene": "res://enemies/cable_patrol.tscn", "name": "Gondola"}, # c4 Lanovková hlídka (střed kabiny; props ") ride_from", ") dock_x")
+	"{": {"scene": "res://enemies/shadow_echo.tscn", "anchor": "floor", "offset": Vector2(0, -9), "name": "Shadow"}, # c7 Stín (ozvěna hráče)
 	"|": {"type": "StaticBody2D", "script": "res://mechanics/gate.gd", "bbox": true, "props": {"arena": true}, "name": "ArenaGate"},
 	"?": {"scene": "res://enemies/anomaly_echo.tscn", "anchor": "top_left", "name": "Echo"},
 	"G": {"scene": "res://enemies/patrol_guard.tscn", "anchor": "floor", "offset": Vector2(0, -12), "name": "Guard"},
