@@ -117,7 +117,7 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 | c6_c05 | 2×1 | c04 (L) → c06 (bottom, right screen) | The crawler pillars: three basalt pillars with crawlers over a spike floor, anchors between them, a rock plug guarding the far side. | crawlers, hook, drill, spikes | 4 | **Key/backtrack**: key behind the middle pillar, caged crystal near the exit. | — |
 | c6_c06 | 1×2 | c05 (top) → c07 (R, bottom screen) | The blast shaft: drop between ledges past pressure mines, anchors and a dash shard, a crawler on the last block. | mines, hook, shard, crawler | 3 | — | — |
 | c6_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | Gantry over the abyss: a drone over the gantry, an anchor under its roof, a rock plug in the roof. | drone, hook, drill | 3 | **Mechanic trick**: hook up under the gantry roof and dash-drill upward through the plug to the crystal on top. | — |
-| c6_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | Sector D gate gallery: alarm `!`, two guards on the gallery, a turret on a buttress (cover), blasting charges (decor) everywhere. | guards ×2, turret, `!` | 3 | — | ✔ |
+| c6_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | Sector D gate gallery: alarm `!`, two guards on the left, then the **miniboss Krystalový červ** (`;`) under the right half: bursts from the floor, crystal spikes, anchors and the buttress to dodge; arena gates `|`. | `!`, guards ×2, miniboss, hook, `H` | 3 | — | ✔ |
 | c6_d02 | 1×2 | d01 (top) → d03 (R, bottom screen) | The crystal cascade: stepped shelves of crystal spikes, hook down between them; falling rocks under the overhangs. | crystal spikes, hook, falling rocks | 3 | — | — |
 | c6_d03 | 2×1 | d02 (L) → d04 (bottom, right screen) | The charge hall: anchors, rock plugs and mines combined over a spike channel; a drone. | hook, drill, mines, spikes, drone | 4 | **Winged**: reachable with `--nodash` from the entrance. | — |
 | c6_d04 | 1×1 | d03 (top) → d05 (R) | Breather: the blasting crew's booth, health pack, `!` Protokol odstřelu. | `!`, `H` | 1 | — | — |
@@ -618,23 +618,24 @@ D patrol_distance = 24.0
 ### c6_d01 — sector D gate gallery
 ```
    0123456789012345678901234567890123456789
-10 ......UUUUUU....................UUUUUUUU
- 9 .......UUUU......................UUUUUUU
- 8 ........................................
- 7 ........................................
- 6 ....l...................................
- 5 ...............G....................T...
- 4 ............ZZZZZZZZ.............BBBBBBB
- 3 ........................ZZ.......BBBBBBB
- 2 ..@..!.....G............ZZ.......BBBBBBB
- 1 UUUUUUUUUUUUUUUUUUUUUUUUUU.....UUUUUUUUU
+10 ......UUUUUU.......UUUUUUUUUUUUUUUUUUUUU
+ 9 .......UUUU.........|............UUUUUUU
+ 8 ....................|...................
+ 7 ....................|...................
+ 6 ....l...............|..+.....+..........
+ 5 ...............G....|...................
+ 4 ............ZZZZZZZZ|............BBBBBBB
+ 3 ....................|............BBBBBBB
+ 2 ..@H.!.....G........|.....;......BBBBBBB
+ 1 UUUUUUUUUUUUUUUUUUUUUUUUUU|||||UUUUUUUUU
  0 UUUUUUUUUUUUUUUUUUUUUUUUUU.....UUUUUUUUU
 ```
 ```props
 room checkpoint = true
 ! speaker_name = "Hlas Korporace"
-! dialogue_pages = Array[String](["Narušitel v hlubokých šachtách. Odstřel úseku D za tři minuty. Bezpečnostní jednotky na místa."])
+! dialogue_pages = Array[String](["Narušitel v hlubokých šachtách. Odstřel úseku D za tři minuty. Bezpečnostní jednotky na místa.", "Vypustit červa z úseku D."])
 ```
+- **Miniboss Krystalový červ** (`;`, lives under the floor of the right half; was a turret and a pillar): arena gates `|` at col 20 (rows 2-9, under a new rock ceiling over the right half, so nobody hops over through the space above the room) and over the exit hole (row 1, cols 26-30). He bursts out of the floor in an arc over the player (cracks 0.8 s before), dives in further on and his head stays stuck 1.8 s: hit it (wrench, dash, hook or stomp, max 6). Every third attack the arena floor (cols 21-32) glows, then grows crystal spikes for 1.5 s: get onto the buttress (cols 33-39, top row 4) or hang on the anchors (`+` at row 6, cols 23 and 29). Beating him opens the gates and the hole down to d02 (flag `boss_c6`, +5 crystals). Health pack by the checkpoint.
 
 ### c6_d02 — the crystal cascade
 ```

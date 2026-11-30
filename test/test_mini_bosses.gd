@@ -13,6 +13,7 @@ const BOSSES := [
 	{"chapter": "res://levels/c1/chapter1.tscn", "room": "c1_c04", "id": "c1", "title": "KAPITÁN HLÍDKY", "enter": Vector2(136, 119), "stun": 4, "cap": 6},
 	{"chapter": "res://levels/c2/chapter2.tscn", "room": "c2_c01", "id": "c2", "title": "MATKA DRONŮ", "enter": Vector2(136, 151), "stun": 4, "cap": 6},
 	{"chapter": "res://levels/c5/chapter5.tscn", "room": "c5_d01", "id": "c5", "title": "STRUSKOVÝ GOLEM", "enter": Vector2(360, 119), "stun": 4, "cap": 8},
+	{"chapter": "res://levels/c6/chapter6.tscn", "room": "c6_d01", "id": "c6", "title": "KRYSTALOVÝ ČERV", "enter": Vector2(376, 135), "stun": 3, "cap": 6},
 ]
 const CAPTAIN_LUNGE := 3
 
@@ -119,6 +120,7 @@ func _test_boss(spec: Dictionary):
 		"c1": await _captain_extra(boss)
 		"c2": await _mother_extra(boss)
 		"c5": await _golem_extra(boss)
+		"c6": await _worm_extra(boss)
 
 	var old := boss
 	var old_drones: Array = boss.drones.duplicate() if tag == "c2" else []
@@ -219,3 +221,38 @@ func _golem_extra(boss: Node):
 	player.is_dashing = false
 	_ok(boss.hp == hp - 4, "c5: dash skrz vychladlého golema ubere 4")
 	player.global_position = room.global_position + Vector2(360, 119) # zpět na podlahu
+
+## Krystalový červ: výpad obloukem skončí uvíznutím, bodce zraní hráče na podlaze, ne na pilíři.
+func _worm_extra(boss: Node):
+	boss.x0 = boss._floor_lo() + 40.0
+	boss.x1 = boss.x0 + 100.0
+	boss._set_state(2, boss.BURST_TIME) # BURST
+	boss.set_physics_process(true)
+	var top := INF
+	for i in 120:
+		await physics_frame
+		top = minf(top, boss.position.y)
+		if boss.state == 3:
+			break
+	boss.set_physics_process(false)
+	_ok(boss.state == 3 and boss.home.y - top > 60.0, "c6: výpad obloukem (%.0f px nad podlahu) skončí uvíznutím hlavy" % (boss.home.y - top))
+	player.global_position = room.global_position + Vector2(376, 135)
+	await _frames(3)
+	var hp: int = player.health
+	boss.spikes_hit = false
+	boss._set_state(6, 1.0) # SPIKES
+	boss.set_physics_process(true)
+	await _frames(3)
+	boss.set_physics_process(false)
+	_ok(player.health == hp - 25, "c6: krystalové bodce zraní hráče na podlaze (%d -> %d)" % [hp, player.health])
+	player.health = player.max_health
+	player.invulnerable_timer = 0.0
+	player.global_position = room.global_position + Vector2(35 * 16 + 8, 71) # na pilíři
+	await _frames(6)
+	boss.spikes_hit = false
+	boss._set_state(6, 1.0)
+	boss.set_physics_process(true)
+	await _frames(3)
+	boss.set_physics_process(false)
+	_ok(player.health == player.max_health, "c6: na pilíři bodce nezraní")
+	player.global_position = room.global_position + Vector2(376, 135)

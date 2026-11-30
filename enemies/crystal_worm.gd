@@ -1,0 +1,189 @@
+class_name CrystalWorm
+extends MiniBoss
+
+## Miniboss c6: Krystalový červ. Žije pod podlahou arény a nemá kolizi se světem. Útoky:
+## - Výpad ze země: WARN_TIME s praská podlaha u hráče (telegraf), pak se vymrští obloukem přes hráče
+##   (zásah 35) a zaryje se o kus dál. Hlava pak STUCK_TIME s trčí ze země: zraní ji hasák, dash i hák,
+##   dupnutí shora taky, nejvýš STUCK_DAMAGE za jedno uvíznutí.
+## - Krystalové bodce (každý třetí útok): podlaha arény SPIKE_WARN s svítí, pak SPIKE_TIME s z ní trčí
+##   bodce (zásah 25). Uhnout se dá na pilíř nebo hákem na kotvy nad arénou.
+## Od půlky životů je o 30 % rychlejší. Počátek uzlu = hlava; `home` = povrch podlahy pod ní.
+
+enum State { HIDDEN, WARN, BURST, STUCK, SINK, SPIKE_WARN, SPIKES }
+
+const WARN_TIME := 0.8
+const BURST_TIME := 1.0
+const BURST_HEIGHT := 72.0
+const BURST_LENGTH := 128.0
+const STUCK_TIME := 1.8
+const STUCK_DAMAGE := 6
+const SPIKE_WARN := 0.6
+const SPIKE_TIME := 1.5
+const HEAD_R := 9.0
+const TRAIL := 26
+
+const COL_BODY := Color(0.36, 0.3, 0.42)
+const COL_PLATE := Color(0.35, 0.9, 1.0)
+const COL_WARN := Color(1.0, 0.45, 0.1)
+
+## Šířka podlahy arény od levé brány doprava, kde rostou bodce a odkud červ vyráží (px)
+@export var floor_width: float = 192.0
+
+var state: State = State.HIDDEN
+var timer: float = 0.0
+var step: int = 0
+var home := Vector2.ZERO
+var x0: float = 0.0
+var x1: float = 0.0
+var trail: Array[Vector2] = []
+var clock: float = 0.0
+var spikes_hit: bool = false
+var hurt_area: Area2D = null
+
+func _ready():
+	collision_layer = 0
+	collision_mask = 0
+	hurt_area = Area2D.new()
+	hurt_area.collision_layer = 0
+	hurt_area.collision_mask = 1
+	var hs := CollisionShape2D.new()
+	hs.shape = CircleShape2D.new()
+	hs.shape.radius = HEAD_R + 1.0
+	hurt_area.add_child(hs)
+	add_child(hurt_area)
+	home = position
+	hovering = true
+	super() # před soubojem zůstává na povrchu (nekreslí se): reset místnosti bere jen uzly uvnitř místnosti
+
+func _speed() -> float:
+	return 1.3 if hp <= max_hp / 2.0 else 1.0
+
+func _set_state(s: State, t: float):
+	state = s
+	timer = t
+
+func _floor_lo() -> float:
+	return arena_x.x if arena_x.x > -INF else home.x - floor_width / 2.0
+
+func _on_fight_started():
+	say("ZEMĚ SE TŘESE...", 1.4)
+	_set_state(State.HIDDEN, 1.2)
+
+func _fight(delta: float):
+	clock += delta
+	timer -= delta * _speed()
+	var lo := _floor_lo() + 12.0
+	var hi := _floor_lo() + floor_width - 12.0
+	var px: float = clampf(get_parent().to_local(player.global_position).x, lo, hi)
+	match state:
+		State.HIDDEN:
+			position = Vector2(px, home.y + 40.0)
+			if timer <= 0.0:
+				step += 1
+				if step % 3 == 0:
+					spikes_hit = false
+					_set_state(State.SPIKE_WARN, SPIKE_WARN)
+				else:
+					# vyrazí z kraje blíž ke středu a přeletí hráče směrem ven
+					var side := -1.0 if px > (lo + hi) / 2.0 else 1.0
+					x0 = clampf(px - side * BURST_LENGTH * 0.4, lo, hi)
+					x1 = clampf(x0 + side * BURST_LENGTH, lo, hi)
+					_set_state(State.WARN, WARN_TIME)
+		State.WARN:
+			position = Vector2(x0, home.y + 40.0)
+			if timer <= 0.0:
+				trail.clear()
+				_set_state(State.BURST, BURST_TIME)
+		State.BURST:
+			var t := clampf(1.0 - timer / BURST_TIME, 0.0, 1.0)
+			position = Vector2(lerpf(x0, x1, t), home.y - 4.0 * BURST_HEIGHT * t * (1.0 - t) + (1.0 - t) * 0.0)
+			if timer <= 0.0:
+				position = Vector2(x1, home.y - 6.0)
+				window_damage = 0
+				say("UVÍZL!", 0.6)
+				_set_state(State.STUCK, STUCK_TIME)
+		State.STUCK:
+			position = Vector2(x1, home.y - 6.0)
+			if timer <= 0.0:
+				_set_state(State.SINK, 0.4)
+		State.SINK:
+			position.y += 80.0 * delta
+			if timer <= 0.0:
+				trail.clear()
+				_set_state(State.HIDDEN, 1.0)
+		State.SPIKE_WARN:
+			if timer <= 0.0:
+				_set_state(State.SPIKES, SPIKE_TIME)
+		State.SPIKES:
+			if not spikes_hit and _player_on_floor():
+				spikes_hit = true
+				player.take_damage(Player.HIT_DAMAGE, player.global_position + Vector2(0, 10))
+			if timer <= 0.0:
+				_set_state(State.HIDDEN, 0.8)
+	if state in [State.BURST, State.STUCK, State.SINK]:
+		trail.push_front(position)
+		if trail.size() > TRAIL:
+			trail.pop_back()
+	# Dotyk: výpad zraní silně; uvízlá hlava je neškodná a dupnutí na ni zraní
+	var res := EnemyContact.NONE
+	if state in [State.BURST, State.STUCK]:
+		res = EnemyContact.resolve(self, hurt_area, Vector2.ZERO, state == State.BURST, STRONG_DAMAGE)
+	if res == EnemyContact.STOMP and state == State.STUCK:
+		window_hit(2, STUCK_DAMAGE)
+
+func _player_on_floor() -> bool:
+	var p: Vector2 = get_parent().to_local(player.global_position)
+	return player.is_on_floor() and absf(p.y + 9.0 - home.y) < 6.0 and p.x > _floor_lo() and p.x < _floor_lo() + floor_width
+
+## Zásah: jen uvízlou hlavu (hasák, dash, hák), jinak krystalové pláty.
+func take_hit(amount: int = 1, _from_dir: Vector2 = Vector2.ZERO):
+	if dead or not fighting:
+		return
+	if state == State.STUCK:
+		if window_hit(amount, STUCK_DAMAGE) and window_damage >= STUCK_DAMAGE and not dead:
+			timer = minf(timer, 0.3)
+	elif state == State.BURST:
+		say("PLÁTY!", 0.4)
+
+func _draw():
+	var lo := _floor_lo() - position.x # x levého kraje podlahy v lokálních souřadnicích
+	var floor_y := home.y - position.y
+	if state == State.WARN: # praskliny a drobky v místě výpadu
+		var a := 0.5 + 0.5 * sin(clock * 30.0)
+		for i in 4:
+			var dx := -12.0 + i * 8.0
+			draw_line(Vector2(dx, floor_y), Vector2(dx + 3.0, floor_y - 5.0 - i % 2 * 3.0), Color(COL_WARN, a), 1.0)
+		draw_rect(Rect2(-14, floor_y - 2, 28, 2), Color(COL_WARN, a * 0.6))
+	if state in [State.SPIKE_WARN, State.SPIKES]:
+		var x := 0.0
+		while x < floor_width:
+			var base := Vector2(lo + x + 8.0, floor_y)
+			if state == State.SPIKE_WARN:
+				draw_rect(Rect2(base.x - 6.0, floor_y - 2.0, 12, 2), Color(COL_WARN, 0.5 + 0.4 * sin(clock * 30.0)))
+			else:
+				draw_colored_polygon(PackedVector2Array([base + Vector2(-6, 0), base + Vector2(0, -14), base + Vector2(6, 0)]), COL_PLATE)
+				draw_polyline(PackedVector2Array([base + Vector2(-6, 0), base + Vector2(0, -14), base + Vector2(6, 0)]), Color(0.1, 0.2, 0.3), 1.0)
+			x += 16.0
+	if state in [State.HIDDEN, State.WARN, State.SPIKE_WARN, State.SPIKES]:
+		_draw_msg(floor_y - 30.0)
+		return
+	# tělo: kruhy po stopě hlavy, jen nad podlahou; na hřbetě krystalové pláty
+	for i in range(trail.size() - 1, 0, -2):
+		var p := trail[i] - position
+		if p.y > floor_y:
+			continue
+		var r := HEAD_R * (1.0 - float(i) / TRAIL * 0.5)
+		draw_circle(p, r, COL_BODY.darkened(float(i) / TRAIL * 0.4))
+		draw_colored_polygon(PackedVector2Array([p + Vector2(-3, -r + 1), p + Vector2(0, -r - 5), p + Vector2(3, -r + 1)]), COL_PLATE)
+	var body := COL_BODY.lerp(Color.WHITE, 0.7) if flash > 0.0 else COL_BODY
+	draw_circle(Vector2.ZERO, HEAD_R, body)
+	var stuck := state == State.STUCK
+	draw_line(Vector2(-6, 4), Vector2(-9, 9), Color(0.85, 0.65, 0.28), 2.0) # kusadla
+	draw_line(Vector2(6, 4), Vector2(9, 9), Color(0.85, 0.65, 0.28), 2.0)
+	var eye := Color(0.4, 0.4, 0.45) if stuck else Color(1.0, 0.3, 0.2)
+	draw_circle(Vector2(-3.5, -2), 1.8, eye)
+	draw_circle(Vector2(3.5, -2), 1.8, eye)
+	if stuck: # prasklý pancíř: zranitelná
+		draw_line(Vector2(-4, -8), Vector2(2, -3), Color(1, 1, 1, 0.8), 1.0)
+		draw_rect(Rect2(-HEAD_R - 2.0, floor_y - 1.0, HEAD_R * 2.0 + 4.0, 2), Color(0.25, 0.2, 0.2)) # hromádka hlíny
+	_draw_msg(-HEAD_R - 14.0)

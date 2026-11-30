@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://enemies/crystal_worm.gd" id="1"]
+
+[node name="CrystalWorm" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("1")
+boss_id = "c6"
+title = "KRYSTALOVÝ ČERV"

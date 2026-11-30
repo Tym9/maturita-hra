@@ -112,6 +112,7 @@ const LEGEND := {
 	"9": {"scene": "res://enemies/guard_captain.tscn", "anchor": "floor", "offset": Vector2(0, -16), "name": "Captain"}, # c1 Kapitán hlídky
 	"0": {"scene": "res://enemies/drone_mother.tscn", "name": "DroneMother"}, # c2 Matka dronů (střed buňky, visí ve vzduchu)
 	"s": {"scene": "res://enemies/slag_golem.tscn", "anchor": "floor", "offset": Vector2(0, -20), "name": "Golem"}, # c5 Struskový golem
+	";": {"scene": "res://enemies/crystal_worm.tscn", "anchor": "floor", "name": "Worm"}, # c6 Krystalový červ (povrch podlahy, žije pod ní)
 	"|": {"type": "StaticBody2D", "script": "res://mechanics/gate.gd", "bbox": true, "props": {"arena": true}, "name": "ArenaGate"},
 	"?": {"scene": "res://enemies/anomaly_echo.tscn", "anchor": "top_left", "name": "Echo"},
 	"G": {"scene": "res://enemies/patrol_guard.tscn", "anchor": "floor", "offset": Vector2(0, -12), "name": "Guard"},
