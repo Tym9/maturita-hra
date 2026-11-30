@@ -9,7 +9,7 @@ signal closed
 
 const ItemData = preload("res://mechanics/item_data.gd")
 ## Ceny v krystalech (PLAN_EXTRAS §6).
-const PRICES := {"health_pack": 3, "stim_pill": 4, "vision_pill": 5}
+const PRICES := {"health_pack": 3, "stim_pill": 4, "vision_pill": 5, "damp_pill": 4}
 const BRASS := Color(0.88, 0.66, 0.28)
 const BRASS_LIGHT := Color(1.0, 0.86, 0.5)
 const CREAM := Color(0.93, 0.88, 0.78)

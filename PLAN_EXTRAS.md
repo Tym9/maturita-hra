@@ -184,14 +184,14 @@ Po každé změně místností: `python tools/level_check.py LEVEL_cN.md --room 
 - Správce, díl 5: úvodní dialog, fáze 3 útěk před struskou k ventilu, útok „čip táhne hráče k hazardu“.
 - Gravitační srdce (velké tajemství kapitoly, LEVEL_DESIGN §2).
 - Dojezd po psychedeliku (Matěj zatím neví; nápad: pár sekund rozmazaný obraz nebo prohozené ovládání vlevo/vpravo).
-- Třetí pilulka „Tlumič“ (průchod anomální zdí bez dashe).
+- `DONE (2026-11-30)` Třetí pilulka „Tlumič“: podle Matěje místo průchodu anomální zdí 8 s poloviční zásahy a pomalejší běh (×0,75), stamina beze změny, bez dojezdu, toxicita +25, klávesa T, cena 4, u Kvida od c3.
 
 ## 6. Výchozí čísla (rozhodnuto bez ptaní, mění se na jednom místě v kódu)
-- Klávesy: R stimulant, V psychedelikum, Q lékárnička.
+- Klávesy: R stimulant, V psychedelikum, T tlumič, Q lékárnička.
 - Název psychedelika ve hře: „Krystalový prach“.
 - Zdraví 100, zásah 25, silný útok bosse 35, lékárnička +40.
 - Účinek: stimulant 10 s (Matěj 2026-11-30: dřív 6 s), psychedelikum 8 s.
 - Toxicita: stimulant +30, psychedelikum +35, držení 10 s po účinku, pokles 4/s, tik 2 s, poškození `ceil((tox − 50) / 2)`, smrt na 100.
 - Dojezd stimulantu: 10 s, běh ×0,7, stamina ×0,5.
-- Ceny: lékárnička 3, stimulant 4, psychedelikum 5; GRAND krystal = 5, miniboss = 5.
+- Ceny: lékárnička 3, stimulant 4, psychedelikum 5, tlumič 4; GRAND krystal = 5, miniboss = 5.
 - Jeden krámek na kapitolu (potulný kramář Kvido).

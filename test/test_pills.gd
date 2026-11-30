@@ -102,6 +102,28 @@ func _run():
 	_ok(player.health == 75, "Toxicita 90: za 2 s -20 HP (je %d)" % player.health)
 	_ok(not player.is_dying and player.invulnerable_timer <= 0.0, "Toxicita neodhazuje a nedává neviditelnost")
 
+	# --- Tlumič ---
+	player.clear_pills()
+	player.health = 100
+	player.invulnerable_timer = 0.0
+	player.take_pill("damp_pill")
+	_ok(player.toxicity == 25.0 and player.pill_speed_multiplier() == 0.75 and player.stamina_max == 8.0, "Tlumič: toxicita 25, běh ×0,75, stamina beze změny")
+	player.take_damage(25)
+	_ok(player.health == 88, "Tlumič: zásah 25 ubere jen 12 (zdraví %d)" % player.health)
+	player.invulnerable_timer = 0.0
+	player.take_pill("stim_pill")
+	_ok(is_equal_approx(player.pill_speed_multiplier(), 1.05), "Tlumič + stimulant: násobiče se násobí (1,4 × 0,75)")
+	player.clear_pills()
+	player.take_pill("damp_pill")
+	_step(player.DAMP_TIME)
+	_ok(player.damp_timer == 0.0 and player.pill_speed_multiplier() == 1.0 and player.comedown_timer == 0.0, "Po %d s tlumič skončí: normální běh, žádný dojezd" % player.DAMP_TIME)
+	player.health = 100
+	player.invulnerable_timer = 0.0
+	player.take_damage(25)
+	_ok(player.health == 75, "Bez tlumiče zase plný zásah 25")
+	player.invulnerable_timer = 0.0
+	player.clear_pills()
+
 	# --- Z batohu ---
 	player.clear_pills()
 	player.grid_inventory.clear()
@@ -146,9 +168,9 @@ func _run():
 
 	# --- Krám ---
 	var shop = get_nodes_in_group("shopkeepers").filter(func(s): return current_scene.is_ancestor_of(s))[0]
-	_ok("stim_pill" in shop.stock and "vision_pill" in shop.stock, "Kvido v c3 prodává obě pilulky")
+	_ok("stim_pill" in shop.stock and "vision_pill" in shop.stock and "damp_pill" in shop.stock, "Kvido v c3 prodává všechny tři pilulky")
 	var prices: Dictionary = load("res://ui/shop_window.gd").PRICES # bez class_name: v -s skriptu se kompiluje před autoloady
-	_ok(prices.get("stim_pill") == 4 and prices.get("vision_pill") == 5, "Ceny: stimulant 4, prach 5")
+	_ok(prices.get("stim_pill") == 4 and prices.get("vision_pill") == 5 and prices.get("damp_pill") == 4, "Ceny: stimulant 4, prach 5, tlumič 4")
 
 	_restore(SaveManager.SAVE_PATH, save_backup)
 	_restore(SaveManager.PROGRESS_PATH, progress_backup)

@@ -630,7 +630,7 @@ room checkpoint = true
 ! speaker_name = "Hlas Korporace"
 ! dialogue_pages = Array[String](["Narušitel v jádru komplexu. Strážce reaktoru aktivován. Všechny jednotky k šachtě reaktoru."])
 $ dialogue_pages = Array[String](["Dál už nejdu ani já. Za touhle bránou je reaktor. Kup, co uneseš, a hodně štěstí."])
-$ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
+$ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
 ```
 - **Miniboss Stín** (`{`, the player's own anomaly echo; was two guards' end of the gallery, a pillar and a turret): arena gates `|` at col 26 (rows 2-8, under a ceiling that now closes the right half) and over the exit hole (row 1, cols 31-35). Two tesla arcs (`i` cols 29 and 36, rows 2-7; the arc beam really covers the lower half of the run down to the floor, so it can be jumped over, and the shadow then jumps it too; col 36 stands on the buttress foot so no beam reaches the exit hole). The shadow replays your path 1.2 s late (0.9 s on its last life); touching it hurts, your attacks pass through it. Cross an arc while it is off and the shadow reaches it 1.2 s later, usually while it fires: 3 zaps and it is gone. Wait on the buttress (cols 37-38, top row 4) or between the arcs (cols 30-35). Beating it opens the gates and the hole down to d02 (flag `boss_c7`, +5 crystals). Kvido sells right before it.
 

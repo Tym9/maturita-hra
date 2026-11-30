@@ -46,7 +46,7 @@ func update_ui():
 			btn.modulate = Color(0.75, 0.75, 0.75) if item else Color(0.5, 0.5, 0.5)
 	if hint_label and inv:
 		var text := "[1-2]: slot | LMB: použít | RMB: hák | Tab: batoh"
-		for use in [["health_pack", "Q: lékárnička"], ["stim_pill", "R: stimulant"], ["vision_pill", "V: prach"]]:
+		for use in [["health_pack", "Q: lékárnička"], ["stim_pill", "R: stimulant"], ["vision_pill", "V: prach"], ["damp_pill", "T: tlumič"]]:
 			var n: int = inv.items.filter(func(it): return it["data"].id == use[0]).size()
 			if n > 0:
 				text += " | %s ×%d" % [use[1], n]

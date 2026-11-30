@@ -462,7 +462,7 @@ room checkpoint = true
 Q rail = PackedVector2Array(0, 0, 192, 0)
 Q period = 4.0
 $ dialogue_pages = Array[String](["Ve slévárně je horko i na obchod. Kupuj, dokud se mi krosna nerozteče."])
-$ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
+$ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
 ```
 
 ### c5_c02 — saw shaft

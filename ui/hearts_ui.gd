@@ -33,13 +33,15 @@ var toxicity: float = 0.0
 var pill_text: String = "" # aktivní účinky a dojezd se zbývajícím časem, vedle počtu smrtí (nahoře je ukazatel bosse)
 
 ## Stav pilulek od hráče (každý snímek, dokud nějaký účinek nebo toxicita trvá).
-func set_pills(tox: float, stim: float, vision: float, comedown: float):
+func set_pills(tox: float, stim: float, vision: float, comedown: float, damp: float = 0.0):
 	toxicity = tox
 	var parts: PackedStringArray = []
 	if stim > 0.0:
 		parts.append("▲ %d s" % ceili(stim))
 	if vision > 0.0:
 		parts.append("◉ %d s" % ceili(vision))
+	if damp > 0.0:
+		parts.append("▼ %d s" % ceili(damp))
 	if comedown > 0.0:
 		parts.append("dojezd %d s" % ceili(comedown))
 	pill_text = "  ".join(parts)

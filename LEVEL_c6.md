@@ -476,7 +476,7 @@ room checkpoint = true
 ! dialogue_pages = Array[String](["Opuštěná stanice. Ve skříni zůstala vrtná hlavice na gravitační cívku.", "Hlavice se nasadí na cívku sama, stačí ji mít v batohu. S ní prorazíš dashem popraskanou skálu a letíš dál."])
 X initial_items = Array[String](["drill", "health_pack"])
 $ dialogue_pages = Array[String](["I v dolech se dá obchodovat. Krystaly tu leží všude, jen je umět najít."])
-$ stock = Array[String](["health_pack", "stim_pill", "vision_pill"])
+$ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
 ```
 
 ### c6_c02 — the bore shaft

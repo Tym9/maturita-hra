@@ -145,6 +145,11 @@ const TOX_MAX: float = 100.0
 const STIM_SPEED: float = 1.4
 const COMEDOWN_SPEED: float = 0.7
 const COMEDOWN_STAMINA: float = 0.5
+# Tlumič: chvíli bereš poloviční zásahy, ale běžíš pomaleji (stamina beze změny, bez dojezdu)
+const DAMP_TIME: float = 8.0
+const DAMP_TOX: float = 25.0
+const DAMP_SPEED: float = 0.75
+const DAMP_DAMAGE: float = 0.5
 const CrystalCompass = preload("res://ui/crystal_compass.gd")
 const PILL_SHADER := """
 shader_type canvas_item;
@@ -152,6 +157,7 @@ uniform sampler2D screen_tex : hint_screen_texture, filter_nearest;
 uniform float stim = 0.0;
 uniform float vision = 0.0;
 uniform float comedown = 0.0;
+uniform float damp = 0.0;
 vec3 hue(vec3 c, float a) {
 	vec3 k = vec3(0.57735);
 	return c * cos(a) + cross(k, c) * sin(a) + k * dot(k, c) * (1.0 - cos(a));
@@ -165,6 +171,7 @@ void fragment() {
 	c = mix(c, vec3(dot(c, vec3(0.3, 0.59, 0.11))), 0.5 * comedown);
 	float edge = smoothstep(0.3, 0.75, distance(UV, vec2(0.5)));
 	c = mix(c, vec3(1.0, 0.45, 0.1), edge * 0.5 * stim);
+	c = mix(c, vec3(0.3, 0.9, 0.85), edge * 0.35 * damp);
 	COLOR = vec4(c, 1.0);
 }
 """
@@ -172,6 +179,7 @@ var toxicity: float = 0.0
 var stim_timer: float = 0.0
 var vision_timer: float = 0.0
 var comedown_timer: float = 0.0
+var damp_timer: float = 0.0
 var tox_hold_timer: float = 0.0
 var tox_tick_timer: float = 0.0
 var stim_air_dashes: int = 0 # stimulant: dash navíc ve vzduchu (jen s cívkou, tedy od c5)
@@ -261,7 +269,7 @@ func _unhandled_input(event):
 			select_hotbar_slot(1)
 		elif event.keycode == KEY_F:
 			perform_melee_attack()
-		elif event.keycode in [KEY_Q, KEY_R, KEY_V] and get_tree().get_nodes_in_group("chests").any(func(c): return c.is_window_active):
+		elif event.keycode in [KEY_Q, KEY_R, KEY_V, KEY_T] and get_tree().get_nodes_in_group("chests").any(func(c): return c.is_window_active):
 			return # v otevřené truhle R otáčí předmět; pilulky ani lékárnička se tam nepoužijí
 		elif event.keycode == KEY_Q:
 			use_health_pack()
@@ -269,6 +277,8 @@ func _unhandled_input(event):
 			use_pill("stim_pill")
 		elif event.keycode == KEY_V:
 			use_pill("vision_pill")
+		elif event.keycode == KEY_T:
+			use_pill("damp_pill")
 
 func cycle_hotbar(_delta_idx: int):
 	select_hotbar_slot(1 - active_slot) # dva sloty: kolečko přepíná mezi nimi
@@ -316,7 +326,7 @@ func use_health_pack() -> bool:
 	_show_missing_item_popup("Chybí lékárnička!")
 	return false
 
-## Pilulka z batohu [R] stimulant / [V] Krystalový prach: spustí účinek a spotřebuje se.
+## Pilulka z batohu [R] stimulant / [V] Krystalový prach / [T] Tlumič: spustí účinek a spotřebuje se.
 func use_pill(item_id: String) -> bool:
 	for item in grid_inventory.items:
 		if item["data"].id == item_id:
@@ -341,6 +351,9 @@ func take_pill(item_id: String):
 			_set_vision(true)
 		vision_timer = VISION_TIME
 		toxicity += VISION_TOX
+	elif item_id == "damp_pill":
+		damp_timer = DAMP_TIME
+		toxicity += DAMP_TOX
 	else:
 		return
 	tox_hold_timer = TOX_HOLD
@@ -350,7 +363,7 @@ func take_pill(item_id: String):
 
 ## Časovače účinků, dojezdu a toxicity (volá _physics_process každý snímek).
 func _process_pills(delta: float):
-	if toxicity <= 0.0 and stim_timer <= 0.0 and vision_timer <= 0.0 and comedown_timer <= 0.0:
+	if toxicity <= 0.0 and stim_timer <= 0.0 and vision_timer <= 0.0 and comedown_timer <= 0.0 and damp_timer <= 0.0:
 		return
 	if stim_timer > 0.0:
 		stim_timer -= delta
@@ -370,7 +383,9 @@ func _process_pills(delta: float):
 		if vision_timer <= 0.0:
 			vision_timer = 0.0
 			_set_vision(false)
-	if stim_timer > 0.0 or vision_timer > 0.0:
+	if damp_timer > 0.0:
+		damp_timer = maxf(damp_timer - delta, 0.0)
+	if stim_timer > 0.0 or vision_timer > 0.0 or damp_timer > 0.0:
 		tox_hold_timer = TOX_HOLD
 	elif tox_hold_timer > 0.0:
 		tox_hold_timer -= delta
@@ -385,11 +400,14 @@ func _process_pills(delta: float):
 		tox_tick_timer = 0.0
 	_update_pill_hud()
 
-## Násobič rychlosti běhu: stimulant 1,4, dojezd 0,7.
+## Násobič rychlosti běhu: stimulant 1,4, dojezd 0,7, tlumič 0,75 (tlumič se se stimulantem násobí).
 func pill_speed_multiplier() -> float:
+	var m := 1.0
 	if stim_timer > 0.0:
-		return STIM_SPEED
-	return COMEDOWN_SPEED if comedown_timer > 0.0 else 1.0
+		m = STIM_SPEED
+	elif comedown_timer > 0.0:
+		m = COMEDOWN_SPEED
+	return m * (DAMP_SPEED if damp_timer > 0.0 else 1.0)
 
 ## Toxicita nad 50 ubírá životy mimo take_damage: bez odhození a bez neviditelnosti, jen bliknutí.
 func _toxic_damage(amount: int):
@@ -417,6 +435,7 @@ func clear_pills():
 	stim_timer = 0.0
 	vision_timer = 0.0
 	comedown_timer = 0.0
+	damp_timer = 0.0
 	tox_hold_timer = 0.0
 	tox_tick_timer = 0.0
 	stim_air_dashes = 0
@@ -425,13 +444,14 @@ func clear_pills():
 
 func _update_pill_hud():
 	if hearts_ui and hearts_ui.has_method("set_pills"):
-		hearts_ui.set_pills(toxicity, stim_timer, vision_timer, comedown_timer)
+		hearts_ui.set_pills(toxicity, stim_timer, vision_timer, comedown_timer, damp_timer)
 	var mat := pill_filter.material as ShaderMaterial
-	pill_filter.visible = stim_timer > 0.0 or vision_timer > 0.0 or comedown_timer > 0.0
+	pill_filter.visible = stim_timer > 0.0 or vision_timer > 0.0 or comedown_timer > 0.0 or damp_timer > 0.0
 	if mat and pill_filter.visible:
 		mat.set_shader_parameter("stim", minf(stim_timer, 1.0)) # poslední sekundu účinek slábne
 		mat.set_shader_parameter("vision", minf(vision_timer, 1.0))
 		mat.set_shader_parameter("comedown", minf(comedown_timer, 1.0))
+		mat.set_shader_parameter("damp", minf(damp_timer, 1.0))
 
 func toggle_hook_equip():
 	select_hotbar_slot(1 - active_slot)
@@ -982,6 +1002,9 @@ func respawn():
 func take_damage(amount: int = HIT_DAMAGE, from_pos: Vector2 = Vector2.ZERO):
 	if invulnerable_timer > 0 or is_dying:
 		return
+	var damped := damp_timer > 0.0
+	if damped: # tlumič: poloviční zásah (okamžité smrti a toxicita jdou mimo take_damage)
+		amount = maxi(1, floori(amount * DAMP_DAMAGE))
 	health -= amount
 	invulnerable_timer = INVULNERABILITY_TIME
 	_stop_drill() # zásah vrtání přeruší
@@ -998,10 +1021,10 @@ func take_damage(amount: int = HIT_DAMAGE, from_pos: Vector2 = Vector2.ZERO):
 	else:
 		velocity = Vector2(-150.0 if (sprite and sprite.flip_h) else 150.0, -120.0 * gravity_dir)
 		
-	# Červený záblesk poškození
+	# Červený záblesk poškození (s tlumičem tyrkysový: rána se odrazila)
 	if sprite:
 		var tw = create_tween()
-		tw.tween_property(sprite, "modulate", Color(3.0, 0.3, 0.3), 0.08)
+		tw.tween_property(sprite, "modulate", Color(0.6, 2.4, 2.2) if damped else Color(3.0, 0.3, 0.3), 0.08)
 		tw.tween_property(sprite, "modulate", Color.WHITE, 0.08)
 		
 	if health <= 0:
