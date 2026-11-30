@@ -124,3 +124,6 @@
 - files touched: player.gd, mechanics/item_data.gd, ui/hearts_ui.gd, ui/inventory_ui.gd, ui/shop_window.gd, LEVEL_c3-c7.md + the 5 Kvido rooms, test/test_pills.gd (33 checks), dokumentace.md, GAME_BRIEF.md, PLAN_EXTRAS.md
 - what to test: buy a Tlumič from Kvido in c3, press T before a fight: hits take ~half, you run noticeably slower, wall climbing unchanged; T + R together = about normal speed. Tests: pills 33/33, shop, minibosses pass.
 - CONTINUE FROM: PLAN_EXTRAS.md §4 step 11 (balance, dokumentace + docs/ "Funkce navíc", testing protocol with 3 testers, .exe export).
+- 2026-11-30 checked: PLAN_EXTRAS step 11.1 economy. All 79 crystals sit on detours (no GRAND yet), so a main-path-only player earns just the miniboss rewards: wallet at each Kvido c1 0, c2 10, c3 10 (15 after the gunner), c4 15, c5 20, c6 25, c7 30 (35 after the shadow) -> 35 before the Warden = 11 health packs (needed 1-2). Completionist 114. Free health packs: 29 on the floor + chests. No code changed; open question for Matěj: cap shop health packs in the backpack (proposal 3) so a rich player can't tank the bosses.
+- files touched: dokumentace.md, PLAN_EXTRAS.md, PROGRESS.md
+- what to test: nothing new to run.

@@ -172,7 +172,7 @@ Poznámka: c7 končí Správcem reaktoru (finální boss), takže c7 miniboss pa
 10. `DONE (2026-11-30)` **c7 Stín** (aréna pravá půlka galerie u brány do jádra c7_d01 hned za Kvidem, znak `{`; přepínání gravitačních polí vynecháno). Při tom opravena kotva tesla oblouku v builderu (počátek = první cívka) a přestavěny místnosti c7 s oblouky
     *(Pořadí 5–10: nejdřív bossové, kteří nejvíc znovu používají existující kód.)*
 11. **Vyvážení + dokumentace**:
-    - Ceny vs. počet krystalů: projít kapitolu bez odboček, musí stačit na 1–2 lékárničky před finálním bossem.
+    - `DONE (2026-11-30)` Ceny vs. počet krystalů: hlavní cesta krystaly nedává (všech 79 je na odbočkách), jen minibossové po 5 → před Správcem 35 krystalů = 11 lékárniček (požadavek 1–2 splněný). Zbývá rozhodnout, jestli bohatství neusnadní bosse (návrh: nejvýš 3 lékárničky z krámu v batohu).
     - Čísla toxicity a dojezdu podle playtestu.
     - `dokumentace.md` + návrh řešení v `docs/` (nová kapitola „Funkce navíc“).
     - Testovací protokol se 3 testery (povinné ze zadání), export .exe.
