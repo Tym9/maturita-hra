@@ -46,7 +46,8 @@ func _ready():
 		var left = gates[xs.find(xs.min())]
 		arena_x = Vector2(left.position.x + left.size.x, xs.max())
 	for g in gates:
-		g.open(false) # po smrti hráče je nový miniboss otevře, jinak by hráč zůstal venku
+		if g.is_node_ready(): # po smrti hráče je nový miniboss otevře, jinak by hráč zůstal venku (nové brány se otevřou samy)
+			g.open(false)
 	bar = BossBar.create(self, title, max_hp, [int(max_hp / 2.0)])
 	bar.visible = false
 

@@ -7,11 +7,12 @@ extends SceneTree
 ## (c1), malé drony Matky dronů (c2). Zálohuje a vrací user://save.json a progress.json.
 ## Spuštění: godot --headless --path . -s res://test/test_mini_bosses.gd
 
-## enter = kde hráč stojí v aréně (px v místnosti); stun = číslo stavu okna zranitelnosti (třídy se v -s
+## enter = kde hráč stojí v aréně (px v místnosti); stun = číslo stavu okna zranitelnosti, cap = strop poškození v okně (třídy se v -s
 ## skriptu kompilují před autoloady, proto čísla)
 const BOSSES := [
-	{"chapter": "res://levels/c1/chapter1.tscn", "room": "c1_c04", "id": "c1", "title": "KAPITÁN HLÍDKY", "enter": Vector2(136, 119), "stun": 4},
-	{"chapter": "res://levels/c2/chapter2.tscn", "room": "c2_c01", "id": "c2", "title": "MATKA DRONŮ", "enter": Vector2(136, 151), "stun": 4},
+	{"chapter": "res://levels/c1/chapter1.tscn", "room": "c1_c04", "id": "c1", "title": "KAPITÁN HLÍDKY", "enter": Vector2(136, 119), "stun": 4, "cap": 6},
+	{"chapter": "res://levels/c2/chapter2.tscn", "room": "c2_c01", "id": "c2", "title": "MATKA DRONŮ", "enter": Vector2(136, 151), "stun": 4, "cap": 6},
+	{"chapter": "res://levels/c5/chapter5.tscn", "room": "c5_d01", "id": "c5", "title": "STRUSKOVÝ GOLEM", "enter": Vector2(360, 119), "stun": 4, "cap": 8},
 ]
 const CAPTAIN_LUNGE := 3
 
@@ -111,12 +112,13 @@ func _test_boss(spec: Dictionary):
 
 	boss.take_hit(2, (boss.global_position - player.global_position).normalized())
 	_ok(boss.hp == boss.max_hp, "%s: zásah zepředu / mimo okno zranitelnosti neprojde" % tag)
-	_window_hits(boss, spec, 4)
-	_ok(boss.hp == boss.max_hp - 6, "%s: v okně zranitelnosti projde nejvýš 6 (hp %d)" % [tag, boss.hp])
+	_window_hits(boss, spec, spec.cap / 2 + 1)
+	_ok(boss.hp == boss.max_hp - spec.cap, "%s: v okně zranitelnosti projde nejvýš %d (hp %d)" % [tag, spec.cap, boss.hp])
 
 	match tag:
 		"c1": await _captain_extra(boss)
 		"c2": await _mother_extra(boss)
+		"c5": await _golem_extra(boss)
 
 	var old := boss
 	var old_drones: Array = boss.drones.duplicate() if tag == "c2" else []
@@ -189,3 +191,31 @@ func _mother_extra(boss: Node):
 			break
 	boss.set_physics_process(false)
 	_ok(stunned, "c2: nálet do klenby ji omráčí")
+
+## Struskový golem: hodí hroudu, záplava stoupne a opadne, vychladlého dash ubere 4.
+func _golem_extra(boss: Node):
+	var before := get_nodes_in_group("enemy_projectiles").size()
+	boss._lob()
+	await _frames(1)
+	_ok(get_nodes_in_group("enemy_projectiles").size() == before + 1, "c5: hodí hroudu strusky")
+	call_group("enemy_projectiles", "queue_free")
+	player.global_position = room.global_position + Vector2(22 * 16 + 8, 103) # na římse
+	boss._set_state(3, boss.FLOOD_UP * 2.0 + boss.FLOOD_HOLD) # FLOOD
+	boss.set_physics_process(true)
+	var peak := 0.0
+	for i in 240:
+		await physics_frame
+		peak = maxf(peak, boss.flood.risen)
+		if boss.state == 4:
+			break
+	boss.set_physics_process(false)
+	_ok(peak >= boss.FLOOD_RISE - 0.5 and boss.flood.risen == 0.0 and boss.state == 4, "c5: záplava stoupne o %d px a opadne, golem pak chladne" % boss.FLOOD_RISE)
+	_ok(not player.is_dying, "c5: na kamenné římse záplava hráče nezabije")
+	boss.window_damage = 0
+	boss.hit_cooldown = 0.0
+	var hp: int = boss.hp
+	player.is_dashing = true
+	boss.take_hit(2, Vector2.RIGHT)
+	player.is_dashing = false
+	_ok(boss.hp == hp - 4, "c5: dash skrz vychladlého golema ubere 4")
+	player.global_position = room.global_position + Vector2(360, 119) # zpět na podlahu

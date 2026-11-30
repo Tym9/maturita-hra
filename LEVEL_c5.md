@@ -117,7 +117,7 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 | c5_c05 | 2×1 | c04 (L) → c06 (bottom, right screen) | Saw loop around a stone pillar over slag; shard chain across the hall. | saws, shards, slag, dash | 4 | **Key/backtrack**: key on the pillar's far side, caged crystal near the exit. | — |
 | c5_c06 | 1×2 | c05 (top) → c07 (R, bottom screen) | Cooling shaft: vents blasting up between ledges, drop and dash between them; shards. | vents, shards, dash | 3 | — | — |
 | c5_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | Gantry over the abyss: a drone over the gantry, a shard, slag dripping into a trough. | drone, shard, slag | 3 | **Mechanic trick**: a spring or shard used to reach a crystal under the gantry roof. | — |
-| c5_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | Sluice gallery: alarm `!`, two guards on the gallery, a turret on a buttress (cover), hot rock everywhere. | guards ×2, turret, `!` | 3 | — | ✔ |
+| c5_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | Sluice gallery: alarm `!`, then the **miniboss Struskový golem** (`s`) in the right half: slag lobs, slag floods the floor, stone ledges; arena gates `|` (col 19 and over the exit hole). | `!`, miniboss, `H` | 3 | — | ✔ |
 | c5_d02 | 1×2 | d01 (top) → d03 (R, bottom screen) | Slag cascade: slag pools on stepped tiers, dash down between them; a saw on the last tier. | slag, saws, dash | 3 | — | — |
 | c5_d03 | 2×1 | d02 (L) → d04 (bottom, right screen) | Valve hall: presses and saws combined over a slag channel, shards; a drone. | presses, saws, slag, shards, drone | 4 | **Winged**: reachable without dash from the entrance. | — |
 | c5_d04 | 1×1 | d03 (top) → d05 (R) | Breather: an abandoned smelter control booth, health pack, `!` Deník tavírny. | `!`, `H` | 1 | — | — |
@@ -613,23 +613,24 @@ D patrol_distance = 16.0
 ### c5_d01 — sluice gallery
 ```
    0123456789012345678901234567890123456789
-10 UUUUU......UUUUUUUU...UUUUUUUU..........
- 9 UUUU.......UUUUUUUU...UUUUUUUU..........
- 8 UUUU.........YYYY.......YYYY............
- 7 UUU.....................................
- 6 ....................................YYYY
- 5 .........l..................T.......YYUU
- 4 .............G......B.......B.l.....UUUU
- 3 .........ZZZZZZZZZ..B.......B.......UUUU
- 2 ..@..!...UUUUUUUUU..B...G...B.......UUUU
- 1 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUYY.....YYYY
+10 UUUUU......UUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+ 9 UUUU.......UUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+ 8 UUUU.........YYYY..|................YYUU
+ 7 UUU................|..................UU
+ 6 ...................|..................UU
+ 5 .........l.........|.......WWW........UU
+ 4 ...................|..................UU
+ 3 .........ZZZZZZZZZ.|.UUU.........UUU..UU
+ 2 ..@H.!...UUUUUUUUU.|.......s..........UU
+ 1 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU|||||UUUU
  0 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU.....UUUU
 ```
 ```props
 room checkpoint = true
 ! speaker_name = "Hlas Korporace"
-! dialogue_pages = Array[String](["Narušitel ve slévárně. Uzavřít licí haly. Připravit stavidlo."])
+! dialogue_pages = Array[String](["Narušitel ve slévárně. Uzavřít licí haly. Připravit stavidlo.", "Aktivovat strážce stavidla."])
 ```
+- **Miniboss Struskový golem** (`s`) in the right half (was two guards and a turret): arena gates `|` at col 19 (rows 2-8, floor to ceiling) and over the exit hole (row 1, cols 31-35, it is floor while closed). He lobs slag blobs in an arc and, every third attack, slams the floor: slag floods the arena floor (+24 px, instant death like all slag) for ~3 s. Stand on the stone ledges (row 3, cols 21-23 / 33-35, 2 tiles up) or the plank shelf (row 5, cols 27-29) until it drains; then he cools grey for 2.5 s: dash through him (4 dmg, wrench 2, max 8 per cooldown). Beating him opens the gates and the hole down to d02 (flag `boss_c5`, +5 crystals). Health pack by the checkpoint.
 
 
 ### c5_d02 — slag cascade
