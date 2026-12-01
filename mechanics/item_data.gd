@@ -27,7 +27,7 @@ static func create(item_id: String) -> RefCounted:
 		"wrench":
 			return new("wrench", "Hasák", 1, 2, Color(0.85, 0.55, 0.25), "Hasák [LMB]: útok na blízko (2 poškození).", "🔧")
 		"grapple_hook":
-			return new("grapple_hook", "Přitahovací hák", 2, 1, Color(0.92, 0.75, 0.32), "Hák [RMB]: přitáhne ke stěnám a kotvám.", "🪝")
+			return new("grapple_hook", "Přitahovací hák", 2, 1, Color(0.92, 0.75, 0.32), "Hák [RMB]: přitáhne ke stěnám a kotvám.", "⚓")
 		"gravity_coil":
 			return new("gravity_coil", "Gravitační cívka", 2, 2, Color(0.65, 0.35, 0.95), "Gravity Coil [Mezerník]: bleskový výpad (Dash), který prorazí nepřátele (2 poškození).", "⚡")
 		"health_pack":

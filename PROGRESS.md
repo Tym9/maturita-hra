@@ -133,4 +133,7 @@
 - 2026-12-01 docs: dokumentace.md got its own "⭐ Funkce navíc nad rámec zadání" section (the loop sentence for the jury, the shared rules, new subsection on 100 HP + health bar, then shop / pills / minibosses, bosses now in chapter order; fixed a broken `\times` in the pills line). Návrh řešení: Matěj chose editing the local .docx: new chapter 7 Funkce navíc, Video -> 8, Stav práce k 1. 12. 2026 (188 rooms, boss done), boss paragraph (2 phases done, phase 3 maybe), HUD "ukazatel zdraví", Kvido in the NPC list; PDF re-exported with Word; originals kept as *_2026-11-02.docx/.pdf. docs/ is untracked; the online Google Doc is NOT updated.
 - files touched: dokumentace.md, PLAN_EXTRAS.md, PROGRESS.md
 - 2026-12-01 docs: návrh řešení Obrázek 3 (HUD wireframe with 3 hearts) replaced by an in-game screenshot of c3_a01 (health 75, toxicity, stimulant timer, crystals 5/12, wrench + coil in the hotbar), new caption; PNG also in docs/obrazky/hud_hra.png; docx + PDF re-exported with Word.
-- found (not fixed): the grapple hook icon 🪝 (U+1FA9D, `item_data.gd`) has no glyph on Windows 10, the hotbar shows a box with "01FA9D" instead; the screenshot uses the gravity coil in slot 2 to avoid it.
+- found: the grapple hook icon 🪝 (U+1FA9D) has no glyph on Windows 10 (the hotbar showed a box with "01FA9D"); the návrh screenshot uses the gravity coil in slot 2.
+- 2026-12-01 fixed (user): grapple hook icon 🪝 -> ⚓ (anchor, same symbol block as ⚡ which renders) in `mechanics/item_data.gd`, the default hotbar label in `ui/inventory_ui.tscn` and dokumentace.md; checked in a running game (hotbar shows the anchor).
+- files touched: mechanics/item_data.gd, ui/inventory_ui.tscn, dokumentace.md, PROGRESS.md
+- what to test: hotbar and backpack show ⚓ next to "Přitahovací hák".

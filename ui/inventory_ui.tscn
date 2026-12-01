@@ -38,7 +38,7 @@ text = "[1] 🔧 Hasák"
 custom_minimum_size = Vector2(78, 18)
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
-text = "[2] 🪝 Hák"
+text = "[2] ⚓ Hák"
 
 [node name="Slot3" type="Button" parent="HBoxContainer"]
 custom_minimum_size = Vector2(36, 18)
