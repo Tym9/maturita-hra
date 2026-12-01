@@ -2,7 +2,8 @@ extends Control
 
 ## Hlavní menu. Vlevo nabídka nad pozadím hry (RoomDecor, Severní stěna) s padajícím sněhem.
 ## Výběr kapitoly: seznam vlevo (kolečko myši, šipky, posuvník) + karta vybrané kapitoly vpravo;
-## pozadí se prolne do stylu vybrané kapitoly. Celé UI se staví v kódu z tabulky CHAPTERS.
+## pozadí se prolne do stylu vybrané kapitoly. Nastavení: hlasitost hudby a efektů (posuvníky), lezení, celá obrazovka.
+## Celé UI se staví v kódu z tabulky CHAPTERS.
 
 const SCREEN := Vector2(320, 180)
 const BRASS := Color(0.88, 0.66, 0.28)
@@ -56,9 +57,12 @@ const CHAPTERS := [
 var btn_continue: Button
 var btn_new_game: Button
 var btn_chapters: Button
+var btn_settings: Button
 var btn_grab_mode: Button
+var btn_fullscreen: Button
 var btn_quit: Button
 var btn_back: Button
+var volume_sliders: Array[VolumeSlider] = []
 var chapter_scroll: ScrollContainer
 var chapter_buttons: Array[Button] = []
 
@@ -67,6 +71,7 @@ var _bold: Font
 var _caps: Font
 var _main_page: Control
 var _chapter_page: Control
+var _settings_page: Control
 var _fx: Control
 var _info: Label
 var _card: PanelContainer
@@ -98,6 +103,7 @@ func _ready():
 	add_child(_fx)
 	_build_main_page()
 	_build_chapter_page()
+	_build_settings_page()
 	_show_main(true)
 	for i in 46:
 		_particles.append(_new_particle(true))
@@ -244,7 +250,7 @@ func _build_main_page():
 	btn_continue = _button("Pokračovat", col)
 	btn_new_game = _button("Nová hra", col)
 	btn_chapters = _button("Výběr kapitoly", col)
-	btn_grab_mode = _button(Global.grab_mode_label(), col)
+	btn_settings = _button("Nastavení", col)
 	btn_quit = _button("Ukončit", col)
 	btn_continue.disabled = not SaveManager.has_save_file()
 	if btn_continue.disabled:
@@ -253,9 +259,7 @@ func _build_main_page():
 	btn_new_game.pressed.connect(_on_new_game_pressed)
 	btn_new_game.focus_exited.connect(_cancel_new_game)
 	btn_chapters.pressed.connect(func(): _show_chapters())
-	btn_grab_mode.pressed.connect(func():
-		Global.toggle_grab_mode()
-		btn_grab_mode.text = Global.grab_mode_label())
+	btn_settings.pressed.connect(_show_settings)
 	btn_quit.pressed.connect(_on_quit_pressed)
 
 	_info = _label("", 7, DIM)
@@ -335,6 +339,54 @@ func _build_chapter_page():
 	btn_back.pressed.connect(func(): _show_main())
 	_chapter_page.add_child(_place(btn_back, Vector2(14, 161)))
 
+func _build_settings_page():
+	_settings_page = Control.new()
+	_settings_page.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_settings_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_settings_page)
+	_settings_page.add_child(_place(_label("NASTAVENÍ", 11, BRASS_LIGHT, _caps), Vector2(18, 10)))
+	var col := VBoxContainer.new()
+	col.add_theme_constant_override("separation", 1)
+	_place(col, Vector2(22, 40), Vector2(170, 0))
+	_settings_page.add_child(col)
+	# Hlasitost: název, posuvník (šipky vlevo / vpravo po 5 %), procenta
+	for bus in ["Music", "SFX"]:
+		var row := HBoxContainer.new()
+		row.custom_minimum_size.y = ROW_H + 1
+		row.add_theme_constant_override("separation", 6)
+		var title := _label("Hudba" if bus == "Music" else "Efekty", 8, CREAM)
+		title.custom_minimum_size.x = 36
+		var slider := VolumeSlider.new(bus)
+		var pct := _label("%d %%" % roundi(slider.value * 100), 7, DIM)
+		pct.custom_minimum_size.x = 24
+		pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		for c in [title, slider, pct]:
+			c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(c)
+		slider.value_changed.connect(func(v: float): pct.text = "%d %%" % roundi(v * 100))
+		slider.mouse_entered.connect(slider.grab_focus)
+		slider.focus_entered.connect(func(): title.add_theme_color_override("font_color", BRASS_LIGHT))
+		slider.focus_exited.connect(func(): title.add_theme_color_override("font_color", CREAM))
+		volume_sliders.append(slider)
+		col.add_child(row)
+	btn_grab_mode = _button(Global.grab_mode_label(), col)
+	btn_grab_mode.pressed.connect(func():
+		Global.toggle_grab_mode()
+		btn_grab_mode.text = Global.grab_mode_label())
+	btn_fullscreen = _button(Global.fullscreen_label(), col)
+	btn_fullscreen.pressed.connect(func():
+		Global.toggle_fullscreen()
+		btn_fullscreen.text = Global.fullscreen_label())
+	var hint := _label("Šipky vlevo / vpravo mění hlasitost  ·  F11 celá obrazovka i ve hře", 6, Color(DIM, 0.8))
+	_settings_page.add_child(_place(hint, Vector2(24, 112)))
+	var back := Button.new()
+	back.text = "‹  Zpět   (Esc)"
+	back.add_theme_font_size_override("font_size", 7)
+	back.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	back.mouse_entered.connect(back.grab_focus)
+	back.pressed.connect(func(): _show_main(false, btn_settings))
+	_settings_page.add_child(_place(back, Vector2(14, 161)))
+
 func _chapter_button(i: int, list: VBoxContainer) -> Button:
 	var ch: Dictionary = CHAPTERS[i]
 	var b := Button.new()
@@ -381,14 +433,21 @@ func _paint_item(b: Button, on: bool):
 
 # --- Stránky a výběr -------------------------------------------------------------------------------
 
-func _show_main(first := false):
+func _show_main(first := false, focus: Button = null):
 	_chapter_page.visible = false
+	_settings_page.visible = false
 	_main_page.visible = true
 	_set_backdrop(RoomDecor.STYLE_MOUNTAIN, false, first)
 	if first:
 		(btn_new_game if btn_continue.disabled else btn_continue).grab_focus()
 	else:
-		btn_chapters.grab_focus()
+		(focus if focus else btn_chapters).grab_focus()
+
+func _show_settings():
+	_main_page.visible = false
+	_settings_page.visible = true
+	btn_fullscreen.text = Global.fullscreen_label() # F11 ji mohla mezitím přepnout
+	volume_sliders[0].grab_focus()
 
 func _show_chapters():
 	_main_page.visible = false
@@ -450,8 +509,8 @@ func _on_list_input(event: InputEvent):
 		chapter_scroll.accept_event() # vlastní krok místo vestavěného
 
 func _unhandled_input(event: InputEvent):
-	if _chapter_page.visible and event.is_action_pressed("ui_cancel"):
-		_show_main()
+	if (_chapter_page.visible or _settings_page.visible) and event.is_action_pressed("ui_cancel"):
+		_show_main(false, btn_settings if _settings_page.visible else btn_chapters)
 		get_viewport().set_input_as_handled()
 
 # --- Krystaly a uložená hra ------------------------------------------------------------------------
@@ -589,10 +648,12 @@ func _draw_fx():
 	for p in _particles:
 		var flick := 0.75 + 0.25 * sin(_time * 6.0 + p.phase)
 		_fx.draw_rect(Rect2(p.pos.floor(), Vector2(p.size, p.size)), Color(p.color, p.color.a * flick))
-	if not chapters:
+	if _main_page.visible:
 		_draw_cog(Vector2(30, 29), 10.0, 10, _time * 0.35)
 		_fx.draw_rect(Rect2(48, 52, 150, 1), Color(BRASS, 0.45))
 		_fx.draw_rect(Rect2(197, 51, 3, 3), Color(BRASS, 0.7))
+	elif _settings_page.visible:
+		_fx.draw_rect(Rect2(14, 27, 186, 1), Color(BRASS, 0.45)) # čára pod nadpisem jako u výběru kapitoly
 	else:
 		_fx.draw_rect(Rect2(14, 27, 292, 1), Color(BRASS, 0.45))
 		var r := _card.get_rect()

@@ -63,11 +63,16 @@ var grab_mode: int = GRAB_BUTTON:
 		cfg.set_value("controls", "grab_mode", val)
 		cfg.save(SETTINGS_PATH)
 
+var fullscreen := true # projekt startuje přes celou obrazovku (display/window/size/mode)
+
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var cfg = ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) == OK:
 		grab_mode = cfg.get_value("controls", "grab_mode", GRAB_BUTTON)
+		if cfg.has_section_key("video", "fullscreen"): # bez uložené volby nechá okno, jak ho nastavil projekt (i editor)
+			fullscreen = cfg.get_value("video", "fullscreen")
+			_apply_fullscreen()
 
 func grab_mode_label() -> String:
 	return "Lezení: Shift (Grab)" if grab_mode == GRAB_BUTTON else "Lezení: Automaticky"
@@ -75,11 +80,26 @@ func grab_mode_label() -> String:
 func toggle_grab_mode():
 	grab_mode = GRAB_AUTO if grab_mode == GRAB_BUTTON else GRAB_BUTTON
 
+func fullscreen_label() -> String:
+	return "Celá obrazovka: " + ("Ano" if fullscreen else "Ne")
+
+## F11 nebo tlačítko v Nastavení: přepne celou obrazovku / okno a volbu uloží.
+func toggle_fullscreen():
+	fullscreen = not fullscreen
+	_apply_fullscreen()
+	var cfg = ConfigFile.new()
+	cfg.load(SETTINGS_PATH)
+	cfg.set_value("video", "fullscreen", fullscreen)
+	cfg.save(SETTINGS_PATH)
+
+func _apply_fullscreen():
+	if DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
+
 func _input(event):
 	# F11 přepíná celou obrazovku / okno
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
-		var fs = DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_FULLSCREEN
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED if fs else DisplayServer.WINDOW_MODE_FULLSCREEN)
+		toggle_fullscreen()
 
 func _process(delta):
 	# Automatická detekce načtené úrovně

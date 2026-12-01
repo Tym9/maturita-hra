@@ -37,7 +37,7 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
 
 ## 🎛️ Hlavní Menu a Herní Smyčka (res://global.gd)
 
-- **Hlavní Scéna:** Projekt začíná v `main_menu.tscn` (UI staví `main_menu.gd`). Nabídka Pokračovat / Nová hra / Výběr kapitoly / Lezení / Ukončit leží nad živým pozadím hry (`RoomDecor`, Severní stěna, padající sníh). Výběr kapitoly: seznam prologu, kapitol 1–7 a finále (šipky, kolečko myši, posuvník) a karta vybrané kapitoly s popisem, novými mechanikami a sebranými krystaly; pozadí se prolne do stylu kapitoly. Nová hra se při existujícím postupu ptá podruhé, protože maže uložení i krystaly.
+- **Hlavní Scéna:** Projekt začíná v `main_menu.tscn` (UI staví `main_menu.gd`). Nabídka Pokračovat / Nová hra / Výběr kapitoly / Nastavení / Ukončit leží nad živým pozadím hry (`RoomDecor`, Severní stěna, padající sníh). Výběr kapitoly: seznam prologu, kapitol 1–7 a finále (šipky, kolečko myši, posuvník) a karta vybrané kapitoly s popisem, novými mechanikami a sebranými krystaly; pozadí se prolne do stylu kapitoly. Nová hra se při existujícím postupu ptá podruhé, protože maže uložení i krystaly. **Nastavení:** posuvníky hlasitosti hudby a efektů (s procenty, šipky vlevo / vpravo po 5 %), lezení (Shift / automaticky) a celá obrazovka (Ano / Ne, totéž dělá F11 i ve hře); všechno platí hned a ukládá se do `user://settings.cfg` (celá obrazovka se při startu použije, jen když ji hráč někdy změnil). Esc nebo „Zpět“ vrátí hlavní nabídku.
 - **Statistiky na obrazovce (Autoload res://global.gd):**
   - **Počítadlo Smrtí (Death Count - vlevo nahoře):** Sleduje celkový počet úmrtí hráče.
   - **Počítadlo Zabití (Kill Count - vpravo nahoře):** Zobrazuje celkový počet zničených nepřátel.
@@ -55,9 +55,9 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
   - nepřátelé a bossové: výstřel (každá parní střela), zničení nepřítele a miny, zásah a porážka bosse,
   - UI: posun výběru a stisk tlačítka ve všech oknech (Audio se samo napojí na každé tlačítko), otevření a další stránka dialogu, nákup a odmítnutí v krámu, znělka konce kapitoly.
 - **Hudba:** `Audio.music("c3")` plynule (0,8 s) přejde na `assets/audio/music/c3.ogg` a hraje dokola. Skladbu podle scény vybírá `Audio.SCENE_MUSIC` (Global při změně scény volá `Audio.on_scene`): menu, každá kapitola vlastní (prolog sdílí kapitolu 1), Správce reaktoru, závěrečná obrazovka; konec kapitoly hudbu ztlumí a zahraje znělku. Souboj s minibossem přepne na bossovou skladbu, výhra nebo smrt hráče vrátí hudbu kapitoly.
-- **Hlasitost:** v pauze dva posuvníky v jednom řádku, „Hudba“ (výchozí 80 %) a „Efekty“ (100 %), krok 5 %, myší nebo šipkami. Změna platí hned, u efektů cvakne zvuk, aby byla nová hlasitost slyšet. Hudba a efekty mají vlastní sběrnice (`Music`, `SFX`), nastavení se ukládá do `user://settings.cfg` (sekce `[audio]`).
+- **Hlasitost:** v Nastavení hlavního menu a v pauze (`ui/volume_slider.gd`, třída `VolumeSlider`, stejný posuvník na obou místech); v pauze dva posuvníky v jednom řádku, „Hudba“ (výchozí 80 %) a „Efekty“ (100 %), krok 5 %, myší nebo šipkami. Změna platí hned, u efektů cvakne zvuk, aby byla nová hlasitost slyšet. Hudba a efekty mají vlastní sběrnice (`Music`, `SFX`), nastavení se ukládá do `user://settings.cfg` (sekce `[audio]`).
 - **Zdroje:** všechno pod licencí CC0, seznam souborů a původních názvů v `assets/audio/SOURCES.md`. Efekty: Kenney (kenney.nl: Impact Sounds, Interface Sounds, Sci-fi Sounds, RPG Audio, Digital Audio, Music Jingles), normalizované na stejnou hlasitost. Hudba: Juhani Junkala (OpenGameArt.org: Chiptune Adventures, Retro Game Music Pack, JRPG Music Pack #1 Exploration).
-- **Test:** `test/test_audio.gd` (každé `Audio.play("…")` v kódu má soubor, všechny skladby existují, kapitola pustí svou hudbu, miniboss přepne na bossovou a zpět, hlasitost, ztlumení a posuvník v pauze).
+- **Test:** `test/test_audio.gd` (každé `Audio.play("…")` v kódu má soubor, všechny skladby existují, kapitola pustí svou hudbu, miniboss přepne na bossovou a zpět, hlasitost, ztlumení a posuvník v pauze); `test/test_main_menu.gd` zkouší stránku Nastavení.
 
 ---
 

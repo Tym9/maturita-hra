@@ -37,36 +37,10 @@ func _ready():
 			label.add_theme_font_size_override("font_size", 7)
 			label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			row.add_child(label)
-			row.add_child(_volume_slider(bus))
+			row.add_child(VolumeSlider.new(bus))
 		btn_grab_mode.add_sibling(row)
 		var panel: Control = $CenterContainer/Panel
 		panel.custom_minimum_size.y = panel.get_node("VBoxContainer").get_combined_minimum_size().y + 8 # panel neroste s obsahem
-
-## Tenký mosazný posuvník (výchozí vzhled Godotu je na 320 × 180 px moc velký).
-func _volume_slider(bus: String) -> HSlider:
-	var s := HSlider.new()
-	s.name = "Volume" + bus
-	s.max_value = 1.0
-	s.step = 0.05
-	s.value = Audio.get_volume(bus)
-	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var track := StyleBoxFlat.new()
-	track.bg_color = Color(0.22, 0.18, 0.28)
-	track.content_margin_top = 1.5
-	track.content_margin_bottom = 1.5
-	var fill := track.duplicate()
-	fill.bg_color = Color(0.85, 0.65, 0.28)
-	s.add_theme_stylebox_override("slider", track)
-	s.add_theme_stylebox_override("grabber_area", fill)
-	s.add_theme_stylebox_override("grabber_area_highlight", fill)
-	var img := Image.create(3, 8, false, Image.FORMAT_RGBA8)
-	img.fill(Color(1.0, 0.86, 0.5))
-	var grab := ImageTexture.create_from_image(img)
-	for icon in ["grabber", "grabber_highlight"]:
-		s.add_theme_icon_override(icon, grab)
-	s.value_changed.connect(func(v: float): Audio.set_volume(bus, v))
-	return s
 
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:

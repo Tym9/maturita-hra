@@ -2,7 +2,8 @@ extends SceneTree
 
 ## Hlavní menu: každá kapitola vede na existující scénu, seznam kapitol se posouvá kolečkem myši
 ## i nad tlačítky, výběr z klávesnice posune seznam k vybrané kapitole a Esc vrátí hlavní nabídku.
-## Menu nic neukládá ani nemaže (Nová hra se tu nemačká).
+## Nastavení: posuvníky hlasitosti mění Audio, lezení a celá obrazovka se přepínají, Esc vrátí nabídku.
+## Menu nemaže uložení (Nová hra se tu nemačká); settings.cfg, který Nastavení mění, test zálohuje a vrátí.
 ## Spuštění: godot --headless --path . -s res://test/test_main_menu.gd
 
 var fails := 0
@@ -32,6 +33,7 @@ func _wheel(at: Vector2, down: bool):
 		root.push_input(e, true) # souřadnice viewportu 320×180, ne okna
 
 func _run():
+	var settings_backup := FileAccess.get_file_as_string("user://settings.cfg") if FileAccess.file_exists("user://settings.cfg") else ""
 	change_scene_to_file("res://main_menu.tscn")
 	await _frames(5)
 	var m = current_scene
@@ -79,6 +81,33 @@ func _run():
 	await _frames(2)
 	_ok(m._main_page.visible and not m._chapter_page.visible, "Esc vrátí hlavní nabídku")
 	_ok(m.btn_chapters.has_focus(), "po návratu je vybrané tlačítko Výběr kapitoly")
+
+	# Nastavení
+	var audio: Node = root.get_node("Audio")
+	var global: Node = root.get_node("Global")
+	m.btn_settings.pressed.emit()
+	await _frames(2)
+	_ok(m._settings_page.visible and not m._main_page.visible, "Nastavení otevře svou stránku")
+	_ok(m.volume_sliders.size() == 2 and m.volume_sliders[0].has_focus(), "dva posuvníky hlasitosti, vybraný je první (hudba)")
+	m.volume_sliders[0].value = 0.45
+	m.volume_sliders[1].value = 0.7
+	_ok(is_equal_approx(audio.get_volume("Music"), 0.45) and is_equal_approx(audio.get_volume("SFX"), 0.7), "posuvníky mění hlasitost hudby a efektů")
+	var grab_before: int = global.grab_mode
+	m.btn_grab_mode.pressed.emit()
+	_ok(global.grab_mode != grab_before and m.btn_grab_mode.text == global.grab_mode_label(), "lezení se přepíná v Nastavení (%s)" % m.btn_grab_mode.text)
+	var fs_before: bool = global.fullscreen
+	m.btn_fullscreen.pressed.emit()
+	_ok(global.fullscreen != fs_before and m.btn_fullscreen.text == global.fullscreen_label(), "celá obrazovka se přepíná (%s)" % m.btn_fullscreen.text)
+	m.btn_fullscreen.pressed.emit()
+	m.btn_grab_mode.pressed.emit()
+	root.push_input(esc)
+	await _frames(2)
+	_ok(m._main_page.visible and not m._settings_page.visible and m.btn_settings.has_focus(), "Esc z Nastavení vrátí nabídku s vybraným Nastavením")
+
+	if settings_backup.is_empty():
+		DirAccess.remove_absolute("user://settings.cfg")
+	else:
+		FileAccess.open("user://settings.cfg", FileAccess.WRITE).store_string(settings_backup)
 
 	print("\n== test_main_menu: %d chyb ==" % fails)
 	quit(1 if fails > 0 else 0)
