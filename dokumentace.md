@@ -125,7 +125,7 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
   - ⚓ **Přitahovací hák (Grapple Hook):** $2 \times 1$ (horizontální obdélník) – přitahování ke kotvám (RMB/LMB).
   - ⚡ **Gravitační cívka (Gravity Coil):** $2 \times 2$ (čtverec) – pohání bleskový Dash a uděluje průrazné poškození (2 poškození + knockback).
   - ✚ **Lékárnička (Health Pack):** $1 \times 1$ – obnovuje 40 ze 100 životů (běžný zásah ubere 25, takže 4 zásahy = smrt; zdraví ukazuje pruh vlevo nahoře).
-  - 🗝 **Klíč od šachty (Mine Key):** $1 \times 2$ – odemyká bezpečnostní zábrany v dole.
+  - 🗝 **Klíč (Key, id `mine_key`):** $1 	imes 2$ – odemkne jeden zámek s klíčovou dírkou (KeyBlock) a spotřebuje se; prodává ho Kvido za 2 krystaly.
 - **Rotace a manipulace:**
   - Klávesa **[R]** nebo **Pravé tlačítko myši (RMB)** prohodí šířku a výšku drženého předmětu (např. otočení hasáku z $1 \times 2$ na $2 \times 1$).
   - Vizuální preview (zelené = volné místo, červené = kolize s jiným předmětem nebo přesah z mřížky).
