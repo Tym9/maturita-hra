@@ -190,7 +190,32 @@ const GridInventory = preload("res://mechanics/grid_inventory.gd")
 const ItemData = preload("res://mechanics/item_data.gd")
 var grid_inventory = GridInventory.new(6, 4, true)
 
+## Animace navíc ke snímkům v player.tscn (stání, chůze, skok, lezení): list v assets/aseprite (snímky 128×128
+## vedle sebe, generuje tools/create_player_anims.py) → [soubor, snímky, snímků za sekundu, dokola].
+const EXTRA_ANIMS := {
+	&"crouch": ["skrceni", [0, 1], 14.0, false],
+	&"wall": ["zed", [0], 1.0, false],
+	&"attack": ["hasak", [0, 1, 2], 12.0, false],
+	&"drill": ["vrtak", [0, 1], 16.0, true],
+	&"hook_fire": ["hak", [0], 1.0, false],
+	&"hook_pull": ["hak", [1], 1.0, false],
+	&"dash": ["dash", [0], 1.0, false],
+	&"fall": ["pad", [0], 1.0, false],
+	&"hurt": ["zasah", [0], 1.0, false],
+}
+const ATTACK_ANIM_TIME := 0.25 # 3 snímky hasáku při 12 fps
+const HOOK_FIRE_ANIM_TIME := 0.15
+const HURT_ANIM_TIME := 0.3
+const DASH_GHOST_EVERY := 0.035
+
+var is_grabbing_wall := false # drží se zdi (počítá _physics_process, čte výběr animace)
+var attack_anim := 0.0
+var hook_fire_anim := 0.0
+var hurt_anim := 0.0
+var _ghost_timer := 0.0
+
 func _ready():
+	_add_animations()
 	add_to_group("player")
 	grid_inventory.has_equip_slots = true
 	spawn_point = global_position
@@ -473,6 +498,10 @@ func perform_melee_attack():
 		return
 	melee_cooldown = MELEE_COOLDOWN_TIME
 	Audio.play("melee")
+	attack_anim = ATTACK_ANIM_TIME
+	if sprite is AnimatedSprite2D:
+		sprite.stop() # další úder hraje od nápřahu
+		sprite.play(&"attack")
 	
 	var mouse_pos = get_global_mouse_position()
 	var to_mouse = mouse_pos - global_position
@@ -510,6 +539,84 @@ func perform_melee_attack():
 					enemy.velocity = kb_dir * 180.0 + Vector2(0, -90.0)
 
 ## Vstát jde jen tam, kde se vejde plná výška hráče (jinak by uvízl v nízkém tunelu).
+func _process(delta: float):
+	attack_anim = maxf(attack_anim - delta, 0.0)
+	hook_fire_anim = maxf(hook_fire_anim - delta, 0.0)
+	hurt_anim = maxf(hurt_anim - delta, 0.0)
+	if not sprite is AnimatedSprite2D or is_dying:
+		return
+	var anim := pick_animation()
+	if sprite.animation != anim:
+		sprite.play(anim)
+	if anim == &"climb": # na místě stojí snímek, při lezení běží
+		if absf(velocity.y) < 1.0:
+			sprite.pause()
+		elif not sprite.is_playing():
+			sprite.play()
+	_ghost_timer -= delta
+	if is_dashing and _ghost_timer <= 0.0:
+		_ghost_timer = DASH_GHOST_EVERY
+		_spawn_dash_ghost()
+
+## Animace podle stavu, od nejdůležitější: zásah, vrták, úder, hák, dash, rozhovor, zeď, vzduch, skrčení, chůze.
+func pick_animation() -> StringName:
+	if hurt_anim > 0.0:
+		return &"hurt"
+	if is_drilling:
+		return &"drill"
+	if attack_anim > 0.0:
+		return &"attack"
+	if is_grappling:
+		return &"hook_pull"
+	if hook_fire_anim > 0.0:
+		return &"hook_fire"
+	if is_dashing:
+		return &"dash"
+	if is_talking:
+		return &"idle"
+	if is_grabbing_wall and not is_on_floor():
+		return &"climb" if absf(velocity.y) >= 1.0 else &"wall"
+	if not is_on_floor():
+		return &"jump" if velocity.y * gravity_dir < 0.0 else &"fall"
+	if is_crouching:
+		return &"crouch"
+	return &"walk" if absf(velocity.x) > 1.0 else &"idle"
+
+func _add_animations():
+	if not sprite is AnimatedSprite2D:
+		return
+	var frames: SpriteFrames = sprite.sprite_frames # sdílený zdroj ze scény, přidá se jen jednou
+	for anim in EXTRA_ANIMS:
+		if frames.has_animation(anim):
+			continue
+		var d: Array = EXTRA_ANIMS[anim]
+		var sheet: Texture2D = load("res://assets/aseprite/%s.png" % d[0])
+		frames.add_animation(anim)
+		frames.set_animation_speed(anim, d[2])
+		frames.set_animation_loop(anim, d[3])
+		for i in d[1]:
+			var tex := AtlasTexture.new()
+			tex.atlas = sheet
+			tex.region = Rect2(i * 128, 0, 128, 128)
+			frames.add_frame(anim, tex)
+
+## Fialový stín na místě, kudy hráč při dashi proletěl (zmizí za 0,22 s).
+func _spawn_dash_ghost():
+	var g := Sprite2D.new()
+	g.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
+	g.flip_h = sprite.flip_h
+	g.flip_v = sprite.flip_v
+	g.offset = sprite.offset
+	g.scale = sprite.scale
+	g.top_level = true
+	g.global_position = sprite.global_position
+	g.modulate = Color(0.75, 0.4, 1.0, 0.5)
+	g.show_behind_parent = true
+	add_child(g)
+	var tw := g.create_tween()
+	tw.tween_property(g, "modulate:a", 0.0, 0.22)
+	tw.tween_callback(g.queue_free)
+
 func _has_headroom() -> bool:
 	var standing = RectangleShape2D.new()
 	standing.size = original_shape_extents - Vector2(2, 2) # 1 px rezerva, aby se nepočítala podlaha a stěny, o které se hráč opírá
@@ -528,8 +635,6 @@ func _physics_process(delta):
 		if not is_on_floor():
 			velocity.y += gravity * delta * gravity_dir
 		move_and_slide()
-		if sprite and sprite is AnimatedSprite2D and sprite.animation != "idle":
-			sprite.play("idle")
 		return
 	_process_pills(delta)
 	if is_dying:
@@ -596,6 +701,7 @@ func _physics_process(delta):
 	var grabbing = on_wall and stamina > 0 and not pressing_away and not _ability_blocked(&"climb") and (
 		Input.is_action_pressed("grab") if Global.grab_mode == Global.GRAB_BUTTON
 		else velocity.y * gravity_dir >= -CLIMB_SPEED)
+	is_grabbing_wall = grabbing
 
 	if on_wall:
 		if grabbing:
@@ -715,22 +821,6 @@ func _physics_process(delta):
 	# Dash (Gravity Coil jako zbraň a pohon)
 	if Input.is_action_just_pressed("dash"):
 		perform_dash()
-
-	# Aktualizace animací
-	if sprite is AnimatedSprite2D:
-		if grabbing:
-			sprite.play("climb")
-			if abs(velocity.y) < 1.0:
-				sprite.pause()
-			else:
-				sprite.play()
-		elif not is_on_floor():
-			sprite.play("jump")
-		else:
-			if abs(velocity.x) > 1.0:
-				sprite.play("walk")
-			else:
-				sprite.play("idle")
 
 	var vx := velocity.x
 	var fall_speed: float = velocity.y * gravity_dir
@@ -1021,6 +1111,7 @@ func take_damage(amount: int = HIT_DAMAGE, from_pos: Vector2 = Vector2.ZERO):
 	health -= amount
 	invulnerable_timer = INVULNERABILITY_TIME
 	Audio.play("hurt")
+	hurt_anim = HURT_ANIM_TIME
 	_stop_drill() # zásah vrtání přeruší
 
 	if hearts_ui and hearts_ui.has_method("set_hearts"):
@@ -1226,6 +1317,7 @@ func fire_hook(custom_target_pos: Vector2 = Vector2.INF):
 		sprite.flip_h = (mouse_pos.x < global_position.x)
 		
 	Audio.play("hook_fire")
+	hook_fire_anim = HOOK_FIRE_ANIM_TIME
 	match info.type:
 		"enemy":
 			# Zásah nepřítele: udělí poškození
@@ -1291,8 +1383,6 @@ func _process_grapple(delta):
 	
 	if sprite:
 		sprite.flip_h = to_hook.x < 0
-		if sprite is AnimatedSprite2D:
-			sprite.play("jump")
 			
 	move_and_slide()
 	

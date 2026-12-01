@@ -10,15 +10,16 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [MÁ]    chůze / běh (8)                 – chuze.png
 [MÁ]    skok (9)                        – SKOK.png
 [MÁ]    lezení po zdi (4)               – lezeni.png
-[CHYBÍ] pád (2–3)
+[KÓD]   pád (1)                         – pad.png (tools/create_player_anims.py, Matějovou paletou 32×32)
 [CHYBÍ] skluz po zdi (2)
-[CHYBÍ] držení na zdi bez pohybu (1–2) + vyčerpání staminy (blikání/třes)
+[KÓD]   držení na zdi bez pohybu (1)    – zed.png  (vyčerpání staminy zatím bez vlastní animace)
 [CHYBÍ] dvojskok (3–4)
-[CHYBÍ] přikrčení + plazení (2 + 4)
-[CHYBÍ] dash (2–3) + odraz po dashi
-[CHYBÍ] útok hasákem (3–4) – i ve skoku
-[CHYBÍ] hák: výstřel (2), visení/houpání (2–3)
-[CHYBÍ] zásah / zranění (1–2)
+[KÓD]   přikrčení (2)                   – skrceni.png (plazení zatím ne)
+[KÓD]   dash (1) + fialové stíny v kódu – dash.png (snímek chůze nakloněný dopředu)
+[KÓD]   útok hasákem (3)                – hasak.png
+[KÓD]   vrták (2, hrot se točí)         – vrtak.png
+[KÓD]   hák: výstřel (1), přitahování (1) – hak.png
+[KÓD]   zásah / zranění (1)             – zasah.png
 [CHYBÍ] smrt (4–6) + objevení po respawnu (3–4)
 [CHYBÍ] klouzání anomální zdí (1–2)
 [CHYBÍ] dopad / přistání (2)
