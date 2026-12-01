@@ -49,9 +49,11 @@ func _on_step_zone_entered(body):
 	if state == State.SOLID and body.is_in_group("player"):
 		state = State.SHAKING
 		shake_timer = collapse_delay
+		Audio.play("crumble", -6.0, 1.3)
 
 func _collapse():
 	state = State.FALLEN
+	Audio.play("crumble")
 	respawn_timer = respawn_delay
 	shake_offset = Vector2.ZERO
 	if collision_shape:

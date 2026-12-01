@@ -57,6 +57,7 @@ func _physics_process(delta):
 
 func _burst():
 	state = State.GONE
+	Audio.play("enemy_die")
 	timer = respawn_time
 	flash = 1.0
 	body_area.set_deferred("collision_layer", 0) # prasklou minu hák nenajde

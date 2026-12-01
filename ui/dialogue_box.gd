@@ -82,6 +82,7 @@ func handle_input():
 		prompt_label.visible = true
 	else:
 		# Přejít na další stránku nebo ukončit dialog
+		Audio.play("dialogue_next")
 		if current_page_idx + 1 < current_pages.size():
 			_show_page(current_page_idx + 1)
 		else:

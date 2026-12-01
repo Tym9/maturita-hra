@@ -97,6 +97,7 @@ func take_damage(amount: int = 1, from_dir: Vector2 = Vector2.ZERO):
 func _die():
 	is_dead = true
 	state = State.DEAD
+	Audio.play("enemy_die")
 	Global.kill_count += 1
 
 	var col_shape = get_node_or_null("CollisionShape2D")

@@ -100,6 +100,8 @@ func _hold_inside(b: Rect2, pos: Vector2):
 	if held != pos:
 		player.global_position = held
 
+var _checkpoints_heard := {}
+
 func _transition(target: Room):
 	transitioning = true
 	var old_rect := current.bounds()
@@ -114,6 +116,9 @@ func _transition(target: Room):
 	_set_current(target)
 	if target.checkpoint:
 		SaveManager.save_game(player, scene_file_path, target.room_id)
+		if not _checkpoints_heard.has(target.room_id): # zazní jen při prvním příchodu
+			_checkpoints_heard[target.room_id] = true
+			Audio.play("checkpoint")
 	# Krátké zmrazení, kamera mezitím dojede; rychlost hráče zůstává zachována
 	get_tree().paused = true
 	await get_tree().create_timer(TRANSITION_FREEZE).timeout

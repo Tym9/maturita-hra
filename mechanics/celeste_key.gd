@@ -76,6 +76,7 @@ func collect(player: CharacterBody2D):
 	target_player = player
 	collected.emit(player)
 	_play_collect_fx()
+	Audio.play("key")
 
 func on_player_died():
 	if state == State.FOLLOWING:

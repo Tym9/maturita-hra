@@ -125,6 +125,7 @@ func take_hit(amount: int = 1, _from_dir: Vector2 = Vector2.ZERO):
 	hp -= amount
 	window_damage += amount
 	flash = 0.12
+	Audio.play("boss_hit")
 	if hp <= 0:
 		hp = 0
 		_die()
@@ -219,6 +220,8 @@ func _reset():
 func _die():
 	state = State.DEAD
 	timer = 2.2
+	Audio.play("boss_die")
+	Audio.music("")
 	Global.kill_count += 1
 	_clear_bullets()
 	if is_instance_valid(player):

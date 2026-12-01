@@ -46,6 +46,21 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
 
 ---
 
+## 🔊 Zvuk a hudba (autoload `Audio`, `autoload/audio.gd`)
+
+- **Efekty:** `Audio.play("jump")` přehraje `assets/audio/sfx/jump.ogg`, soubor se hledá podle názvu. Hraje najednou až 12 zvuků, výška je pokaždé o ±5 % jiná, aby se opakovaný zvuk neomrzel. Stejný zvuk spuštěný ve stejné chvíli (vějíř střel, dvě brány arény) zazní jen jednou. Časté zvuky (dopad, posun v menu, výstřel) hrají tišeji (`Audio.QUIET`).
+- **Kde zní:**
+  - hráč: skok, odraz od zdi, dvojskok, dopad z výšky, dash, zásah, smrt, léčení, pilulka, rána hasákem a zásah nepřítele, výstřel a zachycení háku, vrták, prohození gravitace, chybějící předmět,
+  - svět: krystal (velký hlouběji), dash krystal, pružina, checkpoint (jen při prvním příchodu do místnosti), klíč, otevření a zavření brány, truhla, rozpadající se plošina a skála,
+  - nepřátelé a bossové: výstřel (každá parní střela), zničení nepřítele a miny, zásah a porážka bosse,
+  - UI: posun výběru a stisk tlačítka ve všech oknech (Audio se samo napojí na každé tlačítko), otevření a další stránka dialogu, nákup a odmítnutí v krámu, znělka konce kapitoly.
+- **Hudba:** `Audio.music("c3")` plynule (0,8 s) přejde na `assets/audio/music/c3.ogg` a hraje dokola. Skladbu podle scény vybírá `Audio.SCENE_MUSIC` (Global při změně scény volá `Audio.on_scene`): menu, každá kapitola vlastní (prolog sdílí kapitolu 1), Správce reaktoru, závěrečná obrazovka; konec kapitoly hudbu ztlumí a zahraje znělku. Souboj s minibossem přepne na bossovou skladbu, výhra nebo smrt hráče vrátí hudbu kapitoly.
+- **Hlasitost:** v pauze tlačítka „Efekty: 100 %“ a „Hudba: 80 %“. Klik ubere 20 %, z 0 % se vrátí na 100 %. Hudba a efekty mají vlastní sběrnice (`Music`, `SFX`), nastavení se ukládá do `user://settings.cfg` (sekce `[audio]`).
+- **Zdroje:** všechno pod licencí CC0, seznam souborů a původních názvů v `assets/audio/SOURCES.md`. Efekty: Kenney (kenney.nl: Impact Sounds, Interface Sounds, Sci-fi Sounds, RPG Audio, Digital Audio, Music Jingles), normalizované na stejnou hlasitost. Hudba: Juhani Junkala (OpenGameArt.org: Chiptune Adventures, Retro Game Music Pack, JRPG Music Pack #1 Exploration).
+- **Test:** `test/test_audio.gd` (každé `Audio.play("…")` v kódu má soubor, všechny skladby existují, kapitola pustí svou hudbu, miniboss přepne na bossovou a zpět, hlasitost a ztlumení).
+
+---
+
 ## 🗺️ Přehled Kampaně
 
 1. **Prolog: Na Povrchu (tutorial_level.tscn) [Celeste-Style Redesign, 6 velkých místností / 16 obrazovek]:** Úvod do ovládání, skákání, plazení pod nízkými stropy, Wall-Jumpů a sestupu po starém lešení do rokle, kde začíná Kapitola 1 (Základna odboje).

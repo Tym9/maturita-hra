@@ -57,6 +57,7 @@ func buy(item_id: String) -> bool:
 		_say("Batoh je plný.", BAD)
 		return false
 	SaveManager.spend(price)
+	Audio.play("buy")
 	if is_instance_valid(player.inventory_ui) and player.inventory_ui.has_method("update_ui"):
 		player.inventory_ui.update_ui()
 	_say("Koupeno: %s. Leží v batohu." % item.name, CRYSTAL)
@@ -85,6 +86,8 @@ func _at_limit(item_id: String) -> bool:
 	return item_id in LIMITS and player.grid_inventory.items.filter(func(e): return e["data"].id == item_id).size() >= LIMITS[item_id]
 
 func _say(text: String, color: Color):
+	if color == BAD:
+		Audio.play("error")
 	_info.text = text
 	_info.add_theme_color_override("font_color", color)
 

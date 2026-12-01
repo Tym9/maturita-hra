@@ -27,6 +27,22 @@ func _ready():
 			btn_grab_mode.text = Global.grab_mode_label())
 	if btn_menu:
 		btn_menu.pressed.connect(_on_menu_pressed)
+	if btn_grab_mode: # hlasitost hudby a efektů: klik = o 20 % tišeji, z 0 zpátky na 100 %; dvě poloviční tlačítka v řádku, jinak se pauza nevejde do 180 px
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 2)
+		for bus in ["Music", "SFX"]:
+			var b: Button = btn_grab_mode.duplicate(0) # bez spojení signálů, jinak by přepínalo i lezení
+			b.name = "BtnVolume" + bus
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.add_theme_font_size_override("font_size", 7)
+			b.text = Audio.volume_label(bus)
+			b.pressed.connect(func():
+				Audio.cycle_volume(bus)
+				b.text = Audio.volume_label(bus))
+			row.add_child(b)
+		btn_grab_mode.add_sibling(row)
+		var panel: Control = $CenterContainer/Panel
+		panel.custom_minimum_size.y = panel.get_node("VBoxContainer").get_combined_minimum_size().y + 8 # panel neroste s obsahem
 
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:

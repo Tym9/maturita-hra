@@ -356,6 +356,7 @@ func take_pill(item_id: String):
 		toxicity += DAMP_TOX
 	else:
 		return
+	Audio.play("pill")
 	tox_hold_timer = TOX_HOLD
 	_update_pill_hud()
 	if toxicity >= TOX_MAX:
@@ -471,6 +472,7 @@ func perform_melee_attack():
 	if melee_cooldown > 0:
 		return
 	melee_cooldown = MELEE_COOLDOWN_TIME
+	Audio.play("melee")
 	
 	var mouse_pos = get_global_mouse_position()
 	var to_mouse = mouse_pos - global_position
@@ -676,6 +678,7 @@ func _physics_process(delta):
 		if coyote_timer > 0 and not is_crouching:
 			velocity.y = JUMP_VELOCITY * gravity_dir
 			coyote_timer = 0
+			Audio.play("jump")
 		elif (is_on_wall() and not is_on_floor()) and stamina > 0:
 			stamina -= 0.3
 			if stamina < 0:
@@ -691,9 +694,11 @@ func _physics_process(delta):
 				
 			sprite.flip_h = wall_normal_jump.x < 0
 			air_jumps_left = MAX_AIR_JUMPS
+			Audio.play("wall_jump")
 		elif double_jump_enabled and air_jumps_left > 0 and not is_on_floor() and not _ability_blocked(&"double_jump"):
 			velocity.y = JUMP_VELOCITY * 0.9 * gravity_dir
 			air_jumps_left -= 1
+			Audio.play("double_jump")
 			if sprite is AnimatedSprite2D:
 				sprite.stop()
 				sprite.play("jump")
@@ -728,7 +733,11 @@ func _physics_process(delta):
 				sprite.play("idle")
 
 	var vx := velocity.x
+	var fall_speed: float = velocity.y * gravity_dir
+	var was_on_floor := is_on_floor()
 	move_and_slide()
+	if is_on_floor() and not was_on_floor and fall_speed > 150.0:
+		Audio.play("land")
 	_step_up(direction, vx)
 	if wind_frame == Engine.get_physics_frames() and wind != Vector2.ZERO:
 		move_and_collide(wind * delta) # vítr hráče posune, rychlost ani ovládání nemění
@@ -865,6 +874,7 @@ func _hit_enemy(enemy: Node, damage: int, dir: Vector2) -> bool:
 		enemy.take_damage(damage, dir)
 	else:
 		return false
+	Audio.play("melee_hit")
 	return true
 
 func _apply_lift():
@@ -894,6 +904,7 @@ func perform_dash():
 		momentum_lock = 0.0
 		can_dash = false
 		dash_timer = DASH_DURATION
+		Audio.play("dash")
 		dash_cooldown = 0.4
 		dash_hit_enemies.clear()
 		
@@ -933,6 +944,7 @@ func start_drill(aim_pos: Vector2 = Vector2.INF):
 		return
 	_end_grapple(false)
 	is_drilling = true
+	Audio.play("drill")
 	drill_target = rock
 	drill_timer = DRILL_TIME
 	velocity = Vector2.ZERO
@@ -960,6 +972,7 @@ func die():
 		return
 	is_dying = true
 	Global.death_count += 1
+	Audio.play("death")
 	player_died.emit()
 	get_tree().call_group("celeste_keys", "on_player_died")
 	_end_grapple(false)
@@ -1007,6 +1020,7 @@ func take_damage(amount: int = HIT_DAMAGE, from_pos: Vector2 = Vector2.ZERO):
 		amount = maxi(1, floori(amount * DAMP_DAMAGE))
 	health -= amount
 	invulnerable_timer = INVULNERABILITY_TIME
+	Audio.play("hurt")
 	_stop_drill() # zásah vrtání přeruší
 
 	if hearts_ui and hearts_ui.has_method("set_hearts"):
@@ -1034,6 +1048,7 @@ func heal(amount: int = HEALTH_PACK_HEAL) -> bool:
 	if health >= max_health:
 		return false
 	health = min(health + amount, max_health)
+	Audio.play("heal")
 	if hearts_ui and hearts_ui.has_method("set_hearts"):
 		hearts_ui.set_hearts(health, max_health)
 	if sprite:
@@ -1068,6 +1083,7 @@ func _play_crystal_pickup_fx():
 	tw.tween_callback(float_label.queue_free)
 
 func _show_missing_item_popup(msg: String):
+	Audio.play("error")
 	var float_label = Label.new()
 	float_label.text = "⚠️ " + msg
 	float_label.position = Vector2(-36, -30)
@@ -1116,6 +1132,7 @@ func set_gravity_dir(new_dir: float):
 		return
 	gravity_dir = new_dir
 	up_direction = Vector2(0, -gravity_dir)
+	Audio.play("gravity")
 	velocity.y *= 0.5
 	if sprite:
 		sprite.flip_v = gravity_dir < 0
@@ -1208,6 +1225,7 @@ func fire_hook(custom_target_pos: Vector2 = Vector2.INF):
 	if sprite:
 		sprite.flip_h = (mouse_pos.x < global_position.x)
 		
+	Audio.play("hook_fire")
 	match info.type:
 		"enemy":
 			# Zásah nepřítele: udělí poškození
@@ -1224,6 +1242,7 @@ func fire_hook(custom_target_pos: Vector2 = Vector2.INF):
 				grapple_anchor.on_grappled(self)
 			is_grappling = true
 			grapple_timer = GRAPPLE_MAX_TIME
+			Audio.play("hook_attach")
 			is_dashing = false
 			can_dash = true
 			air_jumps_left = MAX_AIR_JUMPS

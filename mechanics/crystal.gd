@@ -12,7 +12,6 @@ enum Variant { NORMAL, WINGED, HIDDEN, GRAND }
 
 const SAFE_GROUND_TIME: float = 0.15
 const GHOST_ALPHA: float = 0.4
-const COLLECT_SOUND = preload("res://assets/placeholder/crystal_collect.wav")
 
 ## Ruční id; prázdné = room_id + pořadí v místnosti (u starých levelů bez místností název uzlu)
 @export var crystal_id: String = ""
@@ -213,12 +212,7 @@ func collect(player_node):
 		if variant != Variant.GRAND and player_node.has_method("add_crystal"):
 			player_node.add_crystal(crystal_value, id)
 	_sparkle()
-	var sound := AudioStreamPlayer.new()
-	sound.stream = COLLECT_SOUND
-	sound.pitch_scale = 0.8 if variant == Variant.GRAND else 1.0
-	sound.finished.connect(sound.queue_free)
-	get_parent().add_child(sound)
-	sound.play()
+	Audio.play("crystal", 0.0, 0.8 if variant == Variant.GRAND else 1.0)
 
 func _sparkle():
 	var p := CPUParticles2D.new()

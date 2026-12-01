@@ -95,6 +95,7 @@ func _process(delta):
 		total_time += delta
 
 func _on_scene_changed(path: String):
+	Audio.on_scene(path)
 	match path:
 		"res://tutorial_level.tscn":
 			start_stage(0, "PROLOG: NA POVRCHU", 3)

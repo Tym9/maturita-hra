@@ -29,6 +29,7 @@ func _ready():
 func start_dialogue(speaker_name: String, speaker_title: String, pages: Array, portrait_tex: Texture2D = null, on_complete: Callable = Callable()):
 	if pages.is_empty():
 		return
+	Audio.play("dialogue")
 		
 	is_active = true
 	on_complete_callback = on_complete

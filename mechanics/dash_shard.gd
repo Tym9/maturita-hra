@@ -42,6 +42,7 @@ func _physics_process(delta):
 		var player = HazardKill.player_in(area)
 		if player and player.refill_dash():
 			used = true
+			Audio.play("crystal", -2.0, 0.7)
 			timer = regrow_time
 
 func _draw():

@@ -57,6 +57,7 @@ func _ready():
 
 ## Malé drony nepřežijí matku (ani reset místnosti po smrti hráče, kdy room_camera matku nahradí).
 func _exit_tree():
+	super()
 	_free_drones()
 
 func _free_drones():

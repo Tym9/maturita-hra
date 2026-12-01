@@ -47,6 +47,7 @@ func _check_for_key(player: CharacterBody2D):
 
 func _on_key_unlocked():
 	is_unlocked = true
+	Audio.play("gate_open")
 	is_unlocking = false
 	if collision_shape:
 		collision_shape.disabled = true

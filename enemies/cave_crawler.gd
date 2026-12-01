@@ -91,6 +91,7 @@ func take_hit(damage: int = 1, _direction: Vector2 = Vector2.ZERO):
 	if health <= 0:
 		state = State.DEAD
 		Global.kill_count += 1
+		Audio.play("enemy_die")
 		hit_area.set_deferred("collision_layer", 0)
 		var tw := create_tween()
 		tw.tween_property(self, "modulate:a", 0.0, 0.25)

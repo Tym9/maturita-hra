@@ -21,6 +21,7 @@ func _ready():
 	area_entered.connect(_on_area_entered)
 	add_to_group("enemy_projectiles")
 	add_to_group("enemies") # Umožní zásah hráčovým hasákem / hákem
+	Audio.play("shot")
 
 func _physics_process(delta):
 	position += direction * speed * delta

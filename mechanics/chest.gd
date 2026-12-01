@@ -42,6 +42,7 @@ func _unhandled_input(event):
 
 func open_chest():
 	is_open = true
+	Audio.play("chest")
 	is_window_active = true
 	if prompt:
 		prompt.visible = false

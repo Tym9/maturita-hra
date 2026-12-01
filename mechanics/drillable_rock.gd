@@ -32,6 +32,7 @@ func shatter():
 	if broken:
 		return
 	broken = true
+	Audio.play("crumble")
 	col.disabled = true
 	var debris := CPUParticles2D.new()
 	debris.one_shot = true

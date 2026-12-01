@@ -36,6 +36,7 @@ func open(animate: bool = true):
 	if not animate:
 		hide()
 		return
+	Audio.play("gate_open")
 	tween = create_tween()
 	tween.tween_property(self, "scale:y", 0.05, 0.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tween.tween_callback(hide)
@@ -47,6 +48,7 @@ func close():
 		tween.kill()
 	show()
 	scale.y = 0.05
+	Audio.play("gate_close")
 	tween = create_tween()
 	tween.tween_property(self, "scale:y", 1.0, 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 

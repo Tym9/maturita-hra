@@ -21,6 +21,7 @@ Global="*res://global.gd"
 DialogueManager="*res://autoload/dialogue_manager.gd"
 SaveManager="*res://autoload/save_manager.gd"
 BeatClock="*res://autoload/beat_clock.gd"
+Audio="*res://autoload/audio.gd"
 
 [display]
 

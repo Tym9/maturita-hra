@@ -46,6 +46,7 @@ func _physics_process(delta):
 	queue_redraw()
 
 func _launch(player):
+	Audio.play("spring")
 	var dir := direction.normalized()
 	var v := dir * strength
 	var lock := side_lock

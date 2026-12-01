@@ -19,6 +19,7 @@ extends Control
 
 func _ready():
 	_display_stats()
+	Audio.play("stage_clear")
 	if btn_continue:
 		btn_continue.pressed.connect(_on_continue_pressed)
 		btn_continue.grab_focus()

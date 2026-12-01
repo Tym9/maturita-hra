@@ -81,6 +81,7 @@ func start_fight():
 		g.close()
 	if is_instance_valid(player):
 		add_collision_exception_with(player) # hráč a boss se míjejí, zraňuje dotyk přes HurtArea
+	Audio.music("boss")
 	_on_fight_started()
 
 ## Zásah v okně zranitelnosti: nejvýš `cap` poškození za okno (potomek nuluje window_damage, když okno
@@ -99,6 +100,7 @@ func damage(amount: int):
 		return
 	hp = maxi(hp - amount, 0)
 	flash = 0.12
+	Audio.play("boss_hit")
 	if hp == 0:
 		_defeat()
 
@@ -113,11 +115,18 @@ func _defeat():
 		g.open()
 	bar.set_hp(0)
 	say("PORAŽEN!  +%d ◆" % REWARD, 2.5)
+	Audio.play("boss_die")
+	Audio.music(Audio.chapter_track)
 	defeated.emit()
 	var tw := create_tween()
 	tw.tween_interval(2.0)
 	tw.tween_property(self, "modulate:a", 0.0, 0.5)
 	tw.tween_callback(queue_free)
+
+## Hráč umřel uprostřed souboje (room_reset bosse nahradí) nebo odešel ze scény: zpátky hudba kapitoly.
+func _exit_tree():
+	if fighting and not dead:
+		Audio.music(Audio.chapter_track)
 
 func say(text: String, time: float = 0.6):
 	msg = text
