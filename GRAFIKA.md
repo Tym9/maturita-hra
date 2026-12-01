@@ -10,7 +10,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [MÁ]    chůze / běh (8)                 – chuze.png
 [MÁ]    skok (9)                        – SKOK.png
 [MÁ]    lezení po zdi (4)               – lezeni.png
-[KÓD]   pád (1)                         – pad.png (tools/create_player_anims.py, Matějovou paletou 32×32)
+[CHYBÍ] pád (2–3)                       – vlastní snímek z tools/create_player_anims.py Matěj zamítl, padá se se skokem
 [CHYBÍ] skluz po zdi (2)
 [KÓD]   držení na zdi bez pohybu (1)    – zed.png  (vyčerpání staminy zatím bez vlastní animace)
 [CHYBÍ] dvojskok (3–4)

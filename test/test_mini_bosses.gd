@@ -298,9 +298,8 @@ func _gunner_extra(boss: Node):
 
 ## Lanovková hlídka: cestou shodí kámen, u sloupu zakotví, dupnutí na střechu ubere 4, vítr se otočí.
 func _gondola_extra(boss: Node):
-	boss.position.x = boss.dock_x - 30.0
+	boss.position = boss.home # ze startu: první dojezd ke sloupu musí zakotvit (dřív nezakotvila nikdy)
 	boss.dir = 1.0
-	boss.passes = 1 # další dojezd ke sloupu = zakotvení
 	boss.drop_timer = 0.05
 	boss._set_state(0, 0.0) # RIDE
 	var wind_before: Vector2 = boss.wind.direction
@@ -308,7 +307,7 @@ func _gondola_extra(boss: Node):
 	var count_rock := func(n: Node): if n is Area2D and n.get("rock") == true: rocks[0] += 1
 	node_added.connect(count_rock)
 	boss.set_physics_process(true)
-	for i in 120:
+	for i in 240:
 		await physics_frame
 		if boss.state == 3:
 			break

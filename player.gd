@@ -200,7 +200,6 @@ const EXTRA_ANIMS := {
 	&"hook_fire": ["hak", [0], 1.0, false],
 	&"hook_pull": ["hak", [1], 1.0, false],
 	&"dash": ["dash", [0], 1.0, false],
-	&"fall": ["pad", [0], 1.0, false],
 	&"hurt": ["zasah", [0], 1.0, false],
 }
 const ATTACK_ANIM_TIME := 0.25 # 3 snímky hasáku při 12 fps
@@ -558,7 +557,7 @@ func _process(delta: float):
 		_ghost_timer = DASH_GHOST_EVERY
 		_spawn_dash_ghost()
 
-## Animace podle stavu, od nejdůležitější: zásah, vrták, úder, hák, dash, rozhovor, zeď, vzduch, skrčení, chůze.
+## Animace podle stavu, od nejdůležitější: zásah, vrták, úder, hák, dash, rozhovor, zeď, vzduch (skok), skrčení, chůze.
 func pick_animation() -> StringName:
 	if hurt_anim > 0.0:
 		return &"hurt"
@@ -576,8 +575,8 @@ func pick_animation() -> StringName:
 		return &"idle"
 	if is_grabbing_wall and not is_on_floor():
 		return &"climb" if absf(velocity.y) >= 1.0 else &"wall"
-	if not is_on_floor():
-		return &"jump" if velocity.y * gravity_dir < 0.0 else &"fall"
+	if not is_on_floor(): # nahoru i při pádu Matějova animace skoku (vlastní snímek pádu se nelíbil)
+		return &"jump"
 	if is_crouching:
 		return &"crouch"
 	return &"walk" if absf(velocity.x) > 1.0 else &"idle"

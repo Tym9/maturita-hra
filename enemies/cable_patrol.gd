@@ -3,8 +3,8 @@ extends MiniBoss
 
 ## Miniboss c4: Lanovková hlídka. Pancéřovaná gondola s dělem na laně nad sedlem. Jezdí sem a tam:
 ## cestou shazuje kameny (DROP_WARN s předem se otevře poklop), na konci jízdy zamíří a vystřelí salvu
-## 3 střel. Každou druhou jízdu zakotví u sloupu na pravé straně (DOCK_TIME s, z kotle syčí tyrkysová
-## pára): dupnutí na střechu ubere 4, hasák 2, nejvýš DOCK_DAMAGE za jedno zakotvení. Na střechu se
+## 3 střel. Každou druhou jízdu (tedy při každém dojezdu ke sloupu na pravé straně; salva je jen vlevo) zakotví
+## u sloupu (DOCK_TIME s, z kotle syčí tyrkysová pára): dupnutí na střechu ubere 4, hasák 2, nejvýš DOCK_DAMAGE za jedno zakotvení. Na střechu se
 ## skočí ze sloupu nebo z vysokého kraje sedla. Vítr nad sedlem mění směr s každou jízdou.
 ## Od půlky životů jezdí rychleji. Počátek = střed kabiny; lano vede ve výšce `home.y - 18`.
 
@@ -33,7 +33,6 @@ const COL_OPEN := Color(0.3, 0.95, 0.9)
 var state: State = State.RIDE
 var timer: float = 0.0
 var dir: float = 1.0
-var passes: int = 0
 var drop_timer: float = DROP_GAP
 var shots_left: int = 0
 var home := Vector2.ZERO
@@ -97,9 +96,8 @@ func _fight(delta: float):
 			var end := dock_x if dir > 0.0 else ride_from
 			if (dir > 0.0 and position.x >= end) or (dir < 0.0 and position.x <= end):
 				position.x = end
-				passes += 1
 				wind.direction = Vector2(-dir, 0.0) # vítr se otočí proti další jízdě
-				if dir > 0.0 and passes % 2 == 0:
+				if dir > 0.0: # u sloupu kotví vždy (dřív parita počítala obě strany a ke sloupu nikdy nevyšla)
 					window_damage = 0
 					say("KOTVÍ!", 0.6)
 					_set_state(State.DOCK, DOCK_TIME)

@@ -277,33 +277,6 @@ def dash():
 
 ANIMS["dash"] = [dash()]
 
-# --- Pád: ruka nahoře, nohy visí od sebe ---
-ANIMS["pad"] = [
-    frame(4, [
-        "..............BBBBBB",
-        ".............BBAAAAAB...BB",
-        "............BAAAAAAAAB.BKB",
-        "...........BAAAAAADBB.BHB",
-        "..........BAAAAAADDB.BHB",
-        ".........BAAAAAADDDBBHB",
-        "........BAAAAAADDDDDBHB",
-        "........BAAAAAADDDDBHHB",
-        "........BAAAAADDDDBHHB",
-        ".......BAAAAAAACCBHHB",
-        ".......BAAAAAAABBCHB",
-        ".......BAAAAAAACCCCB",
-        ".......BAAAAAAACCCCB",
-    ] + TORSO_FREE + [
-        ".......BAAB.BFFFFIB",
-        "........BB.BFFFFFFIB",
-        "..........BFFFBBFFIB",
-        "..........BFFB..BFFIB",
-        "..........BFFB...BFFB",
-        "..........BAAB...BAAAB",
-        "..........BBBB...BBBB",
-    ]),
-]
-
 # --- Zásah: hlava a trup dozadu, ruka vyhozená vpřed ---
 ANIMS["zasah"] = [
     frame(5, [

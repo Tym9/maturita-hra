@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## Animace hráče: každá animace z Player.EXTRA_ANIMS je ve SpriteFrames se správným počtem snímků 128×128
-## a pick_animation() vybírá podle stavu (vzduch nahoru / dolů, zeď, lezení, dash, hák, úder, vrták, zásah,
+## a pick_animation() vybírá podle stavu (vzduch = skok, zeď, lezení, dash, hák, úder, vrták, zásah,
 ## skrčení, chůze, stání). Úder hasákem a zásah spustí svou animaci i skutečnou akcí.
 ## Hráč stojí v prázdném světě s podlahou, nic se neukládá (save.json a progress.json se pro jistotu vrátí).
 ## Spuštění: godot --headless --path . -s res://test/test_player_anims.gd
@@ -80,7 +80,7 @@ func _run():
 		await physics_frame
 	p.set_physics_process(false)
 	var air := [
-		["fall", {"velocity": Vector2(0, 120)}],
+		["jump", {"velocity": Vector2(0, 120)}],
 		["jump", {"velocity": Vector2(0, -120)}],
 		["wall", {"is_grabbing_wall": true}],
 		["climb", {"is_grabbing_wall": true, "velocity": Vector2(0, -50)}],

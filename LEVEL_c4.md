@@ -642,12 +642,12 @@ S direction = Vector2(1, -1)
 ```
 ```props
 ! speaker_name = "Hlavní sídlo"
-! dialogue_pages = Array[String](["Za sedlem se zvedá skalní stěna a v ní, vytesané do hory, sídlo korporace: mosazné brány, reflektory, lanovka mizící ve skále.", "Někde pod tím vším bije reaktor.", "Po laně nad sedlem se šine hlídková gondola. Bez boje se tudy neprojde."])
+! dialogue_pages = Array[String](["Za sedlem se zvedá skalní stěna a v ní, vytesané do hory, sídlo korporace: mosazné brány, reflektory, lanovka mizící ve skále.", "Někde pod tím vším bije reaktor.", "Po laně nad sedlem se šine hlídková gondola. Bez boje se tudy neprojde.", "Když gondola zakotví u sloupu a syčí z ní tyrkysová pára, je zranitelná: skoč jí ze sloupu na střechu, nebo ji z vrcholu sloupu prašti hasákem."])
 ) ride_from = 88.0
 ) dock_x = 224.0
 ```
 - Enter LEFT at h4 (rows 0-3 solid at col 0, rows 4-8 open), `@` col 1, `!` Hlavní sídlo at col 2 (before the arena); walk down: cols 0-6 h4, cols 7-12 h3, cols 13-19 h2. Exit RIGHT at h2 fixed (rows 0-1 solid at col 19, rows 2-6 open) into d01.
-- **Miniboss Lanovková hlídka** (`)`, an armoured gondola on a cable at row 8): arena gates `|` at col 3 (rows 4-10) and col 19 (rows 2-10); both reach the open top, so their collision also covers the 24 px band above the room. The gondola rides between x 88 and the pylon (the outcrop raised to a pylon, cols 15-16 up to row 7), drops rocks on the way (hatch flashes first), fires a 3-shot salvo at each far end, and every second ride docks by the pylon for 2.5 s (teal steam): jump from the pylon top (or double jump from the h4 edge) onto its roof: stomp 4, wrench 2, max 8 per dock. The mountain wind over the saddle flips with every ride. Beating it opens both gates (flag `boss_c4`, +5 crystals).
+- **Miniboss Lanovková hlídka** (`)`, an armoured gondola on a cable at row 8): arena gates `|` at col 3 (rows 4-10) and col 19 (rows 2-10); both reach the open top, so their collision also covers the 24 px band above the room. The gondola rides between x 88 and the pylon (the outcrop raised to a pylon, cols 15-16 up to row 7), drops rocks on the way (hatch flashes first), fires a 3-shot salvo at the left end, and every second ride (each arrival at the pylon) docks for 2.5 s (teal steam): jump from the pylon top (or double jump from the h4 edge) onto its roof: stomp 4, wrench 2, max 8 per dock. The mountain wind over the saddle flips with every ride. Beating it opens both gates (flag `boss_c4`, +5 crystals).
 
 ### c4_d01 — outer fortifications
 ```

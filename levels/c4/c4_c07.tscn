@@ -56,4 +56,4 @@ script = ExtResource("6_ufdyy")
 [node name="Event" parent="." unique_id=2048539460 instance=ExtResource("7_68peu")]
 position = Vector2(40, 80)
 speaker_name = "Hlavní sídlo"
-dialogue_pages = Array[String](["Za sedlem se zvedá skalní stěna a v ní, vytesané do hory, sídlo korporace: mosazné brány, reflektory, lanovka mizící ve skále.", "Někde pod tím vším bije reaktor.", "Po laně nad sedlem se šine hlídková gondola. Bez boje se tudy neprojde."])
+dialogue_pages = Array[String](["Za sedlem se zvedá skalní stěna a v ní, vytesané do hory, sídlo korporace: mosazné brány, reflektory, lanovka mizící ve skále.", "Někde pod tím vším bije reaktor.", "Po laně nad sedlem se šine hlídková gondola. Bez boje se tudy neprojde.", "Když gondola zakotví u sloupu a syčí z ní tyrkysová pára, je zranitelná: skoč jí ze sloupu na střechu, nebo ji z vrcholu sloupu prašti hasákem."])
