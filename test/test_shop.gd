@@ -48,6 +48,9 @@ func _key(code: Key):
 func _shops() -> Array:
 	return root.get_tree().get_nodes_in_group("shopkeepers").filter(func(s): return current_scene.is_ancestor_of(s))
 
+func _key_blocks(room_id: String) -> Array:
+	return current_scene._find(room_id).get_children().filter(func(n): return n.is_in_group("key_blocks") and not n.is_queued_for_deletion())
+
 func _init():
 	call_deferred("_run")
 
@@ -73,7 +76,7 @@ func _run():
 	for path in CHAPTERS:
 		await _load(path)
 		var shops := _shops()
-		_ok(shops.size() == 1 and "health_pack" in shops[0].stock, "%s: jeden Kvido s lékárničkou (%d)" % [path.get_file(), shops.size()])
+		_ok(shops.size() == 1 and "health_pack" in shops[0].stock and "mine_key" in shops[0].stock, "%s: jeden Kvido s lékárničkou a klíčem (%d)" % [path.get_file(), shops.size()])
 
 	# --- Nákup v c7 (poslední načtená kapitola) ---
 	var shop = _shops()[0]
@@ -118,6 +121,30 @@ func _run():
 	shop.window.close()
 	await process_frame
 	_ok(not paused, "Zavřený krám pustí hru")
+
+	# --- Koupený klíč: odemkne zámek s krystalem, spotřebuje se a odemčení se pamatuje ---
+	current_scene.teleport_to("c7_b02")
+	for i in 4:
+		await physics_frame
+	var block = _key_blocks("c7_b02")[0]
+	var other = _key_blocks("c7_c02")[0]
+	player.grid_inventory.clear()
+	other._check_for_key(player)
+	_ok(not other.is_unlocked, "Bez klíče zámek zůstane zamčený")
+	player.grid_inventory.add_item_auto(ItemData.create("mine_key"))
+	block._check_for_key(player)
+	_ok(block.is_unlocked and not player.grid_inventory.has_item("mine_key") and SaveManager.get_flag(block._flag()),
+		"Klíč z batohu odemkne zámek v c7_b02, spotřebuje se a odemčení se uloží (%s)" % block._flag())
+	var old_scene = current_scene
+	change_scene_to_file(CHAPTERS[-1])
+	while current_scene == old_scene or current_scene == null:
+		await process_frame
+	for i in 4:
+		await physics_frame
+	var room = current_scene._find("c7_b02")
+	var leftovers: Array = room.get_children().filter(func(n): return n.is_in_group("key_blocks") or n.has_method("start_unlock"))
+	_ok(leftovers.is_empty(), "Po novém načtení je zámek pryč i s klíčem místnosti (%s)" % [leftovers])
+	_ok(_key_blocks("c7_c02").size() == 1, "Jiný zámek zůstal zamčený")
 
 	_restore(SaveManager.SAVE_PATH, save_backup)
 	_restore(SaveManager.PROGRESS_PATH, progress_backup)

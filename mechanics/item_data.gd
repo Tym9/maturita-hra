@@ -39,7 +39,7 @@ static func create(item_id: String) -> RefCounted:
 		"damp_pill":
 			return new("damp_pill", "Tlumič", 1, 1, Color(0.3, 0.85, 0.8), "Tlumič [T]: 8 s bereš poloviční zásahy, ale běžíš pomaleji. Okamžitou smrt nezastaví. Toxicita +25.", "▼")
 		"mine_key":
-			return new("mine_key", "Klíč od šachty", 1, 2, Color(1.0, 0.85, 0.35), "Mosazný klíč: otevírá bezpečnostní zábrany.", "🗝")
+			return new("mine_key", "Klíč", 1, 2, Color(1.0, 0.85, 0.35), "Klíč: dotkni se zámku s klíčovou dírkou, odemkne ho a spotřebuje se. Prodává ho Kvido.", "🗝")
 		"drill":
 			return new("drill", "Důlní vrták", 2, 1, Color(0.6, 0.62, 0.68), "Vrták [LMB, ve slotu]: zastaví tě na místě (i ve vzduchu) a za 2 s provrtá popraskanou skálu směrem k myši.", "🔩")
 		"gravity_crystal":

@@ -142,7 +142,7 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
 - **Split-Screen UI:**
   - Vlevo: **Batoh hráče ($6 \times 4$)**.
   - Vpravo: **Obsah truhly ($6 \times 4$)**.
-  - Truhla obsahuje výchozí výstroj: Hasák, Hák, Gravity Coil, Lékárničku a Klíč od šachty.
+  - Truhla obsahuje výchozí výstroj: Hasák, Hák, Gravity Coil, Lékárničku a Klíč.
   - Hráč může kliknutím vyzvednout libovolný předmět z truhly, libovolně jej natočit klávesou `[R]` a umístit do svého batohu.
 
 ---
@@ -168,7 +168,7 @@ Pravidla, která platí pro všechno níže:
 - **Peněženka (`SaveManager.wallet()`):** krystaly k utracení = sebrané krystaly (velký krystal má hodnotu 5) minus utracené. Utracené krystaly se ukládají hned do `user://progress.json` (klíč `wallet.spent`). Utrácení **nemění sbírku**: statistiky kapitol, karta v menu i „Krystaly x / y“ počítají sebrané krystaly dál. Nová hra peněženku vynuluje. V pauze je řádek „K utracení: N“.
 - **Kramář Kvido (`npc/kvido.tscn`, skript `npc/shopkeeper.gd`, třída `Shopkeeper`):** potulný obchodník s cylindrem a krosnou, stojí v každé kapitole u jednoho checkpointu (c1_b01, c2_d01, c3_d01, c4_b01, c5_c01, c6_c01, c7_d01). Nad hlavou má odznak `[X] Krám`. Při prvním oslovení řekne svou větu pro danou kapitolu, pak (a při každém dalším `[X]`) otevře krám. V ASCII plánech místností je to znak `$`.
 - **Okno krámku (`ui/shop_window.gd`, třída `ShopWindow`):** postavené v kódu ve stylu hlavního menu (mosaz, patkové písmo). Ukazuje peněženku, zboží s cenou a popis. Nákup klikem nebo Enterem: předmět jde do batohu; bez dost krystalů nebo s plným batohem se nic nekoupí a okno napíše proč. Lékárničky prodá Kvido jen do 3 kusů v batohu (`ShopWindow.LIMITS`, počítají se i nalezené), aby bohatý hráč bosse jen nepřetankoval; řádek zboží na limitu zešedne. Hra během nákupu stojí, `[Esc]` / `[X]` / `[E]` / `[Tab]` krám zavře (pauza se tím neotevře).
-- **Zboží a ceny:** lékárnička 3 krystaly, parní stimulant 4 (od c2), Krystalový prach 5 a Tlumič 4 (od c3); ceny v `ShopWindow.PRICES`, sortiment v props `$ stock` v `LEVEL_cN.md`.
+- **Zboží a ceny:** lékárnička 3 krystaly, parní stimulant 4 (od c2), Krystalový prach 5 a Tlumič 4 (od c3), klíč 2 (všude: `Shopkeeper` ho přidá ke každému sortimentu); ceny v `ShopWindow.PRICES`, sortiment v props `$ stock` v `LEVEL_cN.md`. Klíč je pro hráče, kteří nenajdou schovaný létající klíč u zamčeného krystalu (16 zámků v kapitolách 1–7, každý má svůj klíč ve stejné místnosti mimo hlavní cestu).
 - **Ekonomika (kontrola 2026-11-30):** všech 79 krystalů (c1 7, c2–c7 po 12, velké krystaly zatím žádné) leží na odbočkách, hlavní cesta žádný nedá. Hráč, který jde jen po hlavní cestě, má tedy jen odměny za minibosse (5 za každého). U Kvida má postupně: c1 0, c2 10, c3 10 (po kanonýrovi 15), c4 15, c5 20, c6 25, c7 30 (po Stínu 35). Před Správcem reaktoru je to 35 krystalů = 11 lékárniček, požadavek plánu (aspoň 1–2) je splněný s velkou rezervou; proto limit 3 lékárničky z krámu v batohu. Hráč, který sebere všechno, má 79 + 35 = 114. Kromě krámu jsou v kapitolách lékárničky i zdarma (29 na zemi v místnostech + v truhlách).
 - **Test:** `test/test_shop.gd` (peněženka, Kvido v každé kapitole, dialog → krám, nákup, nedostatek krystalů, limit 3 lékárniček, plný batoh, Esc).
 
@@ -203,6 +203,9 @@ Pravidla, která platí pro všechno níže:
   - Pevný blok prostředí (StaticBody2D) s klíčovou dírkou, který brání v průchodu (např. bezpečnostní zábrana šachty na souřadnicích `(616, 310)`).
   - Když se k němu přiblíží hráč s klíčem: klíč se odpoutá, vletí do klíčové dírky, otočí se o 90°, odemkne zámek se zábleskem a zmizí.
   - Blok se rozpadne, vypne svou kolizi a trvale uvolní průchod do další části mapy.
+  - **Koupený klíč:** když hráč nenese létající klíč, stačí mít v batohu Klíč od Kvida: dotykem zámku se spotřebuje a zámek se odemkne. Létající klíč má přednost (je zdarma).
+  - **Odemčení se pamatuje:** v místnostech kapitol se uloží příznak `lock_<room_id>_<jméno>` do `user://progress.json`, takže koupený klíč nepřijde nazmar smrtí ani novým načtením; při dalším načtení zámek ani létající klíč místnosti už nejsou. Nová hra příznaky smaže.
+  - **Test:** `test/test_shop.gd` (Kvido prodává klíč v každé kapitole, bez klíče zámek drží, klíč z batohu odemkne a spotřebuje se, po novém načtení je zámek pryč a jiný zámek zůstal).
 
 ---
 

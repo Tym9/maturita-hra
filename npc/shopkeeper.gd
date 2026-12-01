@@ -14,6 +14,10 @@ func _ready():
 	if Engine.is_editor_hint():
 		return
 	add_to_group("shopkeepers")
+	if not "mine_key" in stock: # klíč k zámkům s krystaly prodává Kvido všude
+		var s := stock.duplicate()
+		s.append("mine_key")
+		stock = s
 	if prompt:
 		prompt.text = "[X] Krám"
 

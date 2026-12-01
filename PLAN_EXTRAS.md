@@ -193,5 +193,5 @@ Po každé změně místností: `python tools/level_check.py LEVEL_cN.md --room 
 - Účinek: stimulant 10 s (Matěj 2026-11-30: dřív 6 s), psychedelikum 8 s.
 - Toxicita: stimulant +30, psychedelikum +35, držení 10 s po účinku, pokles 4/s, tik 2 s, poškození `ceil((tox − 50) / 2)`, smrt na 100.
 - Dojezd stimulantu: 10 s, běh ×0,7, stamina ×0,5.
-- Ceny: lékárnička 3, stimulant 4, psychedelikum 5, tlumič 4; GRAND krystal = 5, miniboss = 5. Krám prodá nejvýš 3 lékárničky v batohu.
+- Ceny: lékárnička 3, stimulant 4, psychedelikum 5, tlumič 4, klíč 2 (Matěj 2026-12-01: klíč k zamčeným krystalům půjde koupit u Kvida); GRAND krystal = 5, miniboss = 5. Krám prodá nejvýš 3 lékárničky v batohu.
 - Jeden krámek na kapitolu (potulný kramář Kvido).

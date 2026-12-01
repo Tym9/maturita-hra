@@ -32,7 +32,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [KÓD] Přitahovací hák           2×1 = 32×16
 [KÓD] Gravitační cívka (dash)   2×2 = 32×32
 [KÓD] Důlní vrták               2×1 = 32×16
-[KÓD] Klíč od šachty            1×2 = 16×32
+[KÓD] Klíč                      1×2 = 16×32
 [KÓD] Lékárnička                1×1 = 16×16
 [KÓD] Gravitační krystal        1×1 = 16×16
 [KÓD] Éterický krystal          1×1 = 16×16
