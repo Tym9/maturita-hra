@@ -174,7 +174,7 @@ Poznámka: c7 končí Správcem reaktoru (finální boss), takže c7 miniboss pa
 11. **Vyvážení + dokumentace**:
     - `DONE (2026-11-30)` Ceny vs. počet krystalů: hlavní cesta krystaly nedává (všech 79 je na odbočkách), jen minibossové po 5 → před Správcem 35 krystalů = 11 lékárniček (požadavek 1–2 splněný). Matěj 2026-12-01: krám prodá lékárničku, jen když jich je v batohu méně než 3 (`ShopWindow.LIMITS`).
     - Čísla toxicity a dojezdu podle playtestu.
-    - `dokumentace.md` + návrh řešení v `docs/` (nová kapitola „Funkce navíc“).
+    - `DONE (2026-12-01)` `dokumentace.md`: sekce „Funkce navíc nad rámec zadání“ (smyčka, pravidla, 100 HP, krám, pilulky, minibossové). Návrh řešení v `docs/`: čeká na Matěje.
     - Testovací protokol se 3 testery (povinné ze zadání), export .exe.
 
 Po každé změně místností: `python tools/level_check.py LEVEL_cN.md --room <room>`, `python tools/room_lint.py LEVEL_cN.md`, exit test kapitoly (`tools/exit_test_cli.gd` + `tools/room_exits.py`), `test_story_chapters`, `test_e2e_progression`.

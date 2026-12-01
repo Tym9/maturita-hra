@@ -130,3 +130,5 @@
 - 2026-12-01 changed (user): Kvido sells a health pack only while the backpack holds fewer than 3 (`ShopWindow.LIMITS`, found packs count too); the row dims at the limit and buying says why.
 - files touched: ui/shop_window.gd, test/test_shop.gd (24 checks), dokumentace.md, GAME_BRIEF.md, PLAN_EXTRAS.md
 - what to test: buy 3 health packs from Kvido, the 4th is refused ("v batohu už máš 3"), use one with Q and buying works again.
+- 2026-12-01 docs: dokumentace.md got its own "⭐ Funkce navíc nad rámec zadání" section (the loop sentence for the jury, the shared rules, new subsection on 100 HP + health bar, then shop / pills / minibosses, bosses now in chapter order; fixed a broken `\times` in the pills line). Návrh řešení .docx in docs/ not touched yet (asked Matěj).
+- files touched: dokumentace.md, PLAN_EXTRAS.md, PROGRESS.md
