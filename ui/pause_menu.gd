@@ -27,22 +27,46 @@ func _ready():
 			btn_grab_mode.text = Global.grab_mode_label())
 	if btn_menu:
 		btn_menu.pressed.connect(_on_menu_pressed)
-	if btn_grab_mode: # hlasitost hudby a efektů: klik = o 20 % tišeji, z 0 zpátky na 100 %; dvě poloviční tlačítka v řádku, jinak se pauza nevejde do 180 px
+	if btn_grab_mode: # hlasitost: posuvníky hudby a efektů v jednom řádku, jinak se pauza nevejde do 180 px
 		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 2)
+		row.custom_minimum_size.y = btn_grab_mode.get_combined_minimum_size().y
+		row.add_theme_constant_override("separation", 3)
 		for bus in ["Music", "SFX"]:
-			var b: Button = btn_grab_mode.duplicate(0) # bez spojení signálů, jinak by přepínalo i lezení
-			b.name = "BtnVolume" + bus
-			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			b.add_theme_font_size_override("font_size", 7)
-			b.text = Audio.volume_label(bus)
-			b.pressed.connect(func():
-				Audio.cycle_volume(bus)
-				b.text = Audio.volume_label(bus))
-			row.add_child(b)
+			var label := Label.new()
+			label.text = "Hudba" if bus == "Music" else "Efekty"
+			label.add_theme_font_size_override("font_size", 7)
+			label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			row.add_child(label)
+			row.add_child(_volume_slider(bus))
 		btn_grab_mode.add_sibling(row)
 		var panel: Control = $CenterContainer/Panel
 		panel.custom_minimum_size.y = panel.get_node("VBoxContainer").get_combined_minimum_size().y + 8 # panel neroste s obsahem
+
+## Tenký mosazný posuvník (výchozí vzhled Godotu je na 320 × 180 px moc velký).
+func _volume_slider(bus: String) -> HSlider:
+	var s := HSlider.new()
+	s.name = "Volume" + bus
+	s.max_value = 1.0
+	s.step = 0.05
+	s.value = Audio.get_volume(bus)
+	s.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	s.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color(0.22, 0.18, 0.28)
+	track.content_margin_top = 1.5
+	track.content_margin_bottom = 1.5
+	var fill := track.duplicate()
+	fill.bg_color = Color(0.85, 0.65, 0.28)
+	s.add_theme_stylebox_override("slider", track)
+	s.add_theme_stylebox_override("grabber_area", fill)
+	s.add_theme_stylebox_override("grabber_area_highlight", fill)
+	var img := Image.create(3, 8, false, Image.FORMAT_RGBA8)
+	img.fill(Color(1.0, 0.86, 0.5))
+	var grab := ImageTexture.create_from_image(img)
+	for icon in ["grabber", "grabber_highlight"]:
+		s.add_theme_icon_override(icon, grab)
+	s.value_changed.connect(func(v: float): Audio.set_volume(bus, v))
+	return s
 
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:

@@ -116,23 +116,23 @@ func on_scene(path: String):
 		chapter_track = SCENE_MUSIC[path]
 		music(chapter_track)
 
-## Tlačítko v pauze: 100 → 80 → … → 0 % → 100 %.
-func cycle_volume(bus: String):
-	var v := music_volume if bus == "Music" else sfx_volume
-	v = 1.0 if v <= 0.01 else snappedf(v - 0.2, 0.1)
+func get_volume(bus: String) -> float:
+	return music_volume if bus == "Music" else sfx_volume
+
+## Posuvník v pauze: hlasitost 0–1 hned platí a uloží se. U efektů cvakne, ať je nová hlasitost slyšet.
+func set_volume(bus: String, value: float):
+	value = clampf(value, 0.0, 1.0)
 	if bus == "Music":
-		music_volume = v
+		music_volume = value
 	else:
-		sfx_volume = v
+		sfx_volume = value
+		play("ui_move", 8.0) # QUIET ho jinak ztlumí
 	_apply_volumes()
 	var cfg := ConfigFile.new()
 	cfg.load(Global.SETTINGS_PATH)
 	cfg.set_value("audio", "music", music_volume)
 	cfg.set_value("audio", "sfx", sfx_volume)
 	cfg.save(Global.SETTINGS_PATH)
-
-func volume_label(bus: String) -> String:
-	return "%s: %d %%" % ["Hudba" if bus == "Music" else "Efekty", roundi((music_volume if bus == "Music" else sfx_volume) * 100)]
 
 func _apply_volumes():
 	for bus in ["Music", "SFX"]:

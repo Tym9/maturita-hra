@@ -2,7 +2,7 @@ extends SceneTree
 
 ## Zvuk (autoload Audio): každý `Audio.play("…")` v kódu má svůj soubor v assets/audio/sfx, každá skladba ze
 ## SCENE_MUSIC existuje; kapitola pustí svou hudbu, souboj s minibossem přepne na "boss" a výhra vrátí hudbu kapitoly;
-## hlasitost se mění po 20 % a ukládá do settings.cfg. Zálohuje a vrací user://save.json, progress.json a settings.cfg.
+## hlasitost z posuvníku v pauze hned platí a ukládá se do settings.cfg. Zálohuje a vrací user://save.json, progress.json a settings.cfg.
 ## Spuštění: godot --headless --path . -s res://test/test_audio.gd
 
 var fails := 0
@@ -91,17 +91,20 @@ func _run():
 		_ok(Audio.current_track() == "c1", "Výhra vrátí hudbu kapitoly")
 
 	# --- Hlasitost ---
-	var before: float = Audio.music_volume
-	Audio.cycle_volume("Music")
+	Audio.set_volume("Music", 0.35)
 	var cfg := ConfigFile.new()
 	cfg.load("user://settings.cfg")
-	_ok(is_equal_approx(Audio.music_volume, 1.0 if before <= 0.01 else before - 0.2) and is_equal_approx(cfg.get_value("audio", "music", -1.0), Audio.music_volume),
-		"Hlasitost hudby o 20 %% níž a uložená v settings.cfg (%s)" % Audio.volume_label("Music"))
-	while Audio.sfx_volume > 0.01:
-		Audio.cycle_volume("SFX")
+	_ok(is_equal_approx(Audio.get_volume("Music"), 0.35) and is_equal_approx(cfg.get_value("audio", "music", -1.0), 0.35), "Hlasitost hudby 35 % platí a je uložená v settings.cfg")
+	Audio.set_volume("SFX", 0.0)
 	_ok(AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")), "Efekty na 0 % = ztlumená sběrnice")
-	Audio.cycle_volume("SFX")
-	_ok(is_equal_approx(Audio.sfx_volume, 1.0) and not AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")), "Z 0 % zpátky na 100 %")
+	Audio.set_volume("SFX", 2.0)
+	_ok(is_equal_approx(Audio.get_volume("SFX"), 1.0) and not AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")), "Víc než 100 % se ořízne na 100 %, sběrnice hraje")
+	var pause_menu = current_scene.get_node("Player/CanvasLayer/PauseMenu")
+	var slider: HSlider = pause_menu.find_child("VolumeMusic", true, false)
+	_ok(slider != null, "V pauze je posuvník hlasitosti hudby")
+	if slider:
+		slider.value = 0.6
+		_ok(is_equal_approx(Audio.get_volume("Music"), 0.6), "Posunutí posuvníku změní hlasitost hudby")
 
 	for p in backups:
 		_restore(p, backups[p])

@@ -55,9 +55,9 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
   - nepřátelé a bossové: výstřel (každá parní střela), zničení nepřítele a miny, zásah a porážka bosse,
   - UI: posun výběru a stisk tlačítka ve všech oknech (Audio se samo napojí na každé tlačítko), otevření a další stránka dialogu, nákup a odmítnutí v krámu, znělka konce kapitoly.
 - **Hudba:** `Audio.music("c3")` plynule (0,8 s) přejde na `assets/audio/music/c3.ogg` a hraje dokola. Skladbu podle scény vybírá `Audio.SCENE_MUSIC` (Global při změně scény volá `Audio.on_scene`): menu, každá kapitola vlastní (prolog sdílí kapitolu 1), Správce reaktoru, závěrečná obrazovka; konec kapitoly hudbu ztlumí a zahraje znělku. Souboj s minibossem přepne na bossovou skladbu, výhra nebo smrt hráče vrátí hudbu kapitoly.
-- **Hlasitost:** v pauze tlačítka „Efekty: 100 %“ a „Hudba: 80 %“. Klik ubere 20 %, z 0 % se vrátí na 100 %. Hudba a efekty mají vlastní sběrnice (`Music`, `SFX`), nastavení se ukládá do `user://settings.cfg` (sekce `[audio]`).
+- **Hlasitost:** v pauze dva posuvníky v jednom řádku, „Hudba“ (výchozí 80 %) a „Efekty“ (100 %), krok 5 %, myší nebo šipkami. Změna platí hned, u efektů cvakne zvuk, aby byla nová hlasitost slyšet. Hudba a efekty mají vlastní sběrnice (`Music`, `SFX`), nastavení se ukládá do `user://settings.cfg` (sekce `[audio]`).
 - **Zdroje:** všechno pod licencí CC0, seznam souborů a původních názvů v `assets/audio/SOURCES.md`. Efekty: Kenney (kenney.nl: Impact Sounds, Interface Sounds, Sci-fi Sounds, RPG Audio, Digital Audio, Music Jingles), normalizované na stejnou hlasitost. Hudba: Juhani Junkala (OpenGameArt.org: Chiptune Adventures, Retro Game Music Pack, JRPG Music Pack #1 Exploration).
-- **Test:** `test/test_audio.gd` (každé `Audio.play("…")` v kódu má soubor, všechny skladby existují, kapitola pustí svou hudbu, miniboss přepne na bossovou a zpět, hlasitost a ztlumení).
+- **Test:** `test/test_audio.gd` (každé `Audio.play("…")` v kódu má soubor, všechny skladby existují, kapitola pustí svou hudbu, miniboss přepne na bossovou a zpět, hlasitost, ztlumení a posuvník v pauze).
 
 ---
 
