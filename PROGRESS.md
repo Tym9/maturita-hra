@@ -137,3 +137,4 @@
 - 2026-12-01 fixed (user): grapple hook icon 🪝 -> ⚓ (anchor, same symbol block as ⚡ which renders) in `mechanics/item_data.gd`, the default hotbar label in `ui/inventory_ui.tscn` and dokumentace.md; checked in a running game (hotbar shows the anchor).
 - files touched: mechanics/item_data.gd, ui/inventory_ui.tscn, dokumentace.md, PROGRESS.md
 - what to test: hotbar and backpack show ⚓ next to "Přitahovací hák".
+- 2026-12-01 docs: návrh řešení Obrázek 3 retaken with the grapple hook (⚓) in hotbar slot 2 instead of the coil; docx + PDF re-exported with Word, docs/obrazky/hud_hra.png updated.
