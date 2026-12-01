@@ -127,3 +127,6 @@
 - 2026-11-30 checked: PLAN_EXTRAS step 11.1 economy. All 79 crystals sit on detours (no GRAND yet), so a main-path-only player earns just the miniboss rewards: wallet at each Kvido c1 0, c2 10, c3 10 (15 after the gunner), c4 15, c5 20, c6 25, c7 30 (35 after the shadow) -> 35 before the Warden = 11 health packs (needed 1-2). Completionist 114. Free health packs: 29 on the floor + chests. No code changed; open question for Matěj: cap shop health packs in the backpack (proposal 3) so a rich player can't tank the bosses.
 - files touched: dokumentace.md, PLAN_EXTRAS.md, PROGRESS.md
 - what to test: nothing new to run.
+- 2026-12-01 changed (user): Kvido sells a health pack only while the backpack holds fewer than 3 (`ShopWindow.LIMITS`, found packs count too); the row dims at the limit and buying says why.
+- files touched: ui/shop_window.gd, test/test_shop.gd (24 checks), dokumentace.md, GAME_BRIEF.md, PLAN_EXTRAS.md
+- what to test: buy 3 health packs from Kvido, the 4th is refused ("v batohu už máš 3"), use one with Q and buying works again.

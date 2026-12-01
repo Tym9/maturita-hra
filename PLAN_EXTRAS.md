@@ -172,7 +172,7 @@ Poznámka: c7 končí Správcem reaktoru (finální boss), takže c7 miniboss pa
 10. `DONE (2026-11-30)` **c7 Stín** (aréna pravá půlka galerie u brány do jádra c7_d01 hned za Kvidem, znak `{`; přepínání gravitačních polí vynecháno). Při tom opravena kotva tesla oblouku v builderu (počátek = první cívka) a přestavěny místnosti c7 s oblouky
     *(Pořadí 5–10: nejdřív bossové, kteří nejvíc znovu používají existující kód.)*
 11. **Vyvážení + dokumentace**:
-    - `DONE (2026-11-30)` Ceny vs. počet krystalů: hlavní cesta krystaly nedává (všech 79 je na odbočkách), jen minibossové po 5 → před Správcem 35 krystalů = 11 lékárniček (požadavek 1–2 splněný). Zbývá rozhodnout, jestli bohatství neusnadní bosse (návrh: nejvýš 3 lékárničky z krámu v batohu).
+    - `DONE (2026-11-30)` Ceny vs. počet krystalů: hlavní cesta krystaly nedává (všech 79 je na odbočkách), jen minibossové po 5 → před Správcem 35 krystalů = 11 lékárniček (požadavek 1–2 splněný). Matěj 2026-12-01: krám prodá lékárničku, jen když jich je v batohu méně než 3 (`ShopWindow.LIMITS`).
     - Čísla toxicity a dojezdu podle playtestu.
     - `dokumentace.md` + návrh řešení v `docs/` (nová kapitola „Funkce navíc“).
     - Testovací protokol se 3 testery (povinné ze zadání), export .exe.
@@ -193,5 +193,5 @@ Po každé změně místností: `python tools/level_check.py LEVEL_cN.md --room 
 - Účinek: stimulant 10 s (Matěj 2026-11-30: dřív 6 s), psychedelikum 8 s.
 - Toxicita: stimulant +30, psychedelikum +35, držení 10 s po účinku, pokles 4/s, tik 2 s, poškození `ceil((tox − 50) / 2)`, smrt na 100.
 - Dojezd stimulantu: 10 s, běh ×0,7, stamina ×0,5.
-- Ceny: lékárnička 3, stimulant 4, psychedelikum 5, tlumič 4; GRAND krystal = 5, miniboss = 5.
+- Ceny: lékárnička 3, stimulant 4, psychedelikum 5, tlumič 4; GRAND krystal = 5, miniboss = 5. Krám prodá nejvýš 3 lékárničky v batohu.
 - Jeden krámek na kapitolu (potulný kramář Kvido).

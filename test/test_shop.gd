@@ -2,7 +2,7 @@ extends SceneTree
 
 ## Krystaly jako měna + krámky kramáře Kvida (PLAN_EXTRAS B + C):
 ## peněženka = sebrané krystaly (velký 5) − utracené, utrácení nemění sbírku; v každé kapitole c1–c7 stojí jeden Kvido;
-## první [X] = jeho věty a pak krám, další [X] rovnou krám; nákup jde do batohu, bez krystalů / s plným batohem nic,
+## první [X] = jeho věty a pak krám, další [X] rovnou krám; nákup jde do batohu, bez krystalů / s plným batohem / se 3 lékárničkami nic,
 ## hra během nákupu stojí, Esc krám zavře (pauza se neotevře). Zálohuje a vrací user://save.json a progress.json.
 ## Spuštění: godot --headless --path . -s res://test/test_shop.gd
 
@@ -100,9 +100,13 @@ func _run():
 	var count: int = player.grid_inventory.items.filter(func(e): return e["data"].id == "health_pack").size()
 	_ok(not w.buy("health_pack") and count == 2 and SaveManager.wallet() == 0, "Bez krystalů se nekoupí nic")
 	SaveManager.record_crystal("t_g2", true) # +5
-	while player.grid_inventory.add_item_auto(ItemData.create("health_pack")): # 1x1: batoh je pak opravdu plný
+	_ok(w.buy("health_pack") and SaveManager.wallet() == 2, "Třetí lékárnička se ještě prodá")
+	SaveManager.record_crystal("t_g3", true) # +5
+	count = player.grid_inventory.items.filter(func(e): return e["data"].id == "health_pack").size()
+	_ok(not w.buy("health_pack") and count == 3 and SaveManager.wallet() == 7, "Čtvrtou lékárničku krám neprodá (limit 3 v batohu), krystaly zůstanou")
+	while player.grid_inventory.add_item_auto(ItemData.create("stim_pill")): # 1x1: batoh je pak opravdu plný
 		pass
-	_ok(not w.buy("health_pack") and SaveManager.wallet() == 5, "S plným batohem se nekoupí a krystaly zůstanou")
+	_ok(not w.buy("stim_pill") and SaveManager.wallet() == 7, "S plným batohem se nekoupí a krystaly zůstanou")
 	_key(KEY_ESCAPE)
 	await process_frame
 	await process_frame

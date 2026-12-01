@@ -10,6 +10,8 @@ signal closed
 const ItemData = preload("res://mechanics/item_data.gd")
 ## Ceny v krystalech (PLAN_EXTRAS §6).
 const PRICES := {"health_pack": 3, "stim_pill": 4, "vision_pill": 5, "damp_pill": 4}
+## Kolik kusů smí být v batohu, aby krám prodal další: bohatý hráč jinak bosse přetankuje (PLAN_EXTRAS §4 krok 11).
+const LIMITS := {"health_pack": 3}
 const BRASS := Color(0.88, 0.66, 0.28)
 const BRASS_LIGHT := Color(1.0, 0.86, 0.5)
 const CREAM := Color(0.93, 0.88, 0.78)
@@ -41,10 +43,13 @@ func _ready():
 	_refresh()
 	_say("Vyber zboží. Platí se krystaly, sbírka ti zůstane.", DIM)
 
-## Koupí jeden kus; vrací false (a napíše proč), když chybí krystaly nebo místo v batohu.
+## Koupí jeden kus; vrací false (a napíše proč), když je v batohu už limit kusů, chybí krystaly nebo místo.
 func buy(item_id: String) -> bool:
 	var price: int = PRICES.get(item_id, 0)
 	var item = ItemData.create(item_id)
+	if _at_limit(item_id):
+		_say("%s: v batohu už máš %d, víc ti Kvido neprodá." % [item.name, LIMITS[item_id]], BAD)
+		return false
 	if SaveManager.wallet() < price:
 		_say("Nemáš dost krystalů (chybí %d)." % (price - SaveManager.wallet()), BAD)
 		return false
@@ -73,7 +78,11 @@ func _unhandled_input(event):
 func _refresh():
 	_wallet.text = "Krystaly k utracení: %d ◆" % SaveManager.wallet()
 	for i in _rows.size():
-		_rows[i].modulate.a = 1.0 if SaveManager.wallet() >= PRICES.get(stock[i], 0) else 0.55
+		var ok: bool = SaveManager.wallet() >= PRICES.get(stock[i], 0) and not _at_limit(stock[i])
+		_rows[i].modulate.a = 1.0 if ok else 0.55
+
+func _at_limit(item_id: String) -> bool:
+	return item_id in LIMITS and player.grid_inventory.items.filter(func(e): return e["data"].id == item_id).size() >= LIMITS[item_id]
 
 func _say(text: String, color: Color):
 	_info.text = text
