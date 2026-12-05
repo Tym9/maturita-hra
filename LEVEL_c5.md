@@ -630,7 +630,7 @@ room checkpoint = true
 ! speaker_name = "Hlas Korporace"
 ! dialogue_pages = Array[String](["Narušitel ve slévárně. Uzavřít licí haly. Připravit stavidlo.", "Aktivovat strážce stavidla."])
 ```
-- **Miniboss Struskový golem** (`s`) in the right half (was two guards and a turret): arena gates `|` at col 19 (rows 2-8, floor to ceiling) and over the exit hole (row 1, cols 31-35, it is floor while closed). He lobs slag blobs in an arc and, every third attack, slams the floor: slag floods the arena floor (+24 px, instant death like all slag) for ~3 s. Stand on the stone ledges (row 3, cols 21-23 / 33-35, 2 tiles up) or the plank shelf (row 5, cols 27-29) until it drains; then he cools grey for 2.5 s: dash through him (4 dmg, wrench 2, max 8 per cooldown). Beating him opens the gates and the hole down to d02 (flag `boss_c5`, +5 crystals). Health pack by the checkpoint.
+- **Miniboss Struskový golem** (`s`) in the right half (was two guards and a turret): arena gates `|` at col 19 (rows 2-8, floor to ceiling) and over the exit hole (row 1, cols 31-35, it is floor while closed). He lobs slag blobs in an arc and, every third attack, slams the floor: slag floods the arena floor (+24 px, instant death like all slag) for ~3 s. Stand on the stone ledges (row 3, cols 21-23 / 33-35, 2 tiles up) or the plank shelf (row 5, cols 27-29) until it drains (he stops a tile before a ledge side, so the whole ledge is safe); then he cools grey for 2.5 s: dash through him (4 dmg, wrench 2, max 8 per cooldown). Beating him opens the gates and the hole down to d02 (flag `boss_c5`, +5 crystals). Health pack by the checkpoint.
 
 
 ### c5_d02 — slag cascade

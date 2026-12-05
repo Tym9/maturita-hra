@@ -13,77 +13,77 @@
 [ext_resource type="PackedScene" path="res://enemies/patrol_guard.tscn" id="11_42wyn"]
 [ext_resource type="PackedScene" path="res://enemies/shadow_echo.tscn" id="12_utfmj"]
 
-[node name="c7_d01" type="Node2D" unique_id=1426027702]
+[node name="c7_d01" type="Node2D" unique_id=764931028]
 script = ExtResource("1_17s4k")
 room_id = "c7_d01"
 screens = Vector2i(2, 1)
 checkpoint = true
 
-[node name="Background" type="ColorRect" parent="." unique_id=622619546]
+[node name="Background" type="ColorRect" parent="." unique_id=1178835374]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=485287974]
+[node name="Decor" type="Node2D" parent="." unique_id=92494549]
 script = ExtResource("2_ucfcm")
 style = 6
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=869786786]
+[node name="Back" type="TileMapLayer" parent="." unique_id=314368430]
 z_index = -2
 tile_set = ExtResource("3_sm2a6")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1279836118]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1012829033]
 tile_map_data = PackedByteArray("AAAAAAAAAAAHAAAAAAABAAAAAAAHAAAAAAACAAAAAAAHAAAAAAADAAAAAAAHAAAAAAAEAAAAAAAHAAAAAAAGAAAAAAADAAAAAAAHAAAAAAADAAAAAAAMAAAAAAADAAAAAAANAAAAAAADAAAAAAAOAAAAAAADAAAAAAAPAAAAAAADAAAAAAAQAAAAAAADAAAAAAARAAAAAAADAAAAAAASAAAAAAADAAAAAAATAAAAAAADAAAAAAAUAAAAAAADAAAAAAAVAAAAAAADAAAAAAAWAAAAAAADAAAAAAAXAAAAAAADAAAAAAAYAAAAAAADAAAAAAAZAAAAAAADAAAAAAAaAAAAAAADAAAAAAAbAAAAAAADAAAAAAAcAAAAAAADAAAAAAAdAAAAAAADAAAAAAAeAAAAAAADAAAAAAAfAAAAAAADAAAAAAAgAAAAAAADAAAAAAAhAAAAAAADAAAAAAAiAAAAAAADAAAAAAAjAAAAAAADAAAAAAAkAAAAAAADAAAAAAAlAAAAAAABAAAAAAAmAAAAAAABAAAAAAAnAAAAAAABAAAAAAAAAAEAAAAHAAAAAAABAAEAAAAHAAAAAAACAAEAAAAHAAAAAAADAAEAAAAHAAAAAAAEAAEAAAAHAAAAAAAGAAEAAAADAAAAAAAHAAEAAAADAAAAAAAMAAEAAAADAAAAAAANAAEAAAADAAAAAAAOAAEAAAADAAAAAAAPAAEAAAADAAAAAAAQAAEAAAADAAAAAAARAAEAAAADAAAAAAASAAEAAAADAAAAAAATAAEAAAADAAAAAAAUAAEAAAADAAAAAAAVAAEAAAADAAAAAAAWAAEAAAADAAAAAAAXAAEAAAADAAAAAAAYAAEAAAADAAAAAAAZAAEAAAADAAAAAAAaAAEAAAADAAAAAAAbAAEAAAADAAAAAAAcAAEAAAADAAAAAAAdAAEAAAADAAAAAAAeAAEAAAADAAAAAAAfAAEAAAADAAAAAAAgAAEAAAADAAAAAAAhAAEAAAADAAAAAAAiAAEAAAADAAAAAAAjAAEAAAADAAAAAAAkAAEAAAADAAAAAAAlAAEAAAABAAAAAAAmAAEAAAABAAAAAAAnAAEAAAABAAAAAAAAAAIAAAAHAAAAAAABAAIAAAAHAAAAAAACAAIAAAAHAAAAAAADAAIAAAAHAAAAAAAEAAIAAAAHAAAAAAAMAAIAAAADAAAAAAAlAAIAAAABAAAAAAAmAAIAAAABAAAAAAAnAAIAAAABAAAAAAAMAAMAAAADAAAAAAAlAAMAAAABAAAAAAAmAAMAAAABAAAAAAAnAAMAAAABAAAAAAAMAAQAAAADAAAAAAAnAAQAAAABAAAAAAAMAAUAAAADAAAAAAAnAAUAAAABAAAAAAAlAAYAAAABAAAAAAAmAAYAAAABAAAAAAAnAAYAAAABAAAAAAAZAAcAAAADAAAAAAAlAAcAAAABAAAAAAAmAAcAAAABAAAAAAAnAAcAAAABAAAAAAAJAAgAAAAHAAAAAAAZAAgAAAADAAAAAAAlAAgAAAABAAAAAAAmAAgAAAABAAAAAAAnAAgAAAABAAAAAAAAAAkAAAAHAAAAAAABAAkAAAAHAAAAAAACAAkAAAAHAAAAAAADAAkAAAAHAAAAAAAEAAkAAAAHAAAAAAAFAAkAAAAHAAAAAAAGAAkAAAAHAAAAAAAHAAkAAAAHAAAAAAAIAAkAAAAHAAAAAAAJAAkAAAAHAAAAAAAKAAkAAAAHAAAAAAALAAkAAAAHAAAAAAAMAAkAAAAHAAAAAAANAAkAAAAHAAAAAAAOAAkAAAAHAAAAAAAPAAkAAAAHAAAAAAAQAAkAAAAHAAAAAAARAAkAAAAHAAAAAAASAAkAAAAHAAAAAAATAAkAAAAHAAAAAAAUAAkAAAAHAAAAAAAVAAkAAAAHAAAAAAAWAAkAAAAHAAAAAAAXAAkAAAAHAAAAAAAYAAkAAAAHAAAAAAAZAAkAAAAHAAAAAAAaAAkAAAAHAAAAAAAbAAkAAAAHAAAAAAAcAAkAAAAHAAAAAAAdAAkAAAAHAAAAAAAeAAkAAAAHAAAAAAAkAAkAAAABAAAAAAAlAAkAAAABAAAAAAAmAAkAAAABAAAAAAAnAAkAAAABAAAAAAAAAAoAAAAHAAAAAAABAAoAAAAHAAAAAAACAAoAAAAHAAAAAAADAAoAAAAHAAAAAAAEAAoAAAAHAAAAAAAFAAoAAAAHAAAAAAAGAAoAAAAHAAAAAAAHAAoAAAAHAAAAAAAIAAoAAAAHAAAAAAAJAAoAAAAHAAAAAAAKAAoAAAAHAAAAAAALAAoAAAAHAAAAAAAMAAoAAAAHAAAAAAANAAoAAAAHAAAAAAAOAAoAAAAHAAAAAAAPAAoAAAAHAAAAAAAQAAoAAAAHAAAAAAARAAoAAAAHAAAAAAASAAoAAAAHAAAAAAATAAoAAAAHAAAAAAAUAAoAAAAHAAAAAAAVAAoAAAAHAAAAAAAWAAoAAAAHAAAAAAAXAAoAAAAHAAAAAAAYAAoAAAAHAAAAAAAZAAoAAAAHAAAAAAAaAAoAAAAHAAAAAAAbAAoAAAAHAAAAAAAcAAoAAAAHAAAAAAAdAAoAAAAHAAAAAAAeAAoAAAAHAAAAAAAkAAoAAAABAAAAAAAlAAoAAAABAAAAAAAmAAoAAAABAAAAAAAnAAoAAAABAAAAAAA=")
 tile_set = ExtResource("3_sm2a6")
 
-[node name="GravityField" parent="." unique_id=252940050 instance=ExtResource("4_difi0")]
+[node name="GravityField" parent="." unique_id=1951953841 instance=ExtResource("4_difi0")]
 position = Vector2(208, 32)
 size = Vector2(208, 64)
 
-[node name="ArenaGate" type="StaticBody2D" parent="." unique_id=2071480889]
+[node name="ArenaGate" type="StaticBody2D" parent="." unique_id=1628534094]
 position = Vector2(416, 32)
 script = ExtResource("5_yrlmn")
 size = Vector2(16, 112)
 arena = true
 
-[node name="Tesla" parent="." unique_id=1886348253 instance=ExtResource("6_hpgph")]
-position = Vector2(472, 56)
-length = 5
+[node name="Tesla" parent="." unique_id=2088419468 instance=ExtResource("6_hpgph")]
+position = Vector2(472, 88)
+length = 3
 direction = Vector2(0, 1)
 
-[node name="Tesla2" parent="." unique_id=261322232 instance=ExtResource("6_hpgph")]
-position = Vector2(584, 56)
-length = 5
+[node name="Tesla2" parent="." unique_id=1243425870 instance=ExtResource("6_hpgph")]
+position = Vector2(584, 88)
+length = 3
 direction = Vector2(0, 1)
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1706419573]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=633401511]
 position = Vector2(40, 135)
 script = ExtResource("7_x4nb1")
 
-[node name="Kvido" parent="." unique_id=233649404 instance=ExtResource("8_fo183")]
+[node name="Kvido" parent="." unique_id=1315929608 instance=ExtResource("8_fo183")]
 position = Vector2(88, 136)
 stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
 dialogue_pages = Array[String](["Dál už nejdu ani já. Za touhle bránou je reaktor. Kup, co uneseš, a hodně štěstí."])
 
-[node name="Event" parent="." unique_id=1114805338 instance=ExtResource("9_22xas")]
+[node name="Event" parent="." unique_id=1186431218 instance=ExtResource("9_22xas")]
 position = Vector2(120, 112)
 speaker_name = "Hlas Korporace"
 dialogue_pages = Array[String](["Narušitel v jádru komplexu. Strážce reaktoru aktivován. Všechny jednotky k šachtě reaktoru."])
 
-[node name="Lantern" type="Node2D" parent="." unique_id=722079035]
+[node name="Lantern" type="Node2D" parent="." unique_id=1840569693]
 position = Vector2(168, 144)
 script = ExtResource("10_f66ft")
 
-[node name="Guard" parent="." unique_id=1239279812 instance=ExtResource("11_42wyn")]
+[node name="Guard" parent="." unique_id=1806368533 instance=ExtResource("11_42wyn")]
 position = Vector2(248, 132)
 
-[node name="Shadow" parent="." unique_id=1629160286 instance=ExtResource("12_utfmj")]
+[node name="Shadow" parent="." unique_id=397389855 instance=ExtResource("12_utfmj")]
 position = Vector2(440, 135)
 
-[node name="ArenaGate2" type="StaticBody2D" parent="." unique_id=313810049]
+[node name="ArenaGate2" type="StaticBody2D" parent="." unique_id=1449232052]
 position = Vector2(496, 144)
 script = ExtResource("5_yrlmn")
 size = Vector2(80, 16)

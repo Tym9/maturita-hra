@@ -21,6 +21,7 @@ const FLOOD_HOLD := 1.6
 const COOL_TIME := 2.5
 const COOL_DAMAGE := 8
 const FOOT := 20.0
+const WALL_GAP := 16.0 # px: o tolik se zastaví před zdí nebo bokem římsy
 
 const COL_ROCK := Color(0.22, 0.17, 0.16)
 const COL_COOL := Color(0.45, 0.45, 0.48)
@@ -85,7 +86,9 @@ func _fight(delta: float):
 	match state:
 		State.WALK:
 			facing = 1 if dx > 0.0 else -1
-			if absf(dx) > 24.0:
+			# ke zdi / boku římsy dojde jen na dlaždici, ať žhavá hlava nesahá na hráče stojícího na římse
+			var wall := move_and_collide(Vector2(facing * WALL_GAP, 0.0), true)
+			if absf(dx) > 24.0 and not (wall and absf(wall.get_normal().x) > 0.5):
 				velocity.x = facing * WALK_SPEED * _speed()
 			if timer <= 0.0:
 				step += 1

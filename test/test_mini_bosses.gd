@@ -248,6 +248,18 @@ func _golem_extra(boss: Node):
 	boss.take_hit(2, Vector2.RIGHT)
 	player.is_dashing = false
 	_ok(boss.hp == hp - 4, "c5: dash skrz vychladlého golema ubere 4")
+	# golem dojde k boku římsy za hráčem, pak hráč popojde až na vnitřní hranu římsy (x 336-384)
+	player.global_position = room.global_position + Vector2(360, 103)
+	boss.position.x = 470.0
+	boss._set_state(0, 99.0) # WALK, bez hodů
+	boss.set_physics_process(true)
+	await _frames(240)
+	player.global_position = room.global_position + Vector2(383, 103)
+	player.health = player.max_health
+	player.invulnerable_timer = 0.0
+	await _frames(30)
+	boss.set_physics_process(false)
+	_ok(player.health == player.max_health, "c5: golem u římsy (x %.0f) nespálí hráče na její hraně" % boss.position.x)
 	player.global_position = room.global_position + Vector2(360, 119) # zpět na podlahu
 
 ## Krystalový červ: výpad obloukem skončí uvíznutím, bodce zraní hráče na podlaze, ne na pilíři.
@@ -378,5 +390,35 @@ func _shadow_extra(boss: Node):
 	arc.dangerous = true
 	var hit_beside: bool = boss._in_arc()
 	_ok(hit_on and not hit_off and not hit_beside, "c7: zapnutý oblouk ho zasáhne, vypnutý ani vedle ne")
+	# skutečný vstup: rozběh od x 540 doleva, skok, ve vrcholu dvojskok, přes levý oblouk, když svítí
+	boss.global_position = room.global_position + Vector2(608, 70) # z cesty (stín stojí)
+	player.global_position = room.global_position + Vector2(540, 135)
+	player.health = player.max_health
+	player.invulnerable_timer = 0.0
+	await _frames(20)
+	for i in 300: # na začátek zapnutí (svítí 1 s)
+		var was: bool = arc.dangerous
+		await physics_frame
+		if arc.dangerous and not was:
+			break
+	var live_cross := false
+	var hurt := false
+	var prev_x: float = player.global_position.x - room.global_position.x
+	Input.action_press("move_left")
+	for i in 70:
+		if i == 2 or i == 18:
+			Input.action_press("jump")
+		elif i == 16:
+			Input.action_release("jump")
+		await physics_frame
+		var x: float = player.global_position.x - room.global_position.x
+		if prev_x > arc.position.x and x <= arc.position.x:
+			live_cross = arc.dangerous
+		prev_x = x
+		hurt = hurt or player.is_dying or player.health < player.max_health
+	Input.action_release("move_left")
+	Input.action_release("jump")
+	_ok(live_cross and not hurt, "c7: skok s dvojskokem přenese hráče přes zapnutý oblouk (x %.0f)" % prev_x)
+	await _frames(30)
 	player.health = player.max_health
 	player.invulnerable_timer = 0.0

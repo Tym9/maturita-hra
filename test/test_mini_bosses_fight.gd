@@ -554,9 +554,9 @@ func _bot_c4():
 
 ## c5 Struskový golem: stát na kamenné římse dál od golema (záplava sahá 24 px nad podlahu, římsa 32 px),
 ## hroudám uhýbat po římse; když vychladne (šedý), dashovat skrz něj (4) a zpátky (4), pak zpátky na římsu.
-## Golem dojde až k boku římsy a jeho žhavá hlava sahá nad ni, takže se stojí jen na vzdálenější části římsy.
+## Golem se zastaví dlaždici před bokem římsy, takže se dá stát i na její vnitřní hraně.
 const C5_LEDGE := [Vector2(336.0, 384.0), Vector2(528.0, 576.0)] # x od-do kamenných říms (vrch y 112)
-const C5_STAND := [[343.0, 365.0], [545.0, 562.0]] # kde na římse stát (mezi konci se uhýbá hroudám)
+const C5_STAND := [[343.0, 380.0], [532.0, 562.0]] # kde na římse stát (mezi konci se uhýbá hroudám)
 const C5_LAUNCH := [398.0, 514.0] # odkud na římsu vyskočit (z boku od středu arény)
 func _bot_c5():
 	var p := P()
