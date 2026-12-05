@@ -165,3 +165,8 @@
   - c7: a tesla arc can't be jumped over (beam y 59-133, jump + double jump reaches feet y 61); crouching under a live arc is safe (crouched body y 135-144), verified in game. LEVEL_c7.md says the arc "can be jumped over".
 - files touched: test/test_mini_bosses_fight.gd (new), GAME_BRIEF.md
 - what to test: nothing new in the game; run the test after any boss / arena change.
+- 2026-12-05 fixed (user: fix c1 and c2 as proposed):
+  - c1_c04: both plank ledges one row higher (row 7, blueprint row 6 is brick wall now, scene rebuilt from LEVEL_c1.md, identical before apart from the planks). A jump under them now clears the Captain, so Brann's "jump over him and hit his back" works anywhere. The c1 fight bot now plays exactly that way (no planks): 4.9 s, 1 hit, both grab modes; the same bot on the old layout timed out 4/4. Side effect: a precise player can chain back hits (~0.4 s each), so the fight can be short.
+  - drone_mother.gd: `WAKE_GRACE` 0.4 s (real time, also in phase 2): the start of rising after a stun doesn't hurt, eye stays grey. The c2 fight bot now hits from 18 px like a mashing player: 0 hits (2 wake-up hits with the old code); test_mini_bosses.gd checks both halves (harmless in the grace, hurts after it; the first fails on the old code).
+- files touched: LEVEL_c1.md, levels/c1/c1_c04.tscn, enemies/drone_mother.gd, LEVEL_c2.md, test/test_mini_bosses.gd (129 checks), test/test_mini_bosses_fight.gd, dokumentace.md, GAME_BRIEF.md
+- what to test: c1_c04: under either plank jump over the Captain and hit his back; the planks are reachable by climbing the gate / right wall or a double jump at the apex. c2_c01: hit the stunned Mother up close, when she starts rising (grey eye) step away, no damage.

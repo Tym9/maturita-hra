@@ -463,7 +463,7 @@ room checkpoint = true
 room checkpoint = true
 ```
 - Enter L at h1 (cols 0-2 flat, `@` col 2, lamp), pew h2 (cols 5-7), grate h4 (cols 8-11), gap 3 to the gallery h5 (cols 15-19) = the tower door; exit R at h5 (rows 5-8 open). Blight bursts through the nave floor (cols 11-13); a fall just lands on the floor.
-- **Miniboss Matka dronů** (`0`, hovers at row 7 under the vault): arena gates `|` at col 3 (floor to ceiling, the checkpoint `@` stays outside) and col 19 (the exit, rows 5-8). She launches two small drones every other cycle, then locks on (red beam) and rams: dodge so she hits the wall, floor, gallery block or a gate, then hit her while she lies stunned (1.5 s). Beating her opens both gates (flag `boss_c2`, +5 crystals).
+- **Miniboss Matka dronů** (`0`, hovers at row 7 under the vault): arena gates `|` at col 3 (floor to ceiling, the checkpoint `@` stays outside) and col 19 (the exit, rows 5-8). She launches two small drones every other cycle, then locks on (red beam) and rams: dodge so she hits the wall, floor, gallery block or a gate, then hit her while she lies stunned (1.5 s); she rises harmless for the first 0.4 s (grey eye), so a player hitting her up close can step away. Beating her opens both gates (flag `boss_c2`, +5 crystals).
 
 ### c2_c02 — bell tower
 ```

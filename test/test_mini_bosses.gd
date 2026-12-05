@@ -187,7 +187,7 @@ func _captain_extra(boss: Node):
 	boss._shockwave()
 	_ok(get_nodes_in_group("enemy_projectiles").size() == before + 2, "c1: rána štítem pošle 2 rázové vlny")
 
-## Matka dronů: vypustí 2 malé drony, náraz do zdi = omráčení.
+## Matka dronů: vypustí 2 malé drony, náraz do zdi = omráčení, probuzení chvíli neškodné.
 func _mother_extra(boss: Node):
 	boss._spawn_drones()
 	await _frames(1)
@@ -204,6 +204,23 @@ func _mother_extra(boss: Node):
 			break
 	boss.set_physics_process(false)
 	_ok(stunned, "c2: nálet do klenby ji omráčí")
+	# probuzení: prvních WAKE_GRACE s zvedání dotyk nezraňuje (hráč stihne odstoupit), potom už ano
+	for rise_left in [boss.RISE_TIME, boss.RISE_TIME - boss.WAKE_GRACE - 0.05]:
+		player.health = player.max_health
+		player.invulnerable_timer = 0.0
+		boss.position = boss.home + Vector2(0, 60) # níž než domov, jinak by hned přešla do vznášení
+		boss._set_state(5, rise_left) # RISE
+		player.global_position = boss.global_position
+		player.velocity = Vector2.ZERO
+		boss.set_physics_process(true)
+		await _frames(3)
+		boss.set_physics_process(false)
+		if rise_left == boss.RISE_TIME:
+			_ok(player.health == player.max_health, "c2: hned po probuzení se zvedá neškodně (hráč v ní, %d HP)" % player.health)
+		else:
+			_ok(player.health == player.max_health - 25, "c2: po %.1f s zvedání dotyk zase zraní (%d HP)" % [boss.WAKE_GRACE, player.health])
+	player.health = player.max_health
+	player.invulnerable_timer = 0.0
 
 ## Struskový golem: hodí hroudu, záplava stoupne a opadne, vychladlého dash ubere 4.
 func _golem_extra(boss: Node):

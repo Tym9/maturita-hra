@@ -386,12 +386,8 @@ func incoming(within: float, r: float = 14.0) -> Dictionary:
 
 # ---------------------------------------------------------------- boti
 
-## c1 Kapitán hlídky (jak radí Brann: výpad do zdi = omráčení, pak mlátit i shora). Pod dřevěnými římsami
-## (sloupce 6-8 a 14-16) se nedá vyskočit nad kapitána, takže bot stojí na římse: kapitán dojde pod ni
-## nebo vyrazí výpadem do zdi pod druhou římsou; omráčeného bot seskočí a mlátí (hasák, dupnutí), pak
-## uteče volným pruhem uprostřed na druhou římsu. Rázové vlny přeskakuje.
-const C1_PERCH := [104.0, 264.0] # kde na římse stát (u vnější hrany, odkud se seskočí na kapitána u zdi)
-const C1_LAUNCH := [[88.0, 158.0], [210.0, 288.0]] # odkud se na římsu vyskočí (volné sloupce)
+## c1 Kapitán hlídky přesně podle Branna, bez dřevěných říms: přeskočit ho (nebo se odrazit od přilby)
+## a praštit hasákem do zad; výpad přeskočit, ať narazí do zdi, a omráčeného mlátit; rázové vlny přeskakovat.
 func _bot_c1():
 	var p := P()
 	var b := B()
@@ -400,61 +396,49 @@ func _bot_c1():
 	var on_floor: bool = player.is_on_floor()
 	var st = seen()
 	var lunging: bool = absf(boss.velocity.x) > 150.0
-	var perched: bool = on_floor and p.y < 60.0
-	var plank_i: int = 0 if p.x < 184.0 else 1
-	if boss.state == 4 and st == 4: # omráčený u zdi: seskočit na něj a mlátit
-		var wall := -1.0 if b.x < 184.0 else 1.0
-		if perched:
-			keys["move_left" if wall < 0.0 else "move_right"] = true # přes vnější hranu římsy dolů na něj
-		elif not on_floor and p.y < 100.0:
-			go(b.x, 3.0)
-		else:
-			go(b.x - wall * 20.0, 4.0)
-		if p.distance_to(b) < 40.0:
-			swing(b)
-		mem.target = 1 - (0 if b.x < 184.0 else 1)
+	var away: bool = signf(p.x - b.x) != float(boss.facing) # kapitán se dívá od hráče
+	if on_floor and p.y < 60.0: # odraz od přilby ho vynesl na římsu: seskočit hranou dál od kapitána
+		var edges: Array = [88.0, 152.0] if p.x < 184.0 else [216.0, 280.0] # těsně za hranou, ne až u zdi
+		go(edges[0] if absf(edges[0] - b.x) > absf(edges[1] - b.x) else edges[1], 1.0)
 		return
-	if perched:
-		if mem.get("hop", -1) == plank_i:
-			mem.hop = -1 # doskočil na druhou římsu
-		if mem.get("hop", -1) == -1 and adx < 64.0 and not lunging and st != 2 and st != 5:
-			mem.hop = 1 - plank_i # kapitán je pod římsou: přeskok na druhou
-		if mem.hop != -1:
-			go(C1_PERCH[mem.hop], 2.0)
-			want_jump(30)
-			mem.target = mem.hop
-		else:
-			go(C1_PERCH[plank_i], 3.0)
-			mem.target = plank_i
-		return
-	if not on_floor:
-		var tgt: int = mem.get("target", plank_i)
-		if p.y < 58.0:
-			go(C1_PERCH[tgt], 2.0)
-		elif player.velocity.y > -40.0 and player.air_jumps_left > 0:
-			want_jump(30) # dvojskok nahoru k římse
-		return
-	mem.hop = -1
-	if not incoming(0.3, 16.0).is_empty():
+	if not on_floor and p.y < 70.0 and player.velocity.y >= 0.0:
+		return # padá z výšky říms: nechat padat rovně (tlak do boku římsy by hráče přilepil)
+	if on_floor and not incoming(0.3, 16.0).is_empty():
 		want_jump(14) # rázová vlna
+	if boss.state == 4 and st == 4: # omráčený u zdi
+		go(b.x - signf(dx) * 24.0, 5.0)
+		if adx < 40.0:
+			swing(b)
 		return
-	# na zemi: na římsu dál od kapitána, odrazit se z volného sloupce na téhle straně od něj
-	var tgt := 0 if b.x > 184.0 else 1
-	var best := INF
-	var launch := p.x
-	for i in 2:
-		for lx in C1_LAUNCH[i]:
-			if signf(lx - b.x) == signf(p.x - b.x) and absf(lx - b.x) > 30.0:
-				var cost := absf(lx - p.x) + (0.0 if i == tgt else 60.0)
-				if cost < best:
-					best = cost
-					launch = lx
-					mem.target = i
-	if go(launch, 2.0):
-		want_jump(30)
+	if lunging or st == 2: # výpad: stát a přeskočit, až se přiřítí
+		if lunging and signf(boss.velocity.x) == signf(-dx) and on_floor and adx < 95.0 and adx > 45.0:
+			want_jump(22)
+		if not on_floor and adx < 36.0 and player.velocity.y > -60.0:
+			want_jump(16) # dvojskok, ať je nad ním déle
+		return
+	if st == 5 and on_floor: # rána štítem: odstoupit, vlny přeskočit
+		if adx < 50.0:
+			keys["move_left" if dx > 0.0 else "move_right"] = true
+		return
+	if away and boss.state != 3: # za zády: mlátit
+		go(b.x - signf(dx) * 24.0, 6.0)
+		if adx < 40.0:
+			swing(b)
+		return
+	# dívá se na hráče: rozběh a skok přes něj (dopad za ním)
+	var room_behind: float = (p.x - boss.arena_x.x) if dx > 0.0 else (boss.arena_x.y - p.x)
+	if on_floor and adx < 38.0 and room_behind > 40.0:
+		keys["move_left" if dx > 0.0 else "move_right"] = true # moc blízko: nejdřív odstoupit
+		return
+	keys["move_right" if dx > 0.0 else "move_left"] = true
+	if on_floor and adx < 60.0:
+		want_jump(24)
+	if not on_floor and adx < 30.0 and player.velocity.y > -40.0:
+		want_jump(16)
 
 ## c2 Matka dronů: čekat na podlaze mimo mříž (narazila by do ní), na konci zamíření (rudý paprsek 0.7 s)
-## uskočit stranou, ať narazí do podlahy; omráčenou mlátit, když se zvedá, odstoupit; malé drony srazit hasákem.
+## uskočit stranou, ať narazí do podlahy; omráčenou mlátit zblízka, když se začne zvedat, odstoupit (bot to
+## vidí o 0.2 s později); malé drony srazit hasákem.
 const C2_HOME := 216.0 # podlaha vpravo od mříže (mříž sloupce 8-11), vlevo od galerie
 func _bot_c2():
 	var p := P()
@@ -467,7 +451,7 @@ func _bot_c2():
 			if dp.distance_to(p) < 44.0:
 				swing(dp)
 	if boss.state == 4 and st == 4: # omráčená na zemi
-		go(b.x + (-28.0 if p.x < b.x else 28.0), 4.0) # hasák dosáhne, ale hráč se jí nedotýká (probudí se bez varování)
+		go(b.x + (-18.0 if p.x < b.x else 18.0), 4.0) # zblízka jako člověk; probouzí se WAKE_GRACE s neškodně, bot pak odstoupí
 		if p.distance_to(b) < 40.0:
 			swing(b)
 		mem.erase("lock_t")

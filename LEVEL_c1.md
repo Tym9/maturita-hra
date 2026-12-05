@@ -483,8 +483,8 @@ decor burning = true
 10 ZZZZZZZZZZZZZZZZZZZZ
  9 Z...|..............Z
  8 Z...|..............Z
- 7 Z...|..............Z
- 6 Z...|.WWW.....WWW..Z
+ 7 Z...|.WWW.....WWW..Z
+ 6 Z...|.qqqqqqqqqqq..Z
  5 ....|.qqqqqqqqqqq..|
  4 ....|.qbqqkqqqbqq..|
  3 .@3H|.qqqq9qqqqyax.|
@@ -498,7 +498,8 @@ decor burning = true
 3 repeat_dialogue_pages = Array[String](["Štít má jen vepředu. Do zad, nebo když narazí do zdi!"])
 ```
 - Breather in the ashes, then the c1 miniboss: Brann + health pack by the entry (`@` col 1), arena gates `|` at col 4 (floor to ceiling) and col 19 (the right exit, rows 3-5). Crossing past col 5 closes both; beating the Captain opens them for good (flag `boss_c1`, +5 crystals).
-- Arena cols 5-18 (14 tiles), floor h2, ceiling row 10: lunges cross it in under a second, so jump over (3 tiles is enough) or step onto the plank ledges (cols 6-8 and 14-16, top row 6, DJ / wall jump off the gate).
+- Arena cols 5-18 (14 tiles), floor h2, ceiling row 10: lunges cross it in under a second, so jump over (3 tiles is enough) or get onto the plank ledges (cols 6-8 and 14-16, top row 7: climb the gate / right wall, or a double jump right at the apex).
+- The planks sit one row higher than at first (2026-12-05): at row 6 a jump under them hit its head at y 89, below the Captain's helmet (hitbox from y 96), so Brann's "jump over him" only worked in the middle; now a plain jump clears him everywhere.
 
 ### c1_c05 — escape over the roofs
 ```

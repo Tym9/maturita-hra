@@ -5,7 +5,8 @@ extends MiniBoss
 ## druhý cyklus vypustí dva malé drony (když jich lítá míň), pak se zamkne (LOCK_TIME s míří rudým
 ## paprskem = telegraf) a vyrazí rovně na místo, kde hráč stál. Náraz do zdi, podlahy nebo brány ji
 ## omráčí: spadne na zem a STUN_TIME s se dá mlátit hasákem i dupnout (nejvýš STUN_DAMAGE za omráčení),
-## jinak ji pancíř chrání. Od půlky životů míří a letí o 25 % rychleji. Malé drony zmizí s ní.
+## jinak ji pancíř chrání. Probouzí se WAKE_GRACE s neškodně (oko ještě šedé), ať hráč stihne
+## odstoupit. Od půlky životů míří a letí o 25 % rychleji. Malé drony zmizí s ní.
 
 enum State { HOVER, SPAWN, LOCK, CHARGE, STUN, RISE }
 
@@ -15,6 +16,8 @@ const CHARGE_SPEED := 230.0
 const LOCK_TIME := 0.7
 const SPAWN_TIME := 0.6
 const STUN_TIME := 1.5
+const RISE_TIME := 1.5
+const WAKE_GRACE := 0.4 # s: začátek zvedání po omráčení ještě nezraňuje
 const STUN_DAMAGE := 6
 const MAX_DRONES := 2
 const MAX_CHARGE := 420.0
@@ -112,7 +115,7 @@ func _fight(delta: float):
 			velocity.x = move_toward(velocity.x, 0.0, 400.0 * delta)
 			velocity.y += ProjectSettings.get_setting("physics/2d/default_gravity") * delta
 			if timer <= 0.0:
-				_set_state(State.RISE, 1.5)
+				_set_state(State.RISE, RISE_TIME)
 		State.RISE:
 			velocity = Vector2(0.0, -70.0)
 			if timer <= 0.0 or position.y <= home.y:
@@ -127,9 +130,13 @@ func _fight(delta: float):
 		elif charged > MAX_CHARGE:
 			_set_state(State.HOVER, 0.8)
 	# Dotyk zraní (nálet silněji); omráčená je neškodná a dupnutí shora ji zraní, jinak se od ní jen odrazíš
-	var res := EnemyContact.resolve(self, hurt_area, Vector2.ZERO, state != State.STUN, STRONG_DAMAGE if state == State.CHARGE else Player.HIT_DAMAGE)
+	var res := EnemyContact.resolve(self, hurt_area, Vector2.ZERO, state != State.STUN and not _waking(), STRONG_DAMAGE if state == State.CHARGE else Player.HIT_DAMAGE)
 	if res == EnemyContact.STOMP and state == State.STUN:
 		_stun_hit(2)
+
+## Prvních WAKE_GRACE s zvedání (skutečný čas, i když od půlky životů běží časovač rychleji).
+func _waking() -> bool:
+	return state == State.RISE and timer > RISE_TIME - WAKE_GRACE * _fast()
 
 func _spawn_drones():
 	for side in [-1.0, 1.0]:
@@ -182,7 +189,7 @@ func _draw():
 	draw_rect(Rect2(-5, R - 4.0, 10, 4), hatch)
 	# oko
 	draw_circle(eye_dir, 4.5, Color(0.08, 0.06, 0.1))
-	draw_circle(eye_dir, 3.0, Color(0.35, 0.3, 0.3) if stunned else COL_EYE)
+	draw_circle(eye_dir, 3.0, Color(0.35, 0.3, 0.3) if stunned or _waking() else COL_EYE)
 	if stunned: # jiskry
 		for i in 3:
 			var p := Vector2(cos(clock * 6.0 + i * TAU / 3.0), sin(clock * 6.0 + i * TAU / 3.0)) * (R + 5.0)
