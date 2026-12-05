@@ -157,3 +157,11 @@
 - 2026-12-01 changed (user: the fall frame looks awful): custom fall frame removed (pad.png deleted, `fall` gone from `EXTRA_ANIMS` and the generator); in the air the old jump animation plays again, rising or falling.
 - files touched: enemies/cable_patrol.gd, LEVEL_c4.md, levels/c4/c4_c07.tscn, test/test_mini_bosses.gd, player.gd, tools/create_player_anims.py, assets/aseprite/pad.png (deleted), test/test_player_anims.gd, dokumentace.md, GAME_BRIEF.md, GRAFIKA.md
 - what to test: c4_c07: the gondola rides right, docks by the pylon with teal steam and "KOTVÍ!", climb the pylon and jump on its roof (or wrench it from the pylon top), 2-4 docks to win. Falling looks like before.
+- 2026-12-05 tested (user: check honestly that every miniboss can be beaten as intended): new `test/test_mini_bosses_fight.gd`, a bot per boss fights the real AI through player inputs only. All 7 beaten, 21/21 runs in auto grab and 21/21 in button grab (c1 31 s, c2 14 s, c3 12 s, c4 9-16 s, c5 22 s, c6 29-45 s, c7 9 s; 0-2 hits taken). No game code changed. Findings (not fixed, for the user to decide):
+  - c1: under the two plank ledges the jump tops out at y 89 (head hits the plank), the captain's hitbox starts at y 96, so "jump over him" works only in the middle strip (captain at x ~171-197); the bot wins from the planks with lunges into the walls. A stomp on his helmet under a plank can count as a side hit (the ceiling zeroes the fall speed).
+  - c2: after the 3rd hit of a stun she wakes in 0.3 s and the rising body hurts at once; hitting from closer than ~21 px means an unavoidable hit (bot hits from 28 px).
+  - c3: the brass ledge is reachable from the step by the right gate only with a near-apex double jump (3 px spare) or spring + double jump; the safe spot under the ledge is x 533-537 (vent at 520, step at 544).
+  - c5: the golem stops at the side of a stone ledge and its hot head reaches over it, so only the outer ~22 px of a ledge is safe.
+  - c7: a tesla arc can't be jumped over (beam y 59-133, jump + double jump reaches feet y 61); crouching under a live arc is safe (crouched body y 135-144), verified in game. LEVEL_c7.md says the arc "can be jumped over".
+- files touched: test/test_mini_bosses_fight.gd (new), GAME_BRIEF.md
+- what to test: nothing new in the game; run the test after any boss / arena change.
