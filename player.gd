@@ -315,6 +315,10 @@ func select_hotbar_slot(idx: int):
 	if is_instance_valid(inventory_ui) and inventory_ui.has_method("update_ui"):
 		inventory_ui.update_ui()
 
+## Hráč nástroj má (s cheaty vždy, Global.cheats).
+func _has_tool(item_id: String) -> bool:
+	return Global.cheats or grid_inventory.has_item(item_id)
+
 ## Id nástroje ve vybraném slotu ("" = prázdný slot).
 func active_item_id() -> String:
 	var item = grid_inventory.get_equipped(active_slot) if grid_inventory else null
@@ -324,7 +328,7 @@ func active_item_id() -> String:
 func is_item_ready(item_id: String) -> bool:
 	if not grid_inventory:
 		return false
-	if grid_inventory.is_equipped(item_id):
+	if Global.cheats or grid_inventory.is_equipped(item_id):
 		return true
 	if grid_inventory.free_slot() != -1:
 		for item in grid_inventory.items:
@@ -487,7 +491,7 @@ func set_hook_equipped(value: bool):
 		select_hotbar_slot(slot if value else 1 - slot)
 
 func perform_melee_attack():
-	if not grid_inventory.has_item("wrench"):
+	if not _has_tool("wrench"):
 		_show_missing_item_popup("Chybí Hasák!")
 		return
 	if not is_item_ready("wrench"):
@@ -638,6 +642,9 @@ func _physics_process(delta):
 	_process_pills(delta)
 	if is_dying:
 		return # toxicita mohla právě zabít
+	if Global.cheats: # nekonečná výdrž a dashe (jako Assist Mode v Celeste)
+		stamina = stamina_max
+		can_dash = true
 
 	if is_gliding:
 		velocity = glide_velocity # anomální zeď: rovný let bez gravitace a ovládání
@@ -979,7 +986,7 @@ func perform_dash():
 	if _ability_blocked(&"dash"):
 		_show_missing_item_popup("Dash potlačen polem!")
 		return
-	if not grid_inventory.has_item("gravity_coil"):
+	if not _has_tool("gravity_coil"):
 		_show_missing_item_popup("Chybí Gravity Coil!")
 		return
 	if not is_item_ready("gravity_coil"):
@@ -1014,7 +1021,7 @@ func perform_dash():
 ## Vrták ze slotu [LMB]: najde vrtatelnou skálu ve směru `aim_pos` (výchozí = myš) do DRILL_RANGE,
 ## zastaví hráče na místě (i ve vzduchu) a po DRILL_TIME ji rozbije. Bez skály v dosahu jen hláška.
 func start_drill(aim_pos: Vector2 = Vector2.INF):
-	if not grid_inventory.has_item("drill"):
+	if not _has_tool("drill"):
 		_show_missing_item_popup("Chybí vrták!")
 		return
 	if not is_item_ready("drill"):
@@ -1102,7 +1109,7 @@ func respawn():
 	Global.room_reset.emit()
 
 func take_damage(amount: int = HIT_DAMAGE, from_pos: Vector2 = Vector2.ZERO):
-	if invulnerable_timer > 0 or is_dying:
+	if invulnerable_timer > 0 or is_dying or Global.cheats:
 		return
 	var damped := damp_timer > 0.0
 	if damped: # tlumič: poloviční zásah (okamžité smrti a toxicita jdou mimo take_damage)
@@ -1187,7 +1194,7 @@ func _show_missing_item_popup(msg: String):
 	tw.tween_callback(float_label.queue_free)
 
 func _process_dash_attack():
-	if not grid_inventory or not grid_inventory.has_item("gravity_coil"):
+	if not grid_inventory or not _has_tool("gravity_coil"):
 		return
 	var enemies = get_tree().get_nodes_in_group("enemies")
 	for enemy in enemies:
@@ -1303,7 +1310,7 @@ func fire_hook(custom_target_pos: Vector2 = Vector2.INF):
 	if _ability_blocked(&"grapple"):
 		_show_missing_item_popup("Hák potlačen polem!")
 		return
-	if not grid_inventory.has_item("grapple_hook"):
+	if not _has_tool("grapple_hook"):
 		_show_missing_item_popup("Chybí Hák!")
 		return
 	if not is_item_ready("grapple_hook"):

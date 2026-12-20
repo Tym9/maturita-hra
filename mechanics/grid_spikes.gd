@@ -42,7 +42,7 @@ func _ready():
 	queue_redraw()
 
 func _on_body_entered(body):
-	if body.name == "Player" or body.is_in_group("player"):
+	if (body.name == "Player" or body.is_in_group("player")) and not Global.cheats:
 		if body.has_method("take_damage"):
 			body.take_damage(Player.HIT_DAMAGE, global_position)
 		if body.has_method("die"):

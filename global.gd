@@ -96,10 +96,44 @@ func _apply_fullscreen():
 	if DisplayServer.get_name() != "headless":
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED)
 
+## Cheaty na předvádění (jako Cheat Mode v Celeste, tam tajná kombinace v prologu): kód ↑ ↑ ↓ ↓ ← → ← → B A
+## kdekoli (menu, hra, pauza) je zapne / vypne. Hráče nic nezraní ani nezabije (kromě pádu do propasti),
+## má nekonečnou výdrž a dashe, hasák / cívka / hák fungují i bez předmětu a v kapitole F1 ukáže id místností,
+## F2 / Shift+F2 skočí na další / předchozí místnost. Neukládá se: po spuštění hry jsou vypnuté.
+const CHEAT_CODE: Array[Key] = [KEY_UP, KEY_UP, KEY_DOWN, KEY_DOWN, KEY_LEFT, KEY_RIGHT, KEY_LEFT, KEY_RIGHT, KEY_B, KEY_A]
+var cheats := false
+var _cheat_step := 0
+var _cheat_label: Label
+
 func _input(event):
-	# F11 přepíná celou obrazovku / okno
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F11:
+	if not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	if event.keycode == KEY_F11: # celá obrazovka / okno
 		toggle_fullscreen()
+	if event.keycode == CHEAT_CODE[_cheat_step]:
+		_cheat_step += 1
+	elif _cheat_step != 2 or event.keycode != KEY_UP: # ↑ ↑ ↑ nechá rozepsané poslední dvě ↑
+		_cheat_step = int(event.keycode == KEY_UP)
+	if _cheat_step == CHEAT_CODE.size():
+		_cheat_step = 0
+		toggle_cheats()
+
+func toggle_cheats():
+	cheats = not cheats
+	Audio.play("checkpoint" if cheats else "error")
+	if not _cheat_label:
+		var layer := CanvasLayer.new()
+		layer.layer = 100
+		_cheat_label = Label.new()
+		_cheat_label.text = "CHEATY · F2 / Shift+F2 místnost"
+		_cheat_label.add_theme_font_size_override("font_size", 6)
+		_cheat_label.add_theme_color_override("font_color", Color(0.4, 1.0, 0.9))
+		_cheat_label.add_theme_color_override("font_outline_color", Color.BLACK)
+		_cheat_label.add_theme_constant_override("outline_size", 2)
+		layer.add_child(_cheat_label)
+		add_child(layer)
+		_cheat_label.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT, Control.PRESET_MODE_MINSIZE, 2) # až ve stromu: velikost podle písma
+	_cheat_label.visible = cheats
 
 func _process(delta):
 	# Automatická detekce načtené úrovně

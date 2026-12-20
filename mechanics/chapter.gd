@@ -4,7 +4,8 @@ extends Node2D
 ## Kořen kapitoly (Celeste): místnosti (Room) jsou přímí potomci položení hranou k hraně ve světě.
 ## Hlídá přechody mezi místnostmi, neviditelné okraje, smrt propadem, aktivaci jen aktuální místnosti a sousedů
 ## a ukládání v checkpoint místnostech. Ladění: F1 hranice a id, F2 / Shift+F2 teleport
-## na další / předchozí místnost, spuštění s `-- --room=<id>` teleportuje rovnou.
+## na další / předchozí místnost (v exportu jen se zapnutými cheaty, Global.cheats), spuštění s `-- --room=<id>`
+## teleportuje rovnou.
 
 const TRANSITION_FREEZE: float = 0.3
 const EDGE_HALF_WIDTH: float = 7.0 # polovina šířky hráče (player.tscn 14x18): tělo nevyjede z obrazu
@@ -161,7 +162,7 @@ func _place_player(room: Room):
 	player.awaiting_room_spawn = spawn == null
 
 func _unhandled_input(event):
-	if not OS.is_debug_build() or not (event is InputEventKey and event.pressed and not event.echo):
+	if not (OS.is_debug_build() or Global.cheats) or not (event is InputEventKey and event.pressed and not event.echo):
 		return
 	if event.keycode == KEY_F1:
 		debug_overlay.visible = not debug_overlay.visible

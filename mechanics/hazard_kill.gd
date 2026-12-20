@@ -7,7 +7,7 @@ class_name HazardKill
 ## Zabije hráče, který se právě teď překrývá s oblastí.
 static func check(area: Area2D) -> void:
 	var player = player_in(area)
-	if player:
+	if player and not Global.cheats: # cheaty: hazardy nezabíjí
 		player.die()
 
 ## Hráč, který se právě teď překrývá s oblastí (nebo null).

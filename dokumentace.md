@@ -43,6 +43,7 @@ Hra využívá speciální autorské pixel-artové textury nakopírované ze slo
   - **Počítadlo Zabití (Kill Count - vpravo nahoře):** Zobrazuje celkový počet zničených nepřátel.
   - Obě počítadla se při návratu do hlavního menu nulují.
 - **Zóna Cíle (level_end.tscn):** Zlatý portál na konci každého levelu, který automaticky vyvolá StageClearScreen a načte další etapu v pořadí.
+- **Cheaty na předvádění (jako Cheat Mode v Celeste):** v Celeste se cheat mode zapíná tajnou kombinací kláves (v prologu) a odemkne všechny kapitoly; tady jsou všechny kapitoly ve výběru odjakživa, takže cheaty slouží k rychlému posunu ke konkrétní ukázce. Kód **↑ ↑ ↓ ↓ ← → ← → B A** kdekoli (menu, hra, pauza) je zapne, stejný kód vypne (zvuk + tyrkysový nápis „CHEATY“ vpravo dole). Se zapnutými cheaty hráče nic nezraní ani nezabije (zásahy, bodáky, hazardy; pád do propasti ano), výdrž na zdi a dash se hned doplňují (nekonečné dashe jako Assist Mode v Celeste), hasák (F), cívka (dash) a hák (RMB) fungují i bez předmětu v batohu a v kapitole **F2 / Shift+F2** skočí na další / předchozí místnost, **F1** ukáže hranice a id místností. Neukládá se, po spuštění hry jsou vypnuté. Kód: `Global.toggle_cheats()`, `Global.cheats`; test `test/test_cheats.gd`.
 
 ---
 
