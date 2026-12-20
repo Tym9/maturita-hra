@@ -166,8 +166,11 @@ func record_crystal(id: String, grand: bool = false):
 	_save_progress()
 
 ## Krystaly k utracení v krámcích: sebrané (běžný 1, velký GRAND_VALUE) + odměny za bossy minus utracené.
-## Sbírka (záznamy krystalů, statistiky kapitol) se utrácením nemění.
+## Sbírka (záznamy krystalů, statistiky kapitol) se utrácením nemění. S cheaty (Global.cheats) je jich vždy CHEAT_WALLET.
+const CHEAT_WALLET := 999
 func wallet() -> int:
+	if Global.cheats:
+		return CHEAT_WALLET
 	var w: Dictionary = progress.get("wallet", {})
 	return progress.crystals.size() + progress.grand.size() * GRAND_VALUE + int(w.get("bonus", 0)) - int(w.get("spent", 0))
 
@@ -181,6 +184,8 @@ func reward(amount: int):
 func spend(amount: int) -> bool:
 	if amount < 0 or amount > wallet():
 		return false
+	if Global.cheats:
+		return true # nákup s cheaty skutečnou peněženku nemění
 	var w: Dictionary = progress.get_or_add("wallet", {})
 	w["spent"] = int(w.get("spent", 0)) + amount
 	_save_progress()
