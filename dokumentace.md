@@ -99,6 +99,10 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 
 ### 3.3 Hlavní menu
 
+![Hlavní menu](docs/obrazky/hlavni_menu.png)
+
+*Obrázek 1: Hlavní menu.*
+
 - **Pokračovat:** načte poslední uložené místo.
 - **Nová hra:** začne prologem. Smaže uložení, sebrané krystaly i odemčené zámky, proto se při existujícím postupu ptá podruhé.
 - **Výběr kapitoly:** všechny kapitoly jsou otevřené od začátku. Karta kapitoly ukazuje popis, nové mechaniky a sebrané krystaly. Hráč začíná s prázdným batohem a potřebné nástroje najde v truhle u startu.
@@ -109,7 +113,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 
 ![Herní obrazovka](docs/obrazky/hud_hra.png)
 
-*Obrázek 1: Vlevo nahoře zdraví, pod ním toxicita, počet smrtí, běžící pilulka a krystaly. Vpravo počet poražených nepřátel, dole dva sloty nástrojů.*
+*Obrázek 2: Vlevo nahoře zdraví, pod ním toxicita, počet smrtí, běžící pilulka a krystaly. Vpravo počet poražených nepřátel, dole dva sloty nástrojů.*
 
 Barvy mají stálý význam: **červená a oranžová zabíjí, tyrkysová a mosazná pomáhá, fialová patří gravitaci.**
 
@@ -198,13 +202,13 @@ Soubory `level1.tscn` až `level3.tscn` jsou starší úrovně mimo kampaň, pou
 
 ![Struktura herního obsahu](docs/obrazky/er_content.png)
 
-*Obrázek 2: Z čeho se skládá kapitola. Hra nemá databázi, tato data jsou uložená ve scénách Godotu.*
+*Obrázek 3: Z čeho se skládá kapitola. Hra nemá databázi, tato data jsou uložená ve scénách Godotu.*
 
 Kapitola (`Chapter`) obsahuje místnosti (`Room`) položené hranou k hraně. Místnost má velikost v celých obrazovkách, alespoň jeden bod oživení a může být checkpointem. Počítá se jen aktuální místnost a její sousedé.
 
 ![Přechod mezi místnostmi a smrt](docs/obrazky/fl_rooms.png)
 
-*Obrázek 3: Co se děje při opuštění místnosti a při smrti.*
+*Obrázek 4: Co se děje při opuštění místnosti a při smrti.*
 
 - Za okrajem je jiná místnost: kamera přejede, hra na 0,3 s stojí a nastaví se nový bod oživení.
 - Za bočním nebo horním okrajem nic není: hráče zastaví neviditelná zeď.
@@ -215,7 +219,7 @@ Kapitola (`Chapter`) obsahuje místnosti (`Room`) položené hranou k hraně. M�
 
 ![Stavy hráče](docs/obrazky/st_player.png)
 
-*Obrázek 4: Stavy pohybu hráče.*
+*Obrázek 5: Stavy pohybu hráče.*
 
 Hráč je `CharacterBody2D`, logika je v `player.gd`.
 
@@ -263,7 +267,11 @@ Závěrečný boss (`enemies/reactor_warden.gd`) má 16 životů a pancíř, kte
 | 1 (16–9 životů) | salva tří mířených střel, potom úder pístem, který po zemi vyšle dvě střely do stran |
 | 2 (8–0 životů) | Správce obrací gravitaci sálu, salvy jsou vějíře a útoky rychlejší |
 
-Po úderu pístem je jádro odkryté 1,8 s (ve druhé fázi 1,5 s) a jde mu ubrat nejvýš 4 životy. Když hráč zemře, začíná znovu aktuální fáze. Po porážce se zobrazí závěrečný souhrn.
+Po úderu pístem je jádro odkryté 1,8 s (ve druhé fázi 1,5 s) a jde mu ubrat nejvýš 4 životy. Když hráč zemře, začíná znovu aktuální fáze. Po porážce se zobrazí závěrečný souhrn s časem, krystaly, smrtmi a řádkem za každou dokončenou kapitolu.
+
+![Závěrečný souhrn](docs/obrazky/zaverecny_souhrn.png)
+
+*Obrázek 6: Závěrečný souhrn (ukázková data).*
 
 ### 4.9 Pasti a prvky prostředí
 
@@ -357,12 +365,14 @@ Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app
 
 | Soubor | Obsah | Kdy se zapisuje |
 |---|---|---|
-| `save.json` | scéna, místnost, bod oživení, zdraví, batoh, obsah truhel, počet smrtí a poražených nepřátel | příchod do kapitoly, checkpoint, ruční uložení |
+| `save.json` | scéna, místnost, bod oživení, zdraví, batoh, obsah truhel, statistiky (celkový čas, smrti, poražení nepřátelé, dokončené kapitoly a rozehraná kapitola) | příchod do kapitoly, checkpoint, ruční uložení |
 | `progress.json` | sebrané krystaly, příznaky odemčených zámků a poražených minibossů, peněženka | hned při každé změně |
 | `settings.cfg` | způsob lezení, celá obrazovka, hlasitost | při změně nastavení |
 
 - Oddělení obou souborů zajišťuje, že sebraný krystal nezmizí smrtí ani návratem ke staršímu uložení.
 - Když se po úpravě úrovně uložená pozice ocitne mimo místnosti, hráč začne v uložené místnosti.
+- Statistiky se po Pokračovat obnoví z posledního uložení. Krystaly se při dokončení kapitoly počítají z `progress.json`, takže nechybí ani ty sebrané po uložení.
+- Výběr kapitoly z menu začíná nový průchod s nulovými statistikami.
 - Starší uložené hry se třemi srdíčky se převedou na 100 životů.
 
 ### 4.16 Zvuk a hudba
@@ -478,6 +488,8 @@ První tvar platí pro testy, které mají vlastní scénu, druhý pro ostatní.
 | Struskový golem pálil hráče na římse | zastavil se těsně u ní | zastaví dlaždici před ní |
 | Zapnutý oblouk v aréně Stínu nešel přeskočit | paprsek byl příliš vysoký | oblouky zkráceny |
 | Ikona háku se ve Windows 10 nezobrazila | písmo nemá použitý znak | nahrazena kotvou |
+| Po Pokračovat chyběl v závěrečném souhrnu čas a kapitoly | ukládaly se jen smrti a zabití | ukládají se všechny statistiky |
+| Závěrečný souhrn přetékal z obrazovky | rozložení počítalo se třemi úrovněmi, řádků je devět | menší rozestupy, výšku hlídá test |
 
 ### 6.3 Testování s hráči
 

@@ -555,7 +555,6 @@ func _on_new_game_pressed():
 		btn_new_game.add_theme_color_override("font_focus_color", Color(1.0, 0.55, 0.42))
 		_info.text = "Potvrď znovu: smaže uložení i krystaly"
 		return
-	Global.reset_all_stats()
 	SaveManager.pending_load = false
 	SaveManager.delete_save()
 	SaveManager.reset_progress()
@@ -575,9 +574,7 @@ func _on_quit_pressed():
 	get_tree().quit()
 
 func _start_level(scene_path: String):
-	Global.death_count = 0
-	Global.kill_count = 0
-	Global.has_persistent_player = false # výběr kapitoly začíná s prázdným batohem, předměty jsou v truhlách
+	Global.reset_all_stats() # výběr kapitoly = nový průchod: nulové statistiky, prázdný batoh, předměty jsou v truhlách
 	get_tree().change_scene_to_file(scene_path)
 
 # --- Efekty: vinětace, částice, ozubené kolo ---------------------------------------------------------

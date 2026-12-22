@@ -22,7 +22,6 @@ var kill_count: int = 0:
 		kill_count = val
 
 var total_time: float = 0.0
-var total_crystals: int = 0
 
 # Přenášení stavu hráče a inventáře mezi kapitolami
 var persistent_player_inventory: Array = []
@@ -48,6 +47,9 @@ var last_stage_result: Dictionary = {}
 
 # Historie všech dokončených etap (pro závěrečnou celkovou tabulku)
 var completed_stages: Array[Dictionary] = []
+
+# Rozehraná kapitola z uložené hry; start_stage() ji po Pokračovat použije místo nul
+var resumed_stage: Dictionary = {}
 
 var last_detected_scene_path: String = ""
 
@@ -192,11 +194,36 @@ func start_stage(stage_idx: int, title: String = "", max_crystals: int = 5):
 	stage_kills = 0
 	stage_crystals = 0
 	stage_max_crystals = max_crystals
+	if int(resumed_stage.get("index", -1)) == stage_idx:
+		stage_time = float(resumed_stage.get("time", 0.0))
+		stage_deaths = int(resumed_stage.get("deaths", 0))
+		stage_kills = int(resumed_stage.get("kills", 0))
+	resumed_stage = {}
 	stage_active = true
+
+## Statistiky do uložené hry (SaveManager), aby závěrečná tabulka platila i po Pokračovat.
+func stats_to_save() -> Dictionary:
+	return {
+		"deaths": death_count,
+		"kills": kill_count,
+		"total_time": total_time,
+		"completed_stages": completed_stages,
+		"stage": {"index": current_stage_index, "time": stage_time, "deaths": stage_deaths, "kills": stage_kills}
+	}
+
+## Starší uložené hry mají jen smrti a zabití, zbytek začne od nuly.
+func load_stats(stats: Dictionary):
+	death_count = int(stats.get("deaths", 0))
+	kill_count = int(stats.get("kills", 0))
+	total_time = float(stats.get("total_time", 0.0))
+	completed_stages.assign(stats.get("completed_stages", []))
+	resumed_stage = stats.get("stage", {})
 
 func finish_stage(title: String, max_crystals: int, next_scene: String):
 	stage_active = false
 	pending_next_scene = next_scene
+	# Podle trvalých záznamů: krystal sebraný po posledním uložení se po Pokračovat neztratí
+	stage_crystals = maxi(stage_crystals, CollectibleCrystal.scene_stats(get_tree()).got)
 
 	# Bezpečnostní pojistka: pokud stav ještě nebyl uložen, uložíme hráče ze scény
 	if not has_persistent_player:
@@ -264,7 +291,6 @@ func on_enemy_killed():
 	kill_count += 1
 
 func on_crystal_collected(amount: int = 1):
-	total_crystals += amount
 	if stage_active:
 		stage_crystals += amount
 
@@ -279,7 +305,6 @@ func reset_all_stats():
 	death_count = 0
 	kill_count = 0
 	total_time = 0.0
-	total_crystals = 0
 	current_stage_index = 1
 	current_stage_title = "ETAPA 1: STARÉ DÍLNY"
 	stage_time = 0.0
@@ -291,6 +316,7 @@ func reset_all_stats():
 	last_detected_scene_path = ""
 	last_stage_result.clear()
 	completed_stages.clear()
+	resumed_stage = {}
 	persistent_player_inventory.clear()
 	persistent_player_health = 100
 	persistent_player_max_health = 100

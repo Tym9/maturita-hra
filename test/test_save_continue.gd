@@ -54,10 +54,51 @@ func _run():
 	var progress_backup := _read(SaveManager.PROGRESS_PATH)
 	for path in SCENES:
 		await _check(path)
+	await _check_stats()
 	_restore(SaveManager.SAVE_PATH, save_backup)
 	_restore(SaveManager.PROGRESS_PATH, progress_backup)
 	print("FAILS: ", fails)
 	quit(1 if fails else 0)
+
+## Závěrečná tabulka po vypnutí hry: čas, dokončené kapitoly i rozehraná kapitola se vrátí z uložené hry.
+func _check_stats():
+	Global.reset_all_stats()
+	Global.completed_stages.append({"stage_index": 0, "title": "PROLOG", "time": 100.0, "deaths": 1, "kills": 0, "crystals": 2, "max_crystals": 3})
+	change_scene_to_file("res://levels/c1/chapter1.tscn")
+	await _load("res://levels/c1/chapter1.tscn")
+	Global.total_time = 500.0
+	Global.stage_time = 60.0
+	Global.death_count += 2
+	Global.kill_count += 3
+	current_scene.get_node("Player/CanvasLayer/PauseMenu")._on_save_pressed()
+	change_scene_to_file("res://main_menu.tscn")
+	await _load("res://main_menu.tscn")
+	Global.reset_all_stats() # jako po vypnutí hry
+	current_scene._on_continue_pressed()
+	await _load("res://levels/c1/chapter1.tscn")
+	_ok(Global.total_time >= 500.0 and Global.total_time < 510.0, "statistiky: celkový čas po Pokračovat (%.1f)" % Global.total_time)
+	_ok(Global.stage_time >= 60.0 and Global.stage_time < 70.0 and Global.stage_deaths == 2 and Global.stage_kills == 3, "statistiky: rozehraná kapitola pokračuje (%.1f s, %d smrti, %d zabití)" % [Global.stage_time, Global.stage_deaths, Global.stage_kills])
+	SaveManager.progress.crystals = {}
+	SaveManager.record_crystal(root.get_tree().get_nodes_in_group("collectibles").filter(func(c): return current_scene.is_ancestor_of(c))[0].id)
+	Global.finish_stage("KAPITOLA 1", 7, "")
+	_ok(Global.completed_stages.size() == 2 and Global.last_stage_result.crystals == 1, "statistiky: prolog zůstal a krystal ze záznamů se počítá")
+	var screen = load("res://ui/grand_summary_screen.tscn").instantiate()
+	root.add_child(screen)
+	_ok(screen.total_crystals_val.text.begins_with("3 / 10"), "souhrn: krystaly jsou součet kapitol (%s)" % screen.total_crystals_val.text)
+	for i in 7: # všech 9 řádků (prolog, 7 kapitol, boss) se musí vejít na obrazovku
+		Global.completed_stages.append({"title": "KAPITOLA", "crystals": 1, "max_crystals": 12})
+	screen._populate_grand_summary()
+	await _frames(3)
+	_ok(screen.get_node("CenterContainer/Panel").size.y <= 180.0, "souhrn: panel s 9 řádky se vejde na 180 px (%.0f)" % screen.get_node("CenterContainer/Panel").size.y)
+	screen.queue_free()
+	Global.load_stats({"deaths": 4.0, "kills": 5.0})
+	_ok(Global.death_count == 4 and Global.total_time == 0.0 and Global.completed_stages.is_empty(), "statistiky: starší uložená hra bez časů se načte")
+	change_scene_to_file("res://main_menu.tscn")
+	await _load("res://main_menu.tscn")
+	Global.total_time = 99.0
+	current_scene._start_level("res://levels/c1/chapter1.tscn")
+	await _load("res://levels/c1/chapter1.tscn")
+	_ok(Global.total_time < 10.0 and Global.stage_time < 10.0, "statistiky: výběr kapitoly začíná od nuly")
 
 func _check(path: String):
 	var label: String = path.get_file()

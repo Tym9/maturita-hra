@@ -48,10 +48,7 @@ func save_game(player_node = null, scene_path: String = "", room_id: String = ""
 		"timestamp": Time.get_unix_time_from_system(),
 		"current_scene": current_scene_path,
 		"room_id": room_id, # místnost kapitoly (checkpoint), prázdné u starých levelů
-		"stats": {
-			"deaths": Global.death_count,
-			"kills": Global.kill_count
-		},
+		"stats": Global.stats_to_save(),
 		"player": {},
 		"chests": chests
 	}
@@ -136,11 +133,7 @@ func apply_save_to_player(player_node) -> bool:
 		player_node.load_inventory_save_data(pdata["inventory"])
 		
 	if current_save_data.has("stats"):
-		var stats = current_save_data["stats"]
-		if stats.has("deaths"):
-			Global.death_count = int(stats["deaths"])
-		if stats.has("kills"):
-			Global.kill_count = int(stats["kills"])
+		Global.load_stats(current_save_data["stats"])
 			
 	if player_node.has_method("_init_ui"):
 		player_node._init_ui()

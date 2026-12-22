@@ -55,7 +55,6 @@ func test_global_stage_stats_tracking():
 	
 	Global.on_crystal_collected(4)
 	assert_true(Global.stage_crystals == 4, "Zaznamenány 4 sebrané krystaly v etapě")
-	assert_true(Global.total_crystals == 4, "Celkové krystaly = 4")
 	
 	# Dokončení etapy 1
 	Global.finish_stage("ETAPA 1: STARÉ DÍLNY", 5, "res://level2.tscn")

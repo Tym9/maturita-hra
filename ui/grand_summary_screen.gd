@@ -6,10 +6,9 @@ extends Control
 ## - Celkový počet sebraných krystalů (X / součet dohraných kapitol)
 ## - Celkový počet úmrtí hráče
 ## - Celkový počet eliminovaných nepřátel
-## - Detailní rozpad statistik po jednotlivých etapách (Etapa 1, 2, 3, Boss)
+## - Detailní rozpad statistik po jednotlivých etapách (prolog, kapitoly 1–7, boss)
 ## - Tlačítko pro návrat do hlavního menu.
-##
-## POZNÁMKA: Tato obrazovka se zapojí do hry až po poražení finálního bosse!
+## Otevře ji poražený Správce reaktoru (reactor_warden.gd, end_scene).
 
 @onready var total_time_val = $CenterContainer/Panel/Margin/VBox/TotalStats/TimeVal
 @onready var total_crystals_val = $CenterContainer/Panel/Margin/VBox/TotalStats/CrystalsVal
@@ -28,8 +27,12 @@ func _populate_grand_summary():
 	if total_time_val:
 		total_time_val.text = Global.format_time(Global.total_time)
 	if total_crystals_val:
-		var max_crystals: int = Global.completed_stages.reduce(func(sum, st): return sum + int(st.get("max_crystals", 0)), 0)
-		total_crystals_val.text = "%d / %d 💎" % [Global.total_crystals, max_crystals]
+		var got := 0
+		var total := 0
+		for st in Global.completed_stages:
+			got += int(st.get("crystals", 0))
+			total += int(st.get("max_crystals", 0))
+		total_crystals_val.text = "%d / %d 💎" % [got, total]
 	if total_deaths_val:
 		total_deaths_val.text = "%d 💀" % Global.death_count
 	if total_kills_val:
@@ -41,13 +44,6 @@ func _populate_grand_summary():
 			child.queue_free()
 			
 		var stages = Global.completed_stages
-		if stages.is_empty():
-			stages = [
-				{"stage_index": 1, "title": "Etapa 1: Staré dílny", "time": 95.0, "crystals": 5, "max_crystals": 5, "deaths": 1},
-				{"stage_index": 2, "title": "Etapa 2: Krystalové doly", "time": 140.0, "crystals": 3, "max_crystals": 3, "deaths": 2},
-				{"stage_index": 3, "title": "Etapa 3: Předpolí reaktoru", "time": 175.0, "crystals": 3, "max_crystals": 3, "deaths": 3}
-			]
-			
 		for st in stages:
 			var row = HBoxContainer.new()
 			row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -60,6 +56,7 @@ func _populate_grand_summary():
 			
 			var lbl_cryst = Label.new()
 			lbl_cryst.text = "%d/%d 💎" % [st.get("crystals", 0), st.get("max_crystals", 0)]
+			lbl_cryst.visible = int(st.get("max_crystals", 0)) > 0 # sál bosse krystaly nemá
 			lbl_cryst.set("theme_override_font_sizes/font_size", 7)
 			lbl_cryst.set("theme_override_colors/font_color", Color(0.3, 0.9, 1.0))
 			row.add_child(lbl_cryst)
