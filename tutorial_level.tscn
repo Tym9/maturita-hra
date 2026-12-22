@@ -504,7 +504,7 @@ text = "A / D : běh
 W : skok (drž W = výš)"
 pad_key = "A"
 pad_text = "Levá páčka : běh
-A : skok (drž A = výš)"
+[A] : skok (drž [A] = výš)"
 
 [node name="Sign_Spikes" type="Node2D" parent="TutorialSigns"]
 position = Vector2(470, 160)
@@ -524,7 +524,7 @@ text = "DVOJSKOK:
 ve vzduchu stiskni W znovu"
 pad_key = "A A"
 pad_text = "DVOJSKOK:
-ve vzduchu stiskni A znovu"
+ve vzduchu stiskni [A] znovu"
 
 [node name="Sign_R1" type="Node2D" parent="TutorialSigns"]
 position = Vector2(1000, 160)
@@ -557,7 +557,7 @@ u stěny W a drž směr OD stěny,
 skákej ze stěny na stěnu"
 pad_key = "A"
 pad_text = "ODRAZ OD STĚNY:
-u stěny A a drž směr OD stěny,
+u stěny [A] a drž směr OD stěny,
 skákej ze stěny na stěnu"
 
 [node name="Sign_R5" type="Node2D" parent="TutorialSigns"]

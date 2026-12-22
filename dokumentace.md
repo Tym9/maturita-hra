@@ -69,7 +69,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 
 ### 3.1 Požadavky a spuštění
 
-- Windows 10 nebo novější (64bit), grafika s podporou OpenGL 3.3, klávesnice a myš, nebo ovladač typu Xbox.
+- Windows 10 nebo novější (64bit), grafika s podporou OpenGL 3.3, klávesnice a myš, nebo ovladač Xbox či PlayStation.
 - Hra se neinstaluje. Rozbalte složku a spusťte `.exe`. **DOPLNIT** název souboru a velikost po exportu.
 - Hra běží na celé obrazovce, `F11` přepíná okno.
 
@@ -97,22 +97,22 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Pauza, zavření okna | `Esc` |
 | Celá obrazovka | `F11` |
 
-**Ovladač (názvy tlačítek podle Xboxu).** Hra sama pozná, čím hráč zrovna ovládá, a podle toho přepíše nápovědy a návody.
+**Ovladač.** Hra sama pozná, čím hráč zrovna ovládá i jestli má ovladač Xbox, nebo PlayStation, a podle toho přepíše nápovědy a návody.
 
-| Akce | Ovladač |
-|---|---|
-| Pohyb, skrčení, směr lezení a dashe | levá páčka |
-| Skok, v menu potvrdit, další stránka dialogu | `A` |
-| Dash | `X` |
-| Hasák, v oknech a menu zpět | `B` |
-| Mluvit, otevřít truhlu, krám, ventil | `Y` |
-| Držení zdi | `LT` |
-| Použít nástroj ve vybraném slotu | `RT` |
-| Hák | `RB`, míří se pravou páčkou (bez ní směrem levé páčky) |
-| Přepnout slot | `LB` |
-| Lékárnička / stimulant / krystalový prach / tlumič | křížek nahoru / vlevo / vpravo / dolů |
-| Batoh | `View`; páčka posouvá kurzor, `A` vezme a položí, `X` otočí |
-| Pauza | `Start` |
+| Akce | Xbox | PlayStation |
+|---|---|---|
+| Pohyb, skrčení, směr lezení a dashe | levá páčka | levá páčka |
+| Skok, v menu potvrdit, další stránka dialogu | `A` | `✕` |
+| Dash | `X` | `□` |
+| Hasák, v oknech a menu zpět | `B` | `○` |
+| Mluvit, otevřít truhlu, krám, ventil | `Y` | `△` |
+| Držení zdi | `LT` | `L2` |
+| Použít nástroj ve vybraném slotu | `RT` | `R2` |
+| Hák | `RB`, míří se pravou páčkou (bez ní směrem levé páčky) | `R1`, míří se stejně |
+| Přepnout slot | `LB` | `L1` |
+| Lékárnička / stimulant / krystalový prach / tlumič | křížek nahoru / vlevo / vpravo / dolů | stejně |
+| Batoh | `View`; páčka posouvá kurzor, `A` vezme a položí, `X` otočí | `Share`; `✕` vezme a položí, `□` otočí |
+| Pauza | `Start` | `Options` |
 
 ### 3.3 Hlavní menu
 

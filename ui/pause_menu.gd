@@ -21,6 +21,7 @@ func _ready():
 	if btn_checkpoint:
 		btn_checkpoint.pressed.connect(_on_checkpoint_pressed)
 	if btn_grab_mode:
+		Pad.changed.connect(func(): btn_grab_mode.text = Global.grab_mode_label())
 		btn_grab_mode.text = Global.grab_mode_label()
 		btn_grab_mode.pressed.connect(func():
 			Global.toggle_grab_mode()

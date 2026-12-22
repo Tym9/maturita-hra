@@ -69,7 +69,9 @@ func _process(delta):
 		maxf(home.y, view.position.y + 2.0)).round()
 
 func _key() -> String:
-	return pad_key if pad_key != "" and not Engine.is_editor_hint() and Pad.active else key_text
+	if pad_key != "" and not Engine.is_editor_hint() and Pad.active:
+		return " ".join(Array(pad_key.split(" ")).map(Pad.button))
+	return key_text
 
 func _board_width() -> float:
 	return maxf(16.0, _key().length() * 5.0 + 6.0)

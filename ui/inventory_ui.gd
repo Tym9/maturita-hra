@@ -47,7 +47,7 @@ func update_ui():
 			btn.add_theme_color_override("font_color", Color(0.65, 0.65, 0.65) if item else Color(0.4, 0.4, 0.4))
 			btn.modulate = Color(0.75, 0.75, 0.75) if item else Color(0.5, 0.5, 0.5)
 	if hint_label and inv:
-		var text := "LB: slot | RT: použít | RB: hák | View: batoh" if Pad.active else "[1-2]: slot | LMB: použít | RMB: hák | Tab: batoh"
+		var text := Pad.names("LB: slot | RT: použít | RB: hák | View: batoh") if Pad.active else "[1-2]: slot | LMB: použít | RMB: hák | Tab: batoh"
 		for use in [["health_pack", "Q", "↑", "✚"], ["stim_pill", "R", "←", "▲"], ["vision_pill", "V", "→", "◉"], ["damp_pill", "T", "↓", "▼"]]:
 			var n: int = inv.items.filter(func(it): return it["data"].id == use[0]).size()
 			if n > 0:

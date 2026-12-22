@@ -31,7 +31,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="ColorRect" parent="CenterContainer"]
-custom_minimum_size = Vector2(144, 148)
+custom_minimum_size = Vector2(144, 168)
 layout_mode = 2
 color = Color(0.09, 0.08, 0.13, 0.96)
 

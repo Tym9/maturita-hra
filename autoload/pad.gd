@@ -4,7 +4,7 @@ extends CanvasLayer
 ## (project.godot). Ostatní tlačítka se tu překládají na klávesy, které hra už zná, takže okna, NPC ani truhly
 ## o ovladači nevědí. V mřížce batohu a truhly posouvá páčka vlastní kurzor a A kliká.
 
-signal changed ## hráč přešel z klávesnice na ovladač nebo zpět
+signal changed ## hráč přešel mezi klávesnicí a ovladačem, nebo na ovladač jiné značky
 
 const STICK_MIN := 0.4
 const AIM_LENGTH := 60.0
@@ -36,9 +36,14 @@ const TEXTS := {
 	"[R]": "[křížek vlevo]",
 	"[V]": "[křížek vpravo]",
 	"[T]": "[křížek dolů]",
-	"Šipky + Enter  ·  myš": "Křížek  ·  A potvrdit  ·  B zpět",
-	"Enter / klik": "A",
-	"(Esc)": "(B)",
+	"Šipky + Enter  ·  myš": "Křížek  ·  [A] potvrdit  ·  [B] zpět",
+	"Enter / klik": "[A]",
+	"(Esc)": "[B]",
+}
+## Tlačítka na stejném místě ovladače PlayStation (hra je jinak všude pojmenovává podle Xboxu).
+const SONY := {
+	"A": "✕", "B": "○", "X": "□", "Y": "△", "LB": "L1", "RB": "R1", "LT": "L2", "RT": "R2",
+	"View": "Share", "Start": "Options",
 }
 const ITEM_KEYS := {
 	JOY_BUTTON_DPAD_UP: KEY_Q, JOY_BUTTON_DPAD_LEFT: KEY_R,
@@ -46,9 +51,11 @@ const ITEM_KEYS := {
 }
 
 var active := false
+var sony := false
 var cursor := Control.new()
 var _sending := false # vlastní přeložená událost, ne vstup od hráče
 var _trigger_down := false
+var _names := RegEx.create_from_string("(?<=\\[)[ABXY]\\b|\\b(?:LB|RB|LT|RT|View|Start)\\b") # samotné A je i česká spojka, proto jen v závorce
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -74,12 +81,25 @@ func text(s: String) -> String:
 	if active:
 		for key in TEXTS:
 			s = s.replace(key, TEXTS[key])
+	return names(s)
+
+## Název jednoho tlačítka (podle Xboxu) na připojeném ovladači.
+func button(xbox: String) -> String:
+	return SONY.get(xbox, xbox) if sony else xbox
+
+## Totéž pro všechna tlačítka v textu psaném pro ovladač.
+func names(s: String) -> String:
+	if active and sony:
+		var found := _names.search_all(s)
+		found.reverse()
+		for m in found:
+			s = s.substr(0, m.get_start()) + SONY[m.get_string()] + s.substr(m.get_end())
 	return s
 
 ## Popisek, který se při změně ovládání sám přepíše (`pad_text` = vlastní znění pro ovladač).
 func track(label: Control, pad_text := ""):
 	var original: String = label.text
-	var refresh := func(): label.text = pad_text if active and pad_text != "" else text(original)
+	var refresh := func(): label.text = names(pad_text) if active and pad_text != "" else text(original)
 	changed.connect(refresh)
 	label.tree_exiting.connect(func():
 		if changed.is_connected(refresh):
@@ -118,12 +138,12 @@ func _input(event):
 	if event is InputEventKey or event is InputEventMouseButton or (event is InputEventMouseMotion and event.relative.length() > 2.0):
 		_set_active(false)
 	elif event is InputEventJoypadButton and event.pressed:
-		_set_active(true)
+		_set_active(true, is_sony(Input.get_joy_guid(event.device), Input.get_joy_name(event.device)))
 		if _button(event.button_index):
 			get_viewport().set_input_as_handled()
 	elif event is InputEventJoypadMotion:
 		if absf(event.axis_value) > 0.5:
-			_set_active(true)
+			_set_active(true, is_sony(Input.get_joy_guid(event.device), Input.get_joy_name(event.device)))
 		if event.axis == JOY_AXIS_TRIGGER_RIGHT:
 			var down: bool = event.axis_value > 0.5
 			if down and not _trigger_down and not cursor_on(): # spoušť je osa: použít jen jednou za stisk
@@ -209,9 +229,14 @@ func _stick(x: JoyAxis, y: JoyAxis) -> Vector2:
 			return v
 	return Vector2.ZERO
 
-func _set_active(on: bool):
-	if active == on:
+## Výrobce je v GUID na 9.-12. znaku (Sony = 4c05); cizí ovladače pro PlayStation se poznají jen podle jména.
+func is_sony(guid: String, joy_name: String) -> bool:
+	return guid.substr(8, 4) == "4c05" or ["PS3", "PS4", "PS5", "PlayStation", "DualShock", "DualSense"].any(func(n): return joy_name.containsn(n))
+
+func _set_active(on: bool, on_sony := false):
+	if active == on and sony == on_sony:
 		return
 	active = on
+	sony = on_sony
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN if on else Input.MOUSE_MODE_VISIBLE
 	changed.emit()

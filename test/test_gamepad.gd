@@ -212,6 +212,16 @@ func _run():
 	await _tap(JOY_BUTTON_A)
 	_ok(not paused, "A na Pokračovat pauzu zavře")
 
+	# --- PlayStation: stejná místa, jiné názvy ---
+	_ok(pad.is_sony("030000004c050000e60c000000000000", "Wireless Controller") and pad.is_sony("", "PS4 Controller"), "Pozná ovladač PlayStation")
+	_ok(not pad.is_sony("030000005e040000130b000000000000", "Xbox Series X Controller") and not pad.is_sony("", ""), "Xbox není PlayStation")
+	pad._set_active(true, true)
+	_ok(player.inventory_ui.hint_label.text.begins_with("L1: slot | R2"), "HUD se přepíše na názvy PlayStation")
+	_ok(pad.text("A teď [X] Mluvit, [Mezerník]") == "A teď [△] Mluvit, [□]", "Text má značky PlayStation, spojka A zůstane")
+	_ok(root.get_node("Global").grab_mode_label().contains("L2") or root.get_node("Global").grab_mode_label().contains("Automaticky"), "Lezení ukazuje L2")
+	await _tap(JOY_BUTTON_LEFT_SHOULDER)
+	_ok(player.inventory_ui.hint_label.text.begins_with("LB"), "Jiný ovladač vrátí názvy Xbox")
+
 	# --- Zpět na klávesnici ---
 	_ok(player.inventory_ui.hint_label.text.begins_with("LB"), "Nápověda v HUD ukazuje ovladač")
 	var key := InputEventKey.new()
