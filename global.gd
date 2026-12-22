@@ -77,7 +77,7 @@ func _ready():
 			_apply_fullscreen()
 
 func grab_mode_label() -> String:
-	return "Lezení: Shift (Grab)" if grab_mode == GRAB_BUTTON else "Lezení: Automaticky"
+	return "Lezení: %s (Grab)" % ("LT" if Pad.active else "Shift") if grab_mode == GRAB_BUTTON else "Lezení: Automaticky"
 
 func toggle_grab_mode():
 	grab_mode = GRAB_AUTO if grab_mode == GRAB_BUTTON else GRAB_BUTTON

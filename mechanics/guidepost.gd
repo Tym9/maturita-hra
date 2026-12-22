@@ -19,6 +19,8 @@ const INK := Color(0.25, 0.16, 0.08)
 		key_text = val
 		queue_redraw()
 @export_multiline var text: String = ""
+@export var pad_key: String = "" ## totéž pro ovladač (prázdné = stejné)
+@export_multiline var pad_text: String = ""
 
 var panel: Label = null
 
@@ -41,10 +43,17 @@ func _ready():
 	panel.modulate.a = 0.0
 	panel.z_index = 10 # nad hráčem i dlaždicemi
 	add_child(panel)
+	Pad.track(panel, pad_text)
+	Pad.changed.connect(_layout)
+	_layout()
+
+func _layout():
+	panel.reset_size()
 	var size := panel.get_combined_minimum_size()
 	panel.size = size
 	panel.position = Vector2(-size.x / 2.0, -POST_HEIGHT - BOARD_HEIGHT - 4.0 - size.y).round()
 	panel.set_meta("home", panel.position)
+	queue_redraw()
 
 func _process(delta):
 	if Engine.is_editor_hint() or panel == null:
@@ -59,8 +68,11 @@ func _process(delta):
 	panel.global_position = Vector2(clampf(home.x, view.position.x + 2.0, view.end.x - panel.size.x - 2.0),
 		maxf(home.y, view.position.y + 2.0)).round()
 
+func _key() -> String:
+	return pad_key if pad_key != "" and not Engine.is_editor_hint() and Pad.active else key_text
+
 func _board_width() -> float:
-	return maxf(16.0, key_text.length() * 5.0 + 6.0)
+	return maxf(16.0, _key().length() * 5.0 + 6.0)
 
 func _draw():
 	draw_rect(Rect2(-1.5, -POST_HEIGHT, 3.0, POST_HEIGHT), WOOD_DARK)
@@ -68,4 +80,4 @@ func _draw():
 	var board := Rect2(-w / 2.0, -POST_HEIGHT - BOARD_HEIGHT + 2.0, w, BOARD_HEIGHT)
 	draw_rect(board, WOOD)
 	draw_rect(board, BRASS, false, 1.0)
-	draw_string(ThemeDB.fallback_font, Vector2(board.position.x, board.end.y - 3.0), key_text, HORIZONTAL_ALIGNMENT_CENTER, w, 8, Color(1.0, 0.92, 0.7))
+	draw_string(ThemeDB.fallback_font, Vector2(board.position.x, board.end.y - 3.0), _key(), HORIZONTAL_ALIGNMENT_CENTER, w, 8, Color(1.0, 0.92, 0.7))

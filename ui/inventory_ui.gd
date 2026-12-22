@@ -15,6 +15,8 @@ func _ready():
 	$HBoxContainer/Slot3.visible = false # dřív třetí slot; hráč má naráz jen dva nástroje
 	for i in slot_btns.size():
 		slot_btns[i].pressed.connect(_on_slot_clicked.bind(i))
+		slot_btns[i].focus_mode = Control.FOCUS_NONE # jinak by ho skok nebo dash stiskl jako tlačítko
+	Pad.changed.connect(update_ui)
 	var inv = player.get("grid_inventory") if is_instance_valid(player) else null
 	if inv and not inv.inventory_changed.is_connected(update_ui):
 		inv.inventory_changed.connect(update_ui)
@@ -45,9 +47,9 @@ func update_ui():
 			btn.add_theme_color_override("font_color", Color(0.65, 0.65, 0.65) if item else Color(0.4, 0.4, 0.4))
 			btn.modulate = Color(0.75, 0.75, 0.75) if item else Color(0.5, 0.5, 0.5)
 	if hint_label and inv:
-		var text := "[1-2]: slot | LMB: použít | RMB: hák | Tab: batoh"
-		for use in [["health_pack", "Q: lékárnička"], ["stim_pill", "R: stimulant"], ["vision_pill", "V: prach"], ["damp_pill", "T: tlumič"]]:
+		var text := "LB: slot | RT: použít | RB: hák | View: batoh" if Pad.active else "[1-2]: slot | LMB: použít | RMB: hák | Tab: batoh"
+		for use in [["health_pack", "Q", "↑", "✚"], ["stim_pill", "R", "←", "▲"], ["vision_pill", "V", "→", "◉"], ["damp_pill", "T", "↓", "▼"]]:
 			var n: int = inv.items.filter(func(it): return it["data"].id == use[0]).size()
 			if n > 0:
-				text += " | %s ×%d" % [use[1], n]
+				text += " | %s %s×%d" % [use[2] if Pad.active else use[1], use[3], n]
 		hint_label.text = text

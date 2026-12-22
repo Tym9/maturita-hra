@@ -17,6 +17,7 @@ var current_chest = null
 var current_player = null
 
 func _ready():
+	Pad.track($CenterContainer/Panel/VBoxContainer/HintLabel)
 	visible = false
 	if btn_close:
 		btn_close.pressed.connect(close_window)
@@ -70,4 +71,4 @@ func _unhandled_input(event):
 func _on_item_selected(item_entry):
 	if info_label and not item_entry.is_empty():
 		var data: ItemData = item_entry["data"]
-		info_label.text = "%s (%dx%d): %s" % [data.name, data.width, data.height, data.description]
+		info_label.text = "%s (%dx%d): %s" % [data.name, data.width, data.height, Pad.text(data.description)]

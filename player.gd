@@ -272,17 +272,17 @@ func _unhandled_input(event):
 		return # s otevřeným batohem se neútočí ani nepřepíná
 	if is_drilling:
 		return # během vrtání je hráč zamčený
-	if event is InputEventMouseButton and event.pressed:
+	if event.is_action_pressed("use_tool"): # ovladač RT
+		use_active_tool()
+	elif event.is_action_pressed("next_slot"): # ovladač LB
+		cycle_hotbar(1)
+	elif event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			cycle_hotbar(-1)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			cycle_hotbar(1)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
-			match active_item_id():
-				"wrench": perform_melee_attack()
-				"grapple_hook": fire_hook()
-				"gravity_coil": perform_dash()
-				"drill": start_drill()
+			use_active_tool()
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			# Pravé tlačítko myši vždy vystřelí přitahovací hák
 			fire_hook()
@@ -303,6 +303,21 @@ func _unhandled_input(event):
 			use_pill("vision_pill")
 		elif event.keycode == KEY_T:
 			use_pill("damp_pill")
+
+func use_active_tool():
+	match active_item_id():
+		"wrench": perform_melee_attack()
+		"grapple_hook": fire_hook()
+		"gravity_coil": perform_dash()
+		"drill": start_drill()
+
+## Kam hráč míří: kurzor myši, nebo páčka ovladače.
+func aim_point() -> Vector2:
+	return global_position + Pad.aim_offset(-1.0 if sprite and sprite.flip_h else 1.0) if Pad.active else get_global_mouse_position()
+
+## Směr nahoru (lezení, dash). Na klávesnici je to W jako skok, na ovladači páčka: držené A nesmí dash zvednout.
+func up_action() -> StringName:
+	return &"move_up" if Pad.active else &"jump"
 
 func cycle_hotbar(_delta_idx: int):
 	select_hotbar_slot(1 - active_slot) # dva sloty: kolečko přepíná mezi nimi
@@ -506,7 +521,7 @@ func perform_melee_attack():
 		sprite.stop() # další úder hraje od nápřahu
 		sprite.play(&"attack")
 	
-	var mouse_pos = get_global_mouse_position()
+	var mouse_pos = aim_point()
 	var to_mouse = mouse_pos - global_position
 	var aim_dir = to_mouse.normalized()
 	if aim_dir == Vector2.ZERO:
@@ -633,7 +648,7 @@ func _has_headroom() -> bool:
 func _physics_process(delta):
 	if is_dying:
 		return
-	if is_talking:
+	if is_talking or Pad.cursor_on():
 		velocity.x = move_toward(velocity.x, 0.0, FRICTION * delta)
 		if not is_on_floor():
 			velocity.y += gravity * delta * gravity_dir
@@ -696,7 +711,7 @@ func _physics_process(delta):
 			return
 
 	# Základní směr pohybu A / D
-	var direction = Input.get_axis("move_left", "move_right")
+	var direction = signf(Input.get_axis("move_left", "move_right")) # páčka je analogová, běh ne
 
 	# Gravitace a lezení po stěnách se staminou
 	var on_wall = is_on_wall() and not is_on_floor()
@@ -712,7 +727,7 @@ func _physics_process(delta):
 	if on_wall:
 		if grabbing:
 			# Celeste lezení a držení se na zdi
-			if Input.is_action_pressed("jump"):
+			if Input.is_action_pressed(up_action()):
 				velocity.y = -CLIMB_SPEED
 			elif Input.is_action_pressed("crouch"):
 				velocity.y = CLIMB_SPEED
@@ -1007,8 +1022,8 @@ func perform_dash():
 		if sprite:
 			sprite.modulate = Color(1.8, 0.6, 2.5, 0.95)
 		
-		var dash_dir_x = Input.get_axis("move_left", "move_right")
-		var dash_dir_y = Input.get_axis("jump", "crouch")
+		var dash_dir_x = signf(Input.get_axis("move_left", "move_right"))
+		var dash_dir_y = signf(Input.get_axis(up_action(), "crouch"))
 		var dash_vec = Vector2(dash_dir_x, dash_dir_y)
 		
 		if dash_vec == Vector2.ZERO:
@@ -1030,7 +1045,7 @@ func start_drill(aim_pos: Vector2 = Vector2.INF):
 	if is_drilling or is_dashing:
 		return
 	if aim_pos == Vector2.INF:
-		aim_pos = get_global_mouse_position()
+		aim_pos = aim_point()
 	var aim_dir := (aim_pos - global_position).normalized()
 	# Paprsek s maskou hráče: zeď mezi hráčem a skálou vrtání zablokuje
 	var query := PhysicsRayQueryParameters2D.create(global_position, global_position + aim_dir * DRILL_RANGE, collision_mask, [get_rid()])
@@ -1182,7 +1197,7 @@ func _play_crystal_pickup_fx():
 func _show_missing_item_popup(msg: String):
 	Audio.play("error")
 	var float_label = Label.new()
-	float_label.text = "⚠️ " + msg
+	float_label.text = "⚠️ " + Pad.text(msg)
 	float_label.position = Vector2(-36, -30)
 	float_label.modulate = Color(1.0, 0.35, 0.25, 1.0)
 	float_label.set("theme_override_font_sizes/font_size", 8)
@@ -1237,7 +1252,7 @@ func set_gravity_dir(new_dir: float):
 # --- PŘITAHOVACÍ HÁK (GRAPPLING HOOK) S MÍŘENÍM MYŠÍ A POŠKOZENÍM ---
 
 func get_hook_aim_info(custom_target_pos: Vector2 = Vector2.INF) -> Dictionary:
-	var mouse_pos = custom_target_pos if custom_target_pos != Vector2.INF else get_global_mouse_position()
+	var mouse_pos = custom_target_pos if custom_target_pos != Vector2.INF else aim_point()
 	var to_mouse = mouse_pos - global_position
 	var aim_dir = to_mouse.normalized()
 	if aim_dir == Vector2.ZERO:
@@ -1318,7 +1333,7 @@ func fire_hook(custom_target_pos: Vector2 = Vector2.INF):
 		return
 		
 	var info = get_hook_aim_info(custom_target_pos)
-	var mouse_pos = custom_target_pos if custom_target_pos != Vector2.INF else get_global_mouse_position()
+	var mouse_pos = custom_target_pos if custom_target_pos != Vector2.INF else aim_point()
 	if sprite:
 		sprite.flip_h = (mouse_pos.x < global_position.x)
 		

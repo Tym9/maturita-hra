@@ -21,6 +21,7 @@ const CHARS_PER_SECOND: float = 40.0
 var prompt_blink: float = 0.0
 
 func _ready():
+	Pad.track.call_deferred(prompt_label) # Pad se načítá až po DialogueManageru
 	visible = false
 
 func start_dialogue(speaker_name: String, speaker_title: String, pages: Array, portrait_tex: Texture2D = null):
@@ -47,7 +48,7 @@ func _show_page(idx: int):
 		return
 		
 	current_page_idx = idx
-	var page_text = str(current_pages[idx])
+	var page_text = Pad.text(str(current_pages[idx]))
 	text_label.text = page_text
 	text_label.visible_characters = 0
 	visible_chars_count = 0.0

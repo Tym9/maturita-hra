@@ -2,6 +2,9 @@ extends Node2D
 
 ## Vykresluje plovoucí pixel-art odznak [E] Otevřít nad truhlou
 
+func _ready():
+	Pad.changed.connect(queue_redraw)
+
 func _draw():
 	var rect = Rect2(-20.0, -6.0, 40.0, 12.0)
 	# Tmavý stín
@@ -14,4 +17,4 @@ func _draw():
 	# Text
 	var font = ThemeDB.get_fallback_font()
 	if font:
-		draw_string(font, Vector2(-18.0, 3.0), "[E] Otevřít", HORIZONTAL_ALIGNMENT_CENTER, -1, 7, Color(1.0, 0.9, 0.5))
+		draw_string(font, Vector2(-18.0, 3.0), Pad.text("[E] Otevřít"), HORIZONTAL_ALIGNMENT_CENTER, -1, 7, Color(1.0, 0.9, 0.5))

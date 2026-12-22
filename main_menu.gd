@@ -266,6 +266,7 @@ func _build_main_page():
 	_main_page.add_child(_place(_info, Vector2(31, 146)))
 	_refresh_info()
 	var hint := _label("Šipky + Enter  ·  myš", 6, Color(DIM, 0.8))
+	Pad.track(hint)
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_main_page.add_child(_place(hint, Vector2(160, 166), Vector2(150, 10)))
 
@@ -328,11 +329,13 @@ func _build_chapter_page():
 	_card_new.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_card_new.custom_minimum_size = Vector2(132, 0)
 	var play := _label("Enter / klik  ›  hrát", 6, Color(DIM, 0.85))
+	Pad.track(play)
 	for c in [_card_label, _card_name, rule, _card_desc, spacer, new_head, _card_new, _card_crystals, play]:
 		v.add_child(c)
 
 	btn_back = Button.new()
 	btn_back.text = "‹  Zpět   (Esc)"
+	Pad.track(btn_back)
 	btn_back.add_theme_font_size_override("font_size", 7)
 	btn_back.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn_back.mouse_entered.connect(btn_back.grab_focus)
@@ -370,6 +373,7 @@ func _build_settings_page():
 		volume_sliders.append(slider)
 		col.add_child(row)
 	btn_grab_mode = _button(Global.grab_mode_label(), col)
+	Pad.changed.connect(func(): btn_grab_mode.text = Global.grab_mode_label())
 	btn_grab_mode.pressed.connect(func():
 		Global.toggle_grab_mode()
 		btn_grab_mode.text = Global.grab_mode_label())

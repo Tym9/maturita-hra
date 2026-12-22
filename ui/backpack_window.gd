@@ -14,6 +14,7 @@ const ItemData = preload("res://mechanics/item_data.gd")
 var player_inventory = null
 
 func _ready():
+	Pad.track($CenterContainer/Panel/VBoxContainer/HintLabel)
 	visible = false
 	add_to_group("backpack_windows") # Esc v pauze ho zavře jako první
 	if btn_close:
@@ -59,4 +60,4 @@ func toggle_backpack():
 func _on_item_selected(item_entry):
 	if info_label and not item_entry.is_empty():
 		var data: ItemData = item_entry["data"]
-		info_label.text = "%s (%dx%d): %s" % [data.name, data.width, data.height, data.description]
+		info_label.text = "%s (%dx%d): %s" % [data.name, data.width, data.height, Pad.text(data.description)]

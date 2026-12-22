@@ -1,6 +1,6 @@
 extends Node2D
 
-# Mířidlo a indikátor akcí (útok hasákem / přitahovací hák) podle kurzoru myši a aktivního slotu.
+# Mířidlo a indikátor akcí (útok hasákem / přitahovací hák) podle kurzoru myši (nebo páčky) a aktivního slotu.
 
 var player: CharacterBody2D = null
 var pulse_time: float = 0.0
@@ -16,7 +16,7 @@ func _process(delta):
 		return
 	
 	visible = true
-	global_position = get_global_mouse_position()
+	global_position = player.aim_point()
 	queue_redraw()
 
 func _draw():

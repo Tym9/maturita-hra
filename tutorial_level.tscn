@@ -502,6 +502,9 @@ script = ExtResource("guidepost")
 key_text = "A D"
 text = "A / D : běh
 W : skok (drž W = výš)"
+pad_key = "A"
+pad_text = "Levá páčka : běh
+A : skok (drž A = výš)"
 
 [node name="Sign_Spikes" type="Node2D" parent="TutorialSigns"]
 position = Vector2(470, 160)
@@ -509,6 +512,9 @@ script = ExtResource("guidepost")
 key_text = "!"
 text = "BODÁKY zabíjejí!
 Přeskoč je skokem [W]."
+pad_key = "!"
+pad_text = "BODÁKY zabíjejí!
+Přeskoč je skokem [A]."
 
 [node name="Sign_R2" type="Node2D" parent="TutorialSigns"]
 position = Vector2(700, 160)
@@ -516,6 +522,9 @@ script = ExtResource("guidepost")
 key_text = "W W"
 text = "DVOJSKOK:
 ve vzduchu stiskni W znovu"
+pad_key = "A A"
+pad_text = "DVOJSKOK:
+ve vzduchu stiskni A znovu"
 
 [node name="Sign_R1" type="Node2D" parent="TutorialSigns"]
 position = Vector2(1000, 160)
@@ -523,6 +532,9 @@ script = ExtResource("guidepost")
 key_text = "S"
 text = "[S] : skrčení a plazení
 (drž S pod nízkým stropem)"
+pad_key = "↓"
+pad_text = "Páčka dolů : skrčení a plazení
+(drž ji pod nízkým stropem)"
 
 [node name="Sign_R3" type="Node2D" parent="TutorialSigns"]
 position = Vector2(1220, 160)
@@ -531,6 +543,10 @@ key_text = "Shift"
 text = "ŠPLHÁNÍ: u stěny drž [Shift],
 W / S nahoru / dolů, hlídej staminu.
 (lezení bez Shiftu: menu Esc)"
+pad_key = "LT"
+pad_text = "ŠPLHÁNÍ: u stěny drž [LT],
+páčka nahoru / dolů, hlídej staminu.
+(lezení bez LT: menu Start)"
 
 [node name="Sign_R4" type="Node2D" parent="TutorialSigns"]
 position = Vector2(1500, 160)
@@ -538,6 +554,10 @@ script = ExtResource("guidepost")
 key_text = "W"
 text = "ODRAZ OD STĚNY:
 u stěny W a drž směr OD stěny,
+skákej ze stěny na stěnu"
+pad_key = "A"
+pad_text = "ODRAZ OD STĚNY:
+u stěny A a drž směr OD stěny,
 skákej ze stěny na stěnu"
 
 [node name="Sign_R5" type="Node2D" parent="TutorialSigns"]
@@ -555,6 +575,11 @@ text = "[E] : otevřít truhlu, klik = do batohu
 [Tab] : batoh a dva sloty nástrojů
 [Q] : lékárnička z batohu
 [Esc] : zavřít / pauza"
+pad_key = "Y"
+pad_text = "[Y] : otevřít truhlu, [A] = vzít a položit
+[View] : batoh a dva sloty nástrojů
+[křížek nahoru] : lékárnička z batohu
+[B] : zavřít, [Start] : pauza"
 
 [node name="Sign_R7" type="Node2D" parent="TutorialSigns"]
 position = Vector2(3220, 144)

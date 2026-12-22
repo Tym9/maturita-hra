@@ -88,7 +88,7 @@ func _at_limit(item_id: String) -> bool:
 func _say(text: String, color: Color):
 	if color == BAD:
 		Audio.play("error")
-	_info.text = text
+	_info.text = Pad.text(text)
 	_info.add_theme_color_override("font_color", color)
 
 func _build():
@@ -126,7 +126,9 @@ func _build():
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_info.custom_minimum_size = Vector2(176, 20)
 	box.add_child(_info)
-	box.add_child(_label("[Esc] odejít", 7, DIM))
+	var leave := _label("[Esc] odejít", 7, DIM)
+	Pad.track(leave)
+	box.add_child(leave)
 	if not _rows.is_empty():
 		_rows[0].grab_focus.call_deferred()
 

@@ -44,6 +44,7 @@ func _ready():
 	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
 	ui.add_child(fade)
 	hint.text = "[Esc] Přeskočit"
+	Pad.track(hint)
 	hint.position = Vector2(258, 4)
 	hint.add_theme_font_size_override("font_size", 6)
 	hint.modulate.a = 0.5

@@ -72,6 +72,9 @@ func toggle_pause():
 	var new_state = not get_tree().paused
 	get_tree().paused = new_state
 	visible = new_state
+	if visible:
+		btn_grab_mode.text = Global.grab_mode_label() # Shift, nebo LT na ovladači
+		btn_resume.grab_focus() # menu jde ovládat i bez myši
 	if visible and status_label:
 		status_label.text = ""
 	if visible and crystals_label:

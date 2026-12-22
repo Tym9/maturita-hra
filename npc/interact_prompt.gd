@@ -4,6 +4,9 @@ extends Node2D
 
 var text: String = "[X] Mluvit"
 
+func _ready():
+	Pad.changed.connect(queue_redraw)
+
 func _draw():
 	var rect = Rect2(-18.0, -6.0, 36.0, 12.0)
 	# Tmavý stín
@@ -16,4 +19,4 @@ func _draw():
 	# Text
 	var font = ThemeDB.get_fallback_font()
 	if font:
-		draw_string(font, Vector2(-15.0, 3.0), text, HORIZONTAL_ALIGNMENT_CENTER, -1, 7, Color(1.0, 0.9, 0.5))
+		draw_string(font, Vector2(-15.0, 3.0), Pad.text(text), HORIZONTAL_ALIGNMENT_CENTER, -1, 7, Color(1.0, 0.9, 0.5))

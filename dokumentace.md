@@ -69,7 +69,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 
 ### 3.1 Požadavky a spuštění
 
-- Windows 10 nebo novější (64bit), grafika s podporou OpenGL 3.3, klávesnice a myš.
+- Windows 10 nebo novější (64bit), grafika s podporou OpenGL 3.3, klávesnice a myš, nebo ovladač typu Xbox.
 - Hra se neinstaluje. Rozbalte složku a spusťte `.exe`. **DOPLNIT** název souboru a velikost po exportu.
 - Hra běží na celé obrazovce, `F11` přepíná okno.
 
@@ -96,6 +96,23 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Otevřít truhlu | `E` |
 | Pauza, zavření okna | `Esc` |
 | Celá obrazovka | `F11` |
+
+**Ovladač (názvy tlačítek podle Xboxu).** Hra sama pozná, čím hráč zrovna ovládá, a podle toho přepíše nápovědy a návody.
+
+| Akce | Ovladač |
+|---|---|
+| Pohyb, skrčení, směr lezení a dashe | levá páčka |
+| Skok, v menu potvrdit, další stránka dialogu | `A` |
+| Dash | `X` |
+| Hasák, v oknech a menu zpět | `B` |
+| Mluvit, otevřít truhlu, krám, ventil | `Y` |
+| Držení zdi | `LT` |
+| Použít nástroj ve vybraném slotu | `RT` |
+| Hák | `RB`, míří se pravou páčkou (bez ní směrem levé páčky) |
+| Přepnout slot | `LB` |
+| Lékárnička / stimulant / krystalový prach / tlumič | křížek nahoru / vlevo / vpravo / dolů |
+| Batoh | `View`; páčka posouvá kurzor, `A` vezme a položí, `X` otočí |
+| Pauza | `Start` |
 
 ### 3.3 Hlavní menu
 
@@ -197,6 +214,7 @@ Soubory `level1.tscn` až `level3.tscn` jsou starší úrovně mimo kampaň, pou
 | `DialogueManager` | zobrazení dialogu a zamčení ovládání |
 | `BeatClock` | společné hodiny pastí; po smrti začínají od nuly, takže každý pokus je stejný |
 | `Audio` | efekty a hudba |
+| `Pad` | ovladač: překládá tlačítka na klávesy, které hra už zná, řeší míření páčkou, kurzor v batohu a texty nápověd |
 
 ### 4.4 Obsah hry a místnosti
 
@@ -461,7 +479,7 @@ Pravidla, která platí pro všechno níže:
 
 ### 6.1 Automatické testy
 
-Složka `test/` obsahuje 39 testovacích skriptů, které se spouštějí bez okna hry:
+Složka `test/` obsahuje 40 testovacích skriptů, které se spouštějí bez okna hry:
 
 ```
 godot --headless --path . res://test/<název>.tscn
@@ -479,6 +497,7 @@ První tvar platí pro testy, které mají vlastní scénu, druhý pro ostatní.
 | Krystaly, inventář, krám, pilulky | `test_crystals_secrets`, `test_inventory_chest`, `test_shop`, `test_pills` |
 | Důlní vozíky v kapitole 6 (bot je projede vstupy hráče) | `test_c6_carts` |
 | Konec hry: ventil, epilog, titulky, souhrn | `test_ending` |
+| Ovladač: pohyb, míření, okna, menu, texty | `test_gamepad` |
 | Dialogy, menu, zvuk, cheaty | `test_dialogue_npc`, `test_main_menu`, `test_audio`, `test_cheats` |
 | Ukládání a statistiky | `test_save_pause`, `test_save_continue`, `test_stage_clear_stats` |
 
@@ -532,7 +551,7 @@ Výsledkem je hratelná 2D plošinovka s prologem, sedmi kapitolami, sedmi minib
 - hra podporuje jen klávesnici a myš,
 - některá gravitační pole v kapitole 7 jde obejít šplháním po zdi.
 
-**Možná rozšíření:** podpora ovladače, třetí fáze Správce (útěk před struskou), spínače bran (hotové, zatím jen v testovací kapitole), velké skryté krystaly v každé kapitole.
+**Možná rozšíření:** třetí fáze Správce (útěk před struskou), spínače bran (hotové, zatím jen v testovací kapitole), velké skryté krystaly v každé kapitole.
 
 **DOPLNIT:** vlastní zhodnocení autora a poznatky z testování.
 
