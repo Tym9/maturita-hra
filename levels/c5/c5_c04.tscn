@@ -40,7 +40,7 @@ position = Vector2(120, 88)
 position = Vector2(136, 64)
 speaker_name = "Vesper (vysílačka)"
 portrait_texture = ExtResource("6_si3sr")
-dialogue_pages = Array[String](["Matěji? Konečně signál! Otis říkal, že máš cívku. Bez ní by ses přes licí haly nedostal.", "Pod slévárnou jsou krystalové doly, Rusty tam má tábor. Ale pozor: korporace pouští strusku stavidlem rovnou do šachty. Až uslyšíš sirénu, utíkej dolů."])
+dialogue_pages = Array[String](["Robin? Konečně signál! A dobrá zpráva: ve Smallville zvoní zvon. Někdo tam pořád je!", "Otis říkal, že máš cívku. Bez ní se přes licí haly nedostaneš.", "Pod slévárnou jsou krystalové doly, Rusty tam má tábor. Ale pozor: korporace pouští strusku stavidlem rovnou do šachty. Až uslyšíš sirénu, utíkej dolů."])
 
 [node name="Lantern" type="Node2D" parent="." unique_id=1205692665]
 position = Vector2(168, 96)

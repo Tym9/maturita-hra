@@ -44,7 +44,7 @@ script = ExtResource("5_iohtl")
 [node name="Event" parent="." unique_id=306353842 instance=ExtResource("6_d1ys6")]
 position = Vector2(72, 96)
 speaker_name = "Deník horníka"
-dialogue_pages = Array[String](["Krystaly vyrážejí ze země, když kolem někdo projde. Jako by nás cítily.", "Tlakové miny tu nechala Korporace proti nám. Kdo je šikovný, nechá se jimi vystřelit dál."])
+dialogue_pages = Array[String](["Krystaly vyrážejí ze země, když kolem někdo projde. Jako by nás cítily.", "Včera jsem zaklepal na skálu. Krystal klepání zopakoval. A pak někdo zaklepal zpátky.", "Tlakové miny tu nechala Korporace proti nám. Kdo je šikovný, nechá se jimi vystřelit dál."])
 
 [node name="HealthPack" parent="." unique_id=2010644458 instance=ExtResource("7_cxoy3")]
 position = Vector2(104, 120)

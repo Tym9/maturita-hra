@@ -82,4 +82,4 @@ dialogue_pages = Array[String](["Pozor, provoz lanovky. Nepovolaným osobám vst
 [node name="Kvido" parent="." unique_id=1302141568 instance=ExtResource("10_npqay")]
 position = Vector2(152, 136)
 stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
-dialogue_pages = Array[String](["Lanovkou jsem tu byl dřív než ty. Nahoře fouká, vezmi si něco na cestu."])
+dialogue_pages = Array[String](["Lanovkou jsem tu byl dřív než ty. Že vozí jen lidi korporace? Mám tu známé. Já mám známé všude.", "Nahoře fouká, vezmi si něco na cestu."])

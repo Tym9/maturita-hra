@@ -4,7 +4,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [MÁ] = už existuje grafika (často jen placeholder), [KÓD] = teď kreslené kódem/tvary, [CHYBÍ] = nic.
 
 ==================================================
-1. HRÁČ (Matěj, člen odboje)
+1. HRÁČ (Robin, z odboje)
 ==================================================
 [MÁ]    stání / idle (3)                – assets/aseprite/postava.png (snímky 128×128)
 [MÁ]    chůze / běh (8)                 – chuze.png

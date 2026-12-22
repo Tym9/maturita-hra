@@ -40,12 +40,12 @@ A room edge with **no neighbouring room** is an invisible wall (left, right, top
 
 ## Dialogue (place via props, text verbatim)
 
-- **a01** `1` (Otis) `dialogue_pages = Array[String](["Matěji! Ty jsi vážně prošel hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Nabije se, až se dotkneš země.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru."])`, `repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Ve vzduchu jednou, na zemi se cívka nabije."])`
+- **a01** `1` (Otis) `dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Nabije se, až se dotkneš země.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])`, `repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Ve vzduchu jednou, na zemi se cívka nabije."])`
 - **a01** `X` `initial_items = Array[String](["gravity_coil", "health_pack"])`
 - **a07** `!` speaker_name `"Pohled do propasti"`, dialogue_pages `Array[String](["Šachta padá stovky metrů do tmy. Ve stěnách hoří patra pecí a po skále stéká struska.", "Někde hluboko dole hučí reaktor."])`
 - **b01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Směna slévárny, pozor. Kvóta cívek pro reaktor se zvyšuje o třetinu.", "Kdo se dotkne strusky, nebude odškodněn. Korporace děkuje za vaši obětavost."])`
 - **b04** `8` (Hron) `dialogue_pages = Array[String](["Ty? Tady dole? Mě přeložili z lisovny. Prý za flákání.", "Ty modré úlomky, co odletují od pecí, chytni ve vzduchu a cívka se ti nabije znovu. Sbíráme je, aby nepropálily pásy.", "A na strusku nešlapej. Nikdy."])`, `repeat_dialogue_pages = Array[String](["Úlomky nabíjejí cívku. Struska zabíjí. Víc ti neřeknu."])`
-- **c04** `!` speaker_name `"Vesper (vysílačka)"`, portrait_texture `"res://assets/npc/vesper_portrait.png"`, dialogue_pages `Array[String](["Matěji? Konečně signál! Otis říkal, že máš cívku. Bez ní by ses přes licí haly nedostal.", "Pod slévárnou jsou krystalové doly, Rusty tam má tábor. Ale pozor: korporace pouští strusku stavidlem rovnou do šachty. Až uslyšíš sirénu, utíkej dolů."])`
+- **c04** `!` speaker_name `"Vesper (vysílačka)"`, portrait_texture `"res://assets/npc/vesper_portrait.png"`, dialogue_pages `Array[String](["Robin? Konečně signál! A dobrá zpráva: ve Smallville zvoní zvon. Někdo tam pořád je!", "Otis říkal, že máš cívku. Bez ní se přes licí haly nedostaneš.", "Pod slévárnou jsou krystalové doly, Rusty tam má tábor. Ale pozor: korporace pouští strusku stavidlem rovnou do šachty. Až uslyšíš sirénu, utíkej dolů."])`
 - **d01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Narušitel ve slévárně. Uzavřít licí haly. Připravit stavidlo."])`
 - **d04** `!` speaker_name `"Deník tavírny"`, dialogue_pages `Array[String](["Den 112. Krystaly ze Smallville se taví hůř. Prý jsou živé. Pece praskají.", "Vedení nařídilo pouštět strusku rovnou do šachty. Doly pod námi to prý vydrží."])`
 - **d05** `!` speaker_name `"Siréna"`, dialogue_pages `Array[String](["STAVIDLO OTEVŘENO. Struska padá šachtou. Všem pracovníkům: opustit spodní patra!"])`
@@ -148,7 +148,7 @@ Travel: ↓ and →; the chapter descends 23 screens to the crystal mines.
 ```
 ```props
 room checkpoint = true
-1 dialogue_pages = Array[String](["Matěji! Ty jsi vážně prošel hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Nabije se, až se dotkneš země.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru."])
+1 dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Nabije se, až se dotkneš země.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])
 1 repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Ve vzduchu jednou, na zemi se cívka nabije."])
 X initial_items = Array[String](["gravity_coil", "health_pack", "stim_pill"])
 ```
@@ -537,7 +537,7 @@ P2 offset = 0.6
 ```props
 ! speaker_name = "Vesper (vysílačka)"
 ! portrait_texture = "res://assets/npc/vesper_portrait.png"
-! dialogue_pages = Array[String](["Matěji? Konečně signál! Otis říkal, že máš cívku. Bez ní by ses přes licí haly nedostal.", "Pod slévárnou jsou krystalové doly, Rusty tam má tábor. Ale pozor: korporace pouští strusku stavidlem rovnou do šachty. Až uslyšíš sirénu, utíkej dolů."])
+! dialogue_pages = Array[String](["Robin? Konečně signál! A dobrá zpráva: ve Smallville zvoní zvon. Někdo tam pořád je!", "Otis říkal, že máš cívku. Bez ní se přes licí haly nedostaneš.", "Pod slévárnou jsou krystalové doly, Rusty tam má tábor. Ale pozor: korporace pouští strusku stavidlem rovnou do šachty. Až uslyšíš sirénu, utíkej dolů."])
 ```
 
 ### c5_c05 — saw loop

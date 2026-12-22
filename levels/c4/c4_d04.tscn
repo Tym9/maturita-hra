@@ -50,7 +50,7 @@ script = ExtResource("5_hn5a1")
 [node name="Event" parent="." unique_id=896225348 instance=ExtResource("6_wd0sv")]
 position = Vector2(104, 64)
 speaker_name = "Rozkaz velení"
-dialogue_pages = Array[String](["Smallville evakuovat do konce měsíce. Těžbu ve Vrtu 7 nezastavovat.", "Anomálie kolem jádra dál rostou. Pokud reaktor selže, hora to nepřežije."])
+dialogue_pages = Array[String](["Smallville evakuovat do konce měsíce. Těžbu ve Vrtu 7 nezastavovat.", "Anomálie kolem jádra dál rostou. Pokud reaktor vybuchne, hora to nepřežije.", "Propadnou se doly, Parní město i Smallville. Zaměstnance neinformovat."])
 
 [node name="HealthPack" parent="." unique_id=147782283 instance=ExtResource("7_swoyq")]
 position = Vector2(136, 88)

@@ -49,7 +49,7 @@ kind = 4
 [node name="Event" parent="." unique_id=457134235 instance=ExtResource("6_f7nud")]
 position = Vector2(136, 112)
 speaker_name = "Stará výtahová klec"
-dialogue_pages = Array[String](["Na dveřích klece je vyryto: SMĚNA 3, VŠICHNI DOLE. Pod tím jiným písmem: Krystal zpívá. Neposlouchejte ho."])
+dialogue_pages = Array[String](["Na dveřích klece je vyryto: SMĚNA 3, VŠICHNI DOLE. Pod tím jiným písmem: Krystal zpívá. Neposlouchejte ho.", "A úplně dole, sotva čitelně: N. + R."])
 
 [node name="HealthPack" parent="." unique_id=1461808500 instance=ExtResource("7_7wmtf")]
 position = Vector2(168, 136)

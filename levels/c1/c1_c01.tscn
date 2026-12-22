@@ -46,7 +46,7 @@ script = ExtResource("4_hedqf")
 position = Vector2(40, 32)
 speaker_name = "Mira (vysílačka)"
 portrait_texture = ExtResource("6_678f4")
-dialogue_pages = Array[String](["Matěji! Prorazili bránu. Nečekej na nás — utíkej po střechách k cestě do Smallville!"])
+dialogue_pages = Array[String](["Robin! Prorazili bránu. Nečekej na nás — utíkej po střechách k cestě do Smallville!"])
 
 [node name="Antenna" type="Node2D" parent="." unique_id=173950843]
 position = Vector2(56, 64)

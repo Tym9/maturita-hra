@@ -10,7 +10,7 @@ npc_title = "Starý mechanik"
 portrait_texture = ExtResource("2")
 sprite_texture = ExtResource("3")
 dialogue_pages = [
-"Á, tady jsi, Matěji! Jádro korporátního reaktoru v hlubinách šachty se vymklo kontrole a město se hroutí.",
+"Á, tady jsi, Robin! Jádro korporátního reaktoru v hlubinách šachty se vymklo kontrole a město se hroutí.",
 "Otevři truhlu vedle mě [E] a vezmi si můj těžký Hasák. Budeš s ním moct seknout na blízko [LMB / F] a prorazit bezpečnostní hlídky.",
 "Postupuj opatrně přes povrchové ruiny. Na další výbavu narazíš hlouběji u mých kolegů v šachtě!"
 ]

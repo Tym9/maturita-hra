@@ -23,9 +23,9 @@ The mountain begins above the resistance ravine. Smallville clings to its lower 
 - **a01** `!` speaker_name `"Úpatí hory"`, dialogue_pages `Array[String](["Stezka z rokle se zvedá do svahů hory. Na terasách nad námi leží Smallville — a ještě výš, schované ve smogu, Parní město korporace.", "Pole jsou šedá a mrtvá. Z prasklin v kamenných zídkách prorůstají fialové krystaly."])`
 - **a07** `5` Tobi dialogue_pages `Array[String](["Ty nejsi od korporace? Uf... Táta říkal, ať nikomu neotvírám.", "Ulice jsou zavalené krystaly a hlídají je stráže. Nahoru se dostaneš jen po střechách!", "Babička Elda je úplně nahoře ve zvonici. Ta ví, kudy dál na horu."])`, repeat_dialogue_pages `Array[String](["Po střechách nahoru! A pozor na komíny, ty syčí."])`
 - **b04** `!` speaker_name `"Vyhláška Korporace"`, dialogue_pages `Array[String](["Z rozhodnutí Korporace je oblast Smallville určena k těžbě.", "Obyvatelé mají tři dny na vystěhování. Neuposlechnutí bude potrestáno."])`
-- **c03** `4` Elda dialogue_pages `Array[String](["Odboj tě posílá? Pak neseš špatné zprávy pozdě. Korporace dnes ráno spustila vrt přímo pod vesnicí.", "Do Parního města vede jen stará horská stezka nad zvonicí. Jestli se svah utrhne, zůstanou jen útesy.", "Lez, chlapče. My ostatní... my to tu nějak vydržíme."])`, repeat_dialogue_pages `Array[String](["Stezka nad zvonicí. Lez!"])`
+- **c03** `4` Elda dialogue_pages `Array[String](["Odboj tě posílá? Pak neseš špatné zprávy pozdě. Korporace dnes ráno spustila vrt přímo pod vesnicí.", "Do Parního města vede jen stará horská stezka nad zvonicí. Jestli se svah utrhne, zůstanou jen útesy.", "Lez, dítě. My ostatní... my to tu nějak vydržíme."])`, repeat_dialogue_pages `Array[String](["Stezka nad zvonicí. Lez!"])`
 - **c06** `!` speaker_name `"Otřesy"`, dialogue_pages `Array[String](["Hora se otřese. Hluboko pod vesnicí řve korporátní vrták a celý svah se dává do pohybu."])`
-- **d04** `5` Tobi dialogue_pages `Array[String](["Ty jsi taky vylezl až sem? Znám zkratku, kudy chodí kozy... Jenže babička zůstala ve zvonici!", "Vrátím se pro ni. Ty lez dál a řekni odboji, že Smallville se nevzdá!"])`, repeat_dialogue_pages `Array[String](["Lez! Já se vrátím pro babičku."])`
+- **d04** `5` Tobi dialogue_pages `Array[String](["Ty lezeš taky až sem? Znám zkratku, kudy chodí kozy... Jenže babička zůstala ve zvonici!", "Vrátím se pro ni. Ty lez dál a řekni odboji, že Smallville se nevzdá!"])`, repeat_dialogue_pages `Array[String](["Lez! Já se vrátím pro babičku."])`
 - **d07** `E` next_level `"res://levels/c3/chapter3.tscn"`, stage_title `"KAPITOLA 2: SMALLVILLE"`, stage_index `2`, max_stage_crystals `12`
 - **a01, b01, c01, d01**: `room checkpoint = true`
 
@@ -171,8 +171,12 @@ room checkpoint = true
  4 ##..................
  3 ##.........___......
  2 ##........l###......
- 1 ##y....@.__###.IIIx.
+ 1 ##y....@!__###.IIIx.
  0 ###...########%%%%%%
+```
+```props
+! speaker_name = "Zpěv krystalů"
+! dialogue_pages = Array[String](["Z praskliny zní tichá melodie. Je slabá, jako by šla z velké hloubky.", "Tu písničku znáš. Zpívala ti ji Nela."])
 ```
 - Arrival: floor hole cols 3-5, ledge cols 6-8 h1 (`@` col 7), step h2, wall h4 (cols 11-13) as the safe vantage over the furrow; the blight patch `III` (cols 15-17, zone cols 14-18) is 3 below it.
 - Teach: drop to col 14 (safe tile), spikes burst after 0.4 s, wait out 2 s out + 0.25 retract, cross the 5-tile zone in the 1 s cooldown (~0.55 s). Jumping straight over fails (warn 0.4 s). Exit R at h1, cols 14-19 floor.
@@ -521,7 +525,7 @@ room checkpoint = true
  0 &&&&&&&&&....&&&&%%&
 ```
 ```props
-4 dialogue_pages = Array[String](["Odboj tě posílá? Pak neseš špatné zprávy pozdě. Korporace dnes ráno spustila vrt přímo pod vesnicí.", "Do Parního města vede jen stará horská stezka nad zvonicí. Jestli se svah utrhne, zůstanou jen útesy.", "Lez, chlapče. My ostatní... my to tu nějak vydržíme."])
+4 dialogue_pages = Array[String](["Odboj tě posílá? Pak neseš špatné zprávy pozdě. Korporace dnes ráno spustila vrt přímo pod vesnicí.", "Do Parního města vede jen stará horská stezka nad zvonicí. Jestli se svah utrhne, zůstanou jen útesy.", "Lez, dítě. My ostatní... my to tu nějak vydržíme."])
 4 repeat_dialogue_pages = Array[String](["Stezka nad zvonicí. Lez!"])
 ```
 - Arrive from below through the floor hole (cols 9-12); ledges on both sides (left h1 cols 2-8 with `@` and health pack, right cols 13-19 with Elda). Open arches (back wall only up to h3) show the sky; bell hangs from the roof. Exit R at h1 (rows 1-4 open), blight crystals in the floor corner.
@@ -600,7 +604,7 @@ room checkpoint = true
 ```
 ```props
 room checkpoint = true
-$ dialogue_pages = Array[String](["Zase já! Než se ta suť sesype úplně, vezmi si něco na cestu.", "Nově vedu parní stimulant od odboje: [R] a pár vteřin běžíš jako vítr. Po účinku přijde dojezd, chvíli budeš pomalejší a na zdi vydržíš míň.", "A pozor, je to jed. Každá pilulka přidá toxicitu: nad polovinou ti ubírá životy, plná tě zabije. Jedna je v pohodě, tři ne."])
+$ dialogue_pages = Array[String](["Zase já! O vašem táboře jsem slyšel. Taková škoda, byli to dobří zákazníci.", "Než se ta suť sesype úplně, vezmi si něco na cestu.", "Nově vedu parní stimulant od odboje: [R] a pár vteřin běžíš jako vítr. Po účinku přijde dojezd, chvíli budeš pomalejší a na zdi vydržíš míň.", "A pozor, je to jed. Každá pilulka přidá toxicitu: nad polovinou ti ubírá životy, plná tě zabije. Jedna je v pohodě, tři ne."])
 $ stock = Array[String](["health_pack", "stim_pill"])
 ```
 - Entry h1 (floor cols 0-5, `@` col 2, row 0 solid / rows 1-4 open). Beat 1: low overhang (cols 6-14) with two scree rocks that shake loose when you walk under (keep moving). Beat 2: step to h4, then a 8-tile crumbling bridge (grates h4, cols 19-26) over a trench of erupting crystal spikes (cols 20-25): cross at a run, the grates drop 0.5 s after landing. A fall lands on the trench floor (h1, cols 19 and 26 are free of spikes) and the h4 ledge is a DJ/wall jump away.
@@ -673,7 +677,7 @@ D patrol_distance = 24.0
  0 ####################
 ```
 ```props
-5 dialogue_pages = Array[String](["Ty jsi taky vylezl až sem? Znám zkratku, kudy chodí kozy... Jenže babička zůstala ve zvonici!", "Vrátím se pro ni. Ty lez dál a řekni odboji, že Smallville se nevzdá!"])
+5 dialogue_pages = Array[String](["Ty lezeš taky až sem? Znám zkratku, kudy chodí kozy... Jenže babička zůstala ve zvonici!", "Vrátím se pro ni. Ty lez dál a řekni odboji, že Smallville se nevzdá!"])
 5 repeat_dialogue_pages = Array[String](["Lez! Já se vrátím pro babičku."])
 ```
 - Breather: no hazards. Flat floor h4 (entry from d03's plate, rows 4-8 open at col 0, `@` col 1), a caved-in shepherd's hut (roof gap cols 8-9, boarded window) with Tobi (col 9) and a health pack (col 12); blight crystals and a pylon crowd the exit.

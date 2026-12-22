@@ -20,7 +20,7 @@ const CYCLES := {1: [State.VOLLEY, State.SLAM_AIM], 2: [State.FLIP, State.VOLLEY
 
 ## Volný prostor sálu v souřadnicích rodiče (místnosti)
 @export var arena := Rect2(16, 32, 288, 128)
-@export_file("*.tscn") var end_scene := "res://ui/grand_summary_screen.tscn"
+@export_file("*.tscn") var end_scene := "res://ui/epilogue.tscn"
 
 var hp := MAX_HP
 var phase := 1
@@ -107,8 +107,7 @@ func _physics_process(delta):
 				set_physics_process(false)
 				defeated.emit()
 				if end_scene != "":
-					Global.finish_stage("", 0, "") # boss jako etapa v závěrečné tabulce (uloží i stav hráče)
-					get_tree().change_scene_to_file(end_scene)
+					_spawn_valve()
 			return
 	# Dotyk: pancíř i padající píst zraní; odkryté jádro ne (dá se k němu přijít), dopad na něj shora ho zraní
 	var exposed := state == State.EXPOSED
@@ -226,7 +225,16 @@ func _die():
 	_clear_bullets()
 	if is_instance_valid(player):
 		player.set_gravity_dir(1.0)
-	_say("JÁDRO ZNIČENO", 2.2)
+	_say("SPRÁVCE PORAŽEN", 2.2)
+
+## Konec hry spustí až hráč: otočí ventilem uprostřed sálu a tím reaktor zastaví.
+func _spawn_valve():
+	var valve := ReactorValve.new()
+	valve.position = Vector2(arena.get_center().x, arena.end.y)
+	valve.turned.connect(func():
+		Global.finish_stage("", 0, "") # boss jako etapa v závěrečné tabulce (uloží i stav hráče)
+		get_tree().change_scene_to_file(end_scene))
+	get_parent().add_child(valve)
 
 func _draw():
 	var brass := Color(0.72, 0.55, 0.25) if phase == 1 else Color(0.62, 0.42, 0.7)

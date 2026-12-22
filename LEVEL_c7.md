@@ -48,13 +48,13 @@ Same as c5/c6. A room edge with **no neighbouring room** is an invisible wall (l
 ## Dialogue (place via props, text verbatim)
 
 - **a01** `!` speaker_name `"Výstražná tabule"`, dialogue_pages `Array[String](["POZOR: GRAVITAČNÍ ANOMÁLIE. Ve fialovém poli padáš vzhůru. Po stropě se dá chodit.", "Jakmile z pole vystoupíš, padáš zase dolů. Korporace za úrazy neručí."])`
-- **a07** `!` speaker_name `"Deník strážného"`, dialogue_pages `Array[String](["Třetí směna hlásí, že v docích padá nářadí ke stropu. Velení odpovědělo: pokračujte v těžbě.", "Cívky mezi sloupy jiskří v pravidelném rytmu. Kdo počká na ticho, projde."])`
+- **a07** `!` speaker_name `"Deník strážného"`, dialogue_pages `Array[String](["Směna 3 je pořád zavřená v docích pod reaktorem. Hlásí, že jim nářadí padá ke stropu. A zpívají.", "Velení odpovědělo: nahoru nesmí, viděli moc. V těžbě pokračovat.", "Cívky mezi sloupy jiskří v pravidelném rytmu. Kdo počká na ticho, projde."])`
 - **b01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Úpravna krystalů. Anomální stěny jsou majetkem Korporace.", "Průchod skrz ně je zakázán. A samozřejmě nemožný."])`
 - **b02** `!` speaker_name `"Poznámka technika"`, dialogue_pages `Array[String](["Ta tyrkysová stěna není tak docela tady. Když do ní vletíš cívkou, proletíš rovně skrz.", "Venku se ti cívka nabije znovu. Jen ať je na druhé straně volno, jinak v ní zůstaneš."])`
 - **b04** `!` speaker_name `"Deník technika"`, dialogue_pages `Array[String](["Bloky v hale 6 se přepínají v rytmu čerpadel. Oranžové, modré, oranžové. Kdo neumí počítat, spadne.", "Lezci se naučili chodit po stropech. V poli na ně jde skočit shora. Tedy zdola. Však víš."])`
 - **c01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Předpolí reaktoru. Tlumicí pole aktivní.", "Cívky a háky jsou v šedé zóně mimo provoz. Děkujeme za pochopení."])`
-- **c04** `7` (Vesper) `dialogue_pages = Array[String](["Matěji! Tak jsi to dokázal až sem. Jsem tu tři dny jako technik údržby.", "Reaktor je přímo pod námi. Jádro už se neudrží, anomálie se šíří celým komplexem.", "Dál tě bude pronásledovat tvoje vlastní ozvěna. Stín z anomálie, opakuje každý tvůj krok. Nezastavuj se a nevracej se.", "Dole u reaktoru hlídá Strážce. Sabotážní ventil je za ním. Hodně štěstí."])`, `repeat_dialogue_pages = Array[String](["Ozvěna jde po tvých stopách. Nezastavuj se."])`
-- **d01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Narušitel v jádru komplexu. Strážce reaktoru aktivován. Všechny jednotky k šachtě reaktoru."])`
+- **c04** `7` (Vesper) `dialogue_pages = Array[String](["Robin! Až sem se ještě nikdo z nás nedostal. Jsem tu tři dny jako technik údržby.", "Směna 3 žije! Drží je v docích přímo pod reaktorem. Nela je tam taky. To jejich písničku krystaly nesou až nahoru.", "Reaktor je přímo pod námi. Jádro už se neudrží, anomálie se šíří celým komplexem.", "Dál tě bude pronásledovat tvoje vlastní ozvěna. Krystaly neopakují jen zvuk, ale i každý tvůj krok. Nezastavuj se a nevracej se.", "Dole u reaktoru hlídá Správce. Za ním je ventil, který jádro zastaví. Jenže je na klíč a ten nemám. Hodně štěstí."])`, `repeat_dialogue_pages = Array[String](["Ozvěna jde po tvých stopách. Nezastavuj se."])`
+- **d01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Narušitel v jádru komplexu. Správce reaktoru aktivován. Všechny jednotky k šachtě reaktoru."])`
 - **d04** `!` speaker_name `"Protokol reaktoru"`, dialogue_pages `Array[String](["Stabilita jádra 12 %. Doporučení inženýrů: okamžitě zastavit těžbu.", "Rozhodnutí vedení: těžbu zdvojnásobit."])`
 - **d05** `!` speaker_name `"Šachta reaktoru"`, dialogue_pages `Array[String](["Pod tebou hučí reaktor. Gravitace se tu láme každým metrem. Dolů!"])`
 - **d07** `E` next_level `"res://boss_room.tscn"`, stage_title `"KAPITOLA 7: TĚŽEBNÍ KOMPLEX"`, stage_index `7`, max_stage_crystals `12`
@@ -293,7 +293,7 @@ C variant = 1
 ```
 ```props
 ! speaker_name = "Deník strážného"
-! dialogue_pages = Array[String](["Třetí směna hlásí, že v docích padá nářadí ke stropu. Velení odpovědělo: pokračujte v těžbu.", "Cívky mezi sloupy jiskří v pravidelném rytmu. Kdo počká na ticho, projde."])
+! dialogue_pages = Array[String](["Směna 3 je pořád zavřená v docích pod reaktorem. Hlásí, že jim nářadí padá ke stropu. A zpívají.", "Velení odpovědělo: nahoru nesmí, viděli moc. V těžbě pokračovat.", "Cívky mezi sloupy jiskří v pravidelném rytmu. Kdo počká na ticho, projde."])
 ```
 
 ### c7_b01 — the processing plant
@@ -538,7 +538,7 @@ i2 offset = 1.0
  0 ZZZZZZZZZZZZZZZZZZZZ
 ```
 ```props
-7 dialogue_pages = Array[String](["Matěji! Tak jsi to dokázal až sem. Jsem tu tři dny jako technik údržby.", "Reaktor je přímo pod námi. Jádro už se neudrží, anomálie se šíří celým komplexem.", "Dál tě bude pronásledovat tvoje vlastní ozvěna. Stín z anomálie, opakuje každý tvůj krok. Nezastavuj se a nevracej se.", "Dole u reaktoru hlídá Strážce. Sabotážní ventil je za ním. Hodně štěstí."])
+7 dialogue_pages = Array[String](["Robin! Až sem se ještě nikdo z nás nedostal. Jsem tu tři dny jako technik údržby.", "Směna 3 žije! Drží je v docích přímo pod reaktorem. Nela je tam taky. To jejich písničku krystaly nesou až nahoru.", "Reaktor je přímo pod námi. Jádro už se neudrží, anomálie se šíří celým komplexem.", "Dál tě bude pronásledovat tvoje vlastní ozvěna. Krystaly neopakují jen zvuk, ale i každý tvůj krok. Nezastavuj se a nevracej se.", "Dole u reaktoru hlídá Správce. Za ním je ventil, který jádro zastaví. Jenže je na klíč a ten nemám. Hodně štěstí."])
 7 repeat_dialogue_pages = Array[String](["Ozvěna jde po tvých stopách. Nezastavuj se."])
 ```
 
@@ -600,13 +600,15 @@ i2 offset = 1.0
  7 ...........Z..C..Z..
  6 ...........Z.....Z..
  5 .l.........ZZnnnZZ..
- 4 ..@........ZZnnnZZ..
+ 4 .!@........ZZnnnZZ..
  3 ZZZZZ.......:::::...
  2 ZZZZZ.......:::::.l.
  1 ZZZZZBBBB...BBBBBBBB
  0 ZZZZZBBBB...BBBBBBBB
 ```
 ```props
+! speaker_name = "Účetní kniha"
+! dialogue_pages = Array[String](["Na bedně leží kniha v kožené vazbě. Na deskách stojí: KVIDO, OBCHOD.", "Odboj: lékárničky, 12 krystalů. Korporace: poloha tábora, 40 krystalů.", "Pod čarou: Oba zákazníci spokojeni."])
 
 ```
 
@@ -621,15 +623,18 @@ i2 offset = 1.0
  5 ............Z:::::::::::::|..i......i..B
  4 ..........................|..i......iBBB
  3 .........................Z|..i......iBBB
- 2 ..@..$.!.&l....G.........Z|{.i......iBBB
+ 2 .!@..$.!.&l....G.........Z|{.i......iBBB
  1 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&|||||BBBB
  0 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&.....BBBB
 ```
 ```props
 room checkpoint = true
-! speaker_name = "Hlas Korporace"
-! dialogue_pages = Array[String](["Narušitel v jádru komplexu. Strážce reaktoru aktivován. Všechny jednotky k šachtě reaktoru."])
-$ dialogue_pages = Array[String](["Dál už nejdu ani já. Za touhle bránou je reaktor. Kup, co uneseš, a hodně štěstí."])
+!1 speaker_name = "Hlas Korporace"
+!1 dialogue_pages = Array[String](["Narušitel v jádru komplexu. Správce reaktoru aktivován. Všechny jednotky k šachtě reaktoru."])
+!2 speaker_name = "Kvido"
+!2 portrait_texture = "res://assets/npc/kvido_portrait.png"
+!2 dialogue_pages = Array[String](["Aha. Moje účetní kniha. Měl jsem ji lépe schovat. Nekoukej tak.", "Ano, prodal jsem jim váš tábor. A tobě lékárničky, ať to přežiješ. Nic osobního, obchod.", "Jenže teď chtějí těžbu zdvojnásobit. Víš, co to udělá s cenou krystalu? A mrtví nenakupují.", "Takže měním stranu. Tady je klíč od ventilu za Správcem. Zadarmo. Jestli to někomu řekneš, zapřu to."])
+$ dialogue_pages = Array[String](["Dál už nejdu ani já. Kup, co uneseš. Slevu nečekej, zadarmo byl jen ten klíč."])
 $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
 ```
 - **Miniboss Stín** (`{`, the player's own anomaly echo; was two guards' end of the gallery, a pillar and a turret): arena gates `|` at col 26 (rows 2-8, under a ceiling that now closes the right half) and over the exit hole (row 1, cols 31-35). Two tesla arcs (`i` cols 29 and 36, rows 2-5; the beam covers the lower half of the arena from the floor up to y 91, so a jump + double jump clears it, and the shadow then jumps it too (until 2026-12-05 the runs were rows 2-7, beam up to y 59, out of reach, so the arcs could only be crawled under); col 36 stands on the buttress foot so no beam reaches the exit hole). The shadow replays your path 1.2 s late (0.9 s on its last life); touching it hurts, your attacks pass through it. Cross an arc while it is off and the shadow reaches it 1.2 s later, usually while it fires: 3 zaps and it is gone. Wait on the buttress (cols 37-38, top row 4) or between the arcs (cols 30-35). Beating it opens the gates and the hole down to d02 (flag `boss_c7`, +5 crystals). Kvido sells right before it.
@@ -771,7 +776,7 @@ C variant = 1
  9 UUUUU...........................&&&&&&&&
  8 UUUUU...........................&&&&&&&&
  7 ................................&&&&&&&&
- 6 UUU..........l.@.................l.dddd&
+ 6 UUU..........l.@!................l.dddd&
  5 UUU........ZZZZZZZZZ...............dddd&
  4 UUU........ZZZZZZZZZ....BBBBBBBB...dddd&
  3 UUU.....................FFFBBBBB...dddd&
@@ -780,6 +785,9 @@ C variant = 1
  0 BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB
 ```
 ```props
+! speaker_name = "Vesper (vysílačka)"
+! portrait_texture = "res://assets/npc/vesper_portrait.png"
+! dialogue_pages = Array[String](["Robin, za těmi dveřmi je reaktor. Pamatuj: neničit, zastavit! Pod ním je směna 3.", "Správce tě k ventilu dobrovolně nepustí. Až bude po něm, otoč ventilem a jádro usne."])
 E next_level = "res://boss_room.tscn"
 E stage_title = "KAPITOLA 7: TĚŽEBNÍ KOMPLEX"
 E stage_index = 7

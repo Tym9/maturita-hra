@@ -60,7 +60,7 @@ script = ExtResource("4_31ibn")
 
 [node name="Hron" parent="." unique_id=149752246 instance=ExtResource("7_qffn1")]
 position = Vector2(152, 152)
-dialogue_pages = Array[String](["Nový? Neboj, křičet nebudu. Dvanáct hodin u lisu a za to talíř polévky.", "Ty krystaly, co tu lisujeme, v noci svítí. A lidi z rafinerie kašlou fialově.", "Jestli jdeš proti nim, jdi přes rafinerii a výtahovou šachtou nahoru na střechy."])
+dialogue_pages = Array[String](["Nová tvář? Neboj, křičet nebudu. Dvanáct hodin u lisu a za to talíř polévky.", "Ty krystaly, co tu lisujeme, v noci svítí. A lidi z rafinerie kašlou fialově.", "Směna 3? Pamatuju. Sjeli dolů a výtah se vrátil prázdný. Nahoře řekli: neptat se.", "Jestli jdeš proti nim, jdi přes rafinerii a výtahovou šachtou nahoru na střechy."])
 repeat_dialogue_pages = Array[String](["Já tě neviděl. Nikdo tě tu neviděl."])
 
 [node name="CorpBanner2" type="Node2D" parent="." unique_id=990417374]

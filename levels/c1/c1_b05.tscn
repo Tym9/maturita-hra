@@ -45,7 +45,7 @@ script = ExtResource("5_vu6s5")
 [node name="Brann" parent="." unique_id=330529126 instance=ExtResource("6_nc6wt")]
 position = Vector2(88, 120)
 dialogue_pages = Array[String](["Hasák od Otise? Ten starý blázen ti dal svůj nejlepší kus. Opatruj ho.", "Vezmi si lékárničku. A drž se dál od fialových prasklin — co vyroste z nákazy, řeže jako sklo."])
-repeat_dialogue_pages = Array[String](["Drž se, kluku."])
+repeat_dialogue_pages = Array[String](["Drž se. A Nelu přiveď domů."])
 
 [node name="HealthPack" parent="." unique_id=2017939183 instance=ExtResource("7_edckq")]
 position = Vector2(136, 120)

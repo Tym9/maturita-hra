@@ -28,7 +28,7 @@
 
 ## 1. Úvod
 
-Hra je 2D plošinovka s přesným ovládáním ve stylu hry Celeste, zasazená do steampunkového fantasy světa. Megakorporace v něm ovládá těžbu magických gravitačních krystalů. Její vrty sahají k jádru planety a způsobují gravitační anomálie. Hráč ovládá Matěje, člena odboje: vyšplhá na horu k sídlu korporace, sestoupí jejími doly až k reaktoru a má ho sabotovat.
+Hra je 2D plošinovka s přesným ovládáním ve stylu hry Celeste, zasazená do steampunkového fantasy světa. Megakorporace v něm ovládá těžbu magických gravitačních krystalů. Její vrty sahají k jádru planety a způsobují gravitační anomálie. Hráč ovládá Robin, hrdinskou postavu z odboje: vyšplhá na horu k sídlu korporace, sestoupí jejími doly až k reaktoru, zastaví ho a najde ztracenou sestru.
 
 Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z malých místností, každá je jedna čitelná výzva. Po smrti se hráč během okamžiku objeví na vstupu do místnosti a zkouší to znovu.
 
@@ -53,14 +53,14 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Boss | 2 útoky nebo fáze | Správce reaktoru: 2 útoky, 2 fáze, obracení gravitace; navíc 7 minibossů |
 | Hrozby prostředí | 3 typy | bodáky, parní trysky, lisy, pily, struska, tesla oblouky, padající kameny, krystalové bodce |
 | Úrovně | 3 | prolog, 7 kapitol (190 místností) a aréna bosse |
-| NPC | 3 | 9: Otis, Mira, Brann, Elda, Tobi, Vesper, Hron, Rusty, Kvido |
-| Dialogové scény a události | 5 | 45 spouštěčů událostí a 20 setkání s NPC |
+| NPC | 3 | 9: Otis, Mira, Brann, Elda, Tobi, Vesper, Hron, Rusty, Kvido; v epilogu navíc Nela |
+| Dialogové scény a události | 5 | 49 spouštěčů událostí a 20 setkání s NPC |
 | Předměty | 3 typy | 4 nástroje, lékárnička, klíč, 3 druhy pilulek, krystaly |
 | Zobrazení předmětů | UI nebo inventář | batoh 6 × 4, dva sloty nástrojů, počítadlo krystalů |
 | Hlavní menu | hra, pokračování, konec | Pokračovat, Nová hra, Výběr kapitoly, Nastavení, Ukončit |
 | Ukládání pozice | ano | automaticky u checkpointu i ručně v pauze |
 | Spouštěče událostí | dialog, prostředí, příběh | `EventTrigger` (dialog a příběh), uzamčení arén, záplava strusky |
-| Závěrečná obrazovka | ano | souhrn celé hry po poražení Správce |
+| Závěrečná obrazovka | ano | epilog, titulky a souhrn celé hry po poražení Správce |
 | Testování | 3 testeři | automatické testy hotové; testeři **DOPLNIT** (kapitola 6.3) |
 
 ---
@@ -267,7 +267,7 @@ Závěrečný boss (`enemies/reactor_warden.gd`) má 16 životů a pancíř, kte
 | 1 (16–9 životů) | salva tří mířených střel, potom úder pístem, který po zemi vyšle dvě střely do stran |
 | 2 (8–0 životů) | Správce obrací gravitaci sálu, salvy jsou vějíře a útoky rychlejší |
 
-Po úderu pístem je jádro odkryté 1,8 s (ve druhé fázi 1,5 s) a jde mu ubrat nejvýš 4 životy. Když hráč zemře, začíná znovu aktuální fáze. Po porážce se zobrazí závěrečný souhrn s časem, krystaly, smrtmi a řádkem za každou dokončenou kapitolu.
+Po úderu pístem je jádro odkryté 1,8 s (ve druhé fázi 1,5 s) a jde mu ubrat nejvýš 4 životy. Když hráč zemře, začíná znovu aktuální fáze. Po porážce se uprostřed sálu objeví ventil. Když ho hráč otočí, následuje epilog, titulky a závěrečný souhrn s časem, krystaly, smrtmi a řádkem za každou dokončenou kapitolu.
 
 ![Závěrečný souhrn](docs/obrazky/zaverecny_souhrn.png)
 
@@ -315,13 +315,17 @@ Příběh vede nejdřív nahoru na horu (kapitoly 1–4) a pak dovnitř a dolů 
 
 **Příběh po kapitolách:**
 
-1. **Základna odboje.** Otis a velitelka Mira vysvětlí, co těžba dělá s planetou. Tábor přepadne kolona korporace a hráč utíká po střechách.
-2. **Smallville.** Vesnice umírá na krystalovou nákazu a korporace ji vystěhovává. Tobi a starostka Elda ukážou cestu na horu.
-3. **Parní město.** Vesper, bývalá konstruktérka lisů, vede hráče továrnami. Dělník Hron ukazuje, jak se tu žije. V deníku vrtu stojí, že vedení o anomáliích ví.
-4. **Severní stěna.** Výstup sněhem a větrem podél lanovky k sídlu korporace vytesanému do skály.
-5. **Slévárna.** Otis předá ukradenou gravitační cívku. Korporace pustí do šachty strusku a hráč před ní utíká.
-6. **Krystalové doly.** Rusty dá hráči hák. Korporace odstřelí šachtu.
-7. **Těžební komplex.** Gravitace selhává a hráče pronásleduje jeho vlastní ozvěna. Vesper vysvětlí, kde je sabotážní ventil. Hlídá ho Správce.
+Hlavní postavou je **Robin**. Hledá sestru Nelu, hornici ze směny 3, kterou korporace odepsala jako mrtvou. Robin nemluví, ostatní postavy na něj reagují. Texty neprozrazují, jestli je Robin kluk, nebo holka.
+
+1. **Základna odboje.** Velitelka Mira ví, že Nela zmizela v dolech, a chce zničit reaktor. Kramář Kvido se vyptává, kolik lidí je v táboře. Krátce nato tábor přepadne kolona korporace, někdo ho prozradil.
+2. **Smallville.** Vesnice umírá na krystalovou nákazu. Z praskliny zní písnička, kterou zpívala Nela. Tobi se vrací pro babičku Eldu.
+3. **Parní město.** Vesper, bývalá konstruktérka lisů, vede hráče továrnami. Dělník Hron pamatuje, že se výtah směny 3 vrátil prázdný.
+4. **Severní stěna.** V rozkazu velení stojí, že výbuch reaktoru by zničil celou horu.
+5. **Slévárna.** Otis předá gravitační cívku a mění plán: reaktor se musí zastavit, ne zničit.
+6. **Krystalové doly.** Krystaly opakují zvuky z hloubky a zpěv přidává nové sloky. Někdo dole tedy žije.
+7. **Těžební komplex.** Směna 3 je zavřená pod reaktorem. Účetní kniha usvědčí Kvida, že tábor prodal. Kvido se přizná a protože se mu korporace přestala vyplácet, zradí i ji a dá hráči klíč od ventilu.
+
+**Konec.** Po porážce Správce hráč sám otočí ventilem (`X`, `mechanics/reactor_valve.gd`) a reaktor utichne. Následuje epilog (`ui/epilogue.tscn`): směna 3 vyjede nahoru, Smallville zvoní na zvon, odboj ruší hlídky a Kvidovi zůstane hromada bezcenných krystalů. Potom běží titulky a otevře se závěrečný souhrn. Klávesa `Esc` epilog přeskočí.
 
 ### 4.11 Jak vznikají úrovně
 
@@ -457,7 +461,7 @@ Pravidla, která platí pro všechno níže:
 
 ### 6.1 Automatické testy
 
-Složka `test/` obsahuje 38 testovacích skriptů, které se spouštějí bez okna hry:
+Složka `test/` obsahuje 39 testovacích skriptů, které se spouštějí bez okna hry:
 
 ```
 godot --headless --path . res://test/<název>.tscn
@@ -474,6 +478,7 @@ První tvar platí pro testy, které mají vlastní scénu, druhý pro ostatní.
 | Místnosti a průchod kampaní | `test_chapter_rooms`, `test_room_seams`, `test_story_chapters`, `test_e2e_progression`, `test_tutorial_playthrough` |
 | Krystaly, inventář, krám, pilulky | `test_crystals_secrets`, `test_inventory_chest`, `test_shop`, `test_pills` |
 | Důlní vozíky v kapitole 6 (bot je projede vstupy hráče) | `test_c6_carts` |
+| Konec hry: ventil, epilog, titulky, souhrn | `test_ending` |
 | Dialogy, menu, zvuk, cheaty | `test_dialogue_npc`, `test_main_menu`, `test_audio`, `test_cheats` |
 | Ukládání a statistiky | `test_save_pause`, `test_save_continue`, `test_stage_clear_stats` |
 

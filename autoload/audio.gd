@@ -23,6 +23,7 @@ const SCENE_MUSIC := {
 	"res://levels/c7/chapter7.tscn": "c7",
 	"res://boss_room.tscn": "final_boss",
 	"res://ui/stage_clear_screen.tscn": "",
+	"res://ui/epilogue.tscn": "ending",
 	"res://ui/grand_summary_screen.tscn": "ending",
 }
 ## Efekty, které hrají často nebo jsou ostré, o kolik dB tišeji.

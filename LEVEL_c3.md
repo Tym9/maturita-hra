@@ -32,11 +32,11 @@ High above Smallville the mountain trail ends at the lowest wall of Steam City, 
 ## Dialogue (place via props, text verbatim)
 
 - **a01** `!` speaker_name `"Parní město"`, dialogue_pages `Array[String](["Horská stezka končí pod hradbami Parního města. Město šplhá po svahu hory patro nad patrem — továrny, komíny a nahoře citadela korporace. Nad ní už je jen holá skála.", "Brána je zavřená. Dovnitř vedou jen odpadní stoky a nákladní pásy, které svážejí fialové krystaly."])`
-- **a07** `7` Vesper dialogue_pages `Array[String](["Pst! Sem, než tě chytí reflektor. Ty jsi ten kluk z odboje? Mira hlásila, že přijdeš.", "Jsem Vesper. Dřív jsem korporaci stavěla lisy, teď je rozebírám. Krystaly ze Smallville jedou po pásech do rafinerií a odtud nahoru do citadely.", "Hlavní sídlo korporace je vytesané do skály pod vrcholem hory a z něj vede velká šachta až k jádru. Lez přes továrny a Horní město, za citadelou začíná horská stezka. Otis tě čeká ve starých dílnách za branou sídla. Já tě najdu dole u reaktoru."])`, repeat_dialogue_pages `Array[String](["Lisy bijí v rytmu. Počkej, až se zvednou, a pak běž."])`
+- **a07** `7` Vesper dialogue_pages `Array[String](["Pst! Sem, než tě chytí reflektor. Ty jsi Robin z odboje? Mira hlásila, že přijdeš.", "Jsem Vesper. Dřív jsem korporaci stavěla lisy, teď je rozebírám. Krystaly ze Smallville jedou po pásech do rafinerií a odtud nahoru do citadely.", "Hlavní sídlo korporace je vytesané do skály pod vrcholem hory a z něj vede velká šachta až k jádru.", "Lez přes továrny a Horní město, za citadelou začíná horská stezka. Otis tě čeká ve starých dílnách za branou sídla. Já tě najdu dole u reaktoru."])`, repeat_dialogue_pages `Array[String](["Lisy bijí v rytmu. Počkej, až se zvednou, a pak běž."])`
 - **b01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Pracovníci! Týdenní kvóta byla navýšena o třicet procent. Korporace děkuje za vaši oddanost.", "Hlaste každou podezřelou osobu. Odboj je nemoc. Korporace je lék."])`
-- **b04** `8` Hron dialogue_pages `Array[String](["Nový? Neboj, křičet nebudu. Dvanáct hodin u lisu a za to talíř polévky.", "Ty krystaly, co tu lisujeme, v noci svítí. A lidi z rafinerie kašlou fialově.", "Jestli jdeš proti nim, jdi přes rafinerii a výtahovou šachtou nahoru na střechy."])`, repeat_dialogue_pages `Array[String](["Já tě neviděl. Nikdo tě tu neviděl."])`
+- **b04** `8` Hron dialogue_pages `Array[String](["Nová tvář? Neboj, křičet nebudu. Dvanáct hodin u lisu a za to talíř polévky.", "Ty krystaly, co tu lisujeme, v noci svítí. A lidi z rafinerie kašlou fialově.", "Směna 3? Pamatuju. Sjeli dolů a výtah se vrátil prázdný. Nahoře řekli: neptat se.", "Jestli jdeš proti nim, jdi přes rafinerii a výtahovou šachtou nahoru na střechy."])`, repeat_dialogue_pages `Array[String](["Já tě neviděl. Nikdo tě tu neviděl."])`
 - **c01** `!` speaker_name `"Poplach"`, dialogue_pages `Array[String](["Sirény! Nad Náměstím Korporace se rozblikaly rudé majáky — někdo tě nahlásil.", "Nahoru k citadele vede jediná cesta: Hodinovou věží a po vnitřní hradbě."])`
-- **c04** `!` speaker_name `"Vesper (vysílačka)"`, portrait_texture `"res://assets/npc/vesper_portrait.png"`, dialogue_pages `Array[String](["Vidím tě z rafinerie! Nad tebou je už jen citadela a za ní holá severní stěna.", "Sídlo korporace je vysoko ve skále nad ní. A Matěji... v citadele tě korporace nebude jen hledat. Bude tě lovit."])`
+- **c04** `!` speaker_name `"Vesper (vysílačka)"`, portrait_texture `"res://assets/npc/vesper_portrait.png"`, dialogue_pages `Array[String](["Vidím tě z rafinerie! Nad tebou je už jen citadela a za ní holá severní stěna.", "Sídlo korporace je vysoko ve skále nad ní. A Robin... v citadele tě korporace nebude jen hledat. Bude tě lovit."])`
 - **d04** `!` speaker_name `"Deník vrtu"`, dialogue_pages `Array[String](["Vrt 7: hloubka 11 400 m. Gravitační anomálie v okolí jádra rostou o dvanáct procent denně.", "Rozkaz vedení: těžbu nezastavovat. Evakuaci Smallville urychlit."])`
 - **d06** `!` speaker_name `"Nad městem"`, dialogue_pages `Array[String](["Pod tebou leží Parní město v páře, za ním Smallville a rokle. Nad tebou se zvedá holá severní stěna hory.", "Vysoko ve skále blikají rudá světla — Hlavní sídlo korporace. Tam vede cesta dál."])`
 - **d07** `E` next_level `"res://levels/c4/chapter4.tscn"`, stage_title `"KAPITOLA 3: PARNÍ MĚSTO"`, stage_index `3`, max_stage_crystals `12`
@@ -300,7 +300,7 @@ P4 offset = 1.2
  0 &ZZZZZZZZZZZZZ...ZZZ
 ```
 ```props
-7 dialogue_pages = Array[String](["Pst! Sem, než tě chytí reflektor. Ty jsi ten kluk z odboje? Mira hlásila, že přijdeš.", "Jsem Vesper. Dřív jsem korporaci stavěla lisy, teď je rozebírám. Krystaly ze Smallville jedou po pásech do rafinerií a odtud nahoru do citadely.", "Hlavní sídlo korporace je vytesané do skály pod vrcholem hory a z něj vede velká šachta až k jádru. Lez přes továrny a Horní město, za citadelou začíná horská stezka. Otis tě čeká ve starých dílnách za branou sídla. Já tě najdu dole u reaktoru."])
+7 dialogue_pages = Array[String](["Pst! Sem, než tě chytí reflektor. Ty jsi Robin z odboje? Mira hlásila, že přijdeš.", "Jsem Vesper. Dřív jsem korporaci stavěla lisy, teď je rozebírám. Krystaly ze Smallville jedou po pásech do rafinerií a odtud nahoru do citadely.", "Hlavní sídlo korporace je vytesané do skály pod vrcholem hory a z něj vede velká šachta až k jádru.", "Lez přes továrny a Horní město, za citadelou začíná horská stezka. Otis tě čeká ve starých dílnách za branou sídla. Já tě najdu dole u reaktoru."])
 7 repeat_dialogue_pages = Array[String](["Lisy bijí v rytmu. Počkej, až se zvednou, a pak běž."])
 ```
 - Entry: floor hole cols 14-16 (a06 cols 14-16), ledge cols 17-19 h1 (`@` col 18) and floor cols 1-13. Vesper (col 8) in the tarp shack (roof h6, cols 3-12), health pack col 10, resistance banner col 6, blight col 2, corp banner col 17, lit windows, pipes under the ceiling. No hazards.
@@ -403,7 +403,7 @@ D patrol_distance = 24.0
  0 &&&&&BBBBBBBBBBBBBB&
 ```
 ```props
-8 dialogue_pages = Array[String](["Nový? Neboj, křičet nebudu. Dvanáct hodin u lisu a za to talíř polévky.", "Ty krystaly, co tu lisujeme, v noci svítí. A lidi z rafinerie kašlou fialově.", "Jestli jdeš proti nim, jdi přes rafinerii a výtahovou šachtou nahoru na střechy."])
+8 dialogue_pages = Array[String](["Nová tvář? Neboj, křičet nebudu. Dvanáct hodin u lisu a za to talíř polévky.", "Ty krystaly, co tu lisujeme, v noci svítí. A lidi z rafinerie kašlou fialově.", "Směna 3? Pamatuju. Sjeli dolů a výtah se vrátil prázdný. Nahoře řekli: neptat se.", "Jestli jdeš proti nim, jdi přes rafinerii a výtahovou šachtou nahoru na střechy."])
 8 repeat_dialogue_pages = Array[String](["Já tě neviděl. Nikdo tě tu neviděl."])
 ```
 - Breather, no hazards. Enter left at h7 (rows 7-9 open) on the brass mezzanine cols 0-4 (`@`), drop to the canteen floor, Hron at col 9, health pack on the table. Then up the plank beams (h3, h5, h8) to the hatch in the ceiling (cols 15-18).
@@ -615,7 +615,7 @@ P4 offset = 0.5
 ```props
 ! speaker_name = "Vesper (vysílačka)"
 ! portrait_texture = "res://assets/npc/vesper_portrait.png"
-! dialogue_pages = Array[String](["Vidím tě z rafinerie! Nad tebou je už jen citadela a za ní holá severní stěna.", "Sídlo korporace je vysoko ve skále nad ní. A Matěji... v citadele tě korporace nebude jen hledat. Bude tě lovit."])
+! dialogue_pages = Array[String](["Vidím tě z rafinerie! Nad tebou je už jen citadela a za ní holá severní stěna.", "Sídlo korporace je vysoko ve skále nad ní. A Robin... v citadele tě korporace nebude jen hledat. Bude tě lovit."])
 ```
 - Breather on the tower gallery: arrive through the floor hole (cols 7-11), ledge right of it with `@` col 14, Vesper's radio `!` col 16, health pack col 17, exit right at h1. The citadel is the dark silhouette beyond the open balustrade; no hazards.
 

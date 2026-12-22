@@ -94,7 +94,7 @@ kind = 3
 [node name="Kvido" parent="." unique_id=242143023 instance=ExtResource("9_7cujw")]
 position = Vector2(136, 152)
 stock = Array[String](["health_pack", "stim_pill"])
-dialogue_pages = Array[String](["Zase já! Než se ta suť sesype úplně, vezmi si něco na cestu.", "Nově vedu parní stimulant od odboje: [R] a pár vteřin běžíš jako vítr. Po účinku přijde dojezd, chvíli budeš pomalejší a na zdi vydržíš míň.", "A pozor, je to jed. Každá pilulka přidá toxicitu: nad polovinou ti ubírá životy, plná tě zabije. Jedna je v pohodě, tři ne."])
+dialogue_pages = Array[String](["Zase já! O vašem táboře jsem slyšel. Taková škoda, byli to dobří zákazníci.", "Než se ta suť sesype úplně, vezmi si něco na cestu.", "Nově vedu parní stimulant od odboje: [R] a pár vteřin běžíš jako vítr. Po účinku přijde dojezd, chvíli budeš pomalejší a na zdi vydržíš míň.", "A pozor, je to jed. Každá pilulka přidá toxicitu: nad polovinou ti ubírá životy, plná tě zabije. Jedna je v pohodě, tři ne."])
 
 [node name="CrystalSpikes2" parent="." unique_id=265472036 instance=ExtResource("7_ehokw")]
 position = Vector2(368, 160)

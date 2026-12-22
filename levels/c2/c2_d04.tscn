@@ -40,7 +40,7 @@ script = ExtResource("4_mgtpa")
 
 [node name="Tobi" parent="." unique_id=1818818680 instance=ExtResource("5_a04sf")]
 position = Vector2(152, 104)
-dialogue_pages = Array[String](["Ty jsi taky vylezl až sem? Znám zkratku, kudy chodí kozy... Jenže babička zůstala ve zvonici!", "Vrátím se pro ni. Ty lez dál a řekni odboji, že Smallville se nevzdá!"])
+dialogue_pages = Array[String](["Ty lezeš taky až sem? Znám zkratku, kudy chodí kozy... Jenže babička zůstala ve zvonici!", "Vrátím se pro ni. Ty lez dál a řekni odboji, že Smallville se nevzdá!"])
 repeat_dialogue_pages = Array[String](["Lez! Já se vrátím pro babičku."])
 
 [node name="HealthPack" parent="." unique_id=1016417554 instance=ExtResource("6_xyfsa")]

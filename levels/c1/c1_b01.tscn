@@ -82,7 +82,7 @@ kind = 3
 [node name="Kvido" parent="." unique_id=169989737 instance=ExtResource("7_g4qum")]
 position = Vector2(88, 120)
 stock = Array[String](["health_pack"])
-dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramář. Kam jdeš ty, tam už obvykle stojím já.", "Za krystaly ti prodám lékárničku. Platíš jen z toho, co máš k utracení; co jsi našel, ti v záznamech zůstane."])
+dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramář. Kam jdeš ty, tam už obvykle stojím já.", "Za krystaly ti prodám lékárničku. Platíš jen z toho, co máš k utracení; co jsi našel, ti v záznamech zůstane.", "Kolik vás tu v táboře vlastně je? Ptám se jen kvůli zásobám."])
 
 [node name="Blight" type="Node2D" parent="." unique_id=18021417]
 position = Vector2(120, 160)

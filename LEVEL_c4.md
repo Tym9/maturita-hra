@@ -45,10 +45,10 @@ Since 2026-10-19 a room edge with **no neighbouring room** is an invisible wall 
 - **b01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Pozor, provoz lanovky. Nepovolaným osobám vstup zakázán.", "Náklad krystalů pro Hlavní sídlo odjíždí každých dvanáct minut. Korporace děkuje za vaši přesnost."])`
 - **b04** `!` speaker_name `"Údržbářský deník"`, dialogue_pages `Array[String](["Kladka číslo tři zase zamrzla. Vedení chce provoz i v bouři.", "Nad hřebenem se v noci zvedají kameny do vzduchu. Prý anomálie. Prý to nic není."])`
 - **c01** `!` speaker_name `"Hřeben"`, dialogue_pages `Array[String](["Hřeben se ztrácí ve vánici. Sídlo korporace je odsud jen rudá světla ve skále nad sedlem."])`
-- **c04** `!` speaker_name `"Vesper (vysílačka)"`, portrait_texture `"res://assets/npc/vesper_portrait.png"`, dialogue_pages `Array[String](["Matěji, slyšíš mě? Bouře to ruší... Jsi na hřebeni? Tak vysoko se nikdo z nás nedostal.", "Brána sídla je ve skále nad sedlem. Otis tě čeká ve starých dílnách za ní — odtud už vede cesta jen dolů, k jádru."])`
+- **c04** `!` speaker_name `"Vesper (vysílačka)"`, portrait_texture `"res://assets/npc/vesper_portrait.png"`, dialogue_pages `Array[String](["Robin, slyšíš mě? Bouře to ruší... Jsi na hřebeni? Tak vysoko se nikdo z nás nedostal.", "Brána sídla je ve skále nad sedlem. Otis tě čeká ve starých dílnách za ní — odtud už vede cesta jen dolů, k jádru."])`
 - **c07** `!` speaker_name `"Hlavní sídlo"`, dialogue_pages `Array[String](["Za sedlem se zvedá skalní stěna a v ní, vytesané do hory, sídlo korporace: mosazné brány, reflektory, lanovka mizící ve skále.", "Někde pod tím vším bije reaktor."])`
 - **d01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Narušení perimetru Hlavního sídla. Uzavřít brány. Vypustit drony."])`
-- **d04** `!` speaker_name `"Rozkaz velení"`, dialogue_pages `Array[String](["Smallville evakuovat do konce měsíce. Těžbu ve Vrtu 7 nezastavovat.", "Anomálie kolem jádra dál rostou. Pokud reaktor selže, hora to nepřežije."])`
+- **d04** `!` speaker_name `"Rozkaz velení"`, dialogue_pages `Array[String](["Smallville evakuovat do konce měsíce. Těžbu ve Vrtu 7 nezastavovat.", "Anomálie kolem jádra dál rostou. Pokud reaktor vybuchne, hora to nepřežije.", "Propadnou se doly, Parní město i Smallville. Zaměstnance neinformovat."])`
 - **d07** `E` next_level `"res://levels/c5/chapter5.tscn"`, stage_title `"KAPITOLA 4: SEVERNÍ STĚNA"`, stage_index `4`, max_stage_crystals `12`
 - **a01, b01, c01, d01**: `room checkpoint = true`
 
@@ -312,7 +312,7 @@ room checkpoint = true
 room checkpoint = true
 ! speaker_name = "Hlas Korporace"
 ! dialogue_pages = Array[String](["Pozor, provoz lanovky. Nepovolaným osobám vstup zakázán.", "Náklad krystalů pro Hlavní sídlo odjíždí každých dvanáct minut. Korporace děkuje za vaši přesnost."])
-$ dialogue_pages = Array[String](["Lanovkou jsem tu byl dřív než ty. Nahoře fouká, vezmi si něco na cestu."])
+$ dialogue_pages = Array[String](["Lanovkou jsem tu byl dřív než ty. Že vozí jen lidi korporace? Mám tu známé. Já mám známé všude.", "Nahoře fouká, vezmi si něco na cestu."])
 $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
 ```
 - Enter L at h2 fixed (rows 0-1 solid at col 0, rows 2-6 open), `@` col 3 on the h2 ground cols 0-9, `!` loudspeaker col 7. Rock steps h3/h4, then the station deck h5 (cols 16-37, belts cols 18-21 and 28-34 along the travel direction) on stone pillars over a visible pit; guard on the yard (cols 16-21), crates (cols 22-23) up to the open-front canopy roof h9 (cols 24-36).
@@ -564,7 +564,7 @@ room checkpoint = true
 ```props
 ! speaker_name = "Vesper (vysílačka)"
 ! portrait_texture = "res://assets/npc/vesper_portrait.png"
-! dialogue_pages = Array[String](["Matěji, slyšíš mě? Bouře to ruší... Jsi na hřebeni? Tak vysoko se nikdo z nás nedostal.", "Brána sídla je ve skále nad sedlem. Otis tě čeká ve starých dílnách za ní — odtud už vede cesta jen dolů, k jádru."])
+! dialogue_pages = Array[String](["Robin, slyšíš mě? Bouře to ruší... Jsi na hřebeni? Tak vysoko se nikdo z nás nedostal.", "Brána sídla je ve skále nad sedlem. Otis tě čeká ve starých dílnách za ní — odtud už vede cesta jen dolů, k jádru."])
 ```
 - Enter LEFT at h2 (rows 0-1 solid, rows 2-6 open), exit RIGHT the same into c05. Flat floor all along; no hazards, no wind. `@` col 1, `!` Vesper radio col 6, `H` col 13, lamps `l`.
 - A cave through the ridge: rock roof over cols 1-18 (rows 7-10), `k` back wall only inside (cols 3-16), mouths open at both ends with sky and peaks showing, and a one-tile crack in the roof (col 9) letting daylight in.
@@ -740,7 +740,7 @@ V2 offset = 1.0
 ```
 ```props
 ! speaker_name = "Rozkaz velení"
-! dialogue_pages = Array[String](["Smallville evakuovat do konce měsíce. Těžbu ve Vrtu 7 nezastavovat.", "Anomálie kolem jádra dál rostou. Pokud reaktor selže, hora to nepřežije."])
+! dialogue_pages = Array[String](["Smallville evakuovat do konce měsíce. Těžbu ve Vrtu 7 nezastavovat.", "Anomálie kolem jádra dál rostou. Pokud reaktor vybuchne, hora to nepřežije.", "Propadnou se doly, Parní město i Smallville. Zaměstnance neinformovat."])
 ```
 - Breather, no hazards. Enter LEFT at h5 (`@` col 1). Walk through the guardroom (open front and back, roof cols 5-12, health pack col 8, `!` col 6), then up the boulder cols 15-17 (h8) and across the 2-tile gap to the roof (h10).
 - Exit TOP from the roof, cols 5-9 (d05 entry hole cols 5-9).

@@ -39,14 +39,14 @@ Same as c5 (`LEVEL_c5.md`, "Open rooms in the shaft"). A room edge with **no nei
 
 ## Dialogue (place via props, text verbatim)
 
-- **a01** `6` (Rusty) `dialogue_pages = Array[String](["Tak ty jsi ten, co prošel slévárnou. Vesper hlásila, že přijdeš. Vítej v dolech, Matěji.", "Tyhle štoly kopali naši dědové, než přišla Korporace. Teď tu roste krystal přímo ze skály. A skála kvůli němu praská.", "Tady máš hornický hák. Miř myší a pravým tlačítkem ho vystřel na mosazný kruh. Přitáhne tě a vrátí ti cívku i druhý skok.", "Vezmi si ho z truhly a dej ho do slotu místo hasáku. V rukou uneseš naráz jen dva nástroje, vyměníš je kdykoli v batohu klávesou Tab. Cívku si nech.", "Kruhy jsme natloukli všude, kam se dalo."])`, `repeat_dialogue_pages = Array[String](["Hák: pravé tlačítko myši na mosazný kruh. Skokem se z něj odrazíš dřív."])`
+- **a01** `6` (Rusty) `dialogue_pages = Array[String](["Tak ty jsi Robin. Vesper hlásila, že přijdeš. Vítej v dolech.", "Tyhle štoly kopali naši dědové, než přišla Korporace. Teď tu roste krystal přímo ze skály. A skála kvůli němu praská.", "Slyšíš ten zpěv? Říkáme tomu ozvěna, krystal opakuje, co slyší. Jenže ozvěna nezná nové sloky.", "Tady máš hornický hák. Miř myší a pravým tlačítkem ho vystřel na mosazný kruh. Přitáhne tě a vrátí ti cívku i druhý skok.", "Vezmi si ho z truhly a dej ho do slotu místo hasáku. V rukou uneseš naráz jen dva nástroje, vyměníš je kdykoli v batohu klávesou Tab. Cívku si nech.", "Kruhy jsme natloukli všude, kam se dalo."])`, `repeat_dialogue_pages = Array[String](["Hák: pravé tlačítko myši na mosazný kruh. Skokem se z něj odrazíš dřív."])`
 - **a01** `X` `initial_items = Array[String](["grapple_hook", "health_pack"])`
-- **a07** `!` speaker_name `"Stará výtahová klec"`, dialogue_pages `Array[String](["Na dveřích klece je vyryto: SMĚNA 3, VŠICHNI DOLE. Pod tím jiným písmem: Krystal zpívá. Neposlouchejte ho."])`
+- **a07** `!` speaker_name `"Stará výtahová klec"`, dialogue_pages `Array[String](["Na dveřích klece je vyryto: SMĚNA 3, VŠICHNI DOLE. Pod tím jiným písmem: Krystal zpívá. Neposlouchejte ho.", "A úplně dole, sotva čitelně: N. + R."])`
 - **b01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Těžební úsek B. Výskyt nestabilních žil. Pracovníci se žádají, aby se nedotýkali rostoucích krystalů.", "Ztráty na životech budou odečteny z výplaty směny."])`
-- **b04** `!` speaker_name `"Deník horníka"`, dialogue_pages `Array[String](["Krystaly vyrážejí ze země, když kolem někdo projde. Jako by nás cítily.", "Tlakové miny tu nechala Korporace proti nám. Kdo je šikovný, nechá se jimi vystřelit dál."])`
+- **b04** `!` speaker_name `"Deník horníka"`, dialogue_pages `Array[String](["Krystaly vyrážejí ze země, když kolem někdo projde. Jako by nás cítily.", "Včera jsem zaklepal na skálu. Krystal klepání zopakoval. A pak někdo zaklepal zpátky.", "Tlakové miny tu nechala Korporace proti nám. Kdo je šikovný, nechá se jimi vystřelit dál."])`
 - **c01** `!` speaker_name `"Vrtná stanice 7"`, dialogue_pages `Array[String](["Opuštěná stanice. Ve skříni zůstala vrtná hlavice na gravitační cívku.", "Hlavice se nasadí na cívku sama, stačí ji mít v batohu. S ní prorazíš dashem popraskanou skálu a letíš dál."])`
 - **c01** `X` `initial_items = Array[String](["drill", "health_pack"])`
-- **c04** `!` speaker_name `"Vesper (vysílačka)"`, portrait_texture `"res://assets/npc/vesper_portrait.png"`, dialogue_pages `Array[String](["Matěji, slyšíš mě? Jsi hluboko, signál se láme o krystal.", "Pod doly je těžební komplex a pod ním reaktor. Korporace o tobě ví. Chystají odstřel hlubokých šachet, pospěš si."])`
+- **c04** `!` speaker_name `"Vesper (vysílačka)"`, portrait_texture `"res://assets/npc/vesper_portrait.png"`, dialogue_pages `Array[String](["Robin, slyšíš mě? Jsi hluboko, signál se láme o krystal.", "Pod doly je těžební komplex a pod ním reaktor. Korporace o tobě ví. Chystají odstřel hlubokých šachet, pospěš si."])`
 - **d01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Narušitel v hlubokých šachtách. Odstřel úseku D za tři minuty. Bezpečnostní jednotky na místa."])`
 - **d04** `!` speaker_name `"Protokol odstřelu"`, dialogue_pages `Array[String](["Nálože rozmístěny v šachtě D-6. Po odpalu bude spojení s horními doly přerušeno.", "Poznámka: žíly reagují na otřesy. Doporučeno neprodlévat."])`
 - **d05** `!` speaker_name `"Odstřel"`, dialogue_pages `Array[String](["ODPAL. Šachta se hroutí. Dolů, dolů, dolů!"])`
@@ -154,7 +154,7 @@ Travel: ↓ and →; the chapter descends 23 screens to the gate of the mining c
 ```
 ```props
 room checkpoint = true
-6 dialogue_pages = Array[String](["Tak ty jsi ten, co prošel slévárnou. Vesper hlásila, že přijdeš. Vítej v dolech, Matěji.", "Tyhle štoly kopali naši dědové, než přišla Korporace. Teď tu roste krystal přímo ze skály. A skála kvůli němu praská.", "Tady máš hornický hák. Miř myší a pravým tlačítkem ho vystřel na mosazný kruh. Přitáhne tě a vrátí ti cívku i druhý skok.", "Vezmi si ho z truhly a dej ho do slotu místo hasáku. V rukou uneseš naráz jen dva nástroje, vyměníš je kdykoli v batohu klávesou Tab. Cívku si nech.", "Kruhy jsme natloukli všude, kam se dalo."])
+6 dialogue_pages = Array[String](["Tak ty jsi Robin. Vesper hlásila, že přijdeš. Vítej v dolech.", "Tyhle štoly kopali naši dědové, než přišla Korporace. Teď tu roste krystal přímo ze skály. A skála kvůli němu praská.", "Slyšíš ten zpěv? Říkáme tomu ozvěna, krystal opakuje, co slyší. Jenže ozvěna nezná nové sloky.", "Tady máš hornický hák. Miř myší a pravým tlačítkem ho vystřel na mosazný kruh. Přitáhne tě a vrátí ti cívku i druhý skok.", "Vezmi si ho z truhly a dej ho do slotu místo hasáku. V rukou uneseš naráz jen dva nástroje, vyměníš je kdykoli v batohu klávesou Tab. Cívku si nech.", "Kruhy jsme natloukli všude, kam se dalo."])
 6 repeat_dialogue_pages = Array[String](["Hák: pravé tlačítko myši na mosazný kruh. Skokem se z něj odrazíš dřív."])
 X initial_items = Array[String](["grapple_hook", "health_pack", "vision_pill"])
 ```
@@ -293,7 +293,7 @@ C variant = 1
 ```
 ```props
 ! speaker_name = "Stará výtahová klec"
-! dialogue_pages = Array[String](["Na dveřích klece je vyryto: SMĚNA 3, VŠICHNI DOLE. Pod tím jiným písmem: Krystal zpívá. Neposlouchejte ho."])
+! dialogue_pages = Array[String](["Na dveřích klece je vyryto: SMĚNA 3, VŠICHNI DOLE. Pod tím jiným písmem: Krystal zpívá. Neposlouchejte ho.", "A úplně dole, sotva čitelně: N. + R."])
 ```
 
 
@@ -409,7 +409,7 @@ room checkpoint = true
 ```
 ```props
 ! speaker_name = "Deník horníka"
-! dialogue_pages = Array[String](["Krystaly vyrážejí ze země, když kolem někdo projde. Jako by nás cítily.", "Tlakové miny tu nechala Korporace proti nám. Kdo je šikovný, nechá se jimi vystřelit dál."])
+! dialogue_pages = Array[String](["Krystaly vyrážejí ze země, když kolem někdo projde. Jako by nás cítily.", "Včera jsem zaklepal na skálu. Krystal klepání zopakoval. A pak někdo zaklepal zpátky.", "Tlakové miny tu nechala Korporace proti nám. Kdo je šikovný, nechá se jimi vystřelit dál."])
 ```
 
 ### c6_b05 — the great geode
@@ -522,7 +522,7 @@ room checkpoint = true
 ! speaker_name = "Vrtná stanice 7"
 ! dialogue_pages = Array[String](["Opuštěná stanice. Ve skříni zůstala vrtná hlavice na gravitační cívku.", "Hlavice se nasadí na cívku sama, stačí ji mít v batohu. S ní prorazíš dashem popraskanou skálu a letíš dál."])
 X initial_items = Array[String](["drill", "health_pack"])
-$ dialogue_pages = Array[String](["I v dolech se dá obchodovat. Krystaly tu leží všude, jen je umět najít."])
+$ dialogue_pages = Array[String](["I v dolech se dá obchodovat. Krystaly tu leží všude, jen je umět najít.", "Jenže korporace těží čím dál víc a cena krystalu padá. To se mi vůbec nelíbí."])
 $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
 ```
 
@@ -592,7 +592,7 @@ D patrol_distance = 24.0
 ```props
 ! speaker_name = "Vesper (vysílačka)"
 ! portrait_texture = "res://assets/npc/vesper_portrait.png"
-! dialogue_pages = Array[String](["Matěji, slyšíš mě? Jsi hluboko, signál se láme o krystal.", "Pod doly je těžební komplex a pod ním reaktor. Korporace o tobě ví. Chystají odstřel hlubokých šachet, pospěš si."])
+! dialogue_pages = Array[String](["Robin, slyšíš mě? Jsi hluboko, signál se láme o krystal.", "Pod doly je těžební komplex a pod ním reaktor. Korporace o tobě ví. Chystají odstřel hlubokých šachet, pospěš si."])
 ```
 
 ### c6_c05 — the crawler pillars

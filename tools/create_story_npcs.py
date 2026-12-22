@@ -18,6 +18,7 @@ CHARS = {
     "tobi": ((110, 75, 45, 255), (60, 95, 150, 255), (150, 100, 60, 255), (60, 95, 150, 255), (60, 95, 150, 255), "kid"),
     "hron": ((90, 85, 80, 255), (70, 78, 90, 255), (60, 55, 60, 255), (45, 45, 50, 255), (150, 60, 50, 255), "smith"), # lisař z Parního města
     "kvido": ((125, 90, 65, 255), (78, 104, 64, 255), (150, 105, 60, 255), (60, 50, 45, 255), (210, 160, 50, 255), "merchant"), # potulný kramář (krámky)
+    "nela": ((95, 55, 40, 255), (200, 95, 45, 255), (240, 215, 110, 255), (50, 55, 75, 255), (200, 95, 45, 255), "miner"), # sestra Robin, směna 3 (epilog)
 }
 
 
@@ -61,6 +62,13 @@ def sprite(hair, coat, acc, pants, style):
     if style == "elder": # hůl
         for y in range(11, 23):
             px[y][18] = acc
+    if style == "miner": # hornická přilba s lampou, delší vlasy
+        for y in range(top - 1, top + 2):
+            for x in range(7, 17):
+                px[y][x] = BRASS_D if y == top + 1 else BRASS
+        px[top - 1][11] = px[top - 1][12] = px[top][11] = px[top][12] = acc
+        for y in range(top + 2, top + 10):
+            px[y][7] = px[y][16] = hair
     if style == "merchant": # cylindr s mosaznou páskou, krosna za zády s parní trubkou
         for y in range(top - 3, top + 1):
             for x in range(7, 17) if y == top else range(9, 15):
@@ -104,6 +112,15 @@ def portrait(hair, coat, acc, frame, style):
                 px[y][x] = SKIN_D # pihy
             if style == "elder" and fy - 5 <= y <= fy - 3 and 12 <= x <= 19:
                 px[y][x] = hair # drdol
+    if style == "miner": # přilba s lampou, vlasy na ramena
+        for y in range(3, 11):
+            for x in range(7, 25):
+                px[y][x] = BRASS_D if y == 10 else BRASS
+        for y in range(4, 9):
+            for x in range(13, 19):
+                px[y][x] = acc
+        for y in range(11, 25):
+            px[y][7] = px[y][8] = px[y][23] = px[y][24] = hair
     if style == "merchant": # cylindr
         for y in range(1, 7):
             for x in range(6, 26) if y == 6 else range(10, 22):

@@ -1,6 +1,6 @@
 # LEVEL c1 — Outpost (Základna odboje)
 
-After the surface prologue the hero (Matěj) reaches the resistance outpost: a camp of DIY houses from scrap metal and planks, tarps, antennas, string lights and teal banners, hidden in a blighted ravine. Section a crosses its scrap wall, b is the camp itself, c is the corp raid that burns it and sends the hero on to Smallville.
+After the surface prologue the hero (Robin) reaches the resistance outpost: a camp of DIY houses from scrap metal and planks, tarps, antennas, string lights and teal banners, hidden in a blighted ravine. Section a crosses its scrap wall, b is the camp itself, c is the corp raid that burns it and sends the hero on to Smallville.
 
 - **Kit:** run, jump, double jump (DJ), wall climb/jump. Wrench from the chest in a03 (melee only). No dash, no hook.
 - **New here:** springs (a02), guards (a04), steam vents (b03), conveyor (b04), falling debris (c01), steam turret (c02).
@@ -11,11 +11,11 @@ After the surface prologue the hero (Matěj) reaches the resistance outpost: a c
 
 - **a01** `!` speaker_name `"Základna odboje"`, dialogue_pages `Array[String](["Stezka z hor končí na dně rokle. Za skalní hradbou z rezavého plechu bliká pár lamp — tady někde se skrývá odboj.", "Půda pod nohama je popraskaná a v puklinách fialově žhne krystalová nákaza."])`
 - **a03** `X` initial_items `Array[String](["wrench", "health_pack"])`
-- **a08** `1` Otis dialogue_pages `Array[String](["Matěji! Takže jsi prošel povrchem. Vítej na Základně — poslední místo, kam korporace ještě nedosáhla.", "Ten hasák z kůlny sis vzal dobře. Seknutím [LMB / F] rozbiješ hodinový strojek každé stráže.", "Velitelka Mira tě čeká na náměstí za branou."])`, repeat_dialogue_pages `Array[String](["Mira je na náměstí. Jdi dál do tábora."])`
-- **b02** `2` Mira dialogue_pages `Array[String](["Tak ty jsi ten z povrchu. Rozhlédni se — vrty korporace vysávají gravitační krystaly z jádra planety a země praská.", "Smallville, vesnice na svahu nad námi, umírá jako první. Studny jsou otrávené a korporátní stráže vyhánějí poslední rodiny.", "Nad vesnicí, výš na hoře, leží Parní město, sídlo korporace. Odtud vrtají do nitra hory až k jádru planety. Tam musíme udeřit.", "Brann ti v ošetřovně doplní síly. Pak se hlas na hlídkové věži."])`, repeat_dialogue_pages `Array[String](["Hlídková věž je na konci tábora. Dej vědět, co vidíš."])`
-- **b05** `3` Brann dialogue_pages `Array[String](["Hasák od Otise? Ten starý blázen ti dal svůj nejlepší kus. Opatruj ho.", "Vezmi si lékárničku. A drž se dál od fialových prasklin — co vyroste z nákazy, řeže jako sklo."])`, repeat_dialogue_pages `Array[String](["Drž se, kluku."])`
+- **a08** `1` Otis dialogue_pages `Array[String](["Robin! Povrch máš za sebou. Vítej na Základně — poslední místo, kam korporace ještě nedosáhla.", "Ten hasák z kůlny se ti bude hodit. Seknutím [LMB / F] rozbiješ hodinový strojek každé stráže.", "Velitelka Mira tě čeká na náměstí za branou."])`, repeat_dialogue_pages `Array[String](["Mira je na náměstí. Jdi dál do tábora."])`
+- **b02** `2` Mira dialogue_pages `Array[String](["Tak ty jsi Robin. Vím, proč tu jsi. Tvoje sestra Nela sjela se směnou 3 do dolů a korporace celou směnu odepsala. Žádné pátrání, žádná jména.", "Rozhlédni se — vrty korporace vysávají gravitační krystaly z jádra planety a země praská.", "Smallville, vesnice na svahu nad námi, umírá jako první. Studny jsou otrávené a korporátní stráže vyhánějí poslední rodiny.", "Nad vesnicí, výš na hoře, leží Parní město, sídlo korporace. Odtud vrtají do nitra hory až k jádru planety. Když zničíme jejich reaktor, těžba skončí.", "Brann ti v ošetřovně doplní síly. Pak se hlas na hlídkové věži."])`, repeat_dialogue_pages `Array[String](["Hlídková věž je na konci tábora. Dej vědět, co vidíš."])`
+- **b05** `3` Brann dialogue_pages `Array[String](["Hasák od Otise? Ten starý blázen ti dal svůj nejlepší kus. Opatruj ho.", "Vezmi si lékárničku. A drž se dál od fialových prasklin — co vyroste z nákazy, řeže jako sklo."])`, repeat_dialogue_pages `Array[String](["Drž se. A Nelu přiveď domů."])`
 - **b06** `!` at the tower top, speaker_name `"Hlídková věž"`, dialogue_pages `Array[String](["Na obzoru se zvedá prach. Kolona korporátních strojů míří přímo k táboru!", "Stráže už jsou u brány. Někdo nás prozradil..."])`
-- **c01** `!` speaker_name `"Mira (vysílačka)"`, dialogue_pages `Array[String](["Matěji! Prorazili bránu. Nečekej na nás — utíkej po střechách k cestě do Smallville!"])`
+- **c01** `!` speaker_name `"Mira (vysílačka)"`, dialogue_pages `Array[String](["Robin! Prorazili bránu. Nečekej na nás — utíkej po střechách k cestě do Smallville!"])`
 - **c04** `3` Brann: lines in the c1_c04 props (warns about the Captain: shield only in front, stunned after hitting a wall).
 - **c05** `E` next_level `"res://levels/c2/chapter2.tscn"`, stage_title `"KAPITOLA 1: ZÁKLADNA ODBOJE"`, stage_index `1`, max_stage_crystals `7`
 - **a01, b01, c01**: `room checkpoint = true`
@@ -240,7 +240,7 @@ X initial_items = Array[String](["wrench", "health_pack"])
  0 ZZZZZZZZZZZZZZZZZZZZ
 ```
 ```props
-1 dialogue_pages = Array[String](["Matěji! Takže jsi prošel povrchem. Vítej na Základně — poslední místo, kam korporace ještě nedosáhla.", "Ten hasák z kůlny sis vzal dobře. Seknutím [LMB / F] rozbiješ hodinový strojek každé stráže.", "Velitelka Mira tě čeká na náměstí za branou."])
+1 dialogue_pages = Array[String](["Robin! Povrch máš za sebou. Vítej na Základně — poslední místo, kam korporace ještě nedosáhla.", "Ten hasák z kůlny se ti bude hodit. Seknutím [LMB / F] rozbiješ hodinový strojek každé stráže.", "Velitelka Mira tě čeká na náměstí za branou."])
 1 repeat_dialogue_pages = Array[String](["Mira je na náměstí. Jdi dál do tábora."])
 ```
 - Breather: no hazards. Steps h6 -> h4 -> h2, Otis in front of his hut, health pack, brass lintel gate.
@@ -262,7 +262,7 @@ X initial_items = Array[String](["wrench", "health_pack"])
 ```
 ```props
 room checkpoint = true
-$ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramář. Kam jdeš ty, tam už obvykle stojím já.", "Za krystaly ti prodám lékárničku. Platíš jen z toho, co máš k utracení; co jsi našel, ti v záznamech zůstane."])
+$ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramář. Kam jdeš ty, tam už obvykle stojím já.", "Za krystaly ti prodám lékárničku. Platíš jen z toho, co máš k utracení; co jsi našel, ti v záznamech zůstane.", "Kolik vás tu v táboře vlastně je? Ptám se jen kvůli zásobám."])
 ```
 - Ledge -> H1: gap 2, +2. H1 -> H2: gap 2, +1. H2 -> H3: gap 3, +1 (spikes below). H3 -> H4: gap 2 +, -2. H4 spring (col 32) or jump -> walkway h6 (gap 2, +2).
 - Pits between safe houses are 4-5 deep (climb out); spikes only under the longer gaps.
@@ -283,7 +283,7 @@ $ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramá
  0 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
 ```
 ```props
-2 dialogue_pages = Array[String](["Tak ty jsi ten z povrchu. Rozhlédni se — vrty korporace vysávají gravitační krystaly z jádra planety a země praská.", "Smallville, vesnice na svahu nad námi, umírá jako první. Studny jsou otrávené a korporátní stráže vyhánějí poslední rodiny.", "Nad vesnicí, výš na hoře, leží Parní město, sídlo korporace. Odtud vrtají do nitra hory až k jádru planety. Tam musíme udeřit.", "Brann ti v ošetřovně doplní síly. Pak se hlas na hlídkové věži."])
+2 dialogue_pages = Array[String](["Tak ty jsi Robin. Vím, proč tu jsi. Tvoje sestra Nela sjela se směnou 3 do dolů a korporace celou směnu odepsala. Žádné pátrání, žádná jména.", "Rozhlédni se — vrty korporace vysávají gravitační krystaly z jádra planety a země praská.", "Smallville, vesnice na svahu nad námi, umírá jako první. Studny jsou otrávené a korporátní stráže vyhánějí poslední rodiny.", "Nad vesnicí, výš na hoře, leží Parní město, sídlo korporace. Odtud vrtají do nitra hory až k jádru planety. Když zničíme jejich reaktor, těžba skončí.", "Brann ti v ošetřovně doplní síly. Pak se hlas na hlídkové věži."])
 2 repeat_dialogue_pages = Array[String](["Hlídková věž je na konci tábora. Dej vědět, co vidíš."])
 ```
 - Breather. Walk-in from the walkway (h6), two steps down to the square (h2), stalls 1 high, meeting-hall tent with Mira.
@@ -351,7 +351,7 @@ V2 offset = 0.7
 ```
 ```props
 3 dialogue_pages = Array[String](["Hasák od Otise? Ten starý blázen ti dal svůj nejlepší kus. Opatruj ho.", "Vezmi si lékárničku. A drž se dál od fialových prasklin — co vyroste z nákazy, řeže jako sklo."])
-3 repeat_dialogue_pages = Array[String](["Drž se, kluku."])
+3 repeat_dialogue_pages = Array[String](["Drž se. A Nelu přiveď domů."])
 ```
 - Breather: Brann + health pack on the ground floor. Attic: hop the crate (cols 11-12, h3), then jump + DJ (need 3 more, have 5.5) onto the loft h6; the loft's left end (cols 1-3, h7-h8) is fake wall that looks like the rest; the crystal `c` hides inside.
 
@@ -409,7 +409,7 @@ decor burning = true
 ! portrait_texture = "res://assets/npc/mira_portrait.png"
 room checkpoint = true
 ! speaker_name = "Mira (vysílačka)"
-! dialogue_pages = Array[String](["Matěji! Prorazili bránu. Nečekej na nás — utíkej po střechách k cestě do Smallville!"])
+! dialogue_pages = Array[String](["Robin! Prorazili bránu. Nečekej na nás — utíkej po střechách k cestě do Smallville!"])
 ```
 - Debris O (cols 14, 29): hangs under a burnt beam above open roof; walk on, it falls behind you. Fire gaps = spikes (2-4 wide, grate cols 19-20 over the widest).
 - Ledge -> roof A: gap 2, -1. A -> B: gap 2, -1. B -> grate: gap 1; grate -> C: gap 1, -1. C -> D: gap 2, +1. D -> ground: gap 2, -2.

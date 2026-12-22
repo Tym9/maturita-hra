@@ -47,7 +47,7 @@ script = ExtResource("4_01i3e")
 position = Vector2(56, 80)
 speaker_name = "Vesper (vysílačka)"
 portrait_texture = ExtResource("6_1qlq5")
-dialogue_pages = Array[String](["Matěji, slyšíš mě? Jsi hluboko, signál se láme o krystal.", "Pod doly je těžební komplex a pod ním reaktor. Korporace o tobě ví. Chystají odstřel hlubokých šachet, pospěš si."])
+dialogue_pages = Array[String](["Robin, slyšíš mě? Jsi hluboko, signál se láme o krystal.", "Pod doly je těžební komplex a pod ním reaktor. Korporace o tobě ví. Chystají odstřel hlubokých šachet, pospěš si."])
 
 [node name="HealthPack" parent="." unique_id=1008298640 instance=ExtResource("7_xguxw")]
 position = Vector2(104, 104)

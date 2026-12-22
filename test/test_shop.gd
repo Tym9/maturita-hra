@@ -85,6 +85,7 @@ func _run():
 	current_scene.teleport_to(room_id)
 	for i in 4:
 		await physics_frame
+	DialogueManager.close_dialogue() # hlášení u vstupu do místnosti
 	player.global_position = shop.global_position + Vector2(-12, 0)
 	for i in 6:
 		await physics_frame

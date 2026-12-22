@@ -47,7 +47,7 @@ position = Vector2(88, 136)
 [node name="Event" parent="." unique_id=515727467 instance=ExtResource("7_jqr5m")]
 position = Vector2(120, 112)
 speaker_name = "Deník strážného"
-dialogue_pages = Array[String](["Třetí směna hlásí, že v docích padá nářadí ke stropu. Velení odpovědělo: pokračujte v těžbu.", "Cívky mezi sloupy jiskří v pravidelném rytmu. Kdo počká na ticho, projde."])
+dialogue_pages = Array[String](["Směna 3 je pořád zavřená v docích pod reaktorem. Hlásí, že jim nářadí padá ke stropu. A zpívají.", "Velení odpovědělo: nahoru nesmí, viděli moc. V těžbě pokračovat.", "Cívky mezi sloupy jiskří v pravidelném rytmu. Kdo počká na ticho, projde."])
 
 [node name="Lantern2" type="Node2D" parent="." unique_id=924487869]
 position = Vector2(296, 144)

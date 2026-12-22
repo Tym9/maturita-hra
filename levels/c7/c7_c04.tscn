@@ -46,7 +46,7 @@ position = Vector2(40, 136)
 
 [node name="Vesper" parent="." unique_id=467395182 instance=ExtResource("7_k8dla")]
 position = Vector2(72, 136)
-dialogue_pages = Array[String](["Matěji! Tak jsi to dokázal až sem. Jsem tu tři dny jako technik údržby.", "Reaktor je přímo pod námi. Jádro už se neudrží, anomálie se šíří celým komplexem.", "Dál tě bude pronásledovat tvoje vlastní ozvěna. Stín z anomálie, opakuje každý tvůj krok. Nezastavuj se a nevracej se.", "Dole u reaktoru hlídá Strážce. Sabotážní ventil je za ním. Hodně štěstí."])
+dialogue_pages = Array[String](["Robin! Až sem se ještě nikdo z nás nedostal. Jsem tu tři dny jako technik údržby.", "Směna 3 žije! Drží je v docích přímo pod reaktorem. Nela je tam taky. To jejich písničku krystaly nesou až nahoru.", "Reaktor je přímo pod námi. Jádro už se neudrží, anomálie se šíří celým komplexem.", "Dál tě bude pronásledovat tvoje vlastní ozvěna. Krystaly neopakují jen zvuk, ale i každý tvůj krok. Nezastavuj se a nevracej se.", "Dole u reaktoru hlídá Správce. Za ním je ventil, který jádro zastaví. Jenže je na klíč a ten nemám. Hodně štěstí."])
 repeat_dialogue_pages = Array[String](["Ozvěna jde po tvých stopách. Nezastavuj se."])
 
 [node name="Pylon" type="Node2D" parent="." unique_id=1933631534]

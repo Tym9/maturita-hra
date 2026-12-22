@@ -75,6 +75,7 @@ func _enter_arena(spec: Dictionary) -> Node:
 		await physics_frame
 		if boss.fighting:
 			break
+	root.get_node("DialogueManager").close_dialogue() # hlášení u vstupu do místnosti drží hráče na místě
 	boss.set_physics_process(false)
 	await _frames(2)
 	return boss
