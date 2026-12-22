@@ -182,7 +182,7 @@ Po každé změně místností: `python tools/level_check.py LEVEL_cN.md --room 
 ## 5. Odloženo (bylo v plánu dřív, až po bodech výše)
 - Zpětná vazba z playtestu c6/c7: pole v c7 a01, b05, d06 se dají obejít šplháním po zdi; gauntlet c6 b05b je krátký.
 - Správce, díl 5 (ventil, epilog a titulky HOTOVO 2026-12-22, zbývá volitelně): fáze 3 útěk před struskou k ventilu, útok „čip táhne hráče k hazardu“.
-- Gravitační srdce (velké tajemství kapitoly, LEVEL_DESIGN §2).
+- `DONE (2026-12-22)` Velké krystaly v tajných místnostech c1–c7 se vzkazy od Nely (LEVEL_DESIGN §2).
 - Dojezd po psychedeliku (Matěj zatím neví; nápad: pár sekund rozmazaný obraz nebo prohozené ovládání vlevo/vpravo).
 - `DONE (2026-11-30)` Třetí pilulka „Tlumič“: podle Matěje místo průchodu anomální zdí 8 s poloviční zásahy a pomalejší běh (×0,75), stamina beze změny, bez dojezdu, toxicita +25, klávesa T, cena 4, u Kvida od c3.
 

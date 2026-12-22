@@ -56,6 +56,7 @@ c2_c02 13 -13
 c2_c03 13 -14
 c2_c04 14 -14
 c2_c05 15 -15
+c2_c05h 16 -15
 c2_c06 15 -16
 c2_d01 16 -16
 c2_d02 18 -16
@@ -559,12 +560,45 @@ room checkpoint = true
  5 #####k####kkkkkkk###
  4 #####k####kkkkkkk###
  3 #####k####kkkkkkk###
- 2 #####k####kkkkkkkFF#
- 1 #####k####kkxkk@lFc#
+ 2 #####k####kkkkkkkFFF
+ 1 #####k####kkxkk@lFcF
  0 ##########....######
 ```
 - Arrive through the floor hole (cols 10-13), `@` ledge cols 14-16. Grab the pillar face (col 9) right beside the hole, climb to the rest ledge h6 (cols 6-9; crystal spikes on cols 6-7: bait, step back, cross in the cooldown; a falling rock hangs over col 8), hop 2 left-up to the h8 shelf (cols 0-4) and out through the top at cols 2-5. Falling returns to the floor or into c04.
-- Secret: the ledge by the hole runs straight into a tall rock mass at the right edge (cols 17-19) with a lone lantern; the whole pocket (cols 17-18, h1-h2) is fake rock (`F`), crystal at col 18; col 19 stays solid so nobody walks out of the room. Nothing differs visually.
+- Secret: the ledge by the hole runs straight into a tall rock mass at the right edge (cols 17-19) with a lone lantern; the whole pocket (cols 17-18, h1-h2) is fake rock (`F`), crystal at col 18. Nothing differs visually.
+- Big crystal: the secret pocket goes on: col 19 (h1-h2) is fake too, so whoever keeps walking past the small crystal finds the big one. It leads to `c2_c05h`.
+
+### c2_c05h — the singing well (big crystal)
+```
+   01234567890123456789
+21 ####################
+20 ####################
+19 ####################
+18 ####################
+17 ########kkkkkkkk####
+16 #####kkkkkkkkkkkkk##
+15 ##kkkkkkkkkkkkkkkkk#
+14 #kkkkkkkkkkkkkkkkkk#
+13 kkkkkkkkkkkkkkkkkkk#
+12 k@klkkkIIkkkkkkkkkk#
+11 ############kkkkkkk#
+10 ############kkkkkkk#
+ 9 ############kkkkkkk#
+ 8 ############^^kkkk<#
+ 7 ##############kkkk<#
+ 6 ############kkkkkkk#
+ 5 ############kkkkkkk#
+ 4 ############kkkk^^^#
+ 3 #kkkkkkkkkkkkkkk####
+ 2 #kkkkkkkkkkkkkkkkkk#
+ 1 #xkCkkkIIkkkk@klkkk#
+ 0 ####################
+```
+```props
+C variant = 3
+C message = Array[String](["Dneska jsme zpívali celou šichtu. Krystaly to po nás opakovaly, jen o půl tónu níž.", "Rusty říká, že ladí líp než já. Urazila jsem se."])
+```
+- Dive, then climb: fall down the well past the spiked slab (keep right) and the spiked shelf (keep left), bait the crystal spikes on the bottom, take the crystal, then climb the same well back out. `@2` at the bottom is only there so the checker proves the way back.
 
 ### c2_c06 — lookout ledge
 ```

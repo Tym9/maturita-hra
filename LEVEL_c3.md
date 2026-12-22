@@ -68,6 +68,7 @@ c3_b07 11 -11
 c3_c01 12 -11
 c3_c02 13 -12
 c3_c03 14 -14
+c3_c03h 15 -12
 c3_c04 14 -15
 c3_c05 15 -15
 c3_c06 15 -16
@@ -580,8 +581,8 @@ T detection_range = 160.0
  5 #&&&&&&&&&&&&&qqqqq#
  4 .&&&&&&PP&&&&&qqqqq#
  3 .qqqqqqqqqqqqqqqqqq#
- 2 .qqqoqqqqqoqqqqBBBq#
- 1 .q@qlqqqqqgqlqqBBBq#
+ 2 .qqqoqqqqqoqqqqBBBqF
+ 1 .q@qlqqqqqgqlqqBBBqF
  0 &&&&&&&&&&&&&&&&&&&&
 ```
 ```props
@@ -596,6 +597,37 @@ P4 offset = 0.5
 - Entry h1 (rows 1-4 open at col 0, `@` col 2). Climb = five stacked floors of the tower, each a 3-tall corridor under a slab with a hammer: floor 0 -> hole + gear step (cols 14-18) -> floor 5 -> hole + step (cols 1-5) -> floor 10 -> ... -> clock chamber (floor 25). Every floor is a rest floor; a fall lands on the floor below. Left walls of both upper screens and the whole right wall are closed.
 - Hammers (`P`, solid housing in the slab, head fills the 3 air tiles, reach 3). Reading order: P1 = floor 20 corridor (cols 10-11), P2 = floor 15 (cols 9-10), P3 = floor 10 (cols 10-11), P4 = floor 5 (cols 9-10), P5 = floor 0 (cols 7-8). Periods 1.8 s (P1, P2) / 2.0 s (P3-P5), offsets P2 0.9, P3 1.0, P4 0.5: 0.4 s shake (safe), slam + hold 0.45 s (deadly), then retract: ~1.4 s safe. Wait on the 3-4 safe tiles before each head, watch the shake, run under on retract; never stand under a head. Safe tiles before/after: floor 0 cols 1-6 / 9-13; floor 5 cols 11-13 / 5-8; floor 10 cols 6-9 / 12-18; floor 15 cols 11-13 / 6-8; floor 20 cols 6-9 / 12-18.
 - Skill crystal (4/5) at the clock face: from the gear platform (row 29, cols 8-12) jump the gap and two spikes (cols 15-16) to the ledge cols 15-18, crystal at col 18. Exit through the top hole (cols 7-11) from the gear platform; c3_c04 floor hole cols 7-11.
+- Big crystal: the gap behind the gear step on floor 0 (col 18) is a dead end; the wall behind it (col 19, h1-h2) is fake. It leads to `c3_c03h`.
+
+### c3_c03h — the clock drive (big crystal)
+```
+   01234567890123456789
+10 &&&&&&PP&&&PP&&&&&&&
+ 9 &qCqqqqqqqqqqqqqqqq&
+ 8 &qqqqqqqqqqqqqqqqqq&
+ 7 &qqqqlqqqqqqqqqlqqq&
+ 6 &>qq<&&&&&&&&&&&qqq&
+ 5 &>qq<&&PP&PP&PP&qqq&
+ 4 &qqqqqqqqqqqqqqqqqq&
+ 3 &qqqqqqqqqqqqqqqqqq&
+ 2 qqqqqqqqqqqqqqqqqqq&
+ 1 q@qlqqqqqqqqqqqqqSq&
+ 0 &&&&&~~~~~~~~~~~&&&&
+```
+```props
+C variant = 3
+C message = Array[String](["Nahoře nám zase zvedli normu. Krystalů je prý pořád málo.", "Kam je všechny dávají? V tom reaktoru už musí být půlka hory."])
+~ speed = -60
+P reach = 3
+P3 reach = 4
+P4 reach = 4
+P5 reach = 4
+P period = 2.0
+P1 offset = 0.6
+P4 offset = 1.5
+P5 offset = 1.0
+```
+- Loop: the belt drags you back under three hammers that strike in a wave (run on the retract of the first one and keep going), spring (col 17), two more hammers on the way back above, then leap at the crystal over the spiked hole (cols 2-3) and fall home.
 
 ### c3_c04 — Tower gallery
 ```

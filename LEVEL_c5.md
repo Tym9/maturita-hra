@@ -68,6 +68,7 @@ c5_a05 4 3
 c5_a06 5 4
 c5_a07 5 5
 c5_b01 6 5
+c5_b01h 8 5
 c5_b02 7 6
 c5_b03 8 7
 c5_b04 9 8
@@ -295,8 +296,8 @@ C variant = 1
  7 kkkkkkk..........................T..UUUU
  6 kkkkkkk........................ZZZZZYYYY
  5 kkkkkkk................................Y
- 4 .......................................Y
- 3 .............................ZZ...l....Y
+ 4 .......................................F
+ 3 .............................ZZ...l....F
  2 ..@..!l...................G..ZZ........Y
  1 #######Y...............Y~~~~~######....#
  0 #######Y...............Y###########....#
@@ -306,6 +307,30 @@ room checkpoint = true
 ! speaker_name = "Hlas Korporace"
 ! dialogue_pages = Array[String](["Směna slévárny, pozor. Kvóta cívek pro reaktor se zvyšuje o třetinu.", "Kdo se dotkne strusky, nebude odškodněn. Korporace děkuje za vaši obětavost."])
 ```
+- Big crystal: the wall behind the hole down (col 39, h3-h4) is fake: jump or dash over the exit instead of dropping into it. It leads to `c5_b01h`.
+
+### c5_b01h — the forgotten crucible (big crystal)
+```
+   0123456789012345678901234567890123456789
+10 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+ 9 UUUUUUUUUUkkkkkkkkkkkkkkUUUUUUUUkkkkkkkU
+ 8 UUUUUkkkkkkkkkkkkkkkkkkkkUUUUUUkkkkkkkkU
+ 7 UUUkkkkkkkkkkkkkkkkkkkkkkkvvvvkkkkkkkCkU
+ 6 UkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkUUUUU
+ 5 UkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkUUUUU
+ 4 kkkkkkkkkk*kkkkkkk*kkkkkkkkkkkkQkkkUUUUU
+ 3 k@klkkkkkkkkkkkkkkkkkkkkkkklkkkkkk<YYYYY
+ 2 UUUUYkkkkkkkkkkkkkkkkkkkkkYYYkkkkk<YYYYY
+ 1 UUUUYmmmmmmmmmmmmmmmmmmmmmYYYmmmmmmYYYYY
+ 0 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+```
+```props
+C variant = 3
+C message = Array[String](["Něco se děje. Kameny dnes ve štole visely ve vzduchu a stroje se samy rozjely.", "Předák to nahlásil. Přišla odpověď: pokračujte v těžbě."])
+Q rail = PackedVector2Array(0, 32, 0, -32)
+Q period = 2.6
+```
+- 21 tiles of slag on two dash shards (dash, shard, dash, shard, dash), one breath on the pillar (cols 26-28), then past the saw (col 31) up onto the crystal's ledge.
 
 ### c5_b02 — first slag
 ```

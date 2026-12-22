@@ -26,6 +26,11 @@ const SCENES := [
 		["Kvido", "kvido", ["Suvenýry! Pravé krystaly, skoro zadarmo!", "...Dobře, tak úplně zadarmo.", "...Připlatím vám, když si je odnesete."]]]},
 ]
 
+## Navíc, když hráč našel všechny velké krystaly (jejich vzkazy od Nely).
+const GRAND_SCENE := {"style": RoomDecor.STYLE_MOUNTAIN, "cast": [["robin", 140], ["nela", 180]], "crystals": true, "lines": [
+	["Nela", "nela", ["Počkej, ty máš všech sedm? I ten o šále?", "Tak to už víš všechno. Až na poslední sloku. Tu jsem si nechala na cestu domů."]],
+	["Krystaly", "", ["Velké krystaly se rozezní všechny naráz. Poprvé zpívají přesně, ne o půl tónu níž."]]]}
+
 const CREDITS := "STEAMPUNK ODYSSEY\n\nAutor\nMatěj Kročil\n\nHudba\nJuhani Junkala (SubspaceAudio)\n\nZvukové efekty\nKenney\n\nVytvořeno v Godot Engine\n\nMaturitní práce\n\n\nDěkuji za hraní"
 
 var decor := RoomDecor.new()
@@ -33,6 +38,7 @@ var actors := Node2D.new()
 var fade := ColorRect.new()
 var hint := Label.new()
 var pile := false
+var crystals := false
 var done := false
 
 func _ready():
@@ -52,7 +58,7 @@ func _ready():
 	_play(ui)
 
 func _play(ui: CanvasLayer):
-	for spec in SCENES:
+	for spec in SCENES + ([GRAND_SCENE] if SaveManager.progress.grand.size() >= SaveManager.GRAND_TOTAL else []):
 		_stage(spec)
 		await create_tween().tween_property(fade, "color:a", 0.0, FADE).finished
 		for line in spec.lines:
@@ -76,6 +82,7 @@ func _play(ui: CanvasLayer):
 func _stage(spec: Dictionary):
 	decor.style = spec.style
 	pile = spec.get("pile", false)
+	crystals = spec.get("crystals", false)
 	for c in actors.get_children():
 		c.queue_free()
 	for who in spec.cast:
@@ -98,6 +105,12 @@ func _robin_texture() -> Texture2D:
 func _draw():
 	draw_rect(Rect2(0, FLOOR_Y, Room.SCREEN.x, Room.SCREEN.y - FLOOR_Y), Color(0.09, 0.08, 0.11))
 	draw_line(Vector2(0, FLOOR_Y), Vector2(Room.SCREEN.x, FLOOR_Y), Color(0.45, 0.36, 0.22), 2.0)
+	if crystals: # sedm velkých krystalů v oblouku nad sourozenci
+		for i in SaveManager.GRAND_TOTAL:
+			var p := Vector2(160, 92) + Vector2.from_angle(PI + PI * (i + 0.5) / SaveManager.GRAND_TOTAL) * Vector2(92, 66)
+			draw_circle(p, 13.0, Color(1.0, 0.8, 0.3, 0.15))
+			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -10), p + Vector2(7, 0), p + Vector2(0, 10)]), Color(1.0, 0.8, 0.3))
+			draw_colored_polygon(PackedVector2Array([p + Vector2(0, -10), p + Vector2(-7, 0), p + Vector2(0, 10)]), Color(0.7, 0.56, 0.21))
 	if not pile:
 		return
 	# Hromada zhaslých krystalů: řady kosočtverců, nahoře úzká

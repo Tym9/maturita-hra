@@ -25,6 +25,8 @@ const GHOST_ALPHA: float = 0.4
 ## HIDDEN: krystal se zjeví, když uzel `reveal_source` vyšle signál `reveal_signal`
 @export var reveal_source: NodePath
 @export var reveal_signal: StringName = &"activated"
+## Vzkaz od Nely, který velký krystal po sebrání přehraje (stránky dialogu); duch ho zopakuje
+@export var message: Array[String] = []
 
 var id: String = ""
 var ghost: bool = false
@@ -213,6 +215,8 @@ func collect(player_node):
 			player_node.add_crystal(crystal_value, id)
 	_sparkle()
 	Audio.play("crystal", 0.0, 0.8 if variant == Variant.GRAND else 1.0)
+	if not message.is_empty() and not DialogueManager.is_active:
+		DialogueManager.start_dialogue("Nela (z krystalu)", "", message, load("res://assets/npc/nela_portrait.png"))
 
 func _sparkle():
 	var p := CPUParticles2D.new()

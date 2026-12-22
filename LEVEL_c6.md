@@ -79,6 +79,7 @@ c6_b06 12 10
 c6_b07 14 10
 c6_c01 16 10
 c6_c02 17 11
+c6_c02h 15 12
 c6_c03 18 12
 c6_c04 19 13
 c6_c05 20 13
@@ -543,8 +544,8 @@ $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"]
 10 UUUUUUUrrrUUUUUUUUUU
  9 UUUU................
  8 U...rr..............
- 7 U...rr..............
- 6 U.C.rr...@.xx.......
+ 7 F...rr..............
+ 6 F.C.rr...@.xx.......
  5 UUUUUUUUUUUUU.......
  4 UUUUUUUUUUUUU.......
  3 UUUUUUUUUUUUU.^^..x.
@@ -554,6 +555,30 @@ $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"]
 ```
 ```props
 ```
+- Big crystal: the wall behind the caged crystal (col 0, h6-h7) is fake. It leads to `c6_c02h`.
+
+### c6_c02h — the choir vein (big crystal)
+```
+   0123456789012345678901234567890123456789
+10 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+ 9 UUUUUUUUUUUUUkkkkkkkkUUkkkkkkkkkkkUUUUUU
+ 8 UUkkkkkrrkkkkkkkkk+kkkkk+kkkkk+kkkkkkUUU
+ 7 Ukkkkkkrrkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+ 6 UkCkxkkrrklkkkkkkkkkkkkkkkkkkkkkkkklkk@k
+ 5 UUUUUUUUUUUUkkkkkkkkkkkkkkkkkkkkkkkUUUUU
+ 4 UUUUUUUUUUUUkkkkkkkkkkkkkkkkkkkkkkkUUUUU
+ 3 UUUUUUUUUUUUkkkkkkkkkkkkkkkkkkkkkkkUUUUU
+ 2 UUUUUUUUUUUU^^^^^^^^^^^^^^^^^^^^^^^UUUUU
+ 1 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+ 0 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+```
+```props
+C variant = 3
+C message = Array[String](["Zavřeli za námi vrata. Výtah stojí, telefon mlčí. Prý je to kvůli bezpečnosti.", "Jsme tu všichni a nikdo nebrečí. Zpíváme, aby nás bylo slyšet."])
++2 breakable = true
++1 rail_end = Vector2(-48, 0)
+```
+- Right to left: 23 tiles of spikes on three anchors, the middle one snaps, the last one moves; then drill the plug (cols 7-8) to the crystal.
 
 ### c6_c03 — hook and drill line
 ```

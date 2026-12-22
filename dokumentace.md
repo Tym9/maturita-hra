@@ -52,7 +52,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Rozmístění nepřátelé | 10 | 105 v kapitolách 1–7 (bez bossů) |
 | Boss | 2 útoky nebo fáze | Správce reaktoru: 2 útoky, 2 fáze, obracení gravitace; navíc 7 minibossů |
 | Hrozby prostředí | 3 typy | bodáky, parní trysky, lisy, pily, struska, tesla oblouky, padající kameny, krystalové bodce |
-| Úrovně | 3 | prolog, 7 kapitol (190 místností) a aréna bosse |
+| Úrovně | 3 | prolog, 7 kapitol (197 místností) a aréna bosse |
 | NPC | 3 | 9: Otis, Mira, Brann, Elda, Tobi, Vesper, Hron, Rusty, Kvido; v epilogu navíc Nela |
 | Dialogové scény a události | 5 | 49 spouštěčů událostí a 20 setkání s NPC |
 | Předměty | 3 typy | 4 nástroje, lékárnička, klíč, 3 druhy pilulek, krystaly |
@@ -141,6 +141,7 @@ Barvy mají stálý význam: **červená a oranžová zabíjí, tyrkysová a mos
 - **Výdrž:** na zdi vydrží 8 sekund. Obnoví se dopadem na zem.
 - **Nástroje:** fungují jen ty ve dvou slotech. Mění se kdykoli v batohu.
 - **Krystaly:** leží mimo hlavní cestu a nejsou nutné. Krystal za hráčem letí a započítá se, až hráč chvíli stojí na bezpečné zemi. Okřídlený krystal uletí, když hráč v jeho místnosti použije dash.
+- **Velké krystaly:** zlaté, v každé kapitole jeden v tajné místnosti. Počítají se zvlášť, u Kvida mají cenu pěti běžných a každý přehraje vzkaz od Nely.
 - **Zamčené krystaly:** ve stejné místnosti je létající klíč; klíč lze i koupit u Kvida.
 - **Kvido:** potulný kramář, jeden v každé kapitole. Prodává za sebrané krystaly.
 - **Minibossové:** po vstupu do arény se zavřou brány. Každý má okamžik, kdy je zranitelný, a poznáte ho podle barvy nebo pohybu.
@@ -322,14 +323,16 @@ Příběh vede nejdřív nahoru na horu (kapitoly 1–4) a pak dovnitř a dolů 
 | Část | Místnosti | Krystaly | Nové prvky | Miniboss |
 |---|---|---|---|---|
 | Prolog: Na povrchu | 6 | 3 | běh, dvojskok, lezení | – |
-| 1 Základna odboje | 20 | 7 | hasák, pružiny, strážní, pára, dopravník | Kapitán hlídky |
-| 2 Smallville | 28 | 12 | krystalové bodce, dron, padající kameny | Matka dronů |
-| 3 Parní město | 28 | 12 | parní lis, dopravníky, výtahy | Věžní kanonýr |
-| 4 Severní stěna | 28 | 12 | horský vítr, otevřené místnosti | Lanovková hlídka |
-| 5 Slévárna | 28 | 12 | dash, struska, dash krystaly, pily | Struskový golem |
-| 6 Krystalové doly | 30 | 12 | hák, kotvy, důlní vozíky, miny, lezci, vrták | Krystalový červ |
-| 7 Těžební komplex | 28 | 12 | gravitační pole, tesla oblouky, anomální zdi, ozvěna | Stín |
+| 1 Základna odboje | 21 | 7 | hasák, pružiny, strážní, pára, dopravník | Kapitán hlídky |
+| 2 Smallville | 29 | 12 | krystalové bodce, dron, padající kameny | Matka dronů |
+| 3 Parní město | 29 | 12 | parní lis, dopravníky, výtahy | Věžní kanonýr |
+| 4 Severní stěna | 29 | 12 | horský vítr, otevřené místnosti | Lanovková hlídka |
+| 5 Slévárna | 29 | 12 | dash, struska, dash krystaly, pily | Struskový golem |
+| 6 Krystalové doly | 31 | 12 | hák, kotvy, důlní vozíky, miny, lezci, vrták | Krystalový červ |
+| 7 Těžební komplex | 29 | 12 | gravitační pole, tesla oblouky, anomální zdi, ozvěna | Stín |
 | Finále: Sál reaktoru | 1 | – | – | Správce reaktoru |
+
+V každé kapitole 1–7 je navíc jedna tajná místnost s **velkým krystalem** (počítá se zvlášť, v tabulce není). Vchod je falešná zeď na slepém místě, uvnitř je těžší zkouška z mechaniky kapitoly. Krystal po sebrání přehraje vzkaz od Nely z doby, než korporace směnu 3 odřízla. Kdo najde všech sedm, uvidí v epilogu scénu navíc; samotný konec zůstává stejný.
 
 **Příběh po kapitolách:**
 
@@ -450,7 +453,7 @@ Pravidla, která platí pro všechno níže:
 - **Kramář Kvido (`npc/kvido.tscn`, skript `npc/shopkeeper.gd`, třída `Shopkeeper`):** potulný obchodník s cylindrem a krosnou, stojí v každé kapitole u jednoho checkpointu (c1_b01, c2_d01, c3_d01, c4_b01, c5_c01, c6_c01, c7_d01). Nad hlavou má odznak `[X] Krám`. Při prvním oslovení řekne svou větu pro danou kapitolu, pak (a při každém dalším `[X]`) otevře krám. V ASCII plánech místností je to znak `$`.
 - **Okno krámku (`ui/shop_window.gd`, třída `ShopWindow`):** postavené v kódu ve stylu hlavního menu (mosaz, patkové písmo). Ukazuje peněženku, zboží s cenou a popis. Nákup klikem nebo Enterem: předmět jde do batohu; bez dost krystalů nebo s plným batohem se nic nekoupí a okno napíše proč. Lékárničky prodá Kvido jen do 3 kusů v batohu (`ShopWindow.LIMITS`, počítají se i nalezené), aby bohatý hráč bosse jen nepřetankoval; řádek zboží na limitu zešedne. Hra během nákupu stojí, `[Esc]` / `[X]` / `[E]` / `[Tab]` krám zavře (pauza se tím neotevře).
 - **Zboží a ceny:** lékárnička 3 krystaly, parní stimulant 4 (od c2), Krystalový prach 5 a Tlumič 4 (od c3), klíč 2 (všude: `Shopkeeper` ho přidá ke každému sortimentu); ceny v `ShopWindow.PRICES`, sortiment v props `$ stock` v `LEVEL_cN.md`. Klíč je pro hráče, kteří nenajdou schovaný létající klíč u zamčeného krystalu (15 zámků v kapitolách 1–7, každý má svůj klíč ve stejné místnosti mimo hlavní cestu).
-- **Ekonomika:** všech 79 krystalů (c1 7, c2–c7 po 12, velké krystaly zatím žádné) leží na odbočkách, hlavní cesta žádný nedá. Hráč, který jde jen po hlavní cestě, má tedy jen odměny za minibosse (5 za každého). U Kvida má postupně: c1 0, c2 10, c3 10 (po kanonýrovi 15), c4 15, c5 20, c6 25, c7 30 (po Stínu 35). Před Správcem reaktoru je to 35 krystalů = 11 lékárniček, požadavek plánu (aspoň 1–2) je splněný s velkou rezervou; proto limit 3 lékárničky z krámu v batohu. Hráč, který sebere všechno, má 79 + 35 = 114. Kromě krámu jsou v kapitolách lékárničky i zdarma (29 na zemi v místnostech + v truhlách).
+- **Ekonomika:** všech 79 krystalů (c1 7, c2–c7 po 12, velké se počítají zvlášť) leží na odbočkách, hlavní cesta žádný nedá. Hráč, který jde jen po hlavní cestě, má tedy jen odměny za minibosse (5 za každého). U Kvida má postupně: c1 0, c2 10, c3 10 (po kanonýrovi 15), c4 15, c5 20, c6 25, c7 30 (po Stínu 35). Před Správcem reaktoru je to 35 krystalů = 11 lékárniček, požadavek plánu (aspoň 1–2) je splněný s velkou rezervou; proto limit 3 lékárničky z krámu v batohu. Hráč, který sebere všechno, má 79 + 35 = 114, se sedmi velkými krystaly (po 5) 149. Kromě krámu jsou v kapitolách lékárničky i zdarma (29 na zemi v místnostech + v truhlách).
 - **Test:** `test/test_shop.gd` (peněženka, Kvido v každé kapitole, dialog → krám, nákup, nedostatek krystalů, limit 3 lékárniček, plný batoh, Esc).
 
 ### 5.3 Pilulky a toxicita
@@ -479,7 +482,7 @@ Pravidla, která platí pro všechno níže:
 
 ### 6.1 Automatické testy
 
-Složka `test/` obsahuje 40 testovacích skriptů, které se spouštějí bez okna hry:
+Složka `test/` obsahuje 41 testovacích skriptů, které se spouštějí bez okna hry:
 
 ```
 godot --headless --path . res://test/<název>.tscn
@@ -497,6 +500,7 @@ První tvar platí pro testy, které mají vlastní scénu, druhý pro ostatní.
 | Krystaly, inventář, krám, pilulky | `test_crystals_secrets`, `test_inventory_chest`, `test_shop`, `test_pills` |
 | Důlní vozíky v kapitole 6 (bot je projede vstupy hráče) | `test_c6_carts` |
 | Konec hry: ventil, epilog, titulky, souhrn | `test_ending` |
+| Velké krystaly: vchody, vzkazy, záznam, průchod lisy a větrem | `test_big_crystals` |
 | Ovladač: pohyb, míření, okna, menu, texty | `test_gamepad` |
 | Dialogy, menu, zvuk, cheaty | `test_dialogue_npc`, `test_main_menu`, `test_audio`, `test_cheats` |
 | Ukládání a statistiky | `test_save_pause`, `test_save_continue`, `test_stage_clear_stats` |
@@ -551,7 +555,7 @@ Výsledkem je hratelná 2D plošinovka s prologem, sedmi kapitolami, sedmi minib
 - hra podporuje jen klávesnici a myš,
 - některá gravitační pole v kapitole 7 jde obejít šplháním po zdi.
 
-**Možná rozšíření:** třetí fáze Správce (útěk před struskou), spínače bran (hotové, zatím jen v testovací kapitole), velké skryté krystaly v každé kapitole.
+**Možná rozšíření:** třetí fáze Správce (útěk před struskou), spínače bran (hotové, zatím jen v testovací kapitole).
 
 **DOPLNIT:** vlastní zhodnocení autora a poznatky z testování.
 

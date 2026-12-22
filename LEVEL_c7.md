@@ -76,6 +76,7 @@ c7_a05 4 3
 c7_a06 5 4
 c7_a07 5 5
 c7_b01 6 5
+c7_b01h 8 5
 c7_b02 7 6
 c7_b03 8 7
 c7_b04 9 8
@@ -302,8 +303,8 @@ C variant = 1
 10 .BBBBB.........Z......................ZZ
  9 .BBBBB....ZZZZZZZZZZZ.................ZZ
  8 .BBBBB....ZZZZZZZZZZZ.................ZZ
- 7 ...Z......::::::::::..................ZZ
- 6 ..........::::::::::..............lT..ZZ
+ 7 ...Z......::::::::::..................FF
+ 6 ..........::::::::::..............lT..FF
  5 ........l.::::::::::..............BBBBBB
  4 ..........::::::::::.........l....BBBBBB
  3 .........................ZZ.......BBBBBB
@@ -316,6 +317,28 @@ room checkpoint = true
 ! speaker_name = "Hlas Korporace"
 ! dialogue_pages = Array[String](["Úpravna krystalů. Anomální stěny jsou majetkem Korporace.", "Průchod skrz ně je zakázán. A samozřejmě nemožný."])
 ```
+- Big crystal: the nook behind the turret (cols 36-37, h6) ends in a fake wall (cols 38-39, h6-h7). It leads to `c7_b01h`.
+
+### c7_b01h — the silent hall (big crystal)
+```
+   0123456789012345678901234567890123456789
+10 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+ 9 ZZZZZ.::::vv::::::...nnn....BBB::::....Z
+ 8 Z.....::::::::::::...nnn....BBB::::..C.Z
+ 7 ......::::::::::::...nnn....BBB::::.BBBB
+ 6 ..Z@l.::::::::::::...nnn....nnn::::.BBBB
+ 5 BBBBB.::::::::::::...nnn....nnn::::.BBBB
+ 4 BBBBB................BBB....nnn::::.BBBB
+ 3 BBBBB................BBB....BBB.....BBBB
+ 2 BBBBB................BBB....BBB.....BBBB
+ 1 BBBBB................BBB....BBB.....BBBB
+ 0 BBBBB................BBB....BBB.....BBBB
+```
+```props
+C variant = 3
+C message = Array[String](["Robin, jestli tohle slyšíš, jsi blízko. Krystaly mi totiž opakují tvoje kroky.", "Pospěš si. A dávej na sebe pozor. V tomhle pořadí."])
+```
+- Fall up into the first field, hop the spikes on the ceiling, fly out and dash through the first anomaly wall, then straight on through the second, lower one; the second field lifts you to the crystal's ledge. Everything under it is a bottomless pit. The crate at the entry (col 2) hides the respawn from b01's turret.
 
 ### c7_b02 — anomaly walls
 ```

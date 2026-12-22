@@ -33,6 +33,8 @@ func _populate_grand_summary():
 			got += int(st.get("crystals", 0))
 			total += int(st.get("max_crystals", 0))
 		total_crystals_val.text = "%d / %d 💎" % [got, total]
+		if not SaveManager.progress.grand.is_empty():
+			total_crystals_val.text += "  + velké %d / %d" % [SaveManager.progress.grand.size(), SaveManager.GRAND_TOTAL]
 	if total_deaths_val:
 		total_deaths_val.text = "%d 💀" % Global.death_count
 	if total_kills_val:

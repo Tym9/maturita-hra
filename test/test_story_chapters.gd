@@ -5,13 +5,13 @@ extends Node2D
 ## Průchodnost řeší tools/level_check.py. Spuštění: godot --headless --path . res://test/test_story_chapters.tscn
 
 const CHAPTERS := [
-	{"path": "res://levels/c1/chapter1.tscn", "rooms": 20, "next": "res://levels/c2/chapter2.tscn", "index": 1, "style": RoomDecor.STYLE_OUTPOST, "crystals": 7, "checkpoints": 3},
-	{"path": "res://levels/c2/chapter2.tscn", "rooms": 28, "next": "res://levels/c3/chapter3.tscn", "index": 2, "style": RoomDecor.STYLE_VILLAGE, "crystals": 12, "checkpoints": 4},
-	{"path": "res://levels/c3/chapter3.tscn", "rooms": 28, "next": "res://levels/c4/chapter4.tscn", "index": 3, "style": RoomDecor.STYLE_CITY, "crystals": 12, "checkpoints": 4},
-	{"path": "res://levels/c4/chapter4.tscn", "rooms": 28, "next": "res://levels/c5/chapter5.tscn", "index": 4, "style": RoomDecor.STYLE_MOUNTAIN, "crystals": 12, "checkpoints": 4},
-	{"path": "res://levels/c5/chapter5.tscn", "rooms": 28, "next": "res://levels/c6/chapter6.tscn", "index": 5, "style": RoomDecor.STYLE_FOUNDRY, "crystals": 12, "checkpoints": 4},
-	{"path": "res://levels/c6/chapter6.tscn", "rooms": 30, "next": "res://levels/c7/chapter7.tscn", "index": 6, "style": RoomDecor.STYLE_MINES, "crystals": 12, "checkpoints": 4},
-	{"path": "res://levels/c7/chapter7.tscn", "rooms": 28, "next": "res://boss_room.tscn", "index": 7, "style": RoomDecor.STYLE_REACTOR, "crystals": 12, "checkpoints": 4},
+	{"path": "res://levels/c1/chapter1.tscn", "rooms": 21, "next": "res://levels/c2/chapter2.tscn", "index": 1, "style": RoomDecor.STYLE_OUTPOST, "crystals": 7, "checkpoints": 3},
+	{"path": "res://levels/c2/chapter2.tscn", "rooms": 29, "next": "res://levels/c3/chapter3.tscn", "index": 2, "style": RoomDecor.STYLE_VILLAGE, "crystals": 12, "checkpoints": 4},
+	{"path": "res://levels/c3/chapter3.tscn", "rooms": 29, "next": "res://levels/c4/chapter4.tscn", "index": 3, "style": RoomDecor.STYLE_CITY, "crystals": 12, "checkpoints": 4},
+	{"path": "res://levels/c4/chapter4.tscn", "rooms": 29, "next": "res://levels/c5/chapter5.tscn", "index": 4, "style": RoomDecor.STYLE_MOUNTAIN, "crystals": 12, "checkpoints": 4},
+	{"path": "res://levels/c5/chapter5.tscn", "rooms": 29, "next": "res://levels/c6/chapter6.tscn", "index": 5, "style": RoomDecor.STYLE_FOUNDRY, "crystals": 12, "checkpoints": 4},
+	{"path": "res://levels/c6/chapter6.tscn", "rooms": 31, "next": "res://levels/c7/chapter7.tscn", "index": 6, "style": RoomDecor.STYLE_MINES, "crystals": 12, "checkpoints": 4},
+	{"path": "res://levels/c7/chapter7.tscn", "rooms": 29, "next": "res://boss_room.tscn", "index": 7, "style": RoomDecor.STYLE_REACTOR, "crystals": 12, "checkpoints": 4},
 ]
 
 var fails: int = 0
@@ -49,7 +49,7 @@ func _ready():
 					bad_rooms.append("%s×%s" % [r.room_id, chapter.rooms[j].room_id])
 			checkpoints += int(r.checkpoint)
 			ends.append_array(r.find_children("*", "Area2D", false, false).filter(func(n): return n.get_script() == preload("res://level_end.gd")))
-			crystals += r.get_children().filter(func(n): return n is CollectibleCrystal).size()
+			crystals += r.get_children().filter(func(n): return n is CollectibleCrystal and n.variant != CollectibleCrystal.Variant.GRAND).size()
 			for npc in r.find_children("*", "CharacterBody2D", false, false):
 				if "dialogue_pages" in npc and npc.dialogue_pages.is_empty():
 					bad_rooms.append("%s/%s bez dialogu" % [r.room_id, npc.name])

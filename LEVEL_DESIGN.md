@@ -35,7 +35,7 @@
   - **Key/backtrack**: `GateSwitch` + `Gate` (saved) or `celeste_key` + `key_block`.
   - **Side gauntlet**: whole optional room.
 - ~1 branch every 2–3 rooms → ~12 per chapter.
-- Big secret per chapter: **Gravity Heart** in a hidden room, counted separately.
+- Big secret per chapter (BUILT, c1-c7): a gold crystal (`C variant = 3`, GRAND) in its own hidden room `<host>h` behind a `FakeWall` that runs through the host's side wall; counted separately, plays a message from Nela (`C message`), all 7 add a scene to the epilogue. Hosts: c1_b06, c2_c05, c3_c03, c4_c06, c5_b01, c6_c02, c7_b01. The cell next to the host must have closed edges towards every neighbour, or `SeamWalls` shows it.
 
 ## 3. Catalog
 ✔ = exists.
@@ -108,7 +108,7 @@ Totals: 8 hazards, 12 obstacles, 6 enemies (min 3 each).
 - b Processing plant (7): belts b01, anomaly wall intro b02, floating blocks b03, technician's booth b04, sorting hall with ceiling crawlers b05 (+ gauntlet b05b), rhythm blocks b06.
 - c Reactor approach (7): dampener intro c01, pump shaft, arc hall, Vesper in person c04, echo chases c05–c06, gantry c07.
 - d Core (7): gate gallery d01, field cascade, coolant hall, control booth d04, shaft rim d05, the reactor shaft d06 (1×3), the reactor door d07 → `boss_room`.
-- 28 rooms, 12 crystals, 15 enemies, 4 checkpoints. Not built yet: Gravity Hearts.
+- 28 rooms, 12 crystals, 15 enemies, 4 checkpoints.
 
 **Boss: Reactor Warden** (corporate mech). BUILT (P1 + P2): arena `c7_boss` is one screen (`LEVEL_boss.md` → `boss_room.tscn`), checkpoint per phase; P3 below is still only a plan.
 - P1: steam-bolt volleys + piston slams; slam exposes the core → wrench/hook it.
@@ -119,7 +119,7 @@ Totals: 8 hazards, 12 obstacles, 6 enemies (min 3 each).
 - Room = own scene `levels/c1/c1_a03.tscn` (copy `levels/room_template.tscn`): `Room` root at its top-left, `screens` 1×1 = **20×11 tiles** (bottom 4 px margin), big rooms 2×1, 1×2, 2×2, up to 4×1. Own `TileMapLayer` (grid per room).
 - Chapter `levels/c1/chapter1.tscn`: `Chapter` root, rooms as direct children edge to edge, `Player` in the start room.
 - Every entrance: ≥3-tile safe ledge + `RespawnPoint`. Openings ≥3 tiles. An edge with no room behind it: left/right/top = invisible wall (you may jump 24 px over the top), bottom = death (pit). So rooms need not be closed boxes (c4+: open sky, open sides). Section starts = `checkpoint` rooms.
-- Naming: `c1_a03` = chapter 1, section a, room 3. Branch `c1_a03b`. Heart room `c1_c07h`. Prologue `c0_`, boss `c7_boss`.
+- Naming: `c1_a03` = chapter 1, section a, room 3. Branch `c1_a03b`. Big crystal room `c1_b06h`. Prologue `c0_`, boss `c7_boss`.
 - `room_id` = scene name = node name in the chapter. Hazards, enemies, crystals live inside the room scene. Don't put `RoomBackdrop` in chapter rooms.
 - Travel: c0 →, c1 → with climbs ↑, c2 ↑ → (the climb), c3 ↑ → (the climb to the citadel), c4 ↑ → (the north face to the HQ gate), c5 ↓ → (the Foundry, down the great shaft), c6 ↓ → (the mines), c7 ↓ → (the complex, down to the reactor door).
 

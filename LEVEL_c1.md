@@ -38,6 +38,7 @@ c1_b03 11 -3
 c1_b04 12 -3
 c1_b05 14 -3
 c1_b06 15 -4
+c1_b06h 16 -3
 c1_c01 16 -4
 c1_c02 18 -4
 c1_c02b 18 -5
@@ -377,8 +378,8 @@ V2 offset = 0.7
  5 ...................Z
  4 ...................Z
  3 ..@.....S..........Z
- 2 ____...___.........Z
- 1 ZZZZ^^^ZZZ^^^^^^^^.Z
+ 2 ____...___.........F
+ 1 ZZZZ^^^ZZZ^^^^^^^^.F
  0 ZZZZ%%%ZZZ%%%%%%%%ZZ
 ```
 ```props
@@ -388,6 +389,28 @@ V2 offset = 0.7
 - Ledge -> pillar: gap 3. S1 (h2, col 8): 7.6 + DJ = 10.1 -> grate h9 cols 11-12, 3 right. Grate -> ledge L2 (h11, cols 2-6): gap 4, +2, within 0.5 s.
 - L2: vent col 5 between the landing (col 6) and S2 (col 3): cross in the idle window. S2: 16.6 + DJ, capped 18.9 -> tower top h17 (cols 9-19), 5.5 right. Walls spiked: no free climbing.
 - Exit labels 18-20 at col 19 = c1_c01's left opening rows 7-9.
+- Big crystal: the spike row stops one tile short of the right wall (col 18 is safe) and the wall there (col 19, h1-h2) is fake. It leads to `c1_b06h`.
+
+### c1_b06h — smugglers' cellar (big crystal)
+```
+   01234567890123456789
+10 ZZZZZZZZZZZZZZZZZZZZ
+ 9 ZzCzzzzzzvzzzzzzzz<Z
+ 8 Zzzzzzzzzzzzzzzzzz<Z
+ 7 Zzzzzlz^zzz^zzlzzz<Z
+ 6 Z>zz<ZZZZZZZZZZzzz<Z
+ 5 Z>zz<ZZZZZZZZvvzzz<Z
+ 4 Zzzzzzzzzzzzzzzzzz<Z
+ 3 Zzzzzzzzzzzzzzzzzz<Z
+ 2 zzzzzzzzzzzzzzzzzzzZ
+ 1 z@zlzzz==zzz==zzzSzZ
+ 0 ZZZZ^^^^^^^^^^^^ZZZZ
+```
+```props
+C variant = 3
+C message = Array[String](["Zkouška, zkouška. Tady Nela, směna 3. Rusty tvrdí, že si velké krystaly pamatují hlas.", "Robin, až se vrátím, pustím ti to k večeři. Nesměj se."])
+```
+- Loop: two grates over the spikes, spring (col 17) up to the upper deck, back left over the spikes on the deck without touching the ones on the ceiling, then leap at the crystal hanging over the hole (cols 2-3) and fall home to the entry. The hole's sides are spiked, so nobody climbs up it from below.
 
 ### c1_c01 — the raid begins
 ```

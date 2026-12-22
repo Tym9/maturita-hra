@@ -80,6 +80,7 @@ c4_c03 15 -11
 c4_c04 16 -11
 c4_c05 17 -11
 c4_c06 18 -13
+c4_c06h 19 -12
 c4_c07 19 -13
 c4_d01 20 -13
 c4_d02 21 -15
@@ -610,8 +611,8 @@ D patrol_distance = 24.0
  9 JJJJJ...........JJJJ
  8 JJJJJS..........JJJJ
  7 JJJJJJJJJ.......JJJJ
- 6 JJJJJJJJJ.......JJJJ
- 5 JJJJJ...........JJJJ
+ 6 JJJJJJJJJ.......FFFF
+ 5 JJJJJ...........FFFF
  4 JJJJJ.......JJJJJJJJ
  3 JJJJJ.......JJJJJJJJ
  2 JJJJJ..@........JJJJ
@@ -624,6 +625,29 @@ S direction = Vector2(1, -1)
 - Arrive from below onto the shelf cols 5-9 (h13 above c05's plateau; c05 cols 25-29); `@` col 7, wall of the left cliff on the downwind (←) side. The gust blows INTO the left cliff and the right cliff: zigzag up: shelf L1 (h13) to R1 (cols 12-15) to L2 (cols 5-8) to cornice grates R2 (cols 12-15, two `==` pieces) to the step cols 16-17 (h13) to the top cols 18-19 (h15).
 - Falling from any shelf drops into c05 (no death). Exit RIGHT: col 19 solid up to row 14 (= c07 rows 0-3), open from row 15 (= c07 row 4+).
 - Trick crystal `C`: the angled spring `S` (↗) on L2's far-left end (col 5) flings you up and right to the cornice tip crystal.
+- Big crystal: R1 (cols 12-15) is a shelf you only pass; the rock at its right end (cols 16-19, h5-h6) is fake. It leads to `c4_c06h`.
+
+### c4_c06h — the wind cave (big crystal)
+```
+   01234567890123456789
+10 JJJJJJJJJJJJJJJJJJJJ
+ 9 JJJJJJJJJJJkkkkkkkkJ
+ 8 JJJJJJJJJJJkkkkkkkkJ
+ 7 JkkkkkOkkkJkCkkkkk<J
+ 6 kkkkkkkkkkJJJJJJkk<J
+ 5 k@klkkkkkkJJJJJJkkkJ
+ 4 JJJJJkkkkkkkkkkkkkkJ
+ 3 JJJJJkkkkkkkkkkkkkkJ
+ 2 JJJJJkk==kkkkkkkkkkJ
+ 1 JJJJJkkkkkk==kkkJJJJ
+ 0 JJJJJkkkk}kkkkkkJJJJ
+```
+```props
+C variant = 3
+C message = Array[String](["Je tu taková zima, že mi zamrzl čaj. Máma by řekla: vezmi si šálu.", "Tu tvoji mám pořád na sobě. Zpátky ji nedostaneš."])
+} direction = Vector2(-1, 0)
+```
+- The gust blows against you: wait it out on the entry ledge, then cross both grates (they crumble) in one calm under the overhang, and wall-jump up the narrow chimney (cols 16-18) to the crystal. Under the grates is a bottomless pit.
 
 ### c4_c07 — The saddle (miniboss arena: Lanovková hlídka)
 ```

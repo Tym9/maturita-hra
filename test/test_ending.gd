@@ -102,5 +102,27 @@ func _run():
 		await process_frame
 	await _key(KEY_ESCAPE)
 	_ok(await _wait_scene(SUMMARY, 60) and not dialogue.is_active, "Esc epilog přeskočí a dialog zavře")
+	# Se všemi velkými krystaly je na konci epilogu scéna navíc
+	var saves = root.get_node("SaveManager")
+	var grand: Dictionary = saves.progress.grand
+	saves.progress.grand = {}
+	for i in saves.GRAND_TOTAL:
+		saves.progress.grand[str(i)] = true
+	change_scene_to_file(EPILOGUE)
+	await _wait_scene(EPILOGUE, 60)
+	Engine.time_scale = 4.0
+	var last := []
+	for i in 6000:
+		if _path() != EPILOGUE:
+			break
+		if dialogue.is_active:
+			var who: String = dialogue.dialogue_box.name_label.text
+			if last.is_empty() or last.back() != who:
+				last.append(who)
+			await _key(KEY_X)
+		await process_frame
+	Engine.time_scale = 1.0
+	saves.progress.grand = grand
+	_ok(last.slice(-3) == ["Kvido", "Nela", "Krystaly"], "Sedm velkých krystalů přidá scénu s Nelou %s" % [last])
 	print("Výsledek: %d chyb" % fails)
 	quit(1 if fails else 0)

@@ -14,6 +14,7 @@ var pending_load: bool = false
 var progress: Dictionary = {"crystals": {}, "grand": {}, "flags": {}, "wallet": {}}
 ## Velký krystal (GRAND) má v peněžence hodnotu pěti běžných.
 const GRAND_VALUE: int = 5
+const GRAND_TOTAL: int = 7 # jeden v každé kapitole c1–c7
 
 func _ready():
 	process_mode = Node.PROCESS_MODE_ALWAYS

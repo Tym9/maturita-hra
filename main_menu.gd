@@ -472,7 +472,7 @@ func _select_chapter(i: int):
 	_card_desc.text = ch.desc
 	_card_new.text = ch.new
 	_card_crystals.visible = ch.total > 0
-	_card_count.text = "%d / %d" % [_crystals_got(ch), ch.total]
+	_card_count.text = "%d / %d" % [_crystals_got(ch), ch.total] + ("  + velký" if _count(ch, "grand") > 0 else "") # nenalezený se neprozradí
 	_pips.custom_minimum_size.x = ch.total * 7.0
 	_pips.queue_redraw()
 	_set_backdrop(ch.style, ch.burning)
@@ -522,12 +522,10 @@ func _unhandled_input(event: InputEvent):
 func _crystals_got(ch: Dictionary) -> int:
 	if ch.prefix.is_empty():
 		return 0
-	var n := 0
-	for kind in ["crystals", "grand"]:
-		for id in SaveManager.progress.get(kind, {}):
-			if str(id).begins_with(ch.prefix):
-				n += 1
-	return mini(n, ch.total)
+	return mini(_count(ch, "crystals"), ch.total)
+
+func _count(ch: Dictionary, kind: String) -> int:
+	return SaveManager.progress.get(kind, {}).keys().filter(func(id): return str(id).begins_with(ch.prefix)).size()
 
 func _crystals_all() -> Array:
 	var got := 0
