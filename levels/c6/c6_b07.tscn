@@ -1,0 +1,66 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_qun7c"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_ueruf"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_xqw2q"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="4_pyfyh"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_63ema"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_g3vo2"]
+[ext_resource type="PackedScene" path="res://mechanics/mine_cart.tscn" id="7_qsasi"]
+
+[node name="c6_b07" type="Node2D" unique_id=1302452150]
+script = ExtResource("1_qun7c")
+room_id = "c6_b07"
+screens = Vector2i(2, 1)
+
+[node name="Background" type="ColorRect" parent="." unique_id=403912496]
+z_index = -10
+offset_right = 640.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.11, 1)
+
+[node name="Decor" type="Node2D" parent="." unique_id=2037366265]
+script = ExtResource("2_ueruf")
+style = 5
+
+[node name="Back" type="TileMapLayer" parent="." unique_id=196203490]
+z_index = -2
+tile_set = ExtResource("3_xqw2q")
+collision_enabled = false
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=399108188]
+tile_map_data = PackedByteArray("AAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAfAAAAAAACAAIAAAAgAAAAAAACAAIAAAAhAAAAAAACAAIAAAAiAAAAAAACAAIAAAAjAAAAAAACAAIAAAAkAAAAAAACAAIAAAAlAAAAAAACAAIAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAUAAEAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAeAAkAAAACAAIAAAAfAAkAAAACAAIAAAAgAAkAAAACAAIAAAAhAAkAAAACAAIAAAAiAAkAAAACAAIAAAAjAAkAAAACAAIAAAAkAAkAAAACAAIAAAAlAAkAAAACAAIAAAAmAAkAAAACAAIAAAAnAAkAAAACAAIAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAeAAoAAAACAAIAAAAfAAoAAAACAAIAAAAgAAoAAAACAAIAAAAhAAoAAAACAAIAAAAiAAoAAAACAAIAAAAjAAoAAAACAAIAAAAkAAoAAAACAAIAAAAlAAoAAAACAAIAAAAmAAoAAAACAAIAAAAnAAoAAAACAAIAAAA=")
+tile_set = ExtResource("3_xqw2q")
+
+[node name="Spikes" type="Area2D" parent="." unique_id=680529690]
+position = Vector2(224, 112)
+script = ExtResource("4_pyfyh")
+count = 2
+orientation = 1
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1644745525]
+position = Vector2(40, 135)
+script = ExtResource("5_63ema")
+
+[node name="Lantern" type="Node2D" parent="." unique_id=635035648]
+position = Vector2(72, 144)
+script = ExtResource("6_g3vo2")
+
+[node name="Lantern2" type="Node2D" parent="." unique_id=1155704023]
+position = Vector2(552, 144)
+script = ExtResource("6_g3vo2")
+
+[node name="Blight" type="Node2D" parent="." unique_id=1445849815]
+position = Vector2(584, 144)
+script = ExtResource("6_g3vo2")
+kind = 4
+
+[node name="Blight2" type="Node2D" parent="." unique_id=525918342]
+position = Vector2(600, 144)
+script = ExtResource("6_g3vo2")
+kind = 4
+
+[node name="Cart" parent="." unique_id=1075123741 instance=ExtResource("7_qsasi")]
+position = Vector2(136, 152)
+rail_end = Vector2(208, 0)

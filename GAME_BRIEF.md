@@ -40,7 +40,7 @@
 - Dash + jump: ~13 across, ~16 with double; ~10 up.
 - Wall jump ~2 up / ~2.7 out; climb-jump ~2.5; climb ~30 per stamina.
 - Grapple: 5.5 range, anchors only (line of sight); refunds dash + double jump.
-- Spring ~5.6 up; cart: ride-jump adds its speed, else 0.6× fling.
+- Spring ~5.6 up; cart (legend `,`, prop `rail_end`; c6 a08, b07): ride-jump adds its speed, else 0.6× fling (~3 tiles); starts on touch.
 - Drill: passive item; dash breaks `drillable_rock`.
 
 ## Rooms

@@ -3,7 +3,7 @@
 Under the foundry's sump (end of c5) the great shaft breaks into the **crystal mines**: old timbered galleries of the first miners, then raw veins of living gravity crystal, then the deep shafts the corp drilled toward the planet's core. Rusty's resistance camp hides in the mouth of the mines; he hands the hero a miner's **grappling hook**. Deeper, in an abandoned drill station, the hero finds a **drill** head for the Gravity Coil. The corp starts blasting to bury the intruder: the last section is a descent through a collapsing shaft to the gate of the mining complex (→ chapter 7, `LEVEL_c7.md`).
 
 - **Kit:** run, jump, double jump (DJ), wall climb/jump (8 s stamina), wrench, dash; **hook from a01** (Rusty's chest); **drill from c01** (chest in the drill station). The player has **two tool slots** (wrench / hook / coil / drill, any tool in either slot, swapped in the backpack with Tab): from a01 on they carry hook + coil, from c01 on hook + drill when a room has rock. The drill is a slot tool, so a room may need at most two of hook / coil / drill (never the wrench).
-- **New here:** **grapple anchors** `+` (a01–a04), **crystal spikes** `I` (a05), **pressure mines** `M` and **cave crawlers** `e` (b02), **moving / breakable anchors** (b03, b05b), **drillable rock** `r` (c01). Develops: spikes, falling rocks, grates, guards, turrets, drones, dash shards.
+- **New here:** **grapple anchors** `+` (a01–a04), **crystal spikes** `I` (a05), **pressure mines** `M` and **cave crawlers** `e` (b02), **mine carts** `,` (a08, b07), **moving / breakable anchors** (b03, b05b), **drillable rock** `r` (c01). Develops: spikes, falling rocks, grates, guards, turrets, drones, dash shards.
 - **Signature:** **hook lines through the mines.** Travel is ↓ and →. Chains of anchors over pits and spike beds, hook → jump-off → dash combos, later dash-drilling through cracked rock mid-line.
 - **Look:** `#` stone (the default mine rock), `U` basalt (deep shafts, section c–d), `%` blight soil (crystal-infested rock around veins), `W` planks (timbering, old scaffolds, bridges), `Z` iron (corp catwalks, braces), `B` brass (corp machinery, the drill station), `&` brick (rare: the camp's stove wall, the gate); back walls `w` planks, `k` dark rock (sparingly), `z` iron, `t` resistance tarp (camp), `d` doors, `o` lit windows. Decor `l` lanterns, `x` blight crystals (lots, growing from floors), `y` dead roots/trees (upper galleries only), `f` resistance banner (camp), `g` corp banner, `p` corp pylon, `a` antenna. Mostly air `.`: the backdrop (the seam wall with crystal veins and old gallery mouths) must show in every room.
 - **Rules:** LEVEL_DESIGN §1–2, §5, ASCII format §6. Crystals: 12, route types never repeat back to back.
@@ -33,6 +33,7 @@ Same as c5 (`LEVEL_c5.md`, "Open rooms in the shaft"). A room edge with **no nei
 - **Pressure mine `M`** (b02+): floats in the air, inflates when near (0.5 s), bursts and launches the player (dash refill), respawns. Checker ignores it: never required, never in a landing zone; use as a risk next to a line or as an optional bounce.
 - **Cave crawler `e`** (b02+): crawls around the block it starts on (floors, walls, ceilings), kills on touch, stompable from its outer side. Start it on a floor cell (air cell with solid below) of a **free-standing pillar or block** it can circle. Checker ignores it: leave room to time a pass (the block ≥3 tiles around, a rest ledge before it).
 - **Drillable rock `r`** (c01+): cracked rock, solid. Using the **drill** (LMB, aimed with the mouse, reach ~1 tile) stops the player in place, even mid-air, shakes the screen for 2 s and then that vertical run of `r` breaks (each column is drilled separately). The player keeps no momentum: after drilling in the air they fall straight down, so put a safe landing under any mid-air drilling spot. Draw a vertical run of `r` (1 tile thick, 2–4 tall) as a plug in a passage. First one (c01) on a safe floor. Don't put a drilling spot under falling rocks or in a turret's line: 2 s standing still.
+- **Mine cart `,`** (a08+): a run of `,` = the cart (top flush with the deck next to it), props `, rail_end = Vector2(320, 0)` (px, relative). Touch it and it rattles 0.15 s, races to the end (360 px/s) and flings the rider; a jump during the ride adds its speed. It returns slowly (60 px/s). The checker only knows "standing on the cart → standing on it at the rail's end": it ignores crouching and the ride-jump, so the landing must be reachable from the end without them.
 - **Dash:** 8 directions, ~5 tiles, recharges on the ground, on a spring, a dash shard `*`, or **when the hook latches**. Winged crystals (`C variant = 1`) fly away if the player dashes anywhere in the room: their route must work with `--nodash` (hook allowed).
 - **Spikes `^ v < >`**, **falling rock `O`** (hangs under a ceiling/overhang, drops once when you pass under), **grate `=`** (2-tile pieces, collapses 0.5 s after landing; never chain more than two), **spring `S`**, **turret `T`** (stand it on a floor, give cover on the approach), **drone `D`** (hovers, charges straight, stuns on walls: give it rock to crash into), **guard `G`** (patrols a floor, turns at walls and ledges), **vent `V`** as in c5.
 
@@ -67,32 +68,34 @@ c6_a04 3 2
 c6_a05 4 3
 c6_a06 5 4
 c6_a07 5 5
-c6_b01 6 5
-c6_b02 7 6
-c6_b03 8 7
-c6_b04 9 8
-c6_b05 10 8
-c6_b05b 11 8
-c6_b06 10 10
-c6_c01 12 10
-c6_c02 13 11
-c6_c03 14 12
-c6_c04 15 13
-c6_c05 16 13
-c6_c06 17 14
-c6_c07 18 15
-c6_d01 19 15
-c6_d02 20 16
-c6_d03 21 17
-c6_d04 22 18
-c6_d05 23 18
-c6_d06 23 19
-c6_d07 23 22
+c6_a08 6 5
+c6_b01 8 5
+c6_b02 9 6
+c6_b03 10 7
+c6_b04 11 8
+c6_b05 12 8
+c6_b05b 13 8
+c6_b06 12 10
+c6_b07 14 10
+c6_c01 16 10
+c6_c02 17 11
+c6_c03 18 12
+c6_c04 19 13
+c6_c05 20 13
+c6_c06 21 14
+c6_c07 22 15
+c6_d01 23 15
+c6_d02 24 16
+c6_d03 25 17
+c6_d04 26 18
+c6_d05 27 18
+c6_d06 27 19
+c6_d07 27 22
 ```
 
 ## Rooms
 
-Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** are right-edge crossings with the floor at **h2** (rows 0–1 solid on both sides of the edge), rows 2–6 open on both sides; rows 7+ free. All other connections are agreed inside a section. "top" = you arrive by falling in through the top edge; "bottom" = you leave by dropping through the bottom edge. A 2×1 room's "right screen" = columns 20–39; a 1×2 room's "bottom screen" = rows labelled 10…0. The kit line gives the checker hook + drill everywhere, so **a and b must not contain `r`**, and the hook must not be needed before a01's chest.
+Fixed section boundaries: **a07 → a08 → b01**, **b06 → b07 → c01** and **c07 → d01** are right-edge crossings with the floor at **h2** (rows 0–1 solid on both sides of the edge), rows 2–6 open on both sides; rows 7+ free. All other connections are agreed inside a section. "top" = you arrive by falling in through the top edge; "bottom" = you leave by dropping through the bottom edge. A 2×1 room's "right screen" = columns 20–39; a 1×2 room's "bottom screen" = rows labelled 10…0. The kit line gives the checker hook + drill everywhere, so **a and b must not contain `r`**, and the hook must not be needed before a01's chest.
 
 | id | size | from → to | challenge | elements | diff | crystal | CP |
 |---|---|---|---|---|---|---|---|
@@ -102,15 +105,17 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 | c6_a04 | 2×1 | a03 (L, floor h5) → a05 (bottom, right screen, columns 31–33) | The timber bridge over the big cavern (bottomless under the left screen): two crumbling grates, a guard on the sound span, then the fallen middle: a chain of three anchors to the far pier. Drop down the pier's chute. | hook chain, grates, guard, pits | 3 | **Secret passage**: hidden pocket in the far pier (`F` + `c`), hinted by a dead-end shelf. | — |
 | c6_a05 | 1×2 | a04 (top, columns 11–13) → a06 (R, bottom screen, floor h3) | The first vein: a crevice where crystal grows from every shelf. **Crystal spikes** intro: the first cluster on a wide safe shelf (walk up, watch it shoot, wait, pass), then clusters on the shelves you drop between. | **crystal spikes**, spikes | 2 | — | — |
 | c6_a06 | 1×1 | a05 (L, floor h3) → a07 (bottom, columns 15–17) | A hanging rock tooth with an anchor under it: hook up and over a spike pit to the lift mouth. A **winged** crystal on the timbers above the entrance: reach it by hook or jumps, without dashing. | hook, spikes, winged crystal | 2 | **Winged**: reachable from the entrance with `--nodash`. | — |
-| c6_a07 | 1×1 | a06 (top, columns 15–17) → b01 (R, h2 fixed) | Breather: the old lift cage station on a ledge (a timber structure with air around it), health pack, `!` Stará výtahová klec. | `!`, `H` | 1 | — | — |
-| c6_b01 | 2×1 | a07 (L, h2 fixed) → b02 (bottom, right screen) | Mining sector B: corp catwalks over a floor of crystal spikes, loudspeaker `!`, a guard on the catwalk, a turret on a gantry (cover), an anchor pair over the gap between the catwalk's two halves. | crystal spikes, guard, turret, hook, `!` | 2 | — | ✔ |
+| c6_a07 | 1×1 | a06 (top, columns 15–17) → a08 (R, h2 fixed) | Breather: the old lift cage station on a ledge (a timber structure with air around it), health pack, `!` Stará výtahová klec. | `!`, `H` | 1 | — | — |
+| c6_a08 | 2×1 | a07 (L, h2 fixed) → b01 (R, h2 fixed) | The first **mine cart**: sign `!`, step onto the cart on the timber deck and it carries you over 18 tiles of spikes to the far deck; just standing on it is enough. The first tiles under the rail are a safe floor (jump back up to the deck). | **mine cart**, spikes, `!` | 1 | — | — |
+| c6_b01 | 2×1 | a08 (L, h2 fixed) → b02 (bottom, right screen) | Mining sector B: corp catwalks over a floor of crystal spikes, loudspeaker `!`, a guard on the catwalk, a turret on a gantry (cover), an anchor pair over the gap between the catwalk's two halves. | crystal spikes, guard, turret, hook, `!` | 2 | — | ✔ |
 | c6_b02 | 1×2 | b01 (top) → b03 (R, bottom screen) | **Mines and crawlers** intro: a pressure mine floating beside the first drop (safe to ignore, fun to ride), then a free-standing pillar with a **crawler** circling it that you must pass (rest ledge before it), spike floor below. | **pressure mines**, **crawler**, spikes | 2 | **Key/backtrack**: key on a ledge off the path, caged crystal (`L`) near the exit. | — |
 | c6_b03 | 2×1 | b02 (L) → b04 (bottom, right screen) | **Moving anchors**: first one sliding over a safe floor, then a chain of anchors (one moving) over a long bed of crystal-infested spikes. | **moving anchors**, spikes | 3 | **Mechanic trick**: hook → jump off upward → dash to a crystal high over the spikes. | — |
 | c6_b04 | 1×1 | b03 (top) → b05 (R) | Breather: a miner's niche with a bunk and a lamp (timber lean-to with air around it), health pack, `!` Deník horníka. | `!`, `H` | 1 | — | — |
 | c6_b05 | 1×2 | b04 (L, top screen) → b06 (bottom); branch R (top screen) ↔ b05b | The great geode: a cavern of giant crystals; anchors between crystal-crusted pillars, two crawlers on the pillars, a drone patrolling the drop. | hook, crawlers, drone, spikes | 3 | **Secret passage**: hidden niche in a pillar's base (`F` + `c`). | — |
 | c6_b05b | 1×1 | b05 (its R edge, top screen) ↔ b05 | Side gauntlet: a long anchor chain over a spike bed with **breakable** anchors (every second one), crystal at the far right; return the same way. Right and top edges have no room, bottom edge = pit or spikes. | breakable anchors, spikes | 4 | **Side gauntlet** | — |
-| c6_b06 | 2×1 | b05 (top, left screen) → c01 (R, h2 fixed) | The vein gallery: pressure mines drifting along an anchor line over crystal spikes, a guard-free floor section with a turret behind cover at the far end. | hook, mines, crystal spikes, turret | 3 | — | — |
-| c6_c01 | 2×1 | b06 (L, h2 fixed) → c02 (bottom, right screen) | Drill station 7: a brass-and-iron corp station on a basalt shelf, `!` and the chest `X` with the **drill**. Then the first **drillable rock**: a cracked plug in a gallery over a safe floor (dash through), then a second with a pit in front of it. | **drill**, drillable rock, `!` | 2 | — | ✔ |
+| c6_b06 | 2×1 | b05 (top, left screen) → b07 (R, h2 fixed) | The vein gallery: pressure mines drifting along an anchor line over crystal spikes, a guard-free floor section with a turret behind cover at the far end. | hook, mines, crystal spikes, turret | 3 | — | — |
+| c6_b07 | 2×1 | b06 (L, h2 fixed) → c01 (R, h2 fixed) | Heads down: the cart races over a bottomless pit under a hanging rock with spikes: **crouch on the cart**, stand up behind the rock and jump at the end over the last 7 tiles (standing passengers are flung only ~3 tiles: finish with the double jump or dash). | **mine cart**, spikes, pit | 3 | — | — |
+| c6_c01 | 2×1 | b07 (L, h2 fixed) → c02 (bottom, right screen) | Drill station 7: a brass-and-iron corp station on a basalt shelf, `!` and the chest `X` with the **drill**. Then the first **drillable rock**: a cracked plug in a gallery over a safe floor (dash through), then a second with a pit in front of it. | **drill**, drillable rock, `!` | 2 | — | ✔ |
 | c6_c02 | 1×2 | c01 (top) → c03 (R, bottom screen) | The bore shaft: rock plugs across the ledges you descend between; dash through one sideways, one diagonally down. | drill, spikes | 3 | **Skill detour**: crystal in a pocket sealed by a rock plug off the path (visible through a gap). | — |
 | c6_c03 | 2×1 | c02 (L) → c04 (bottom, right screen) | Hook-and-drill line: latch an anchor, jump off, dash through a hanging rock plug to the next ledge; a drone in the hall. | hook, drill, drone, spikes | 3 | — | — |
 | c6_c04 | 1×1 | c03 (top) → c05 (R) | Breather: a survey niche with instruments, Vesper on the radio (`!`), health pack. | `!`, `H` | 1 | — | — |
@@ -292,6 +297,28 @@ C variant = 1
 ```
 
 
+### c6_a08 — the first cart
+```
+   0123456789012345678901234567890123456789
+10 ######..........############............
+ 9 ..................#######...............
+ 8 ........................................
+ 7 ........................................
+ 6 ........l...........................l...
+ 5 ........WWW,,,....................WWW...
+ 4 ........w.w.......................w.w...
+ 3 ......WWw.w.......................w.w...
+ 2 ..@.!.WWw.w.....^^^^^^^^^^^^^^^^^^w.w.x.
+ 1 ########################################
+ 0 ########################################
+```
+```props
+, rail_end = Vector2(320, 0)
+! speaker_name = "Cedule u kolejí"
+! dialogue_pages = Array[String](["Důlní vozík. Stoupni si na něj a rozjede se sám. Kdo těsně před koncem vyskočí, doletí mnohem dál.", "Pozor na nízký strop! Hlavu dolů: skrčíš se klávesou S."])
+```
+
+
 ### c6_b01 — sector B catwalks
 ```
    0123456789012345678901234567890123456789
@@ -453,6 +480,26 @@ D patrol_distance = 40.0
 
 ```
 
+
+
+### c6_b07 — heads down
+```
+   0123456789012345678901234567890123456789
+10 ........#############..........UUUUUUU..
+ 9 ........#############...................
+ 8 ..............##........................
+ 7 ..............##........................
+ 6 ..............##........................
+ 5 ..............##........................
+ 4 ..............##........................
+ 3 ..............vv........................
+ 2 ..@.l.............................l.xx..
+ 1 #######,,,....................UUUUUUUUUU
+ 0 #######.......................UUUUUUUUUU
+```
+```props
+, rail_end = Vector2(208, 0)
+```
 
 
 ### c6_c01 — the drill station

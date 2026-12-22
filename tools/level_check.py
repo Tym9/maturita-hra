@@ -16,6 +16,7 @@ Vrták (`kit drill` / --drill): hráč se u vrtatelné skály `r` zastaví a pro
 Komplex (c7): `:` gravitační pole (obdélník kolem souvislé skupiny; uvnitř gravitace vzhůru), `-` tlumicí pole (bez dashe a háku),
 `n` anomální zeď (pevná; dash jí proletí rovně 300 px/s a vrátí dash i dvojskok, zablokovaný průlet = smrt),
 `[` `]` rytmické bloky (berou se jako pevné), `i` tesla oblouk a `?` ozvěna (časované, ignorují se).
+`,` = důlní vozík: kdo na něm stojí, může stát i na jeho konci (props `, rail_end`); skok za jízdy a skrčení se nepočítají.
 `m` = roztavená struska (smrt jako bodáky), `Q` = ozubená pila (časovaná, ignoruje se).
 S --room se hlásí i propad dnem (B<sloupec>): výstup do místnosti pod ní, nebo jáma."""
 import math, re, sys, os
@@ -34,7 +35,7 @@ HOOK_RANGE, HOOK_PULL, HOOK_ARRIVE, HOOK_TIME = 88.0, 380.0, 16.0, 1.6  # player
 DRILL_RANGE = 28.0  # player.gd DRILL_RANGE
 GLIDE_SPEED = 300.0  # anomaly_wall.gd glide_speed
 
-SOLID = set("#BWZR%_&L~=PAJUYrn[]")  # P = těleso lisu (hlava je časovaná, ignoruje se); A sníh, J skála, U čedič, Y žhavá skála
+SOLID = set("#BWZR%_&L~=PAJUYrn[],")  # P = těleso lisu (hlava je časovaná, ignoruje se); A sníh, J skála, U čedič, Y žhavá skála
 KNOWN = SOLID | set(". wzobdtqkFlfayxpgh@^v<>SVIOGTDMCc*KHXN!E12345678$}mQu+ej:-i?9|0s;(){")  # 9 / 0 / s / ; / ( / ) / { minibossové c1 / c2 / c5 / c6 / c3 / c4 / c7, | brána arény (začíná otevřená)  # + kotva háku, r vrtatelná skála (pevná bez `kit drill`), e důlní lezec, j výdřeva (zadní vrstva); } vítr, Q pila, u záplava strusky (časované, ignorují se)
 
 
@@ -139,6 +140,8 @@ class Room:
                     if c == "<": self.spikes.append((X + 16 - 18, Y + 2, X + 16 + 6, Y + L - 2))
                     if c == ">": self.spikes.append((X - 6, Y + 2, X + 18, Y + L - 2))
         self.fields, self.damps = self.boxes(":"), self.boxes("-")
+        self.carts = [(b, floats(l.split("=", 1)[1].split("(", 1)[1])) for i, b in enumerate(self.boxes(","))
+                      for l in data["props"] if re.match(rf"\s*,({i + 1})?\s+rail_end\s*=", l)]  # (obdélník px, posun)
         # Vrtatelná skála: svislý běh `r` = jeden DrillableRock. shortcut: sousední běhy se stejným rozsahem řad
         # se berou jako jedna skála (jinak kombinace provrtaných sloupců násobí stavy); přesné pro vrtání ze země,
         # optimistické pro víc sloupců vrtaných ve vzduchu. Rozdělit, kdyby to pouštělo nehratelné místnosti.
@@ -713,6 +716,16 @@ def search(w, starts, allow=None, stop=None, budget=10 ** 9):
         succ = []
         sim = lambda *a, **kw: simulate(*a, extras=succ, **kw)
         if k[0] == "F":
+            for (a, b, c, _), (dx, dy) in (r.carts if r else ()):
+                if a - HW < p.x < c + HW and abs(p.y + HH - b) < 3:
+                    q2 = rest(p)
+                    q2.x, q2.y = p.x + dx, p.y + dy
+                    q2.vx, q2.vy, q2.floor, q2.coyote = 0.0, 0.0, False, COYOTE
+                    for m in FLOOR_MACROS:
+                        succ.append(sim(w, q2.copy(), floor_plan(*m), goals))
+                    if w.kit_dash:
+                        for m in DASH_FLOOR:
+                            succ.append(sim(w, q2.copy(), dash_floor_fn(*m), goals))
             for d in (-1, 1):
                 succ.append(sim(w, rest(p), walk_plan(d), goals))
             for rd, rf, hold, plan in FLOOR_MACROS:

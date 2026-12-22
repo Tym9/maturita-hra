@@ -97,6 +97,8 @@ const LEGEND := {
 	"Q": {"scene": "res://mechanics/cog_saw.tscn", "name": "Saw"},
 	# doly (c6): kotva háku (props "+2 rail_end = Vector2(64, 0)", "+3 breakable = true"), vrtatelná skála (svislý běh r = jeden blok), lezec
 	"+": {"scene": "res://mechanics/grapple_point.tscn", "name": "Anchor"},
+	# důlní vozík: běh , = délka vozíku (props ", rail_end = Vector2(320, 0)" v px od výchozí pozice)
+	",": {"scene": "res://mechanics/mine_cart.tscn", "run": "h", "size_vec": 16.0, "name": "Cart"},
 	"r": {"scene": "res://mechanics/drillable_rock.tscn", "run": "v", "cells_v": true, "anchor": "top_left", "name": "DrillRock"},
 	"e": {"scene": "res://enemies/cave_crawler.tscn", "anchor": "floor", "offset": Vector2(0, -6), "name": "Crawler"},
 	# komplex (c7): gravitační pole (uvnitř gravitace vzhůru), tlumicí pole (bez dashe a háku), anomální zeď (dash proletí),

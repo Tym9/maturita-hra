@@ -97,11 +97,11 @@ Totals: 8 hazards, 12 obstacles, 6 enemies (min 3 each).
 - 28 rooms, 12 crystals, 15 enemies, 4 checkpoints.
 
 **c6 The Crystal Mines** (`LEVEL_c6.md`, `levels/c6`, replaces `level2`). Under the foundry's sump: timbered galleries, living crystal veins, deep corp shafts. Signature: **grapple** (anchors `+`, Rusty's chest a01), then **drill** (rock plugs `r`, chest c01); finale = the collapsing shaft (1×3). ↓ → 23 screens, backdrop STYLE_MINES.
-- a Upper galleries (7): Rusty + hook a01, broken gallery, old lift shaft, timber bridge (anchor chain), first vein (crystal spikes), tooth over the pit (winged), lift cage a07.
-- b Crystal veins (7): sector B catwalks b01, mines + crawler intro b02, moving anchors b03, miner's niche b04, the great geode b05 (+ breakable-anchor gauntlet b05b), vein gallery b06.
+- a Upper galleries (8): Rusty + hook a01, broken gallery, old lift shaft, timber bridge (anchor chain), first vein (crystal spikes), tooth over the pit (winged), lift cage a07, first mine cart a08.
+- b Crystal veins (8): sector B catwalks b01, mines + crawler intro b02, moving anchors b03, miner's niche b04, the great geode b05 (+ breakable-anchor gauntlet b05b), vein gallery b06, cart under the hanging rock b07 (crouch).
 - c Deep shafts (7): drill station c01, bore shaft, hook-and-drill line, Vesper radio c04, crawler pillars, blast shaft, gantry c07.
 - d Sector D (7): gate gallery d01, crystal cascade, charge hall, blasting booth d04, detonator d05, collapsing shaft d06 (1×3), the blast door d07 → c7.
-- 28 rooms, 12 crystals, 18 enemies, 4 checkpoints.
+- 30 rooms, 12 crystals, 18 enemies, 4 checkpoints.
 
 **c7 The Mining Complex & Reactor** (`LEVEL_c7.md`, `levels/c7`, replaces `level3`). The corp's machine complex over the failing core. Signature: **gravity fields** `:` (fall upward inside, walk the ceiling), then tesla arcs `i`, anomaly walls `n`, rhythm blocks `[` `]`, dampeners `-`, the echo `?`. ↓ → 23 screens, backdrop STYLE_REACTOR.
 - a Security docks (7): first field over a safe pit a01, stakes a02, field lifts a03, tesla intro a04, ceiling spikes a05, winged a06, guard post a07.

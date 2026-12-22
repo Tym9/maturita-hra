@@ -46,15 +46,15 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Požadavek | Minimum | Ve hře |
 |---|---|---|
 | Pohyb | dvojskok, přitahovací hák, prohození gravitace | všechno; navíc lezení po zdi, dash a vrták |
-| Pohybové a plošinové překážky | 3 typy | propasti, drolící se plošiny, pružiny, dopravníky, horský vítr, kotvy háku, gravitační pole, anomální zdi, rytmické bloky a další |
+| Pohybové a plošinové překážky | 3 typy | propasti, drolící se plošiny, pružiny, dopravníky, důlní vozíky, horský vítr, kotvy háku, gravitační pole, anomální zdi, rytmické bloky a další |
 | Způsoby útoku | 2 | hasák (zblízka), hák (na dálku), dash s cívkou, dupnutí |
 | Typy nepřátel | 3 | 6: strážný, parní věž, dron, tlaková mina, jeskynní lezec, anomální ozvěna |
 | Rozmístění nepřátelé | 10 | 105 v kapitolách 1–7 (bez bossů) |
 | Boss | 2 útoky nebo fáze | Správce reaktoru: 2 útoky, 2 fáze, obracení gravitace; navíc 7 minibossů |
 | Hrozby prostředí | 3 typy | bodáky, parní trysky, lisy, pily, struska, tesla oblouky, padající kameny, krystalové bodce |
-| Úrovně | 3 | prolog, 7 kapitol (188 místností) a aréna bosse |
+| Úrovně | 3 | prolog, 7 kapitol (190 místností) a aréna bosse |
 | NPC | 3 | 9: Otis, Mira, Brann, Elda, Tobi, Vesper, Hron, Rusty, Kvido |
-| Dialogové scény a události | 5 | 44 spouštěčů událostí a 20 setkání s NPC |
+| Dialogové scény a události | 5 | 45 spouštěčů událostí a 20 setkání s NPC |
 | Předměty | 3 typy | 4 nástroje, lékárnička, klíč, 3 druhy pilulek, krystaly |
 | Zobrazení předmětů | UI nebo inventář | batoh 6 × 4, dva sloty nástrojů, počítadlo krystalů |
 | Hlavní menu | hra, pokračování, konec | Pokračovat, Nová hra, Výběr kapitoly, Nastavení, Ukončit |
@@ -282,6 +282,7 @@ Každá aktivní past se předem ohlásí třesem, světlem nebo syčením, obvy
 | Bodáky | okamžitá smrt |
 | Parní tryska | 2 s klid, 0,5 s varování, 1 s pára: 25 životů a odhození |
 | Parní lis | v rytmu udeří a pomalu se zatáhne, zabíjí |
+| Důlní vozík | rozjede se, když na něj hráč stoupne, a na konci kolejnice ho vymrští; skok za jízdy přičte rychlost vozíku |
 | Ozubená pila | jezdí po viditelné kolejnici, zabíjí |
 | Tesla oblouk | výboj mezi cívkami se v rytmu zapíná a vypíná, zabíjí |
 | Padající kámen | uvolní se, když hráč projde pod ním |
@@ -308,7 +309,7 @@ Příběh vede nejdřív nahoru na horu (kapitoly 1–4) a pak dovnitř a dolů 
 | 3 Parní město | 28 | 12 | parní lis, dopravníky, výtahy | Věžní kanonýr |
 | 4 Severní stěna | 28 | 12 | horský vítr, otevřené místnosti | Lanovková hlídka |
 | 5 Slévárna | 28 | 12 | dash, struska, dash krystaly, pily | Struskový golem |
-| 6 Krystalové doly | 28 | 12 | hák, kotvy, miny, lezci, vrták | Krystalový červ |
+| 6 Krystalové doly | 30 | 12 | hák, kotvy, důlní vozíky, miny, lezci, vrták | Krystalový červ |
 | 7 Těžební komplex | 28 | 12 | gravitační pole, tesla oblouky, anomální zdi, ozvěna | Stín |
 | Finále: Sál reaktoru | 1 | – | – | Správce reaktoru |
 
@@ -456,7 +457,7 @@ Pravidla, která platí pro všechno níže:
 
 ### 6.1 Automatické testy
 
-Složka `test/` obsahuje 37 testovacích skriptů, které se spouštějí bez okna hry:
+Složka `test/` obsahuje 38 testovacích skriptů, které se spouštějí bez okna hry:
 
 ```
 godot --headless --path . res://test/<název>.tscn
@@ -472,6 +473,7 @@ První tvar platí pro testy, které mají vlastní scénu, druhý pro ostatní.
 | Pasti a klíče | `test_hazards`, `test_celeste_key_hazards` |
 | Místnosti a průchod kampaní | `test_chapter_rooms`, `test_room_seams`, `test_story_chapters`, `test_e2e_progression`, `test_tutorial_playthrough` |
 | Krystaly, inventář, krám, pilulky | `test_crystals_secrets`, `test_inventory_chest`, `test_shop`, `test_pills` |
+| Důlní vozíky v kapitole 6 (bot je projede vstupy hráče) | `test_c6_carts` |
 | Dialogy, menu, zvuk, cheaty | `test_dialogue_npc`, `test_main_menu`, `test_audio`, `test_cheats` |
 | Ukládání a statistiky | `test_save_pause`, `test_save_continue`, `test_stage_clear_stats` |
 
@@ -525,7 +527,7 @@ Výsledkem je hratelná 2D plošinovka s prologem, sedmi kapitolami, sedmi minib
 - hra podporuje jen klávesnici a myš,
 - některá gravitační pole v kapitole 7 jde obejít šplháním po zdi.
 
-**Možná rozšíření:** podpora ovladače, třetí fáze Správce (útěk před struskou), důlní vozíky a spínače bran (hotové, zatím jen v testovací kapitole), velké skryté krystaly v každé kapitole.
+**Možná rozšíření:** podpora ovladače, třetí fáze Správce (útěk před struskou), spínače bran (hotové, zatím jen v testovací kapitole), velké skryté krystaly v každé kapitole.
 
 **DOPLNIT:** vlastní zhodnocení autora a poznatky z testování.
 

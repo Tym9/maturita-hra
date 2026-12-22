@@ -10,7 +10,7 @@ const CHAPTERS := [
 	{"path": "res://levels/c3/chapter3.tscn", "rooms": 28, "next": "res://levels/c4/chapter4.tscn", "index": 3, "style": RoomDecor.STYLE_CITY, "crystals": 12, "checkpoints": 4},
 	{"path": "res://levels/c4/chapter4.tscn", "rooms": 28, "next": "res://levels/c5/chapter5.tscn", "index": 4, "style": RoomDecor.STYLE_MOUNTAIN, "crystals": 12, "checkpoints": 4},
 	{"path": "res://levels/c5/chapter5.tscn", "rooms": 28, "next": "res://levels/c6/chapter6.tscn", "index": 5, "style": RoomDecor.STYLE_FOUNDRY, "crystals": 12, "checkpoints": 4},
-	{"path": "res://levels/c6/chapter6.tscn", "rooms": 28, "next": "res://levels/c7/chapter7.tscn", "index": 6, "style": RoomDecor.STYLE_MINES, "crystals": 12, "checkpoints": 4},
+	{"path": "res://levels/c6/chapter6.tscn", "rooms": 30, "next": "res://levels/c7/chapter7.tscn", "index": 6, "style": RoomDecor.STYLE_MINES, "crystals": 12, "checkpoints": 4},
 	{"path": "res://levels/c7/chapter7.tscn", "rooms": 28, "next": "res://boss_room.tscn", "index": 7, "style": RoomDecor.STYLE_REACTOR, "crystals": 12, "checkpoints": 4},
 ]
 
