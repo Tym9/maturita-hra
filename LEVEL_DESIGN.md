@@ -115,7 +115,8 @@ Totals: 8 hazards, 12 obstacles, 6 enemies (min 3 each).
 - b Crystal veins (8): sector B catwalks b01, mines + crawler intro b02, moving anchors b03, miner's niche b04, the great geode b05 (+ breakable-anchor gauntlet b05b), vein gallery b06, cart under the hanging rock b07 (crouch).
 - c Deep shafts (7): drill station c01, bore shaft, hook-and-drill line, Vesper radio c04, crawler pillars, blast shaft, gantry c07.
 - d Sector D (7): gate gallery d01, crystal cascade, charge hall, blasting booth d04, detonator d05, collapsing shaft d06 (1×3), the blast door d07 → c7.
-- 34 rooms, 12 crystals, 18 enemies, 4 checkpoints.
+- Crossroads c07 (2026-12-23): two gates, levers at the end of two branches in any order: the old bell loft up (hook, swapping crystal blocks), the charge store down (drill, slanted cart, cart lift back up).
+- 40 rooms, 12 crystals, 22 enemies, 5 checkpoints.
 
 **c7 The Mining Complex & Reactor** (`LEVEL_c7.md`, `levels/c7`, replaces `level3`). The corp's machine complex over the failing core. Signature: **gravity fields** `:` (fall upward inside, walk the ceiling), then tesla arcs `i`, anomaly walls `n`, rhythm blocks `[` `]`, dampeners `-`, the echo `?`. ↓ → 23 screens, backdrop STYLE_REACTOR.
 - a Security docks (7): first field over a safe pit a01, stakes a02, field lifts a03, tesla intro a04, ceiling spikes a05, winged a06, guard post a07.

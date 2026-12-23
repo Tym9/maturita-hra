@@ -55,7 +55,7 @@ Same as c5 (`LEVEL_c5.md`, "Open rooms in the shaft"). A room edge with **no nei
 
 ## Layout
 
-Fixed positions (screens, top-left; y grows downward). Don't move or resize rooms. Rooms touch only their neighbours in the chain (plus the b05b branch).
+Fixed positions (screens, top-left; y grows downward). Don't move or resize rooms. Rooms touch only their neighbours in the chain (plus the branches; section d moved one screen right on 2026-12-23 to make room for the c07 crossroads).
 
 ```layout
 chapter res://levels/c6/chapter6.tscn
@@ -87,14 +87,20 @@ c6_c03b 20 12
 c6_c04 19 13
 c6_c05 20 13
 c6_c06 21 14
-c6_c07 22 15
-c6_d01 23 15
-c6_d02 24 16
-c6_d03 25 17
-c6_d04 26 18
-c6_d05 27 18
-c6_d06 27 19
-c6_d07 27 22
+c6_c07 22 14
+c6_c07b 24 13
+c6_c07c 23 12
+c6_c07d 22 12
+c6_c07e 22 16
+c6_c07f 23 17
+c6_c07g 23 16
+c6_d01 24 15
+c6_d02 25 16
+c6_d03 26 17
+c6_d04 27 18
+c6_d05 28 18
+c6_d06 28 19
+c6_d07 28 22
 ```
 
 ## Rooms
@@ -125,7 +131,13 @@ Fixed section boundaries: **a07 → a08 → b01**, **b06 → b07 → c01** and *
 | c6_c04 | 1×1 | c03 (top) → c05 (R) | Breather: a survey niche with instruments, Vesper on the radio (`!`), health pack. | `!`, `H` | 1 | — | — |
 | c6_c05 | 2×1 | c04 (L) → c06 (bottom, right screen) | The crawler pillars: three basalt pillars with crawlers over a spike floor, anchors between them, a rock plug guarding the far side. | crawlers, hook, drill, spikes | 4 | **Key/backtrack**: key behind the middle pillar, caged crystal near the exit. | — |
 | c6_c06 | 1×2 | c05 (top) → c07 (R, bottom screen) | The blast shaft: drop between ledges past pressure mines, anchors and a dash shard, a crawler on the last block. | mines, hook, shard, crawler | 3 | — | — |
-| c6_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | Gantry over the abyss: a drone over the gantry, an anchor under its roof, a rock plug in the roof. | drone, hook, drill | 3 | **Mechanic trick**: hook up under the gantry roof and dash-drill upward through the plug to the crystal on top. | — |
+| c6_c07 | 2×2 | c06 (L, bottom screen) → d01 (R, h2 fixed, behind two gates) | **Crossroads: the sealed heart.** A cavern with a crystal rib in the middle; both locks of the gate to sector D stand in the way on. Up right the old headframe, down the hole the charge store, any order. A drone by the scaffold. | gates, hook, drill, drone, `!` | 2 | **Mechanic trick**: hook up under the roof and drill upward through the plug to the crystal. | ✔ |
+| c6_c07b | 1×2 | c07 (R, top screen) → c07c (up) | The old headframe: hook climb, one sliding anchor, a miss only drops you back to the floor. | hook, moving anchor | 3 | — | — |
+| c6_c07c | 2×1 | c07b (bottom) → c07d (L, h6) | The choir gallery: swapping crystal blocks over the void, a spiked tooth to duck under. | crystal spikes, rhythm blocks | 3 | — | — |
+| c6_c07d | 1×2 | c07c (R, top screen) → c07 (drop) | The bell loft: down past a crawler to the lever; it opens gate 1 and the trapdoor home, a long fall through the whole hub. | crystal spikes, crawler, lever, `!` | 3 | — | — |
+| c6_c07e | 1×2 | c07 (top) → c07f (R, h2) | The charge store: drill the floor plug, or squeeze past the mine. | drill, mine, crawler | 3 | — | — |
+| c6_c07f | 2×1 | c07e (L) → c07g (up) | The powder rail: the first **slanted cart** throws you onto a deck, hook out through the roof. | mine cart, hook, spikes | 3 | — | — |
+| c6_c07g | 2×1 | c07f (bottom) → c07 (up) | The blaster's post: turret and drone, the lever opens gate 2 and the door to a **cart lift** that throws you back into the hub. Whoever falls into the lift from the hub is thrown back out and sees the lever behind the bars. | turret, drone, hook, lever, mine cart, `!` | 3 | — | — |
 | c6_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | Sector D gate gallery: alarm `!`, two guards on the left, then the **miniboss Krystalový červ** (`;`) under the right half: bursts from the floor, crystal spikes, anchors and the buttress to dodge; arena gates `|`. | `!`, guards ×2, miniboss, hook, `H` | 3 | — | ✔ |
 | c6_d02 | 1×2 | d01 (top) → d03 (R, bottom screen) | The crystal cascade: stepped shelves of crystal spikes, hook down between them; falling rocks under the overhangs. | crystal spikes, hook, falling rocks | 3 | — | — |
 | c6_d03 | 2×1 | d02 (L) → d04 (bottom, right screen) | The charge hall: anchors, rock plugs and mines combined over a spike channel; a drone. | hook, drill, mines, spikes, drone | 4 | **Winged**: reachable with `--nodash` from the entrance. | — |
@@ -135,7 +147,7 @@ Fixed section boundaries: **a07 → a08 → b01**, **b06 → b07 → c01** and *
 | c6_d07 | 2×1 | d06 (top, left screen) → `E` (right end) | The bottom of the mines: rubble settles; the brass blast door of the mining complex in a brick-and-iron wall, `E` at the door on the right. | — | 1 | **Secret passage**: pocket in the rubble wall (`F` + `c`). | — |
 
 Crystal route order: skill (a02) → secret (a04) → winged (a06) → key (b02) → trick (b03) → secret (b05) → gauntlet (b05b) → skill (c02) → key (c05) → trick (c07) → winged (d03) → secret (d07).
-Enemies: guards a04, b01, d01 ×2 = 4; turrets b01, b06, d01 = 3; drones b05, c03, c07, d03 = 4; crawlers b02, b05 ×2, c05 ×3, c06 = 7 → 18 (+ pressure mines b02, b06, c06, d03).
+Enemies: guards a04, b01, d01 ×2 = 4; turrets b01, b06, d01 = 3; drones b05, c03, c07, d03 = 4; crawlers b02, b05 ×2, c05 ×3, c06 = 7 → 18 on the main path; crossroads branches: crawlers c07d, c07e, turret and drone c07g (+ pressure mines b02, b06, c06, d03).
 Travel: ↓ and →; the chapter descends 23 screens to the gate of the mining complex.
 
 ## Rooms (ASCII)
@@ -736,25 +748,191 @@ D patrol_distance = 24.0
 ```props
 ```
 
-### c6_c07 — gantry over the abyss
+### c6_c07 — the sealed heart (the hub)
 ```
-   01234567890123456789
-10 .....ZZZ...ZZZZZ....
- 9 .....ZZZ.C.ZZZZZ....
- 8 .....ZZZ...ZZZZZ.D..
- 7 .....ZZZZrrZZZZZ....
- 6 .....ZZZZrrZZZZZ....
- 5 .....zzzz+zzzzz.....
- 4 .@xl.zzzzzzzzzz.....
- 3 UUUU.zzzzzzzzzz...l.
- 2 UUUU.zzzzzzzzzz..x..
- 1 UUUUBBBBBBBBBBBUUUUU
- 0 UUUU...........UUUUU
+   0123456789012345678901234567890123456789
+21 UUUU....UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+20 UUU......UUUUUUUUU.CUUUUUUUUUUUUUUUUUUUU
+19 UU........UUUUUUUU..UUUUUUUUUUUUUUUUUUUU
+18 UU........UUUUUUUUrrUUUUUUU.....UUUUUUUU
+17 UU.........UUUUUUUrrUUUUUU..............
+16 UU..........UUUUUU..UUUUU...............
+15 UU...........UUUU.....UU................
+14 UU.............U...+..U.................
+13 UU...........................p...l......
+12 UUU.........................ZZZZUUUUUUUU
+11 UUUU........................z.UUUUUUUUUU
+10 UUUU...................+....z.UUUUUUUUUU
+ 9 UU..........................z..UUUUUUUUU
+ 8 .............................D.UUUUUUUUU
+ 7 ................................UUUUUUUU
+ 6 ................................z"zz"zzz
+ 5 ..................x..x..........z"zz"zzz
+ 4 .@.l!............%%%%%..........z"zz"zzz
+ 3 UUUUUUUUU.......%%%%%%%.........z"zz"zzz
+ 2 UUUUUUUUUU.....%%%%%%%%....l..g.z"zz"zlz
+ 1 UUUUUUUUUUU...UUUUUUUUU....UUUUUUUUUUUUU
+ 0 UUUUUUUUUUU...UUUUUUUUU....UUUUUUUUUUUUU
 ```
 ```props
+room checkpoint = true
+"1 flag = "c6_c07d/Switch"
+"2 flag = "c6_c07g/Switch"
 D patrol_distance = 24.0
+! speaker_name = "Cedule na vratech"
+! dialogue_pages = Array[String](["SEKTOR D. Vrata drží dvě závory. Páka první: stará zvonice, nahoře vpravo. Páka druhá: sklad náloží, šachtou dolů.", "Pod tím je připsáno křídou: Na pořadí nezáleží. Zvoník ani střelmistr už tu stejně nejsou."])
 ```
 
+### c6_c07b — the old headframe
+```
+   01234567890123456789
+21 UUUUUUUU....UUUUUUUU
+20 UUUUUUU...+..UUUUUUU
+19 UUUUUU........UUUUUU
+18 UUUUU..........UUUUU
+17 UU...............UUU
+16 UU................UU
+15 UU................UU
+14 UU.l..............UU
+13 UUWWWWWW..........UU
+12 UUw.w.........+...UU
+11 UUw.w.............UU
+10 UUUUU.............UU
+ 9 UUUUUU..........l.UU
+ 8 UUUUU.......WWWWWWUU
+ 7 UU...........w..w.UU
+ 6 .......+.....w..w.UU
+ 5 .............w..w.UU
+ 4 .............w..w.UU
+ 3 .............w..w.UU
+ 2 .@.l.x......^^^^^^UU
+ 1 UUUUUUUUUUUUUUUUUUUU
+ 0 UUUUUUUUUUUUUUUUUUUU
+```
+```props
++2 rail_end = Vector2(-48, 0)
+```
+
+### c6_c07c — the choir gallery
+```
+   0123456789012345678901234567890123456789
+10 UUUUUUUUU..UUUUU...UUUU....UUU..UUUUUUUU
+ 9 UUUUUUU....UUUU.....UU......U....UUUUUUU
+ 8 ...........UUUU...................UUUUUU
+ 7 ...........UUU....................UUUUUU
+ 6 .l..........UU.....................UUUUU
+ 5 UUU.........vv......................UUUU
+ 4 UUU.................................UUUU
+ 3 UU..................................UUUU
+ 2 UU.....]]]..........x...II......@.l.UUUU
+ 1 U..............[[[..UUUUUUUU....UUUUUUUU
+ 0 U...................UUUUUUUU....UUUUUUUU
+```
+```props
+[ period = 4.0
+] period = 4.0
+```
+
+### c6_c07d — the bell loft
+```
+   01234567890123456789
+21 UUUUUUUUUUUUUUUUUUUU
+20 UUUUUUUUUUUUUUUUUUUU
+19 UUUU....UUUU........
+18 UUU.................
+17 UUU.............l.@.
+16 UUU...........UUUUUU
+15 UUU..........UUUUUUU
+14 UUUU.........UUUUUUU
+13 UUUU..........UUUUUU
+12 UUU...........UUUUUU
+11 UUU.x..III....UUUUUU
+10 UUUUUUUUUUUU...UUUUU
+ 9 UUUUUUUUUUU.....UUUU
+ 8 UUUUwwwww........UUU
+ 7 UUUwwwwww........UUU
+ 6 UUUwwwwww.....e..UUU
+ 5 UUUwwwwwww...UUU.UUU
+ 4 UUUwwwwwww...UUU.UUU
+ 3 UUUwwwwwww.......UUU
+ 2 UUUwwwwww'!l.^^^^UUU
+ 1 UUUU""""UUUUUUUUUUUU
+ 0 UUUU....UUUUUUUUUUUU
+```
+```props
+" flag = "c6_c07d/Switch"
+! speaker_name = "Stará zvonice"
+! dialogue_pages = Array[String](["Zvon praskl při prvním odstřelu. Od té doby zvoní krystal, sám od sebe.", "Na trámu je řada čárek, jedna za každou směnu, která se vrátila. Končí v půlce."])
+```
+
+### c6_c07e — the charge store
+```
+   01234567890123456789
+21 UUUUUUUUUUU...UUUUUU
+20 UUUUUUUUUU.....UUUUU
+19 UUUUU............UUU
+18 UUUzzzz...........UU
+17 UUzxzzz.g..@.l....UU
+16 UUUrrUUUUUUUUU....UU
+15 UUUrrUUUUUUUUUU...UU
+14 UU..zzzzzz....UU..UU
+13 UU..zozzoz....UU..UU
+12 UU..zzzzzz.....U..UU
+11 UU..zzzzdz...M....UU
+10 UUUUUUUUUU......^^UU
+ 9 UUUUUUUUU.......UUUU
+ 8 UUUUUU...........UUU
+ 7 UUU...............UU
+ 6 UU..................
+ 5 UU..................
+ 4 UU.....e....zzzz....
+ 3 UU....ZZZ...zzzz....
+ 2 UUx.f.ZZZ..IIIzz.l@.
+ 1 UUUUUUUUUUUUUUUUUUUU
+ 0 UUUUUUUUUUUUUUUUUUUU
+```
+
+### c6_c07f — the powder rail
+```
+   0123456789012345678901234567890123456789
+10 UUUUUUUUUUUUUUUUUUUUUUUUUUUU....UUUUUUUU
+ 9 UUUUUUUUUUUUUUUUUU..UUUUUUU..+..UUUUUUUU
+ 8 UUUUUUUUUUUUUU...................UUUUUUU
+ 7 UUUUUUUUU........................UUUUUUU
+ 6 ...........................l.....UUUUUUU
+ 5 ........................ZZZZZ.....UUUUUU
+ 4 ........................zzzzz.....UUUUUU
+ 3 .........................z.z...@..UUUUUU
+ 2 .@l......................z.z.UUUUUUUUUUU
+ 1 UUUUUU,,,^^^^^^^^^^^^^^^^^^^^UUUUUUUUUUU
+ 0 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+```
+```props
+, rail_end = Vector2(224, -80)
+```
+
+### c6_c07g — the blaster's post
+```
+   0123456789012345678901234567890123456789
+10 UUU....UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+ 9 UUU....UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU
+ 8 UUU....UUUUU....UUUU.......UUUUUUUUUUUUU
+ 7 UU......UUU.................UUUUUUUUUUUU
+ 6 UU......"......+..D.................UUUU
+ 5 UU......"...........................UUUU
+ 4 UU......"...........................UUUU
+ 3 UU......"...........................UUUU
+ 2 UU....@l"..'!l..^^^^^T....ZZ....@.l.UUUU
+ 1 UUU,,,UUUUUUUUUUUUUUUUUUUUUU....UUUUUUUU
+ 0 UUUUUUUUUUUUUUUUUUUUUUUUUUUU....UUUUUUUU
+```
+```props
+" flag = "c6_c07g/Switch"
+, rail_end = Vector2(0, -112)
+D patrol_distance = 24.0
+! speaker_name = "Kniha střelmistra"
+! dialogue_pages = Array[String](["Šachta D-6 je naložená. Zvoník zůstal nahoře, prý musí mít kdo zvonit.", "Páku nechávám nezamčenou. Kdo bude utíkat, ať má kudy."])
+```
 
 ### c6_d01 — sector D gate gallery
 ```

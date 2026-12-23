@@ -52,7 +52,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Rozmístění nepřátelé | 10 | 105 v kapitolách 1–7 (bez bossů) |
 | Boss | 2 útoky nebo fáze | Správce reaktoru: 2 útoky, 2 fáze, obracení gravitace; navíc 7 minibossů |
 | Hrozby prostředí | 3 typy | bodáky, parní trysky, lisy, pily, struska, tesla oblouky, padající kameny, krystalové bodce |
-| Úrovně | 3 | prolog, 7 kapitol (222 místností) a aréna bosse |
+| Úrovně | 3 | prolog, 7 kapitol (228 místností) a aréna bosse |
 | NPC | 3 | 9: Otis, Mira, Brann, Elda, Tobi, Vesper, Hron, Rusty, Kvido; v epilogu navíc Nela |
 | Dialogové scény a události | 5 | 49 spouštěčů událostí a 20 setkání s NPC |
 | Předměty | 3 typy | 4 nástroje, lékárnička, klíč, 3 druhy pilulek, krystaly |
@@ -231,6 +231,8 @@ Kapitola (`Chapter`) obsahuje místnosti (`Room`) položené hranou k hraně. M�
 
 **Rozcestí (kapitola 3, `c3_c04`).** Cestu dál zavírají dvě brány. Každou otevře páka na konci jedné větve, pořadí si hráč volí sám: nahoře hodinové střechy s bloky, které se střídají v rytmu věžních hodin, vlevo zákulisí věže se dvěma vrstvami. Obě větve se vracejí zkratkou zpátky. Stav pák se ukládá (`GateSwitch`, vlastnost `flag` u `Gate`).
 
+Druhé rozcestí je v kapitole 6 (`c6_c07`, jeskyně přes čtyři obrazovky): nahoru vede stará zvonice (hák, střídavé krystalové bloky), dolů sklad náloží (vrták, šikmý vozík). Z první větve hráč propadne poklopem zpátky, z druhé ho vyhodí vozík ve výtahové šachtě. Kdo do šachty spadne z rozcestí, toho vozík vrátí, takže nikde nezůstane viset. Přechody a brány hlídají testy `test/test_hub.gd` a `test/test_hub_c6.gd`.
+
 **Druhé cesty (okruhy).** Každá kapitola má dvě až tři místa, kde se cesta rozdělí a po jedné až třech místnostech zase spojí. Druhá cesta není povinná a hra ji neoznačuje jako vedlejší: je jen jiná (střechy, sklep, rokle, šachta). Vznikla podle měření map hry Celeste, kde má kapitola 3 až 11 takových okruhů. Přechody hlídá `test/test_loops.gd`.
 
 **Dvě vrstvy (`DepthLayer`, `DepthArch`).** Místnost má popředí a pozadí, průchod svítícím obloukem je prohodí. Neaktivní vrstva je vybledlá, nemá kolizi a nezabíjí.
@@ -336,7 +338,7 @@ Příběh vede nejdřív nahoru na horu (kapitoly 1–4) a pak dovnitř a dolů 
 | 3 Parní město | 37 | 12 | parní lis, dopravníky, výtahy, proměnlivé bloky, dvě vrstvy místnosti, rozcestí | Věžní kanonýr |
 | 4 Severní stěna | 32 | 12 | horský vítr, otevřené místnosti | Lanovková hlídka |
 | 5 Slévárna | 32 | 12 | dash, struska, dash krystaly, pily | Struskový golem |
-| 6 Krystalové doly | 34 | 12 | hák, kotvy, důlní vozíky, miny, lezci, vrták | Krystalový červ |
+| 6 Krystalové doly | 40 | 12 | hák, kotvy, důlní vozíky, miny, lezci, vrták, rozcestí | Krystalový červ |
 | 7 Těžební komplex | 32 | 12 | gravitační pole, tesla oblouky, anomální zdi, ozvěna | Stín |
 | Finále: Sál reaktoru | 1 | – | – | Správce reaktoru |
 
