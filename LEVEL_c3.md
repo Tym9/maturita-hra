@@ -14,7 +14,7 @@ High above Smallville the mountain trail ends at the lowest wall of Steam City, 
 - **Teach → test:** the press first appears where you only watch it (a05); the next rooms add stakes.
 - **Climbing:** never require more than ~4 s of continuous wall climbing without a ledge to stand on (stamina 8 s); a 1×2 climb gets at least one rest ledge per screen.
 - **Up-exits:** a top exit is an opening ≥3 tiles wide in the top row; the room above has a matching hole in its bottom row and a ledge with `@` right beside it (the game gives a small upward boost when you jump up through a room edge).
-- **No invisible deaths:** walking, jumping or climbing out of a room where no room exists kills. Close every outer wall and give every room a solid top row except at its exits. Floor pits over nothing are allowed as visible stakes in 1×1 rooms, never under a respawn.
+- **No plain boxes (2026-12-23):** edges without a neighbour are invisible walls (LEVEL_DESIGN §5), only the bottom kills. So factory halls have caved-in roofs, broken corners and arched windows with the city behind them (`.` in the brick back wall), never a full brick wallpaper from edge to edge. Floor pits over nothing are allowed as visible stakes in 1×1 rooms, never under a respawn.
 - **Secrets must be invisible.** Fill the whole secret pocket with `F` (the builder draws it with the surrounding wall's tile) and put its crystal as `c` — nothing of the pocket may show, and keep a solid tile between the pocket and the room edge. Hint only with geometry (a ledge into a wall, a dead-end shelf, a lone lamp), never with a different tile or dark back tile.
 - Other crystal types (skill, key, gauntlet, trick) stay visible from the main path. Key cages: one key opens one `L` block, so make the block the player touches first the one that frees the crystal.
 
@@ -133,12 +133,12 @@ Travel: ↑ and → only; the chapter climbs 21 screens to the citadel.
 ### c3_a01 — city wall verge
 ```
    0123456789012345678901234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&...&&
- 9 #...........................qqqbqqqqqqq&
- 8 #...........................qqoqqoqqqoq&
- 7 #...........................qqlqgqqqqql&
- 6 #...........................&&&&&&&&&&&&
- 5 #....................WWWW...&&&&&&&&&&&&
+10 ......................&&&&&&&&&&&&&...&&
+ 9 ........................&...qqqbqqqqqqq&
+ 8 ............................qqoqqoqqqoq&
+ 7 ............................qqlqgqqqqql&
+ 6 ............................&&&&&&&&&&&&
+ 5 .....................WWWW...&&&&&&&&&&&&
  4 #..............WWW....W.....&&&&&&&&&&&&
  3 #..............W......W.....&&&&&&&&&&&&
  2 #.........ZZZ..W..WW..W.....&&&&&&&&&&&&
@@ -156,25 +156,25 @@ room checkpoint = true
 ### c3_a02 — drainage culvert
 ```
    01234567890123456789
-21 &&&&&&&&&&&&&&&&&&&&
-20 &qqqqqqqqqqqqqqqqqq&
-19 &qqqqqqqbqqqqqqqqqq&
-18 &qqqqqqqqqqqoqqqqqq&
-17 &qqqqqqqqqqqqqqqqqq&
-16 &qqqqoqqqqqqqqqqqqq&
-15 &qqqqqqqqqbqqqqqqqq.
+21 ..........&&&&&&&&&&
+20 ............qqqq&&&&
+19 ...........qqqq.qq&&
+18 .........qqqoq...qq&
+17 .......qqqqqqq...qq&
+16 &....oqqqqqqqq...qq&
+15 &...qqqqqqbqqqqqqqq.
 14 &qqqoqqqqqqqqqqqqqq.
 13 &qqqqqqqqqqqqBBoqqq.
 12 &qqqqqbqqqqlqBBqqTq.
 11 &qqqqqqqqqqBBBBBBBB&
 10 &qqqqoqqqqqqqqqqqqq&
- 9 &qlqqqqqqVqqqqoqqqq&
- 8 &BBBBBBBqBqqqqqqqqq&
- 7 &qqqqqqqqqqqqqqoqqq&
- 6 &qqqoqqqqVqqqqqqqlq&
- 5 &qqqqqqqqBqBBBBBBBB&
- 4 &qqqoqqqqqqqqqqqqqq&
- 3 &qlqqqqqqVqqqqqqqqqq
+ 9 &qlqqqqqqVqq.qoq.qq&
+ 8 &BBBBBBBqBq...q...q&
+ 7 &qqqqqqqqqq...q...q&
+ 6 &qqqo.qqqVq...q..lq&
+ 5 &qqq...qqBqBBBBBBBB&
+ 4 &qqq...qqqqqqqqqqqq&
+ 3 &qlq...qqVqqqqqqqqqq
  2 &BBBBBBBqBqqqqqqqqqq
  1 &qlxqqgqqqq@qqqqqqqq
  0 BBBBBBBBBBBBBBB...BB
@@ -210,13 +210,13 @@ V2 offset = 1.0
 ### c3_a03 — freight yard
 ```
    0123456789012345678901234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&...&&&&&&&B
- 9 &qqqqqqqqqqqqqqqqqqqqqqqqqq............B
- 8 &qqqqoqqqqqqqqqqqqqqqoqqqqq............B
- 7 &qbqqqqqqqqqqqoqqqqqqqqqqqq...........CB
- 6 &qqqqqqqqoqqqqqqqqqqqqqoqqq..l..g....BBB
- 5 &qqqqqqqqqqqqqqqqbqqqqqqqqq.&&&&&....BBB
- 4 .qqqqqqqqqqqoqqqqqqqqGqqqqq.&&&&&....BBB
+10 &&&&.............&&&&&&&&&&&&...&&&&&&&B
+ 9 &qq...............qqqqqqqqq............B
+ 8 &qqq.............qqqq.qqqqq............B
+ 7 &qbqq..........qqqqq...qqqq...........CB
+ 6 &qqqqq........qqqqqq...oqqq..l..g....BBB
+ 5 &q..qqqq.....qqqqbqq...qqqq.&&&&&....BBB
+ 4 .q..qqqqqqqqoqqqqqqqqGqqqqq.&&&&&....BBB
  3 .qqqoqqqqqqqqqqqqZZZoZZZZZq.&&&&&....BBB
  2 .qqqqqqqqqqqqWWqqZZZZZZZZZq.&&&&&....BBB
  1 .l@gqqqqqWqqqWWlqZZZZZZZZZx.&&&&&xl.gBBB
@@ -228,13 +228,13 @@ V2 offset = 1.0
 ### c3_a04 — pipe wall
 ```
    01234567890123456789
-21 &&&&&&&&&&&&&&&&&&&&
-20 &qqqqqqqqqqqqqqqqqq&
-19 &qqbqqqqqqqqoqqqqqq&
-18 &qqqqqqqoqqqqqqqqqq&
-17 &qqqqqqqqqqqqVqqqoq&
-16 &qqqoqqqqqqqBBBqqqq&
-15 &qqqqqqqqqoqBBBqqqq.
+21 &&&........&&&&&&&&&
+20 ............qqqqqqq&
+19 ...........qoqqq.qq&
+18 ..........qqqqq...q&
+17 .........qqqqVq...q&
+16 .......qqqqqBBB...q&
+15 &&&..qqqqqoqBBBqqqq.
 14 &qqqVqqqqqqqBBBqqqq.
 13 &&&BBBBBBqqqBBBqqqq.
 12 &&&BFFFFFqqqBBBlqVq.
@@ -245,10 +245,10 @@ V2 offset = 1.0
  7 &&&BBBBBBq==BBBBBBB&
  6 &&&BBBBBBqqqBBBBBBB&
  5 &&&BBBBBBqqqBBBBBBB&
- 4 &qqqqqqqqqqqqqqqqqq&
- 3 &qqqqqqqqqqqqqqoqqq&
- 2 &qqoqqqqqqqqqqqqqqq&
- 1 &qgqq@qlqqqqqqxqlqq&
+ 4 &qq.qqqqqqqqq.qq.qq&
+ 3 &q...qqqqqqq......q&
+ 2 &q...qqqqqqq......q&
+ 1 &qg..@qlqqqq..x.l.q&
  0 BBBBBBBBB...BBBBBBBB
 ```
 ```props
@@ -262,16 +262,16 @@ V3 offset = 1.6
 ### c3_a05 — cargo tunnel presses
 ```
    01234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&
- 9 &qqqqqqqqqqPP&&&&&&&
- 8 &qqqqqoqqqqqq&&&&&&&
- 7 &qoqoqqqqbqqq&&&&&&&
- 6 &qqqqqqqqqqqW&&&&&&&
+10 &........&&&&&&&&&&&
+ 9 ..........qPP&&&&&&&
+ 8 .........qqqq&&&&&&&
+ 7 .......qqbqqq&&&&&&&
+ 6 &....qqqqqqqW&&&&&&&
  5 &qqqqB~~~~~~~&&&&&&&
  4 .qqqqPPqqqPPqqqPPqq.
- 3 .qqoqqqqoqqqqoqqqqq.
- 2 .qqqqqqqqqqqqqqqqqq.
- 1 .l@gqqqqlqqqqqqqqlq.
+ 3 .qqoqqqq.qqqqo.qqqq.
+ 2 .qqqqqq...qqq...qqq.
+ 1 .l@gqqq.l.qqq...qlq.
  0 &BBBBBBBBBBB~~~BBBBB
 ```
 ```props
@@ -287,25 +287,25 @@ P4 offset = 1.2
 ### c3_a06 — slum stacks
 ```
    01234567890123456789
-21 &&&&&&&&&&&&&&...&&&
-20 Zzzzzzzzzzzzzzzzzzz&
-19 ZzzzztzzzzzzzzzzzWW&
-18 ZzzzzzzzzzzzzzzzzLz&
-17 ZzzzzzzzzzzzzzlzzLC&
-16 ZzzzzzzzzzzzzRRRRRR&
-15 ZzzzzzztzzzzzWWWWWW&
-14 ZzzzzzzzzzzzzWWoWWW&
-13 Zzzztzzzzz==zWWWWoW&
-12 ZzzzzzzzzzzzzWWWWWW&
+21 ........&&&&&&...&&&
+20 ...........zzzzzzzz&
+19 ........zzzzzzzzzWW&
+18 .........zzzzzzzzLz&
+17 .........zzzzzlzzLC&
+16 ......zzzzzzzRRRRRR&
+15 .......tzzzzzWWWWWW&
+14 ....zzzzzzzzzWWoWWW&
+13 .....zzzzz==zWWWWoW&
+12 ..zzzzzzzzzzzWWWWWW&
 11 ZzzSzzlzzzzzzzzzzzz&
 10 ZRRRRRRRzzzzzzzzzzz&
- 9 ZWWWWWWWzzzzzzzzzzz&
- 8 ZWWWoWWWzzzzzzzzzzz&
- 7 ZWWWWWWbzzzztzzzzzz&
+ 9 ZWWWWWWWz....z....z&
+ 8 ZWWWoWWWz....z....z&
+ 7 ZWWWWWWbz....z....z&
  6 ZWWWWWWWzzzzSzlzzzz&
  5 ZzzzzzzzzzRRRRRRzzz&
- 4 .zzzztzzzzWoWWWWzKz&
- 3 .zztzzzzzzWWWWWWRRR&
+ 4 .....tzzzzWoWWWWzKz&
+ 3 ....zzzzzzWWWWWWRRR&
  2 .zzzzzzzzzWWWbWWWWW&
  1 .lz@zgzzSzWWWWWWWWW&
  0 ZZZZZZZZZZZZZZZZZZZ&
@@ -316,11 +316,11 @@ P4 offset = 1.2
 ### c3_a07 — Vesper's hideout
 ```
    01234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&
- 9 &BBBBBBBBBBBBBBBBBB&
- 8 &qqqqqqqqqqqqqqqqqq&
- 7 &qoqqqoqqoqqqqqoqqq&
- 6 &qqqqqqqqqqqqqqqqqq&
+10 ...&&&&&&&&&&&&&....
+ 9 &BBBBBBBBBBBBBBBB...
+ 8 &qqqqq.qqq.qqqq.....
+ 7 &qoqq...q...qqqo...&
+ 6 &qqqq...q...qqqqq..&
  5 &qqZZZZZZZZZZqqqqqq&
  4 &qqWqqqqqqqqqqqqqqq.
  3 &qqWqqoqqqbqqqqqqqq.
@@ -338,15 +338,15 @@ P4 offset = 1.2
 ### c3_b01 — factory gate
 ```
    0123456789012345678901234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&...&&&&
- 9 &qqqqqqqqqqqqqqqqqBBBBBBBBBBBBBBqqqqqqq&
- 8 &qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq&
- 7 &qqoqqqoqqqoqqqqoqqqqqoqqqoqqqoqqqoqqqq&
- 6 &qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq&
- 5 &qqqqqqqqoqqqqqqqqqqqqqqoqqqqqqqoqqqqqq&
- 4 .qqqqqqqqqqqqqqqqqqqqqlqqGqqgqqqqqqqqqq.
- 3 .qqqqqqqqqqqqqqqqqqqBBBBBBBBBBqqqqSqqqq.
- 2 .qqqqqqqqqqqqqqqqqWWZZZZZZZZZZqqqqWqqqq.
+10 &&&&............&&&&&&&&&&&&&&&&&...&&&&
+ 9 &qq.............qqBBBBBBBBBBBBBBqqqqqqq&
+ 8 &qqq...........qqqqqqqq.qqq.qqqqqqqqqqq&
+ 7 &qqoq........qqqoqqqqq...q...qoqqqoqq.q&
+ 6 &qqqqqq....qqqqqqqqqqq...q...qqqqqqq...&
+ 5 &q.qqqq.qoq.qqq.qqqqqq...q...qqqoqqq...&
+ 4 ....qq...q...q...qqqqqlqqGqqgqqqqqqq....
+ 3 ....qq...q...q...qqqBBBBBBBBBBqqqqSq....
+ 2 ....qq...q...q...qWWZZZZZZZZZZqqqqWqqqq.
  1 .g@q!pqqqqqqqlqxqqWWZZZZZZZZZZqqgqWqlql.
  0 &BBBBBB~~~~~~~BBBBBBBBBBBBBBBBBBBBBBBBB&
 ```
@@ -379,26 +379,26 @@ room checkpoint = true
 ```
    01234567890123456789
 21 &&&&&&&&&&&&&....&&&
-20 &qqqqqqqPPqqqqqqqqq&
-19 &qqqqqqqqqqoqqqqqqq&
-18 qqqoqqqqqqqqqqqqoqq&
-17 qqqqqqqqqqqqqWWWWqq&
-16 qqqqqlqqqqqqqWWWWql&
+20 &&&.qqqqPPqqqqq.qq&&
+19 &&...qqqqqqoqq...qq&
+18 qq...qqqqqqqqq...qq&
+17 qq...qqqqqqqqWWWWqq&
+16 qq...lqqqqqqqWWWWql&
 15 &qqqqB~~~~~~BBBBBBB&
 14 &qqqqqqqqqqqqqqCBq<&
 13 &q@qqqqqqqqqqqqqBq<&
 12 &WWWWqqqqqqqqqqqqq<&
-11 &WWWWqqqqqqqqqqqqq<&
-10 &WWWWqqqqqPPqqqqoq<&
- 9 &WWWWqqqqqqqqqqqqq<&
- 8 &WWWWWWqqqqqqqqqqq<&
+11 &WWWWqqq.qqq.qqqqq<&
+10 &WWWWqq...PP..qqoq<&
+ 9 &WWWWqq...q...qqqq<&
+ 8 &WWWWWW...q...qqqq<&
  7 &WWWWWWqlqqqqqlqqq<&
  6 &BBBBBBBB~~~~~Bqqqq&
  5 &qqqqqqPPqqqqqqqqpq&
- 4 .qqqqqqqqqqqqqqqWWW&
- 3 .qoqqqqqqqoqqqqqWWW&
- 2 .qqqqqqqqqqqqWWqWWW&
- 1 .@qgqqqqqqqqlWWqWWW&
+ 4 .qqq.qqqqqq.qqqqWWW&
+ 3 .qo...qqqq...qqqWWW&
+ 2 .qq...qqqq...WWqWWW&
+ 1 .@qgqqqqqq..lWWqWWW&
  0 &BBBB~~~~~~BBBBBBBB&
 ```
 ```props
@@ -414,15 +414,15 @@ P2 offset = 0.6
 ### c3_b03 — boiler hall
 ```
    01234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&
- 9 &qqqqqqqqqqqqqqoqqq.
- 8 &qqqoqqqoqqDqoqqqqq.
- 7 BBBqqqqqVqqqqqqqqqV.
+10 &......&&&&&&.....&&
+ 9 &......qqqqqq.......
+ 8 &.....qqoqqDqo....q.
+ 7 BBB...qqVqqqqqqqqqV.
  6 BBBqqqBBBBBBBqqqqBBB
- 5 BBBqqqqqqqqqqqqqqBBB
- 4 BBBqqoqqqqoqqqqoqBBB
- 3 BBBlqqqqqqqqqqqqqBBB
- 2 BBBWWWqqqqqqqqqqqBBB
+ 5 BBBqqqqqq.qqq.qqqBBB
+ 4 BBBqqoqq...q...oqBBB
+ 3 BBBlqqqq...q...qqBBB
+ 2 BBBWWWqq...q...qqBBB
  1 BBBWWWxlq@qglqqqqBBB
  0 BBBBBBBBBBBBB....BBB
 ```
@@ -437,14 +437,14 @@ D patrol_distance = 24.0
 ```
    01234567890123456789
 10 &&&&&&&&&&&&&&&....&
- 9 .qqqqqqqqqqqqqqqqoq&
- 8 .qqqqqqqqqqqqqqqqqq&
- 7 .g@lqqoqqoqqoqqWWWW&
- 6 BBBBBqqqqqqqqqqqqqq&
- 5 &&&&&qqqqqqoqqlqqqq&
- 4 &&&&&qqoqqqqqWWqqoq&
- 3 &&&&&qoqqqqqqqqqqqq&
- 2 &&&&&HqqqqqWWqqqqqq&
+ 9 .qqqqqqqqqqq...qqoq&
+ 8 .qqqqqqqqqq.........
+ 7 .g@lqqoqqoqqoqqWWWW.
+ 6 BBBBBqqqqqqqq.......
+ 5 &&&&&qqqq.qoqql.....
+ 4 &&&&&qqo...qqWW.....
+ 3 &&&&&qoq...qqqqq....
+ 2 &&&&&Hqq...WWqqqqqq&
  1 &&&&&WWlq8qqgqqqqxq&
  0 &&&&&BBBBBBBBBBBBBB&
 ```
@@ -458,15 +458,15 @@ D patrol_distance = 24.0
 ### c3_b05 — refinery
 ```
    0123456789012345678901234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&....&&
- 9 &BBBBBBBBBBBBqqqqqqqqqqqqqqqqqqoqqqqoqq&
- 8 &qqqqqqqqqqqqqqqqqqqqqqqqoqqqqqqqqqllqq&
- 7 &qqqoqqqqqgqqqqqqoqqqqqqgqqqqBBBBBBBBBq&
- 6 &qqoqqqqoqqqqoqqqqqqqqqoqqqqqqqqqBBqqTq&
- 5 &qqqqqqqqqqqqqqqqqqqqqoqqqqqqqqqqPPqqBB&
- 4 &qqqqqqqqqqqqqqqqqqqqqqqqqqBBqqqqqqqqqq.
- 3 &qqqoqqqqoqqqqqqqqqqqWWqqqqqqqqqqqqqqqq.
- 2 &qqqqqqqqqqqqqqqqqqqqWWqqqqqqZqqqqqqqqq.
+10 &&&&&&&&&&&&&........&&&&&&&&&&&&&....&&
+ 9 &BBBBBBBBBBBB.........qqqqqqqqqoqqqqoqq&
+ 8 &...qqqqqqqqq........qqqqoqqqqqqqqqllqq&
+ 7 ...qoqqqqqgqqqq.....qqqqgqqqqBBBBBBBBBq&
+ 6 ...oqqqqoqqqqoqqqqqqqqqo.qqqqqqqqBBqqTq&
+ 5 ...qqq.qqqqqqq.qqqqqqqo...qqqqqqqPPqqBB&
+ 4 .qqqq...qqqqq...qqqqqqq...qBBqqqqqqqqqq.
+ 3 &qqqo...qoqqq...qqqqqWW...qqqqqqqqqqqqq.
+ 2 &qqqq...qqqqq...qqqqqWWqqqqqqZqqqqqqqqq.
  1 &qgqqpqlqqq@qlqqqqqqlWWxIIIxqZqlqqqqqqq.
  0 &BBBBBBBBBBBBBB....BBBBBBBBBBB~~~~~~~~B&
 ```
@@ -479,16 +479,16 @@ P reach = 4
 ### c3_b05b — stamping floor
 ```
    01234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&
- 9 &qqqPPqqqPPqqqqqoqq&
- 8 &qqqqqqqqqqqqqqqqqq&
- 7 &Cqqqqqqoqqqqqoqqoq&
- 6 &BBqqqqqqqqqqqqqqqq&
+10 ...&&&&&&&&&&&&&&&&&
+ 9 ....PPqqqPPqqq.qoqq&
+ 8 ....qqqqqqqqq...qqq&
+ 7 .C...qqqoqqqq...qoq&
+ 6 &BBqqqqqqqqqq...qqq&
  5 &BB=========qqqgqqq&
- 4 &BB<qqqqqqqqqqqqqqq&
- 3 &BB<qqqqqqqqlqqoqqq&
- 2 &BB<qqoqqqoqWWqqqqq&
- 1 &BB<qqqlq@qqWWqqqlq&
+ 4 &BB<q.qqqqqqqqq.qqq&
+ 3 &BB<...qqqqqlq...qq&
+ 2 &BB<...qqqoqWW...qq&
+ 1 &BB<...lq@qqWW...lq&
  0 &BBBBBBBBBBBBB....B&
 ```
 ```props
@@ -500,26 +500,26 @@ P reach = 3
 ### c3_b06 — freight lift shaft
 ```
    01234567890123456789
-21 &&&&&&&....&&&&&&&&&
-20 &qqqoqqqqqqqoqqqqqq&
-19 &qqqqqqqqqqqqqqqqqq&
-18 &qqqoqqqqqqqoqqqoqq&
-17 &qqqqqqqqqqqqqqqqqq&
-16 &qqqqqqqqSqgqVqqgqq&
-15 &qqqqqqBBBBBBBBqqqq&
+21 &&&&&&&....&&.......
+20 &qqqoqqqqqqq........
+19 &qq.qqqqqqqqq.......
+18 &q...qqqqqqqoq......
+17 &q...qqqqqqqqqq.....
+16 &q...qqqqSqgqVqqg...
+15 &q...qqBBBBBBBBqq...
 14 &qqqqqqqqqqqqqqqq&&&
 13 &qqoqqqqqqqqqqoqq&&&
-12 &qqqqqqqqqqqqqqoq&&&
-11 &qqSqqqqqqlqqlqqq&&&
-10 &======qqqqqqqqqqFF&
- 9 &qqqqqqqqqqoqqqlqFc&
+12 &qqqqqqqq.qqq.qoq&&&
+11 &qqSqqqq..lq.l.qq&&&
+10 &======q...q...qqFF&
+ 9 &qqqqqqq...o...lqFc&
  8 &qqoqqqqqqqqqBBBB&&&
  7 &qqqqqoqqqqqqqqqq&&&
  6 &qqqqqqqlSqVqqqqq&&&
- 5 &qqqqqqqBBBBBBBqqqq&
- 4 .qqqqqqqqqqqqqqqqqq&
- 3 .qqoqqqqqqoqqqqoqqq&
- 2 .qqqqqqqqqqqqqqqqqq&
+ 5 &qqq.qqqBBBBBBB.qqq&
+ 4 .qq...qqqqqqqq...qq&
+ 3 .qq...qqqqoqqq...qq&
+ 2 .qq...qqqqqqqq...qq&
  1 .@qlqSqgqqqqlqqqxqq&
  0 &BBBBBBBBBBBBBBBBBB&
 ```
@@ -532,15 +532,15 @@ V2 offset = 1.0
 ### c3_b07 — refinery roof
 ```
    01234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&
- 9 &..................&
- 8 &qqqqqqqqqq........&
- 7 &qqqqqqqqqq........&
- 6 &qqoqqoqqoq........&
- 5 &qqqqqqqqqq........&
- 4 &qqqqqqqqqq..l..G...
- 3 &qqoqqqqqoq..RR~~~=.
- 2 &qqqqqqqqqq..WW.....
+10 &&&.................
+ 9 &...................
+ 8 &qqqq.....q.........
+ 7 &qqqqqq...q.........
+ 6 &qqoqqoq..q.........
+ 5 &qq.qqq.qqq.........
+ 4 &q...q...qq..l..G...
+ 3 &q...q...oq..RR~~~=.
+ 2 &q...q...qq..WW.....
  1 &xqqpqgqaqql@WW.....
  0 &BBBBBB....BBBBBBBB&
 ```
@@ -550,16 +550,16 @@ V2 offset = 1.0
 ### c3_c01 — Plaza under alarm
 ```
    0123456789012345678901234567890123456789
-10 #######################.....############
- 9 #............qqqqqqqqqqqqqqqqqqqqq###qq#
- 8 #qoqqqqqoqqqoqqqoqqqqqgqqqoqGqlqqq###qo#
- 7 #qqqqqqqqqqqqqqqqqqqqq#########gpq###ql#
- 6 #qoqqqqoqqqoqqqqqqq#####################
- 5 #qqqqqqqqqqqqqqqqqq#####################
- 4 .qqqqqBBBqqqDqqq########################
- 3 .qqoqqBBBqqqqqGq########################
- 2 .qqqqBBBBBqqq###########################
- 1 .@q!gBBBBBlpq###########################
+10 ###..............######.....############
+ 9 #.................qqqqqqqqqqqqqqqq###qq#
+ 8 #qoqq............qqqqqgqqqoqGqlqqq###qo#
+ 7 #qqqqqq........qqqqqqq#########gpq###ql#
+ 6 #q.qqqqoq....qqqqqq#####################
+ 5 #...qqqqqqqqqqqqqqq#####################
+ 4 ....qqBBBqq.Dqqq########################
+ 3 ....qqBBBq...qGq########################
+ 2 ....qBBBBB...###########################
+ 1 .@q!gBBBBBlp.###########################
  0 ########################################
 ```
 ```props
@@ -574,14 +574,14 @@ D patrol_distance = 24.0
 ### c3_c02 — Barricade street
 ```
    01234567890123456789
-10 ####################
- 9 #qqqqqqqqqqqqqqqqqq#
- 8 #qqqoqqqqqoqqqqoqqq#
- 7 #qqqqqqqqqqqqqqqqqq#
- 6 #qoqqqoqqbqqoqqqoqq#
- 5 #qqqqqqqqqqqqqqqqqq#
- 4 #qqqqqqqqqqqqqqqqqq.
- 3 #qqoqqqqqoqqbqqWWqq.
+10 ..............######
+ 9 ...............qqqq#
+ 8 .............qqo.qq#
+ 7 ...........qqqq...q#
+ 6 .........bqqoqq...q#
+ 5 .......qqqqqqqq...q#
+ 4 .....qqqqqqqqqqqqqq.
+ 3 ...oqqqqqoqqbqqWWqq.
  2 #qqqqqqqqqqWWqqWWqT.
  1 #gqqqqqql@qWWqVWWqW.
  0 &&&.....&&&&&&&&&&&&
@@ -605,29 +605,29 @@ T detection_range = 160.0
 26 .ql@qqqqoooolqqqqqq#
 25 #&&&&&&&&&&&&&qqqqq#
 24 #&&&&&&&&&PP&&qqqqq#
-23 #qqqqqqqqqqqoqqqqqq#
-22 #qqoqqqqqqqqqqqBBBq#
-21 #qqqqqqqlqqqqgqBBBq#
+23 .q.qqqqqqqqqoqqqqqq#
+22 ....qqqqqqqqqqqBBBq#
+21 ....qqqqlqqqqgqBBBq#
 20 #qqqqq&&&&&&&&&&&&&#
 19 #qqqqq&&&PP&&&&&&&&#
-18 #qqqoqqqqqqqqqqqqqq#
-17 #====qqqqqqqqoqqqqq#
-16 #qqqqqqqqqqqlqqqgqq#
+18 #qqqoqqq.qqqqqqqq.q.
+17 #====qq...qqqoqq....
+16 #qqqqqq...qqlqqqg...
 15 #&&&&&&&&&&&&&qqqqq#
 14 #&&&&&&&&&PP&&qqqqq#
-13 #qqoqlqqqqqqqqqqqqq#
-12 #qqqqqqqqqqqoqqBBBq#
-11 #qqqqqqgqqqqqqqBBBq#
+13 .q.oqlqqqq.qqqqqqqq#
+12 ....qqqqq...oqqBBBq#
+11 #...qqqgq...qqqBBBq#
 10 #qqqqq&&&&&&&&&&&&&#
  9 #qqqqq&&&PP&&&&&&&&#
- 8 #qqqqqqqqqqqqqqoqqq#
- 7 #qBBBqqqqqqqqqqqqqq#
- 6 #qBBBqqqqqqqlqqqgqq#
+ 8 #qqqqqqqqq.qq.qoqqq#
+ 7 #qBBBqqqq......qqqq#
+ 6 #qBBBqqqq...l..qgqq#
  5 #&&&&&&&&&&&&&qqqqq#
  4 .&&&&&&PP&&&&&qqqqq#
- 3 .qqqqqqqqqqqqqqqqqq#
- 2 .qqqoqqqqqoqqqqBBBqF
- 1 .q@qlqqqqqgqlqqBBBqF
+ 3 .qqqq.qqqqqqqqqqqqq#
+ 2 .qqq...qqqoqqqqBBBqF
+ 1 .q@ql..qqqgqlqqBBBqF
  0 &&&&&&&&&&&&&&&&&&&&
 ```
 ```props
@@ -906,15 +906,15 @@ V2 offset = 1.7
 ```
    01234567890123456789
 10 ######.....#########
- 9 #qqqLqqqqqqqqqqqqoq#
- 8 #qCqLqqqqqqqlqqoqqq#
- 7 #BBBB~~~~~~~~~qqqqq#
- 6 #qqqqqqqqqqqqqqqqlq#
- 5 #qKqqqqqqqqqqqqqBBB#
- 4 .BBBqqqqqqqq====qqq#
- 3 .....kkkkkkkkkkkkkk#
- 2 .....k~~~~~kkkkkkkk#
- 1 ..@.lkkkkkkkkkkkkkk#
+ 9 #qqqLqqqqqqqqq......
+ 8 #qCqLqqqqqqqlqq.....
+ 7 #BBBB~~~~~~~~~qq....
+ 6 #qqqq.....qqqqq..l..
+ 5 #qKqqq....qqqqqqBBB.
+ 4 .BBBqqqqqqqq====q...
+ 3 ....................
+ 2 ......~~~~~.........
+ 1 ..@.l...............
  0 &&&&&kkkkkkkkkkkkkk#
 ```
 ```props
@@ -926,15 +926,15 @@ V2 offset = 1.7
 ### c3_c06 — Inner wall walk
 ```
    01234567890123456789
-10 ####################
- 9 #qqqqqqqqqq........#
- 8 #qqqqqqqqqq........#
- 7 #qqqqqqqqqq........#
- 6 #qqoqqqqoqq........#
- 5 #qqqqqqqqqqqqqqqqqq#
- 4 #qqqqqqqqqqqqqqqqqq.
- 3 #qqoqqqqqoqqqqqqqqq.
- 2 #qqqqqqqqqqqqqqqqqq.
+10 &...................
+ 9 #qq.......q.........
+ 8 #qqqq.....q.........
+ 7 #qqqqqq...q.........
+ 6 #qqoqqqq..q.........
+ 5 #qq.qqqqqqq.........
+ 4 #q...qqqqqqq........
+ 3 #q...qqqqoqqq.......
+ 2 #q...qqqqqqqqqqqqqq.
  1 #lqgqqqqqqql@qBqGqp.
  0 &&&&&&.....&&&&&&&&&
 ```
@@ -943,16 +943,16 @@ V2 offset = 1.7
 ### c3_d01 — citadel gate
 ```
    0123456789012345678901234567890123456789
-10 ########################################
- 9 #qqqqq###################qqqqqq(qqqqqq##
- 8 #qqqqq###################qqqqqqqqqqqqq##
- 7 #qqqqq###################qqqqqqqqqqqqq##
- 6 #qqoqo###################qqqqoqBBBBqqq##
- 5 #qqqqq####PP#######PP####qqqqqqqqqqqqqq|
- 4 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqq|
- 3 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqqqq|
- 2 .qqqqqqqqqqqqqqqqqqqqqqq|qqqqqqqqqqqgqq|
- 1 .q@lgq$qpqqqqqlqqqqqqqgq|qlSqVqqVq######
+10 #.....##################################
+ 9 #q....###################qqqqqq(qqqqqq##
+ 8 #q...q###################qqq.qqq.qqqqq##
+ 7 #qqqqq###################qq...q...qqqq##
+ 6 #qqoqo###################qq...qBBBBqqq##
+ 5 #qqqqq####PP#######PP####qq...q...qqqqq|
+ 4 .qqqqqqqq.qqqqq.qqqq.qqq|qqqqqqqqqqqqqq|
+ 3 .qqqqqqq...qqq...qq...qq|qqqqqqqqqqqqqq|
+ 2 .qqqqqqq...qqq...qq...qq|qqqqqqqqqqqgqq|
+ 1 .q@lgq$qp..qqql..qq...gq|qlSqVqqVq######
  0 ########################################
 ```
 ```props
@@ -970,27 +970,27 @@ $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"]
 ### c3_d02 — security court
 ```
    0123456789012345678901234567890123456789
-21 ############################....########
-20 ####qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq#
-19 ####qqqqqqqqqqqqqqqgqqqqqqqqqqlqqgqqqqq#
-18 ####qqqqqqqqqqqqqBBBBBBBBBBBBBBBBBBqqqq#
-17 ####qqoqqqqqgqqqqqqqq###qqqqqqqqqqqqqqq#
-16 #FFFqqqqqqqqBBBBqqqqq###qqqqqqqqqqqqqqq#
-15 #FcFqqqqlqqqqqqqqqqqq###qqqqqqoqqqqqqqq#
-14 #BBBBBBBBBBqqqqqqqqqqqqqqqqqDqqqqqqqqqq#
-13 #qqqqqqqqqqqqqpqqqqqqqqqqqqqqqqqqqqqqqq#
-12 #qqqqqqqqqqqBBBBqqqqqqqqqqoqqqqqqqqoqqq#
-11 #qqqqqqqqqqqqqqqqqqqGqqqqqqqqqqqqqqqqqq#
-10 #qqqqqqqqqqqqqqqqBBBBBBBqqqqqqqqqqqqqqq#
- 9 #qqqqqqqqqqqqqoqqqqqqqqqqqlqqqqqqqqqqqq#
- 8 #qqqqqqqqqoqqqqqqqqqDqqqBBBBBBqqqqqqqqq#
- 7 #qqqqqqqqqqqqqqqqqqqqqpqqqqqqqqqqqqqqqq#
- 6 #qqqqqqqqqqqqqqqqqBBBBBqqqqqqqqqqqqoqqq#
- 5 #qqqqoqqqqqqqqlqqqqqqqqqqqqqqqqqqqqqqqq#
- 4 .qqqqqqqqqqqBBBBBqqqqqqqqqqqqqqqqqqqqqq#
- 3 .qqqqqqqlqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq#
- 2 .qqqqqBBBBBqqqqqqqqqqqqqqqqqqqqqqqqqqqq#
- 1 .q@qgqqqqqqqqqqqqqqqqqqqqqqqqqxqqqxqqqq#
+21 #####.............##########....########
+20 #####...............qqqqqqqqqqqqqqqq####
+19 ####qq...........qqgqqqqqqqqqqlqqgqqq###
+18 ####qqq.......qqqBBBBBBBBBBBBBBBBBBqqqq#
+17 ####qqoqqqqqgqqqqqqqq###q.qqqqq.qqqqqqq#
+16 #FFFqqqqqqqqBBBBqqqqq###...qqq...qqqqqq#
+15 #FcFqqqqlqqqqqqqqqqqq###...qqq...qqqqqq#
+14 #BBBBBBBBBBqqqqqqqqqqqqq...qDq...qqq....
+13 #qqqqqqqqqqqqqpqqqqqqqqq...qqq..........
+12 #qqqq.qqqqqqBBBBqqqqqqqqqqoqqqqqqqq.....
+11 #qqq...qqqqq...qqqqqGqqqqqqqqqqqqq......
+10 #qqq...qqqqq...qqBBBBBBBqqqqqqqqqqqq....
+ 9 #qqq...qqqqq...qqqqqqqqqqqlqqqqqqqq.....
+ 8 #qqq...qqqoq...qqqqqDqqqBBBBBBqqqqqqq...
+ 7 #qqqqqqqqqqqqqqqqqqqqqpqqqqqq.qqqqqqqqq#
+ 6 #qqqqqqqqqqqqqqqqqBBBBBqqqqq...qqqqoqqq#
+ 5 #qqqqoqqqqqqqql.qqqqq.qqqqqq...qqqq.qqq#
+ 4 .qqqqqqqqqqqBBBBBqqq...qqqqq...qqq...qq#
+ 3 .qqqqqqqlqqqqq...qqq...qqqqq...qqq...qq#
+ 2 .qqqqqBBBBBqqq...qqq...qqqqqqqqqqq...qq#
+ 1 .q@qgqqqqqqqqq...qqq...qqqqqqqxqqqx..qq#
  0 ########################################
 ```
 ```props
@@ -1009,21 +1009,21 @@ D patrol_distance = 24.0
 18 ####################
 17 ####################
 16 ##########PP#####...
-15 ###qCqqqqqqqqqqqo...
-14 ###qqqqqqqqqqqqqq...
-13 ###qqqqqgqqqqqqql...
+15 ####Cqqqqqqqqq.qo...
+14 ###qqqqqqqqqq...q...
+13 ###qqqqqgqqqq...l...
 12 ###qqqBBBPPBBBBBB###
-11 ###qoqqqqqqqqqqoq###
-10 ###qqqqqqqqqqqqqq###
- 9 ###qgqqqqqqqlqqqq###
+11 ###qoq.qqq.qqqqoq###
+10 ###qq...q...qqqqq###
+ 9 ###qg...q...lqqqq###
  8 ###BBBBBBPPBBBqqq###
  7 ###oqqqqqqqqqqqqq###
  6 ###qqqqqqqqqqqqqo###
  5 ###qqxlqqqqqqqxqq###
  4 ###qqqBBBBBBBBBBB###
- 3 ###qqqoqqqqqqoqqq###
- 2 ###qqqqqqqqqqqqqq###
- 1 ###q@qqqqqqqqqglq###
+ 3 ###qqq...qqq...qq###
+ 2 ###qqq...qqq...qq###
+ 1 ###q@q...qqq..glq###
  0 ########....########
 ```
 ```props
@@ -1043,10 +1043,10 @@ P3 offset = 1.2
 ```
    01234567890123456789
 10 ##############....##
- 9 #qqqqqqqqqqqqqqqoq##
- 8 #qqqqqqqqqqqoqlqqq##
- 7 #qqdqqdqoqqqqq######
- 6 #qqqqqqqqqqHqx######
+ 9 #q.qqqqqqq.qqqqqoq##
+ 8 #...qqqqq...oqlqqq##
+ 7 #..dqqdqo...qq######
+ 6 #...qqqqq..Hqx######
  5 .qqoqqqqqq##########
  4 .qgqqqq!lq##########
  3 .qqqqq##############
@@ -1064,27 +1064,27 @@ P3 offset = 1.2
 ### c3_d05 — steam elevator
 ```
    01234567890123456789
-21 ####################
-20 ##qqqqqqqqqqqqqqqq##
-19 ##qqqqqqTqqqqqqqoq..
-18 ##qqqqqBBBqqqqqqqq..
+21 ####..........######
+20 ##q............qqq##
+19 ##qq....T....qqqoq..
+18 ##q...qBBBqqqqqqqq..
 17 ##qoqqqqqqqqZZqqqq..
 16 ##qqqpqqqlqqZZqglq..
 15 ##qqqBBBBBBBBBBBBBBB
-14 ##qqqqqqqqqqqqqqqq##
-13 ##qqqqqqqqoqqqqqqq##
-12 ##qqqqqqqqqqqoqqqq##
-11 ##qSqqVqqxqqqqqqqq##
-10 ##BBBBBBBBqqqqqqqq.#
- 9 ##qqqqqqqqqqqqqqqq.#
- 8 ##qqoqqqqqqqqqqoqqC#
- 7 ##qqqqqqqqqqqqqqqq##
+14 ##qq.qqqqqqq.qqqqq##
+13 ##q...qqqqo...qqqq##
+12 ##q...qqqqq...qqqq##
+11 ##qS..Vqqxq...qqqq##
+10 ##BBBBBBBBqqq.qqqq.#
+ 9 ##qq.qqqqqqq...qqq.#
+ 8 ##q...qqqqqq...oqqC#
+ 7 ##q...qqqqqq...qqq##
  6 ##qqqqqqVqqSqSqqqq##
  5 ##qqqBBBBBBBBBqqqq##
- 4 ##qqqqqqqqqqqqqqqq##
- 3 ##qqqqqoqqqqqqqqqq##
- 2 ##qqqqqqqqqqqqqqqq##
- 1 ##gSqqqlqq@qlqqqqq##
+ 4 ##qqq.qqqqqqqqq.qq##
+ 3 ##qq...oqqqqqq...q##
+ 2 ##qq...qqqqqqq...q##
+ 1 ##gS...lqq@qlq...q##
  0 ##############....##
 ```
 ```props
@@ -1097,7 +1097,7 @@ V2 offset = 1.0
 ### c3_d06 — terrace above the city
 ```
    01234567890123456789
-10 ####################
+10 ....................
  9 ....................
  8 ....................
  7 ....................
@@ -1119,13 +1119,13 @@ V2 offset = 1.0
 ```
    0123456789012345678901234567890123456789
 10 ########################################
- 9 #qqqLqqqqqq#####################qqqqqqq#
- 8 #qqqLqoqqqq###o######o##########qqqqoqo#
- 7 #qCqLqqqqqq####PP#####PP########qqqqqqq#
- 6 #BBBBBBqqqqqqqqqqqqqqqqqqqqqqqqqqqKqqqq#
- 5 .qqqqqqqqqqqqoqqqqoqqqqqqoqqqqoqqBBBBqq#
- 4 .qqoqqqqq##qqqqqqqqqqqqqqqqqqqqqqqqqqqq#
- 3 .g@qqlqqq##qlqqqqqqgqqqqqqlqqqGqxqplqEl#
+ 9 #qqqLqqq.qq#####################q.qqqqq#
+ 8 #qqqLqo...q###o######o##########...qoqo#
+ 7 #qCqLqq...q####PP#####PP########...qqqq#
+ 6 #BBBBBB...qqqqqqqqqqqqqqqqqqqqqq..Kqqqq#
+ 5 .qqqqqqqqqqqqo.qqqoqq.qqqoq.qqoqqBBBBqq#
+ 4 .qqoqqqqq##qq...qqqq...qqq...qqqqqqqqqq#
+ 3 .g@qqlqqq##ql...qqqg...qqql..qGqxqplqEl#
  2 ###########################~~~~~~#######
  1 ########################################
  0 ########################################

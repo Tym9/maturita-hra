@@ -14,6 +14,7 @@ The mountain begins above the resistance ravine. Smallville clings to its lower 
 - **Teach → test:** a new element first appears where failing is safe (a fall to the terrace below, not spikes); the next room adds stakes.
 - **Climbing:** never require more than ~4 s of continuous wall climbing without a ledge to stand on (stamina 8 s); a 1×2 climb gets at least one rest ledge per screen. Falling in a climb room should usually drop you to an earlier ledge, not kill you — spikes and pits are the stakes in the 1×1 rooms.
 - **Up-exits:** a top exit is an opening ≥3 tiles wide in the top row; the room above has a matching hole in its bottom row and a ledge with `@` right beside it (the game gives a small upward boost when you jump up through a room edge). Down-falls between rooms only where the room below exists.
+- **No plain boxes (2026-12-23):** outdoors there is sky above and beside you; a cliff or a house closes a room, never a frame. Houses have pitched roofs and their own walls (`W`, `R`), caves an uneven ceiling.
 - **Pits:** a floor opening with no room below kills (Celeste pits) — use them as stakes only in 1×1 rooms, never under a respawn.
 - **Secrets must be invisible.** `F` fake wall cells are drawn with the same tile as the wall around them (the builder copies it), so: fill the whole secret pocket with `F` and put its crystal as `c` (hidden crystal = fake wall + crystal) — nothing of the pocket may show. Hint only with geometry (a ledge that leads into a wall, a dead-end shelf, a gap in a spike row, a lantern standing oddly), never with a different tile or a dark back tile.
 - Other crystal types (skill detour, key, gauntlet, trick) stay visible from the main path, like Celeste strawberries.
@@ -114,14 +115,14 @@ Travel: ↑ and → only; the chapter climbs 20 screens.
 ### c2_a01 — foot of the mountain
 ```
    0123456789012345678901234567890123456789
-10 ########################################
- 9 #.......................................
- 8 #.......................................
+10 ........................................
+ 9 ........................................
+ 8 ........................................
  7 #.......................................
  6 #.......................................
- 5 #.......................................
- 4 #.....................y.................
- 3 #.........y.........______..............
+ 5 ##......................................
+ 4 ##....................y.................
+ 3 ##........y.........______..............
  2 #......._____.......######..............
  1 #l@.y.!.#####..x..__######_____.x.xl.p..
  0 ________#####_____#############%%%%_____
@@ -138,11 +139,11 @@ room checkpoint = true
 ```
    01234567890123456789
 21 ###...##############
-20 #..................#
-19 #..................#
-18 #...............C..#
-17 #....l.......#######
-16 #_______.....#######
+20 ##...............###
+19 ...................#
+18 ................C..#
+17 .....l.......#######
+16 ________.....#######
 15 ########...........#
 14 ########............
 13 ########............
@@ -183,11 +184,11 @@ room checkpoint = true
 ### c2_a03 — the furrow
 ```
    01234567890123456789
-10 ####################
- 9 ##.................#
- 8 ##.................#
- 7 ##.................#
- 6 ##.................#
+10 .................###
+ 9 .................###
+ 8 #.................##
+ 7 #.................##
+ 6 ##................##
  5 ##.................#
  4 ##..................
  3 ##.........___......
@@ -207,15 +208,15 @@ room checkpoint = true
    01234567890123456789
 21 ################...#
 20 ####......O.O......#
-19 ####...............#
-18 ####...............#
-17 ####.........x.II.p#
-16 ####.........__%%___
-15 ####.........#######
+19 ###................#
+18 ##.................#
+17 ##...........x.II.p#
+16 ##...........__%%___
+15 ###..........#######
 14 ####.........#######
 13 ####.........#######
-12 ####.........#######
-11 ####.........#######
+12 ###..........#######
+11 ###..........#######
 10 ####....x....#######
  9 ####...___...#######
  8 ####...###...#######
@@ -234,10 +235,10 @@ room checkpoint = true
 ### c2_a05 — windmill terraces
 ```
    0123456789012345678901234567890123456789
-10 ############################WWWW########
- 9 #...........................WWWW.......#
- 8 #.............................O........#
- 7 #.................................RRRR.#
+10 ............................WWWW.......#
+ 9 ............................WWWWw......#
+ 8 ..............................O.ww.....#
+ 7 .................................wRRRR.#
  6 #.................................WWWW.#
  5 #.................................WWWW.#
  4 #.p.y..x......................G...WWWW..
@@ -253,9 +254,9 @@ room checkpoint = true
 ```
    01234567890123456789
 21 ###...##############
-20 #..................#
-19 #..................#
-18 #....l..x...........
+20 #...............####
+19 ..................##
+18 .....l..x...........
 17 __________..........
 16 ##########..........
 15 ##########.......WWW
@@ -298,14 +299,14 @@ room checkpoint = true
 ### c2_a07 — village edge
 ```
    01234567890123456789
-10 ####################
- 9 ####################
- 8 #...............&..#
- 7 #...........RRR.&..#
- 6 #..........RRRRR&..#
- 5 #........RRRRRRRRR.#
- 4 #.........wwwwwww...
- 3 #.........wwbwwow...
+10 ....................
+ 9 ....................
+ 8 ................&...
+ 7 ............RRR.&...
+ 6 #..........RRRRR&...
+ 5 #........RRRRRRRRR..
+ 4 ##........wwwwwww...
+ 3 ##........wwbwwow...
  2 #.........wbwwwww...
  1 #xy....@5xwwwHdww.l.
  0 ###...##########%%%#
@@ -320,12 +321,12 @@ room checkpoint = true
 ### c2_b01 - lowest street
 ```
    0123456789012345678901234567890123456789
-10 ############################...#########
- 9 #...............wwwwwww..........&######
- 8 #........wwwww..wbwwwww..........&######
- 7 #........wwwow..wwwwwbw....l...l.&######
- 6 #........wbwww..wwwGwxw.RRRRRRRRRR######
- 5 #........wwwpw..RRRRRRR.WWWWWWWWWW######
+10 ...............RRRRRRRR#####...#########
+ 9 ........RRRRRRR.wwwwwww.........&&######
+ 8 .........wwwww..wbwwwww..........&######
+ 7 .........wwwow..wwwwwbw....l...l.&######
+ 6 .........wbwww..wwwGwxw.RRRRRRRRRR######
+ 5 .........wwwpw..RRRRRRR.WWWWWWWWWW######
  4 ........xRRRRR..WWWWWWW.WWWWWWWWWW######
  3 ........%WWWWW..WWWWWWW.WWWWWWWWWW######
  2 .......%%WWWWW..WWWWWWW.WWWWWWWWWW######
@@ -341,27 +342,27 @@ room checkpoint = true
 ### c2_b02 - between the houses
 ```
    01234567890123456789
-21 ####################
-20 #.......www..#######
-19 #..&....www..#######
-18 #..&.p..wow........#
-17 #RRRRRRRwww........#
-16 #WWWWWWWwww........#
-15 #WWWWWWWwww.........
-14 #WWWWWWWwbw.........
-13 #WWWWWWWwww.........
-12 #WWWWWWWwww...xy.l..
-11 #WWWWWWWwwwRRRRRRRRR
-10 #WWWWWWWwww<WWWWWWW#
- 9 #WWWWWWWwbw<WWWWWWW#
- 8 #WWWWWW>www<WWWWWWW#
- 7 #WWWWWW>wwwWWWWWWWW#
- 6 #WWWWWW>wwwWWWWWWWW#
- 5 #WWWWWWWwwwWWWWWWWW#
- 4 #WWWWWWW...........#
- 3 #WWWWWWW...........#
- 2 #WWWWWWW...........#
- 1 #WWWWWWW....l.@.x..#
+21 ....................
+20 ........www.........
+19 ...&....www.........
+18 ...&.p..wow.........
+17 RRRRRRRRwww.........
+16 WWWWWWWWwww.........
+15 WWWWWWWWwww.........
+14 WWWWWWWWwbw.........
+13 WWWWWWWWwww.........
+12 WWWWWWWWwww...xy.l..
+11 WWWWWWWWwwwRRRRRRRRR
+10 WWWWWWWWwww<WWWWWWWW
+ 9 WWWWWWWWwbw<WWWWWWWW
+ 8 WWWWWWW>www<WWWWWWWW
+ 7 WWWWWWW>wwwWWWWWWWWW
+ 6 WWWWWWW>wwwWWWWWWWWW
+ 5 WWWWWWWWwwwWWWWWWWWW
+ 4 WWWWWWWW............
+ 3 WWWWWWWW............
+ 2 WWWWWWWW...........#
+ 1 WWWWWWWW....l.@.x.##
  0 ########...#########
 ```
 - Arrive through the floor hole (cols 8-10), ledge @ cols 11-18 under the arch. Chimney gap cols 8-10: left face spiked at h7-h9 (rows 6-8), right face spiked h9-h11 (rows 8-10) - zig-zag with one wall jump; a fall drops back to b01.
@@ -370,12 +371,12 @@ room checkpoint = true
 ### c2_b03 - crumbling roofs
 ```
    01234567890123456789
-10 ####################
- 9 #..................#
- 8 #..................#
- 7 #..................#
- 6 #...................
- 5 #.........R====R....
+10 ....................
+ 9 ....................
+ 8 ....................
+ 7 ....................
+ 6 ....................
+ 5 ..........R====R....
  4 ..........Wwbwo.....
  3 .....====.WwCww...p.
  2 ..........WWWWWW..WW
@@ -388,17 +389,17 @@ room checkpoint = true
 ### c2_b04 - eviction attic
 ```
    01234567890123456789
-10 ############....####
- 9 #wwwwwwwwwwwwwwwwww#
- 8 #wwowwwwbwwwwwwwwww#
- 7 #wwwwwwwwwwwwwwwwbw#
- 6 .wwwwwwww==wwwwwwww#
- 5 .wwwwwwwwwwwwwbwwww#
- 4 .wwwww==wwwowwwwwww#
- 3 .@w!wwwwwwwwwwwwwww#
- 2 WWWWWwwlwwxwwwwwHwx#
- 1 WWWWWWWWWWWWWWWWWWW#
- 0 WWWWWWWWWWWWWWWWWWW#
+10 WWWWWWWWWWWW....WWWW
+ 9 WWWwwwwwwwwwwwwwwWWW
+ 8 WWwowwwbwwwwwwwwwwWW
+ 7 WwwwwwwwwwwwwwwwwbwW
+ 6 .wwwwwwww==wwwwwwwwW
+ 5 .wwwwwwwwwwwwwbwwwwW
+ 4 .wwwww==wwwowwwwwwwW
+ 3 .@w!wwwwwwwwwwwwwwwW
+ 2 WWWWWwwlwwxwwwwwHwxW
+ 1 WWWWWWWWWWWWWWWWWWWW
+ 0 WWWWWWWWWWWWWWWWWWWW
 ```
 ```props
 ! speaker_name = "Vyhláška Korporace"
@@ -409,16 +410,16 @@ room checkpoint = true
 ### c2_b05 - market roofs
 ```
    0123456789012345678901234567890123456789
-10 ###########################....#########
- 9 #................................O.....#
- 8 #wwwwwwwww..............................
- 7 #wwwwwwwww........................&&....
- 6 #wwwwwwwww................l....lG.&&....
- 5 #wwwwwowww...............RRRRRRRRRRR..p.
- 4 #wwwwwwwww........x.G....WWWWWWWWWWWRRRR
- 3 #wwbwwwwbw......RRRRRRRR.WWWWWWWWWWWWWWW
- 2 #wwwwwwwww......WWWWWWWW.WWWWWWWWWWWWWWW
- 1 #wpwwxw@wwWW....WWWWWWWWxWWWWWWWWWWWWWWW
+10 ..RRRRRRR...............WWW....WWWWWWWWW
+ 9 RRRRRRRRRRR......................O......
+ 8 .wwwwwwwww..............................
+ 7 .wwwwwwwww........................&&....
+ 6 .wwwwwwwww................l....lG.&&....
+ 5 .wwwwowwww...............RRRRRRRRRRR..p.
+ 4 .wwwwwwwww........x.G....WWWWWWWWWWWRRRR
+ 3 .wwbwwwwbw......RRRRRRRR.WWWWWWWWWWWWWWW
+ 2 .wwwwwwwww......WWWWWWWW.WWWWWWWWWWWWWWW
+ 1 .wpwwxw@wwWW....WWWWWWWWxWWWWWWWWWWWWWWW
  0 #___________....________%_______________
 ```
 - Arrive through hole cols 12-15, ledge cols 1-11 (@). Roof 1 h4 (guard), roof 2 h6 (guard, lamps frame the ceiling hole cols 27-30 up to b05b), chimney h8 (rock above), roof 4 h5 -> exit right rows 5-8 (b06 h5).
@@ -426,17 +427,17 @@ room checkpoint = true
 ### c2_b05b - clock attic
 ```
    01234567890123456789
-10 ####################
- 9 #wwwwwwwwwwwwwwwwww#
- 8 #wwwwwwbwwwwwwwwwbw#
- 7 #wooowwwwwwCIIwwwww#
- 6 #wooowwwwbwWWWWwww<#
- 5 #wooowwwwwwWWWWwww<#
- 4 #wwwwwwwwwwWWWW>www#
- 3 #wwwwwwwwwwWWWW>www#
- 2 #wwwwwwwwwwwwwwwwww#
- 1 #ww@wlwwwwwwIIwwxww#
- 0 #######....#########
+10 ...RRRRRRRRRRRRRR...
+ 9 .RRRwwwwwwwwwwwwRRR.
+ 8 RRwwwwwbwwwwwwwwwbRR
+ 7 WwooowwwwwwCIIwwwwwW
+ 6 WwooowwwwbwWWWWwww<W
+ 5 WwooowwwwwwWWWWwww<W
+ 4 WwwwwwwwwwwWWWW>wwwW
+ 3 WwwwwwwwwwwWWWW>wwwW
+ 2 WwwwwwwwwwwwwwwwwwwW
+ 1 Www@wlwwwwwwIIwwxwwW
+ 0 WWWWWWW....WWWWWWWWW
 ```
 - Side gauntlet 4/5: hole cols 7-10 up from b05, ledge cols 1-6 (@). Low passage under the leaning block (crystal spikes), shaft cols 15-18 with spiked faces (left rows 3-4, right rows 5-6) - wall-jump up, then crystal spikes before the crystal (col 11, h8). Return: step left into the hole. Outer walls closed.
 
@@ -444,18 +445,18 @@ room checkpoint = true
 ```
    01234567890123456789
 21 ##....##############
-20 #..................#
-19 #..................#
-18 #..p....V..x.......#
+20 #...............####
+19 ..................##
+18 ...p....V..x........
 17 RRRRRRRRRRRRRR...&&&
 16 WWWWWWWWWWWWWW...&&&
 15 WWWWWWWWWWWWWW...&&&
 14 WWWWWWWWWWWWWW...FF&
 13 WWWWWWWWWWWWWW..lFc&
 12 WWWWWWWWWWWWWW.WW&&&
-11 #................&&&
-10 #................&&&
- 9 #...........V....&&&
+11 .................&&&
+10 .................&&&
+ 9 ............V....&&&
  8 ...........&&&...&&&
  7 .......V...&&&...&&&
  6 ......&&&..&&&...&&&
@@ -472,13 +473,13 @@ room checkpoint = true
 ### c2_b07 - churchyard
 ```
    01234567890123456789
-10 ####################
- 9 #................&&#
- 8 #.............T..&&#
- 7 #.............RRRRRR
- 6 #.............&&&&&&
- 5 #.............&&&&&&
- 4 #........##....qqbq.
+10 .................&&.
+ 9 .................&&.
+ 8 ..............T..&&.
+ 7 ..............RRRRRR
+ 6 ..............&&&&&&
+ 5 ..............&&&&&&
+ 4 .........##....qqbq.
  3 #........##....oqqo.
  2 #........##.#..qdqq.
  1 #p.....@.##x#.lqdqq.
@@ -513,12 +514,12 @@ room checkpoint = true
 32 &&&&&&&&&....&&&&&&&
 31 &&.BB.............&&
 30 &&BBBB............&&
-29 &&BBBB............&&
+29 &&BBBB...........&&&
 28 &&.......====..^^C&&
 27 &&............&&&&&&
-26 &&................&&
-25 &&...WWWW.........&&
-24 &&................&&
+26 ..................&&
+25 ...&&WWWW...........
+24 ....................
 23 &&..l.....x.x.....&&
 22 &&&&&&&&&&&&&&....&&
 21 &&qqqqqqqqqqqqqqqq&&
@@ -552,11 +553,11 @@ room checkpoint = true
    01234567890123456789
 10 RRRRRRRRRRRRRRRRRRRR
  9 &&..RR..RR..RR..RR&&
- 8 &&.............BB.&&
- 7 &&............BBBB&&
- 6 &&............BBBB&&
- 5 &&................&&
- 4 &&..................
+ 8 &..............BB..&
+ 7 ..............BBBB..
+ 6 ..............BBBB..
+ 5 ....................
+ 4 ....................
  3 &&qqqqqqq....qqqqq..
  2 &&qqqbqqq....qbqqq..
  1 &&lq@qqHq....qq4qx..
@@ -571,15 +572,15 @@ room checkpoint = true
 ### c2_c04 — roof ridge and spire
 ```
    0123456789012345678901234567890123456789
-10 ##############################....######
- 9 ........................kkkkkkkkkkkkLkk#
+10 ....................##########....######
+ 9 ......................##kkkkkkkkkkkkLkk#
  8 ........................kkkkkkkkxkkkLCk#
  7 ................K............###########
  6 ...............WWW...........###########
- 5 .............................###########
- 4 ......................&&...#############
- 3 ....................x.&&...#############
- 2 .................x.RRR&&..x#############
+ 5 ...............w.w...........###########
+ 4 ...............w.w....&&...#############
+ 3 ...............w.w..x.&&...#############
+ 2 ...............w.x.RRR&&..x#############
  1 ..@..l..........RRRRRR&&################
  0 RRRRRRR...====RRRRRRRR&&################
 ```
@@ -640,15 +641,15 @@ C message = Array[String](["Dneska jsme zpívali celou šichtu. Krystaly to po n
 ### c2_c06 — lookout ledge
 ```
    01234567890123456789
-10 ####################
- 9 ##kkkkkkkkkkkkkkkk##
- 8 ##kkkkkkkkkkkkkkkk##
- 7 ##................##
- 6 ##................##
- 5 ##................##
- 4 ##..................
- 3 ##..................
- 2 ##..................
+10 ...............#####
+ 9 .................###
+ 8 .................###
+ 7 ..................##
+ 6 ..................##
+ 5 ..................##
+ 4 ....................
+ 3 ....................
+ 2 #...................
  1 ##.....@.!.yx.p..l..
  0 ##....##############
 ```
@@ -661,11 +662,11 @@ C message = Array[String](["Dneska jsme zpívali celou šichtu. Krystaly to po n
 ### c2_d01 — rockfall trail
 ```
    0123456789012345678901234567890123456789
-10 ########################################
- 9 ########################################
- 8 #kkkkk#########kkkkkkkkkkkkkkOkk.......#
- 7 #kkkkk#########kkkkkkkkkkkkkkkkk........
- 6 #kkkkk#########kkkkkkkkkkkkkkkkk........
+10 ###############################.........
+ 9 ###############################.........
+ 8 #kkkkk#########kkkkkkkkkkkkkkO..........
+ 7 #kkkkk#########kkkkkkkkkkkkkkkk.........
+ 6 #kkkkk#########kkkkkkkkkkkkkkkk.........
  5 #kkkkk..O...O..kkkkkkkkkkkkkkkkk........
  4 ...............kkxkkkkkkkkkkkkxk........
  3 ................###========#####..III.l.
@@ -752,9 +753,9 @@ D patrol_distance = 24.0
 ### c2_d04 — shepherd's hut
 ```
    01234567890123456789
-10 ####################
- 9 #.RRRRRR..RRRRR....#
- 8 #..wwwwwwwwwww......
+10 ....................
+ 9 ..RRRRRR..RRRRR.....
+ 8 ...wwwwwwwwwww......
  7 ...wwwwwwwwwww......
  6 ...wwbwwwwwoww......
  5 ...wwwwdwwwwww......
@@ -806,14 +807,14 @@ D patrol_distance = 12.0
 ### c2_d06 — corp checkpoint
 ```
    0123456789012345678901234567890123456789
-10 ########################################
- 9 ########################################
- 8 Z..........kkkkkkkkkkkkkkkkkkkkkk......B
- 7 Z..........kkkkkkkkkkkkkkkkkkkkkk......B
- 6 Z..........kkkkkkkkkkkkkkkkkkkkkkT.....B
- 5 Z..........kkkkkkkkkkkkkkkkkkkkkkBBBBBBB
- 4 ZZZ........kkkkkkkkkkkkkkkWWkkkkk.......
- 3 Z.L........kkkkkkkkkkkkkkkWWkkkkk.......
+10 ..............###############...........
+ 9 ............####################........
+ 8 .............kkkkkkkkkkkkkkkkk..........
+ 7 ..............kkkkkkkkkkkkkkkk..........
+ 6 .............kkkkkkkkkkkkkkkkkk..T......
+ 5 .............kkkkkkkkkkkkkkkkkkkkBBBBBBB
+ 4 ZZZ..........kkkkkkkkkkkkkWWkkkkk.......
+ 3 Z.L.........kkkkkkkkkkkkkkWWkkkkk.......
  2 ZCL........kkkkZZkkkkkkkkWWWWkkkk.......
  1 Z.L.l@.....kgpkZZkkkGkxkWWWWWWkVk..V.K..
  0 ZZZ_____..._____________________________
@@ -827,16 +828,16 @@ V2 offset = 1.0
 ### c2_d07 — old mountain road
 ```
    01234567890123456789
-10 ####################
- 9 #.........qqqqqqqqq#
- 8 #.........qqqqqqqoq#
- 7 #.........qqqqqqqqq#
- 6 #.........qqoqqoqqq#
- 5 #.........qqqqqqqqq#
- 4 ..........qqqbqqqqq#
- 3 ..........x........#
- 2 .........###.......#
- 1 ..@.p.######..gl.El#
+10 .........RRRRRRRRRRR
+ 9 ..........qqqqqqqqq&
+ 8 ..........qqqqqqqoq&
+ 7 ..........qqqqqqqqq&
+ 6 ..........qqoqqoqqq&
+ 5 ..........qqqqqqqqq&
+ 4 ..........qqqbqqqqq&
+ 3 ..........x........&
+ 2 .........###.......&
+ 1 ..@.p.######..gl.El&
  0 ____________________
 ```
 ```props

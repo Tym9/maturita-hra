@@ -221,7 +221,8 @@ Proč: všech 7 kapitol je jedna čára s krátkými odbočkami, Matěj chce mé
 1. `DONE (2026-12-23)`: zkušební místnost, Matějovi se líbila (jen chtěl menší kontrast); je z ní `c3_c04b`, zkušební scéna smazaná.
 2. `DONE (2026-12-23)`: rozcestí `c3_c04` + 6 místností (`c04b`–`c04e` zákulisí, `c04f`–`c04g` hodinové střechy). Odchylky: páka zároveň otevírá dveře zpátky, zákulisí ústí do hodinové místnosti `c3_c03`. Podle Matěje navíc proměnlivé bloky (mění se po 2 s) a „život“ všech místností (`RoomLife`).
 3. `DONE (2026-12-23)`: Matěj chtěl větvení vícekrát v každé kapitole. 19 nových místností, 2–3 okruhy v každé kapitole (c1 střechy a sklepy, c2 sklep / pod ulicí / sklep pastýře, c3 stoka a střecha továrny, c4 ledová dutina / rokle / komín, c5–c7 zdviž, šachta, bloky, vrt, membrány), proměnlivé bloky v c5–c7, svět reaguje na hráče.
-4. Další na řadě (po Matějově vyzkoušení): velké rozcestí s bránami jako v c3 i do c5 nebo c6; tvary nejstarších místností c1–c3 (pořád krabice).
+4. `DONE (2026-12-23)`: druhé velké rozcestí `c6_c07` (2×2, dvě závory do sektoru D; nahoru zvonice `c07b`–`c07d` s hákem, dolů sklad náloží `c07e`–`c07g` s vrtákem, šikmým vozíkem a výtahovým vozíkem) a nové tvary 71 místností v c1–c3: venku obloha místo rámu, v c3 proražené střechy, chybějící rohy a okna s výhledem na město. Herní prvky zůstaly na místě.
+5. Další na řadě: Matěj projde c1–c3 a rozcestí v c6; podle toho opravy, potom export a první tester (níže).
 
 **Časový plán (3 měsíce):** do půlky ledna export, první tester a c3; do půlky února c5, c6 a opravy podle testerů; potom už nic nového, jen ladění, dokumentace a obhajoba.
 

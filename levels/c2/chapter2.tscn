@@ -35,70 +35,70 @@
 [ext_resource type="PackedScene" path="res://levels/c2/c2_d07.tscn" id="33_37q2n"]
 [ext_resource type="PackedScene" path="res://player.tscn" id="34_oojib"]
 
-[node name="Chapter2" type="Node2D" unique_id=1428358428]
+[node name="Chapter2" type="Node2D" unique_id=633069161]
 script = ExtResource("1_txkqu")
 start_items = Array[String](["wrench"])
 
-[node name="c2_a01" parent="." unique_id=452323386 instance=ExtResource("2_1e8je")]
+[node name="c2_a01" parent="." unique_id=1771029640 instance=ExtResource("2_1e8je")]
 
-[node name="c2_a02" parent="." unique_id=1716289492 instance=ExtResource("3_jact1")]
+[node name="c2_a02" parent="." unique_id=12381501 instance=ExtResource("3_jact1")]
 position = Vector2(640, -180)
 
 [node name="c2_a02b" parent="." unique_id=1014475198 instance=ExtResource("4_1d6ob")]
 position = Vector2(960, -180)
 
-[node name="c2_a03" parent="." unique_id=1165019491 instance=ExtResource("5_gspuv")]
+[node name="c2_a03" parent="." unique_id=1790905299 instance=ExtResource("5_gspuv")]
 position = Vector2(640, -360)
 
-[node name="c2_a04" parent="." unique_id=1289987802 instance=ExtResource("6_h25nd")]
+[node name="c2_a04" parent="." unique_id=1779657320 instance=ExtResource("6_h25nd")]
 position = Vector2(960, -540)
 
-[node name="c2_a05" parent="." unique_id=1632650730 instance=ExtResource("7_wl2v2")]
+[node name="c2_a05" parent="." unique_id=1856748637 instance=ExtResource("7_wl2v2")]
 position = Vector2(960, -720)
 
-[node name="c2_a06" parent="." unique_id=1667764817 instance=ExtResource("8_umw3d")]
+[node name="c2_a06" parent="." unique_id=1663893189 instance=ExtResource("8_umw3d")]
 position = Vector2(1600, -900)
 
 [node name="c2_a06b" parent="." unique_id=572289669 instance=ExtResource("9_fbrbi")]
 position = Vector2(1920, -900)
 
-[node name="c2_a07" parent="." unique_id=1145764778 instance=ExtResource("10_ktwyw")]
+[node name="c2_a07" parent="." unique_id=195579345 instance=ExtResource("10_ktwyw")]
 position = Vector2(1600, -1080)
 
-[node name="c2_b01" parent="." unique_id=1877429639 instance=ExtResource("11_p78mp")]
+[node name="c2_b01" parent="." unique_id=1385534584 instance=ExtResource("11_p78mp")]
 position = Vector2(1920, -1080)
 
-[node name="c2_b02" parent="." unique_id=1701680336 instance=ExtResource("12_772m2")]
+[node name="c2_b02" parent="." unique_id=538136252 instance=ExtResource("12_772m2")]
 position = Vector2(2240, -1440)
 
-[node name="c2_b03" parent="." unique_id=1116342528 instance=ExtResource("13_vga7w")]
+[node name="c2_b03" parent="." unique_id=639804883 instance=ExtResource("13_vga7w")]
 position = Vector2(2560, -1440)
 
-[node name="c2_b04" parent="." unique_id=9505959 instance=ExtResource("14_vg7ng")]
+[node name="c2_b04" parent="." unique_id=1454391970 instance=ExtResource("14_vg7ng")]
 position = Vector2(2880, -1440)
 
-[node name="c2_b05" parent="." unique_id=1234763286 instance=ExtResource("15_t0kq2")]
+[node name="c2_b05" parent="." unique_id=1908042031 instance=ExtResource("15_t0kq2")]
 position = Vector2(2880, -1620)
 
-[node name="c2_b05b" parent="." unique_id=13041 instance=ExtResource("16_mrbgg")]
+[node name="c2_b05b" parent="." unique_id=812456969 instance=ExtResource("16_mrbgg")]
 position = Vector2(3200, -1800)
 
-[node name="c2_b06" parent="." unique_id=1571241390 instance=ExtResource("17_hyxjh")]
+[node name="c2_b06" parent="." unique_id=348360028 instance=ExtResource("17_hyxjh")]
 position = Vector2(3520, -1800)
 
-[node name="c2_b07" parent="." unique_id=1240030132 instance=ExtResource("18_t1gj8")]
+[node name="c2_b07" parent="." unique_id=1058529132 instance=ExtResource("18_t1gj8")]
 position = Vector2(3520, -1980)
 
 [node name="c2_c01" parent="." unique_id=1955773783 instance=ExtResource("19_mrybp")]
 position = Vector2(3840, -1980)
 
-[node name="c2_c02" parent="." unique_id=1837949624 instance=ExtResource("20_q3qfo")]
+[node name="c2_c02" parent="." unique_id=1356836686 instance=ExtResource("20_q3qfo")]
 position = Vector2(4160, -2340)
 
-[node name="c2_c03" parent="." unique_id=690051258 instance=ExtResource("21_ak25t")]
+[node name="c2_c03" parent="." unique_id=1814782701 instance=ExtResource("21_ak25t")]
 position = Vector2(4160, -2520)
 
-[node name="c2_c04" parent="." unique_id=2015596125 instance=ExtResource("22_vxse2")]
+[node name="c2_c04" parent="." unique_id=2099448405 instance=ExtResource("22_vxse2")]
 position = Vector2(4480, -2520)
 
 [node name="c2_c05" parent="." unique_id=1179088314 instance=ExtResource("23_ahdmh")]
@@ -107,10 +107,10 @@ position = Vector2(4800, -2700)
 [node name="c2_c05h" parent="." unique_id=1208338680 instance=ExtResource("24_w5a40")]
 position = Vector2(5120, -2700)
 
-[node name="c2_c06" parent="." unique_id=1781204188 instance=ExtResource("25_n7w8g")]
+[node name="c2_c06" parent="." unique_id=1967197156 instance=ExtResource("25_n7w8g")]
 position = Vector2(4800, -2880)
 
-[node name="c2_d01" parent="." unique_id=1101746244 instance=ExtResource("26_pw4tw")]
+[node name="c2_d01" parent="." unique_id=1840581905 instance=ExtResource("26_pw4tw")]
 position = Vector2(5120, -2880)
 
 [node name="c2_d02" parent="." unique_id=112698715 instance=ExtResource("27_a5mtn")]
@@ -122,17 +122,17 @@ position = Vector2(5760, -3240)
 [node name="c2_d03b" parent="." unique_id=1362426683 instance=ExtResource("29_hta84")]
 position = Vector2(6080, -3060)
 
-[node name="c2_d04" parent="." unique_id=800021607 instance=ExtResource("30_jqiko")]
+[node name="c2_d04" parent="." unique_id=1152629301 instance=ExtResource("30_jqiko")]
 position = Vector2(6080, -3240)
 
 [node name="c2_d05" parent="." unique_id=117157198 instance=ExtResource("31_l27wg")]
 position = Vector2(6400, -3420)
 
-[node name="c2_d06" parent="." unique_id=2050621582 instance=ExtResource("32_yga7c")]
+[node name="c2_d06" parent="." unique_id=1420302927 instance=ExtResource("32_yga7c")]
 position = Vector2(6400, -3600)
 
-[node name="c2_d07" parent="." unique_id=71375681 instance=ExtResource("33_37q2n")]
+[node name="c2_d07" parent="." unique_id=426388218 instance=ExtResource("33_37q2n")]
 position = Vector2(7040, -3600)
 
-[node name="Player" parent="." unique_id=967284051 instance=ExtResource("34_oojib")]
+[node name="Player" parent="." unique_id=1123275011 instance=ExtResource("34_oojib")]
 position = Vector2(40, 151)

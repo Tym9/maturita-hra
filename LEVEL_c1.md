@@ -4,6 +4,7 @@ After the surface prologue the hero (Robin) reaches the resistance outpost: a ca
 
 - **Kit:** run, jump, double jump (DJ), wall climb/jump. Wrench from the chest in a03 (melee only). No dash, no hook.
 - **New here:** springs (a02), guards (a04), steam vents (b03), conveyor (b04), falling debris (c01), steam turret (c02).
+- **Open air (2026-12-23):** the outpost lies outdoors, so no room has a frame: no solid top row or full side wall just to close it; edges without a neighbour are invisible walls (LEVEL_DESIGN §5). Every plank, beam and catwalk stands on something (timber legs `w`). Only cellars and the arena wall are closed.
 - **Look:** walls/floors `Z` scrap, `W` planks, `_` dead-grass ground, `%` blight soil; houses = back facades `w z o b d t` with solid `R` roofs and `W` floors; decor `l f a` in the camp, damage `y x p` everywhere. Every room shows the damage (blight, dead trees, pylons, boarded windows).
 - **Rules:** LEVEL_DESIGN §1–2, §5, ASCII format §6. Crystals: 7, route types never repeat back to back.
 
@@ -81,13 +82,13 @@ Enemies: guards a04, a05, a06, a07 ×2, c02, c03 ×2, c05 ×2 = 10; turrets c02,
 ### c1_a01 — arrival at the scrap wall
 ```
    01234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZ
- 9 Z..................Z
- 8 Z...........a......Z
- 7 Z..........WWW.....Z
- 6 Z.zz.......ZZZ.....Z
- 5 Z.oz.......ZZZ.....Z
- 4 Z..........ZZZ.....Z
+10 ....................
+ 9 ....................
+ 8 ............a.......
+ 7 ZZ.........WWW......
+ 6 ZZzz.......ZZZ......
+ 5 Z.oz.......ZZZ......
+ 4 Z..........ZZZ......
  3 Z.@.!y....xZZZ......
  2 Z_____.==._ZZZ......
  1 ZZZZZZ....ZZZZx.pl..
@@ -104,16 +105,16 @@ room checkpoint = true
 ```
    01234567890123456789
 10 ZZZZZZZZ...ZZZZZZZZZ
- 9 Z..................Z
- 8 Z........a.l.......Z
- 7 Z......WWWWW.......Z
- 6 Z......z...z.......Z
- 5 Z......z...z.......Z
- 4 Z......z...z.......Z
- 3 .......z...z.....z.Z
- 2 .......z...z.....b.Z
- 1 ..@x.S.z..xz..y.p..Z
- 0 Z__________________Z
+ 9 ZZZZ..........ZZZZZZ
+ 8 ZZ.......a.l....ZZZZ
+ 7 Z......WWWWW.....ZZZ
+ 6 .......z...z.....ZZZ
+ 5 .......z...z......ZZ
+ 4 .......z...z......ZZ
+ 3 .......z...z.....zZZ
+ 2 .......z...z.....bZZ
+ 1 ..@x.S.z..xz..y.p.ZZ
+ 0 ____________________
 ```
 - Spring -> 5.6, DJ (capped 7.9) and drift 2 right onto the h7 catwalk.
 - Catwalk is 6/7 tiles from the walls.
@@ -122,17 +123,17 @@ room checkpoint = true
 ### c1_a03 — armorer's shed
 ```
    01234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZ
- 9 Z...................
- 8 Z...................
- 7 Z................pl.
- 6 Z..a.............WWW
- 5 Z.RRR............ZZZ
- 4 ZRRRRR...........ZZZ
- 3 Zwwww............ZZZ
+10 ....................
+ 9 ....................
+ 8 ....................
+ 7 .................pl.
+ 6 ...a.............WWW
+ 5 ..RRR............ZZZ
+ 4 .RRRRR...........ZZZ
+ 3 .wwww............ZZZ
  2 Zwowb..........C.ZZZ
  1 ZwXdw.@x....S^^^^ZZZ
- 0 Z_______...__%%%%ZZZ
+ 0 ________...__%%%%ZZZ
 ```
 ```props
 X initial_items = Array[String](["wrench", "health_pack"])
@@ -143,11 +144,11 @@ X initial_items = Array[String](["wrench", "health_pack"])
 ### c1_a04 — scrap yard
 ```
    01234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZ
- 9 ...................Z
- 8 ...................Z
- 7 .@.a...............Z
- 6 WWWW...............Z
+10 ....................
+ 9 ....................
+ 8 ....................
+ 7 .@.a................
+ 6 WWWW................
  5 ZZZZ................
  4 ZZZZ................
  3 ZZZZ...zzzz.....f.l.
@@ -160,15 +161,15 @@ X initial_items = Array[String](["wrench", "health_pack"])
 ### c1_a05 — spike run
 ```
    01234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZ
- 9 Z................ZZZ
- 8 Z.....kkkkkkkk...FFZ
- 7 Z.bz..kkkkkkkk...FcZ
- 6 Z................ZZZ
+10 ..............ZZZZZZ
+ 9 ................ZZZZ
+ 8 .................FFZ
+ 7 .................FcZ
+ 6 .................ZZZ
  5 ....................
  4 .........G..........
  3 .@y.....BBBB......l.
- 2 WWW.==........==.WWW
+ 2 WWW.==..z..z..==.WWW
  1 ZZZ^^^^^^^^^^^^^^ZZZ
  0 ZZZ%%%%%%%%%%%%%%ZZZ
 ```
@@ -179,45 +180,45 @@ X initial_items = Array[String](["wrench", "health_pack"])
 ```
    01234567890123456789
 21 ZZZZZZZZZ...ZZZZZZZZ
-20 Z>................<Z
-19 Z>................<Z
-18 Z>........==......<Z
-17 Z>.kz.............<Z
-16 Z>.kz.............<Z
-15 Z>.kz.....ob......<Z
-14 Z>.kz.............<Z
-13 Z>..............S.<Z
-12 Z>..........p.GxW.<Z
-11 Z>..........WWWWZ.<Z
-10 Z>................<Z
- 9 Z>......==........<Z
- 8 Z>............kz..<Z
- 7 Z.............kz..<Z
- 6 Z.............kz..<Z
- 5 ..............kz..<Z
- 4 ..................<Z
- 3 ..@x..yS..........<Z
- 2 Z___..__..........<Z
- 1 ZZZZ^^ZZ^^^^^^^^^^^Z
- 0 ZZZZ__ZZ___________Z
+20 ZZZ...............ZZ
+19 Z..................Z
+18 ..........==........
+17 ..........w..w......
+16 ..........w..w......
+15 ..........wobw......
+14 ..........wwww......
+13 ............w...S...
+12 ............p.GxW...
+11 ............WWWWZ...
+10 ZZZZ........w...w...
+ 9 ZZ......==..w...w...
+ 8 ZZ......w...w...w...
+ 7 Z.......w...w...w...
+ 6 Z.......w...wwwww...
+ 5 ........w...w...w...
+ 4 ........w...w...w...
+ 3 ..@x..ySw...w...w...
+ 2 ____..__....w...w...
+ 1 ZZZZ^^ZZ^^^^^^^^^^^^
+ 0 ZZZZ__ZZ____________
 ```
 - Ledge -> pillar: gap 2. Wait at col 6 for the guard (4-tile patrol, 0.4 s wind-up at each turn).
 - S1 (h2): 7.6 + DJ = 10.1 -> h9 grate, 1 right. Grate -> ledge: gap 2, +2, inside 0.5 s.
 - S2 (h12; pedestal turns the guard): DJ, capped 18.9 -> h18 grate, 5 left. Grate -> hole: need 4, have 5.5.
-- Left spikes start at h8, so a plain jump from the entry is safe.
+- The tower stands in open air: nothing to climb beside it, only the scrap overhang on the left (h6-h10) and the spikes below.
 
 ### c1_a07 — top of the wall
 ```
    0123456789012345678901234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
- 9 ZZZZZZ................B.L...............
- 8 ZZZZZZ............a...BCL.f..........K..
- 7 ZZZZZZ................ZWWWWW.....G..l...
- 6 ZZZZZZ.........................WWWWW..WZ
- 5 ZZZZZZ................................ZZ
- 4 ZZZZZZ..kkkkkkk..............S........ZZ
- 3 ZZZZZZ......................WW........ZZ
- 2 ZZZZZZ..................==..ZZ........ZZ
+10 ......................BBB...............
+ 9 ZZ....................B.L...............
+ 8 ZZZ...............a...BCL.f..........K..
+ 7 ZZZ...................ZWWWWW.....G..l...
+ 6 ZZZZ......................w....WWWWW..WZ
+ 5 ZZZZ......................w....w...w..ZZ
+ 4 ZZZZZ.....................w..S.w...w..ZZ
+ 3 ZZZZZ.....................w.WW.w...w..ZZ
+ 2 ZZZZZZ..................==..ZZ.w...w..ZZ
  1 ZZZZZZ.yx....@._..G.._^^^^^^ZZ^^^^^^^^ZZ
  0 ZZZZZZ___...___Z_____Z______ZZ________ZZ
 ```
@@ -230,14 +231,14 @@ X initial_items = Array[String](["wrench", "health_pack"])
 ### c1_a08 — camp gate
 ```
    01234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZ
- 9 ............a......Z
- 8 ...........RRR.....Z
- 7 .@.a.....RRRRRRR...Z
+10 ....................
+ 9 ............a.......
+ 8 ...........RRR......
+ 7 .@.a.....RRRRRRR....
  6 WWWW.....zzzzzzzBBBB
- 5 ZZZZ.x...wowwwow....
- 4 ZZZZWWW..zzzzzzz....
- 3 ZZZZZZZ.Hwww1dww.lf.
+ 5 ZZZZ.x...wowwwowz..z
+ 4 ZZZZWWW..zzzzzzzz..z
+ 3 ZZZZZZZ.Hwww1dwwzlfz
  2 ZZZZZZZ_____________
  1 ZZZZZZZZZZZZZZZZZZZZ
  0 ZZZZZZZZZZZZZZZZZZZZ
@@ -251,11 +252,11 @@ X initial_items = Array[String](["wrench", "health_pack"])
 ### c1_b01 — rooftop crossing
 ```
    0123456789012345678901234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
- 9 Z.......................................
- 8 Z.......................................
- 7 Z........................la..........pl.
- 6 Z................f.l....RRRRR.......WWWW
+10 ........................................
+ 9 ........................................
+ 8 ........................................
+ 7 .........................la..........pl.
+ 6 .................f.l....RRRRR.......WWWW
  5 ..........a....RRRRRR...ZZZZZ...S...ZZZZ
  4 ........RRRRR..ZZZZZZ...ZZbZZ..RRR..ZZZZ
  3 ..@y.$..ZZZZZ..ZbZoZZ...ZZoZZ..ZZZ..ZZZZ
@@ -273,14 +274,14 @@ $ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramá
 ### c1_b02 — camp square
 ```
    0123456789012345678901234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZZZZZZZ...ZZZZZZZZZZZ
- 9 ....................RRRR...............Z
- 8 ..................RRRRRRRR.............Z
- 7 .@.p............RRRRRRRRRRRR...........Z
- 6 WWWW.............tttttttttt............Z
- 5 ZZZZ......tttt...tottttttot.tttt........
- 4 ZZZZWW....tttt...zbzzzzzzzz.tttt........
- 3 ZZZZZZ.xl..WW..f.tttdt2tttt..WW..f.l.y..
+10 ....................RRRRRR...WWWWWWWWWWW
+ 9 ....................RRRR........w.....w.
+ 8 ..................RRRRRRRR......w.....w.
+ 7 .@.p............RRRRRRRRRRRR....w.....w.
+ 6 WWWW.............tttttttttt.....w.....w.
+ 5 ZZZZ......tttt...tottttttot.ttttw.....w.
+ 4 ZZZZWW....tttt...zbzzzzzzzz.ttttw.....w.
+ 3 ZZZZZZ.xl..WW..f.tttdt2tttt..WW.wf.l.yw.
  2 ZZZZZZ__________________________________
  1 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
  0 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
@@ -311,14 +312,14 @@ $ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramá
 ### c1_b03 — boiler alley
 ```
    01234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZ
- 9 Z...............RRRR
- 8 Z................kkZ
- 7 Z....qS.........l.CZ
- 6 Z...RRR..........WWW
- 5 ....www.............
- 4 ....wob.............
- 3 .@..www.V.WW..Vx.yp.
+10 WWWWWWWWWWWWWWWWRRRR
+ 9 ..w.......w.....RRRR
+ 8 ..w.......w......kkR
+ 7 ..w..qS...w.....l.CR
+ 6 ..w.RRR...w......WWW
+ 5 ..w.www...w.........
+ 4 ..w.wob...w.........
+ 3 .@w.www.V.WW..Vx.yp.
  2 ____________________
  1 ZZZZZZZZZZZZZZZZZZZZ
  0 ZZZZZZZZZZZZZZZZZZZZ
@@ -334,16 +335,16 @@ V2 offset = 0.7
 ### c1_b04 — freight yard
 ```
    0123456789012345678901234567890123456789
-10 Z...ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
- 9 Z......................................Z
- 8 Z......................................Z
- 7 Z......................a.l.............Z
- 6 Z.....................WWWW.............Z
- 5 ........................................
- 4 ...........................==...V.......
- 3 .@y..............f.Sx.........~~~~....l.
- 2 ____~~~~~...~~~~~____................___
- 1 ZZZZZZZZZ.x.ZZZZZZZZZ......^^^^^^^^^^ZZZ
+10 R...WWWWWWWWWWWWWWWW....................
+ 9 R.....w.........w.......................
+ 8 R.....w.........w.......................
+ 7 R.....w.........w......a.l..............
+ 6 W.....w.........w.....WWWW..............
+ 5 ......w.........w......w.w..............
+ 4 ......w.........w......w.w.==...V.......
+ 3 .@y...w.........wf.Sx..w.w....~~~~....l.
+ 2 ____~~~~~...~~~~~____..w.w...........___
+ 1 ZZZZZZZZZ.x.ZZZZZZZZZ..w.w.^^^^^^^^^^ZZZ
  0 ZZZZZZZZZ%%%ZZZZZZZZZ%%%%%%%%%%%%%%%%ZZZ
 ```
 ```props
@@ -357,11 +358,11 @@ V2 offset = 0.7
 ### c1_b05 — infirmary
 ```
    01234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZ
- 9 ZRRRRRRRRRRRRRRRR..Z
- 8 ZFFF...o.b.........Z
- 7 ZcFF...............Z
- 6 ZWWWWWWWWW.........Z
+10 ...RRRRRRRRRRR......
+ 9 RRRRRRRRRRRRRRRRR...
+ 8 WFFFwwwowbwwwwww....
+ 7 WcFFwwwwwwwwwwww....
+ 6 WWWWWWWWWWwwwwww....
  5 ..wwwwwwwwwwwwwww...
  4 ..wwwwwowwwwwwwww...
  3 .@www3wwHwwWWwwfdyx.
@@ -378,24 +379,24 @@ V2 offset = 0.7
 ### c1_b06 — watchtower climb
 ```
    01234567890123456789
-21 ZZZZZZZZZZZZZZZZZZZZ
-20 Z>..z...............
-19 Z>..z...............
-18 Z>..z.......a.!.fl..
-17 Z>..z....WWWWWWWWWWW
-16 Z>..z....ZZZZZZZZZZZ
-15 Z>..z....ZZZZZZZZZZZ
-14 Z>..z..wwww.......<Z
-13 Z>.....wwww.......<Z
-12 Z>.S.V.wwww.......<Z
-11 Z>WWWWWwwww.......<Z
-10 Z>.....wwww.......<Z
- 9 Z>.....wwww==.....<Z
- 8 Z>.....wobw.......<Z
- 7 Z>.....wwww.......<Z
- 6 Z>.....wwww.......<Z
- 5 ...................Z
- 4 ...................Z
+21 ....................
+20 ....z...............
+19 ....z...............
+18 ....z.......a.!.fl..
+17 ....z....WWWWWWWWWWW
+16 ....z....ZZZZZZZZZZZ
+15 ....z....ZZZZZZZZZZZ
+14 ....z..wwww......ZZZ
+13 ....z..wwww.......<Z
+12 ...SzV.wwww.......<Z
+11 ..WWWWWwwww.......<Z
+10 ..w...wwwww.......<Z
+ 9 ..w...wwwww==.....<Z
+ 8 ..w...wwobw.......<Z
+ 7 ..w...wwwww.......<Z
+ 6 ..w...wwwww.......<Z
+ 5 ..w...wwwww........Z
+ 4 ..w...wwwww........Z
  3 ..@.....S..........Z
  2 ____...___.........F
  1 ZZZZ^^^ZZZ^^^^^^^^.F
@@ -406,7 +407,7 @@ V2 offset = 0.7
 ! dialogue_pages = Array[String](["Na obzoru se zvedá prach. Kolona korporátních strojů míří přímo k táboru!", "Stráže už jsou u brány. Někdo nás prozradil..."])
 ```
 - Ledge -> pillar: gap 3. S1 (h2, col 8): 7.6 + DJ = 10.1 -> grate h9 cols 11-12, 3 right. Grate -> ledge L2 (h11, cols 2-6): gap 4, +2, within 0.5 s.
-- L2: vent col 5 between the landing (col 6) and S2 (col 3): cross in the idle window. S2: 16.6 + DJ, capped 18.9 -> tower top h17 (cols 9-19), 5.5 right. Walls spiked: no free climbing.
+- L2: vent col 5 between the landing (col 6) and S2 (col 3): cross in the idle window. S2: 16.6 + DJ, capped 18.9 -> tower top h17 (cols 9-19), 5.5 right. Open sky on the left, spiked wall on the right: no free climbing.
 - Exit labels 18-20 at col 19 = c1_c01's left opening rows 7-9.
 - Big crystal: the spike row stops one tile short of the right wall (col 18 is safe) and the wall there (col 19, h1-h2) is fake. It leads to `c1_b06h`.
 
@@ -434,12 +435,12 @@ C message = Array[String](["Zkouška, zkouška. Tady Nela, směna 3. Rusty tvrd�
 ### c1_c01 — the raid begins
 ```
    0123456789012345678901234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
- 9 .......................................Z
- 8 .............WWW............WWW........Z
- 7 .@!a..........O..............O.........Z
- 6 WWWW...x...............................Z
- 5 ZZZZ..RRRR..h...yh.........h............
+10 ........................................
+ 9 ........................................
+ 8 .............WWW............WWW.........
+ 7 .@!a.........wO.............wO..........
+ 6 WWWW...x.....w..............w...........
+ 5 ZZZZ..RRRR..hw..yh.........hw...........
  4 ZZZZ..ZZZZ..RRRRRR.==.hx...RRRR.........
  3 ZZZZ..ZZoZ..ZZZZZZ....RRR..ZZZZ...l.ph..
  2 ZZZZ..ZZZZ..ZZbZZZ....ZZZ..ZbZZ.._______
@@ -459,14 +460,14 @@ room checkpoint = true
 ### c1_c02 — the turret square
 ```
    01234567890123456789
-10 ZZZZZZZZ...ZZZZZZZZZ
- 9 Z..................Z
- 8 Z................T.Z
- 7 Z...............BBBZ
- 6 Z........S.........Z
- 5 ........WW......zzz.
- 4 ....WW..ZZ....WWbbb.
- 3 .@.yZZxhZZ.GhxZZzzz.
+10 WWWWWWWW...WWWWWWWWW
+ 9 ..w..........w......
+ 8 ..w..........w...T..
+ 7 ..w..........w..BBBB
+ 6 ..w......S...w......
+ 5 ..w.....WW......zzz.
+ 4 ..w.WW..ZZ....WWbbb.
+ 3 .@wyZZxhZZ.GhxZZzzz.
  2 ________________..._
  1 ZZZZZZZZZZZZZZZZ...Z
  0 ZZZZZZZZZZZZZZZZ...Z
@@ -480,16 +481,16 @@ decor burning = true
 ### c1_c02b — burning attic (side gauntlet)
 ```
    01234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZ
- 9 Z..................Z
- 8 Z..............WWW.Z
- 7 Z...............O..Z
+10 ....RRRRR......RRR..
+ 9 ..RRRR..........RRR.
+ 8 .RR............WWWRR
+ 7 ZZ..............O.ZZ
  6 Z..................Z
- 5 Z.................CZ
- 4 Z.................WW
+ 5 z.................CZ
+ 4 z.................WW
  3 Z.................ZZ
- 2 Z..............==.ZZ
- 1 Z.xy..@.....x.^^^^ZZ
+ 2 ZZ.............==.ZZ
+ 1 ZZxy..@.....x.^^^^ZZ
  0 Z_______...___%%%%%Z
 ```
 ```props
@@ -502,13 +503,13 @@ decor burning = true
 ```
    012345678901234567890123456789012345678901234567890123456789
 10 ZZZZZZZZZZZZZZZZ...ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ...ZZZZ
- 9 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkOkkkkkOkkkkkkkkkkkkkkZ
- 8 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkZ
- 7 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkSkkkkkkkkZ
- 6 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkWWWkkkkkkkkZ
- 5 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkWWWkkkkkkkkkkkkkkkkWWWkkkkkkkkZ
- 4 ZkkkkkkkkkkkkkkkkkkkkkWWkkkkkWWWkkkkkkkkkkkkkWWkWWWkkkkkkkkZ
- 3 ZkkHkklkkkkkkkkkk@kkkkWWkkVkkWWWkkkkGkkkkkl@kWWkWWWkkkkkkkkZ
+ 9 ZZkkZZZZZkkkkkkkkkkkkkZZZZkkkkkkkZZkkkOkkkkkOkkkkkkkkkkZZZZZ
+ 8 ZkkkkkkkWkkkkkkkkkkkkkkWkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkZZZ
+ 7 ZkkkkkkkwkkkkkkkkkkkkkkwkkkkkkkkkwkkkkkkkkkkkkkkkkSkkkkkkkkZ
+ 6 ZkkkkkkkwkkkbkkkkbkkkkkwkkkkkkkkkwkkkbkkkkbkkkkkWWWkkkkkkkkZ
+ 5 ZkkwwwwkwkkkkkkkkkkkkkkwkkkkkWWWkwkkkkkkkkkkkkkkWWWkkkkkkkkZ
+ 4 ZkkwbbwkwkkkkkkkkkkkkkWWkkkkkWWWkwkkkkkkkkkkkWWkWWWkkkkkkkZZ
+ 3 ZkkHkklkwkkkkkkkk@kkkkWWkkVkkWWWkwkkGkkkkkl@kWWkWWWkkkkkkZZZ
  2 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ~~~~~~~~~ZZZZZZZZZZZZZZZZZZ
  1 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
  0 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
@@ -518,15 +519,15 @@ decor burning = true
 ### c1_c03 — collapsing scaffolds
 ```
    0123456789012345678901234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
- 9 Z..................WWW.................Z
- 8 Z...................O......h.G..h......Z
- 7 Z.........................WWWWWWW......Z
- 6 Z..........................w...w.......Z
- 5 ......................hS...w...w........
+10 ........................................
+ 9 ...................WWW..................
+ 8 ....................O.....h..G.h........
+ 7 ....................w.....WWWWWW........
+ 6 ....................w......w...w........
+ 5 ....................w.hS...w...w........
  4 .......h.G..h......WWWWW...w...w........
- 3 .@yl...WWWWWW..==...w.w..............xp.
- 2 _____...w..w........w.w.............____
+ 3 .@yl...WWWWWW..==...w.w....w...w.....xp.
+ 2 _____...w..w........w.w....w...w....____
  1 ZZZZZ^^^^^^^^^^^^^^^^^^^^^^^^^^^Z...ZZZZ
  0 ZZZZZ%%%%%%%%%%%%%%%%%%%%%%%%%%%Z...ZZZZ
 ```
@@ -539,11 +540,11 @@ decor burning = true
 ### c1_c04 — ashes (miniboss arena: Kapitán hlídky)
 ```
    01234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZ
- 9 Z...|..............Z
- 8 Z...|..............Z
- 7 Z...|.WWW.....WWW..Z
- 6 Z...|.qqqqqqqqqqq..Z
+10 ....|..............Z
+ 9 ....|..............Z
+ 8 ....|..............Z
+ 7 ....|.WWW.....WWW..Z
+ 6 ....|.qqqqqqqqqqq..Z
  5 ....|.qqqqqqqqqqq..|
  4 ....|.qbqqkqqqbqq..|
  3 .@3H|.qqqq9qqqqyax.|
@@ -563,15 +564,15 @@ decor burning = true
 ### c1_c05 — escape over the roofs
 ```
    012345678901234567890123456789012345678901234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
- 9 Z..........................WWW.............................Z
- 8 Z...........................O...h.......a......hC..........Z
- 7 Z...............................WWW....WWW....WWW.........TZ
- 6 Z..........................h..S...................G.x.....ZZ
- 5 ....................G.h...RRRRR......hV.........RRRRRR....ZZ
- 4 .......haV........RRRRR...ZZZZZ....RRRRRRR...==.ZZZZZZ....ZZ
- 3 .@y.l..RRRRR...==.ZZZZZ...ZZoZZ....ZZZZZZZ......ZZoZZZ.lE.ZZ
- 2 _____..ZZZoZ......ZZbZZ...ZZZZZ....ZZZbZZZ......ZZZZZZ_____Z
+10 Z...........................................................
+ 9 Z..........................WWW..............................
+ 8 Z..........................wO...h.......a......hC...........
+ 7 Z..........................w....WWW....WWW....WWW.........T.
+ 6 Z..........................h..S..w......w......w..G.x.....ZZ
+ 5 ....................G.h...RRRRR..w...hV.w......wRRRRRR....ZZ
+ 4 .......haV........RRRRR...ZZZZZ..w.RRRRRRR...==wZZZZZZ....ZZ
+ 3 .@y.l..RRRRR...==.ZZZZZ...ZZoZZ..w.ZZZZZZZ.....wZZoZZZ.lE.ZZ
+ 2 _____..ZZZoZ......ZZbZZ...ZZZZZ..w.ZZZbZZZ.....wZZZZZZ_____Z
  1 ZZZZZ..ZZZZZ^^^^^^ZZZZZ^^^ZZZZZ^^^^ZZZZZZZ^^^^^^ZZZZZZZZZZZZ
  0 ZZZZZ%%ZZZZZ%%%%%%ZZZZZ%%%ZZZZZ%%%%ZZZZZZZ%%%%%%ZZZZZZZZZZZZ
 ```

@@ -25,7 +25,7 @@
 - Flow: the next jump starts where the last one lands; the player never walks back over solved ground. Branches loop home through a one-way door or a drop.
 - Bait the lesson: put the thing in the way of the obvious jump (an arch in flight), so doing the natural thing teaches the rule.
 - Same mechanic, three uses: safe platform -> over spikes -> as a wall.
-- Silhouette: no plain box. Overhangs, eaves, uneven ceilings, open sky; dark mass inside, bright edges.
+- Silhouette: no plain box. Overhangs, eaves, uneven ceilings, open sky; dark mass inside, bright edges. A frame (solid top row + side columns) only where a cave or a cellar really is; indoors break it with a caved-in roof, a missing corner or arched windows to the backdrop. c1-c3 were redrawn this way on 2026-12-23 (71 rooms, play elements untouched).
 - **Loops, not a corridor** (measured 2026-12-23 on the seven A-side maps of an installed Celeste; ours in brackets were 0-1 before): 3-11 loops per chapter, most of them only 3-6 rooms around; a quarter to a third of rooms touch 3+ neighbours; 2-19 dead ends of mostly 1-2 rooms; about 1-3 respawns per room. So: split, 1-3 rooms, rejoin. 2-3 loops per chapter now; put new ones into the empty corner of a stair (a cell that touches two rooms).
 - Neither branch is marked as the side one. The second way differs in kind (roof, cellar, gorge, shaft), not only in difficulty, and is visible from the split.
 - A pit may lead to a room instead of death (c4_b03 -> c4_b02b): the player learns the world continues below the frame.

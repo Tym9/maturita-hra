@@ -233,6 +233,8 @@ Kapitola (`Chapter`) obsahuje místnosti (`Room`) položené hranou k hraně. M�
 
 Druhé rozcestí je v kapitole 6 (`c6_c07`, jeskyně přes čtyři obrazovky): nahoru vede stará zvonice (hák, střídavé krystalové bloky), dolů sklad náloží (vrták, šikmý vozík). Z první větve hráč propadne poklopem zpátky, z druhé ho vyhodí vozík ve výtahové šachtě. Kdo do šachty spadne z rozcestí, toho vozík vrátí, takže nikde nezůstane viset. Přechody a brány hlídají testy `test/test_hub.gd` a `test/test_hub_c6.gd`.
 
+**Tvar místností.** Místnost nemusí být uzavřená krabice: kde není soused, drží hráče neviditelná stěna a zabíjí jen pád dolů. Venkovní místnosti (tábor, vesnice, hora) proto mají nad sebou oblohu a uzavírá je jen terén nebo dům. V Parním městě mají haly proražené střechy a okna, za kterými je vidět město.
+
 **Druhé cesty (okruhy).** Každá kapitola má dvě až tři místa, kde se cesta rozdělí a po jedné až třech místnostech zase spojí. Druhá cesta není povinná a hra ji neoznačuje jako vedlejší: je jen jiná (střechy, sklep, rokle, šachta). Vznikla podle měření map hry Celeste, kde má kapitola 3 až 11 takových okruhů. Přechody hlídá `test/test_loops.gd`.
 
 **Dvě vrstvy (`DepthLayer`, `DepthArch`).** Místnost má popředí a pozadí, průchod svítícím obloukem je prohodí. Neaktivní vrstva je vybledlá, nemá kolizi a nezabíjí.
