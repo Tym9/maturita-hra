@@ -198,3 +198,4 @@
 - 2026-12-22 added (user): one big gold crystal per chapter c1-c7 in a hidden room (c1_b06h, c2_c05h, c3_c03h, c4_c06h, c5_b01h, c6_c02h, c7_b01h), each plays a message from Nela, all 7 add a scene to the epilogue; menu card and final summary show them.
 - files touched: LEVEL_c1-c7.md, 7 new + 7 host room scenes, chapter1-7.tscn, mechanics/crystal.gd, ui/epilogue.gd, main_menu.gd, ui/grand_summary_screen.gd, autoload/save_manager.gd, tools/build_rooms_cli.gd (`chapter` rebuilds the chapter scene), test/test_big_crystals.gd (new), test_ending.gd, test_story_chapters.gd, docs
 - what to test: menu -> chapter, F2 to the room (e.g. c4_c06h): is each challenge fun and fair; are the entrances findable without being told?
+- 2026-12-23 planned, nothing built: branching hub in c3_c04 + two-layer background rooms, export notes: PLAN_EXTRAS.md §7. CONTINUE FROM: ask the user to confirm, then build the single trial room (13,-15) and show screenshots.

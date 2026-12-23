@@ -195,3 +195,33 @@ Po každé změně místností: `python tools/level_check.py LEVEL_cN.md --room 
 - Dojezd stimulantu: 10 s, běh ×0,7, stamina ×0,5.
 - Ceny: lékárnička 3, stimulant 4, psychedelikum 5, tlumič 4, klíč 2 (Matěj 2026-12-01: klíč k zamčeným krystalům půjde koupit u Kvida); GRAND krystal = 5, miniboss = 5. Krám prodá nejvýš 3 lékárničky v batohu.
 - Jeden krámek na kapitolu (potulný kramář Kvido).
+
+## 7. Rozcestí a skákání v pozadí (návrh 2026-12-23, NEPOSTAVENO)
+Proč: všech 7 kapitol je jedna čára s krátkými odbočkami, Matěj chce méně jednoznačnou cestu a bonus „vejdeš do pozadí a skáčeš po něm“. Matějovi se líbí rozcestí a u pozadí chce určitě variantu se dvěma vrstvami v jedné místnosti. Konkrétní plán místností viděl, stavbu ještě výslovně nepotvrdil.
+
+**Dvě vrstvy v jedné místnosti (nová mechanika):**
+- Svítící oblouk (průchod) při dotyku přepne hráče mezi popředím a pozadím. Velikost hráče i fyzika zůstávají stejné.
+- Aktivní vrstva: sytá barva (nápad Matěje) + světlý obrys. Neaktivní: vybledlá a ztmavená. Jen sytost nestačí, cihly v c3 jsou samy šedohnědé.
+- Bloky a pasti v neaktivní vrstvě nic nedělají (bez kolize, nezabíjejí).
+- Potřeba: druhá mřížka v ASCII formátu a stavbě místností, vrstvy v `tools/level_check.py`, po smrti návrat do vrstvy, ve které je respawn.
+
+**Rozcestí v c3 = `c3_c04`** (galerie nad Hodinovou věží, na mřížce (14,-15), nic se neposouvá):
+```
+   [střechy 2]─[střechy 1]
+   [         ] [         ]
+[pozadí 2]─[pozadí 1]─[ROZCESTÍ c04]═brány═[c05]→ citadela
+[pozadí 3]─[pozadí 4]─[věž c03 ]
+```
+- Pravý východ c04 zavřou dvě brány za sebou, každou otevře spínač na konci jedné větve (pořadí libovolné, stav se ukládá). `GateSwitch` má cesty k branám jen ve své místnosti: brána v jiné místnosti musí číst uložený flag spínače.
+- Střechy: (14,-17) a (13,-17), obě 1×2, venku nad městem, z toho, co hráč už umí; na konci pád zpátky do c04.
+- Pozadí, 4 místnosti 1×1: (13,-15) první průchod bez nebezpečí; (12,-15) střídání vrstev nad propastí; (12,-14) lis v jedné vrstvě, obejít druhou; (13,-14) zkouška všeho a spínač, seskok do horní obrazovky c03 a výstup do c04. Z c03 se do větve nesmí dát vejít pozpátku.
+- c3 naroste z 29 na 35 místností. Vesper v c04 řekne, že jsou zavřené dvě brány (rod Robin neprozradit).
+
+**Pořadí:**
+1. Jedna zkušební místnost (13,-15) s vrstvami, obrázky Matějovi: je hned poznat, na čem se dá stát?
+2. Zbytek rozcestí c3, kontroly a testy, dokumentace.
+3. Když to bude bavit, rozcestí 4–6 místností i v c5 a c6. Kapitoly 1 a 2 zůstanou přímé.
+
+**Časový plán (3 měsíce):** do půlky ledna export, první tester a c3; do půlky února c5, c6 a opravy podle testerů; potom už nic nového, jen ladění, dokumentace a obhajoba.
+
+**Export, co vyřešit před testery:** chybí `export_presets.cfg` i exportní šablony (asi 1 GB, stáhnout až po souhlasu Matěje); písmo menu a krámu je systémové (Palatino, `main_menu.gd`, `ui/shop_window.gd`), jistější je přibalit volné písmo; název „PPJ 2d“ určuje složku `user://`, změnit ho před testery, jinak přijdou o uložené pozice; zkusit na cizím počítači.
