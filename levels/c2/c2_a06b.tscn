@@ -1,0 +1,67 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_4kc4j"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_ors86"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_bwfig"]
+[ext_resource type="PackedScene" path="res://mechanics/falling_rock.tscn" id="4_oob2n"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_j771u"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_1h5fs"]
+[ext_resource type="PackedScene" path="res://mechanics/crystal_spikes.tscn" id="7_wdhob"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="8_s5wgu"]
+
+[node name="c2_a06b" type="Node2D" unique_id=572289669]
+script = ExtResource("1_4kc4j")
+room_id = "c2_a06b"
+
+[node name="Background" type="ColorRect" parent="." unique_id=982570102]
+z_index = -10
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.11, 1)
+
+[node name="Decor" type="Node2D" parent="." unique_id=594074621]
+script = ExtResource("2_ors86")
+style = 1
+altitude = true
+
+[node name="Back" type="TileMapLayer" parent="." unique_id=1876715914]
+z_index = -2
+tile_set = ExtResource("3_bwfig")
+collision_enabled = false
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=590220813]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAATAAIAAAAAAAAAAAACAAMAAAAGAAAAAAADAAMAAAAGAAAAAAAEAAMAAAAGAAAAAAAFAAMAAAAGAAAAAAAGAAMAAAAGAAAAAAATAAMAAAAAAAAAAAATAAQAAAAAAAAAAAATAAUAAAAAAAAAAAAAAAYAAAACAAAAAAABAAYAAAACAAAAAAACAAYAAAACAAAAAAAGAAYAAAAGAAAAAAAHAAYAAAAGAAAAAAAIAAYAAAAGAAAAAAALAAYAAAAGAAAAAAAMAAYAAAAGAAAAAAANAAYAAAAGAAAAAAAOAAYAAAAGAAAAAAATAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAASAAgAAAAAAAAAAAATAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAA=")
+tile_set = ExtResource("3_bwfig")
+
+[node name="Rock" parent="." unique_id=690846045 instance=ExtResource("4_oob2n")]
+position = Vector2(152, 16)
+
+[node name="Rock2" parent="." unique_id=536352316 instance=ExtResource("4_oob2n")]
+position = Vector2(184, 16)
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=630533085]
+position = Vector2(24, 87)
+script = ExtResource("5_j771u")
+
+[node name="Lantern" type="Node2D" parent="." unique_id=193860977]
+position = Vector2(40, 96)
+script = ExtResource("6_1h5fs")
+
+[node name="CrystalSpikes" parent="." unique_id=622771176 instance=ExtResource("7_wdhob")]
+position = Vector2(208, 96)
+
+[node name="Spikes" type="Area2D" parent="." unique_id=1823834601]
+position = Vector2(48, 160)
+script = ExtResource("8_s5wgu")
+count = 3
+
+[node name="Spikes2" type="Area2D" parent="." unique_id=2146803569]
+position = Vector2(144, 160)
+script = ExtResource("8_s5wgu")
+count = 2
+
+[node name="Spikes3" type="Area2D" parent="." unique_id=477299623]
+position = Vector2(240, 160)
+script = ExtResource("8_s5wgu")
+count = 3

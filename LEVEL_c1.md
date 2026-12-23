@@ -34,6 +34,7 @@ c1_a07 4 -3
 c1_a08 6 -3
 c1_b01 7 -3
 c1_b02 9 -3
+c1_b02b 10 -4
 c1_b03 11 -3
 c1_b04 12 -3
 c1_b05 14 -3
@@ -42,6 +43,7 @@ c1_b06h 16 -3
 c1_c01 16 -4
 c1_c02 18 -4
 c1_c02b 18 -5
+c1_c02c 18 -3
 c1_c03 19 -4
 c1_c04 21 -4
 c1_c05 22 -4
@@ -271,7 +273,7 @@ $ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramá
 ### c1_b02 — camp square
 ```
    0123456789012345678901234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+10 ZZZZZZZZZZZZZZZZZZZZZZZZZZ...ZZZZZZZZZZZ
  9 ....................RRRR...............Z
  8 ..................RRRRRRRR.............Z
  7 .@.p............RRRRRRRRRRRR...........Z
@@ -288,6 +290,23 @@ $ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramá
 2 repeat_dialogue_pages = Array[String](["Hlídková věž je na konci tábora. Dej vědět, co vidíš."])
 ```
 - Breather. Walk-in from the walkway (h6), two steps down to the square (h2), stalls 1 high, meeting-hall tent with Mira.
+
+### c1_b02b — over the camp roofs
+```
+   012345678901234567890123456789012345678901234567890123456789
+10 ............................................................
+ 9 ............................................................
+ 8 ............................................................
+ 7 ............................................................
+ 6 ............................................................
+ 5 ............................................................
+ 4 ............f....==.....==..................................
+ 3 ...........RR................V..G........................f..
+ 2 ..........RRRR......WW.....RRRRRRRR....................RRRR.
+ 1 .@l......RRRRRR^^^^^WW^^^^^RRRRRRRR^^^.@.....l.a..H...RRRRRR
+ 0 ZZZZZZ...ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ...ZZZZZZZZZZZZZZZZ
+```
+- Second way b02 -> b04 over the roofs: from the house roof through the hole in the ceiling, down behind the boiler alley. Birds, open sky.
 
 ### c1_b03 — boiler alley
 ```
@@ -315,7 +334,7 @@ V2 offset = 0.7
 ### c1_b04 — freight yard
 ```
    0123456789012345678901234567890123456789
-10 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+10 Z...ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
  9 Z......................................Z
  8 Z......................................Z
  7 Z......................a.l.............Z
@@ -448,9 +467,9 @@ room checkpoint = true
  5 ........WW......zzz.
  4 ....WW..ZZ....WWbbb.
  3 .@.yZZxhZZ.GhxZZzzz.
- 2 ____________________
- 1 ZZZZZZZZZZZZZZZZZZZZ
- 0 ZZZZZZZZZZZZZZZZZZZZ
+ 2 ________________..._
+ 1 ZZZZZZZZZZZZZZZZ...Z
+ 0 ZZZZZZZZZZZZZZZZ...Z
 ```
 ```props
 decor burning = true
@@ -479,6 +498,23 @@ decor burning = true
 - Floor hole cols 8-10 = c1_c02's ceiling hole; falling back through it is the way home. Landing cols 5-7 (@ col 6).
 - Hole (3) -> floor -> grate cols 15-16 (h2, gap 1, +2) over fire spikes; the debris O drops after ~0.85 s, keep moving. Grate -> crystal plank (h4, cols 18-19): gap 1, +2, inside 0.5 s.
 
+### c1_c02c — cellars under the fire
+```
+   012345678901234567890123456789012345678901234567890123456789
+10 ZZZZZZZZZZZZZZZZ...ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ...ZZZZ
+ 9 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkOkkkkkOkkkkkkkkkkkkkkZ
+ 8 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkZ
+ 7 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkSkkkkkkkkZ
+ 6 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkWWWkkkkkkkkZ
+ 5 ZkkkkkkkkkkkkkkkkkkkkkkkkkkkkWWWkkkkkkkkkkkkkkkkWWWkkkkkkkkZ
+ 4 ZkkkkkkkkkkkkkkkkkkkkkWWkkkkkWWWkkkkkkkkkkkkkWWkWWWkkkkkkkkZ
+ 3 ZkkHkklkkkkkkkkkk@kkkkWWkkVkkWWWkkkkGkkkkkl@kWWkWWWkkkkkkkkZ
+ 2 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ~~~~~~~~~ZZZZZZZZZZZZZZZZZZ
+ 1 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+ 0 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
+```
+- Second way c02 -> c03: fall (or jump) into the hole in the street and walk under the burning scaffolds.
+
 ### c1_c03 — collapsing scaffolds
 ```
    0123456789012345678901234567890123456789
@@ -491,8 +527,8 @@ decor burning = true
  4 .......h.G..h......WWWWW...w...w........
  3 .@yl...WWWWWW..==...w.w..............xp.
  2 _____...w..w........w.w.............____
- 1 ZZZZZ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ZZZZ
- 0 ZZZZZ%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%ZZZZ
+ 1 ZZZZZ^^^^^^^^^^^^^^^^^^^^^^^^^^^Z...ZZZZ
+ 0 ZZZZZ%%%%%%%%%%%%%%%%%%%%%%%%%%%Z...ZZZZ
 ```
 ```props
 decor burning = true

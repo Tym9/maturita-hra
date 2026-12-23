@@ -26,6 +26,10 @@
 - Bait the lesson: put the thing in the way of the obvious jump (an arch in flight), so doing the natural thing teaches the rule.
 - Same mechanic, three uses: safe platform -> over spikes -> as a wall.
 - Silhouette: no plain box. Overhangs, eaves, uneven ceilings, open sky; dark mass inside, bright edges.
+- **Loops, not a corridor** (measured 2026-12-23 on the seven A-side maps of an installed Celeste; ours in brackets were 0-1 before): 3-11 loops per chapter, most of them only 3-6 rooms around; a quarter to a third of rooms touch 3+ neighbours; 2-19 dead ends of mostly 1-2 rooms; about 1-3 respawns per room. So: split, 1-3 rooms, rejoin. 2-3 loops per chapter now; put new ones into the empty corner of a stair (a cell that touches two rooms).
+- Neither branch is marked as the side one. The second way differs in kind (roof, cellar, gorge, shaft), not only in difficulty, and is visible from the split.
+- A pit may lead to a room instead of death (c4_b03 -> c4_b02b): the player learns the world continues below the frame.
+- The world notices the player: lamps light up as you pass, chains swing, corporate eyes follow, birds leave. Celeste does it with hundreds of torches and eyes (Mirror Temple: 585 torches, 468 eyes).
 - Something moves in every room even when the player stands still (`RoomLife` does the basics: motes, chains, birds, lamp light). Decor is never red, orange or teal.
 
 **Enemies**
@@ -90,35 +94,35 @@ Totals: 8 hazards, 12 obstacles, 6 enemies (min 3 each).
 - c Upper city (6): Corporate Plaza alarm c01, barricade turret, 1×3 Clock Tower hammers c03, Vesper on the radio c04, cable gantry over the abyss, inner wall walk.
 - d Citadel (7): blast-door gate d01, 2×2 security court (drones), press shaft, drill log terminal d04, steam elevator, terrace view d06, back workshops d07 → c4.
 - Crossroads c04 (2026-12-23): two gates, levers at the end of two branches in any order: clock roofs c04f-c04g (rhythm blocks), backstage c04b-c04e (two layers).
-- 35 rooms with the big crystal room, 12 crystals, 17 enemies, 5 checkpoints.
+- 37 rooms with the big crystal room, 12 crystals, 17 enemies, 5 checkpoints.
 
 **c4 The North Face — the climb to the HQ** (`LEVEL_c4.md`). Bare rock, snow and wind above the city; the corp cable car hauls crystals up to the HQ gate in the cliff. First chapter with **open rooms** (no ceilings or framing walls; edges without a neighbour are invisible walls). Signature: **mountain wind** (`}` gusts across a room: telegraph, gust, calm) on open faces; ↑ → 19 screens, altitude backdrop (STYLE_MOUNTAIN).
 - a Scree above the city (7): citadel back gate a01, scree field, wind intro a03, miners' trail, chimney, overhang, refuge hut a07.
 - b Cable car (7): lower station b01, first pylon (springs), catwalks under the cable (drone), maintenance shed b04, second pylon (+ frozen-pulley gauntlet b05b), upper station.
 - c The ridge (7): knife-edge tailwind c01, avalanche couloirs, ice wall, Vesper radio in a cave c04, blighted ridge (drone), summit buttress, the saddle view c07.
 - d The HQ gate (7): fortifications d01, lift shaft in the cliff, searchlight walkway (drones), guardroom log d04, blast-door presses, cliff gallery, the main gate d07 → `level1` (the descent).
-- 28 rooms, 12 crystals, 15 enemies, 4 checkpoints.
+- 32 rooms, 12 crystals, 15 enemies, 4 checkpoints.
 
 **c5 The Foundry — down the great shaft** (`LEVEL_c5.md`, `levels/c5`, replaces `level1` in the campaign). The corp's foundry is built in tiers into the walls of the great shaft under the HQ; Otis gives the stolen Gravity Coil in the old workshops at the shaft head. Signature: **dash**, then **slag** `m`, **dash shards** `*`, **cog saws** `Q`; finale = slag flood `u` pouring down the shaft (1×3 chase). Open shaft rooms (ledges, tiers, scaffolds over the shaft's air), **down-exits** (gap in the bottom row over the room below, `@` right under it). ↓ → 23 screens, backdrop STYLE_FOUNDRY (redder with depth).
 - a Shaft head (7): Otis + coil a01, dash with stakes a02, scaffolds a03, ore chute a04, crevice a05, winch (winged crystal) a06, lift-station view a07.
 - b Foundry tiers (7): loudspeaker tier b01, slag intro b02, shard intro b03, Hron b04, crucible b05 (+ shard gauntlet b05b), ingot conveyors b06.
 - c Casting halls (7): saw intro c01, saw shaft c02, mould presses c03, Vesper radio c04, saw loop c05, cooling shaft c06, gantry c07.
 - d Slag sluice (7): alarm gallery d01, slag cascade d02, valve hall d03, smelter log d04, siren d05, slag-flood chase d06 (1×3), the mines' mouth d07 → c6.
-- 28 rooms, 12 crystals, 15 enemies, 4 checkpoints.
+- 32 rooms, 12 crystals, 15 enemies, 4 checkpoints.
 
 **c6 The Crystal Mines** (`LEVEL_c6.md`, `levels/c6`, replaces `level2`). Under the foundry's sump: timbered galleries, living crystal veins, deep corp shafts. Signature: **grapple** (anchors `+`, Rusty's chest a01), then **drill** (rock plugs `r`, chest c01); finale = the collapsing shaft (1×3). ↓ → 23 screens, backdrop STYLE_MINES.
 - a Upper galleries (8): Rusty + hook a01, broken gallery, old lift shaft, timber bridge (anchor chain), first vein (crystal spikes), tooth over the pit (winged), lift cage a07, first mine cart a08.
 - b Crystal veins (8): sector B catwalks b01, mines + crawler intro b02, moving anchors b03, miner's niche b04, the great geode b05 (+ breakable-anchor gauntlet b05b), vein gallery b06, cart under the hanging rock b07 (crouch).
 - c Deep shafts (7): drill station c01, bore shaft, hook-and-drill line, Vesper radio c04, crawler pillars, blast shaft, gantry c07.
 - d Sector D (7): gate gallery d01, crystal cascade, charge hall, blasting booth d04, detonator d05, collapsing shaft d06 (1×3), the blast door d07 → c7.
-- 30 rooms, 12 crystals, 18 enemies, 4 checkpoints.
+- 34 rooms, 12 crystals, 18 enemies, 4 checkpoints.
 
 **c7 The Mining Complex & Reactor** (`LEVEL_c7.md`, `levels/c7`, replaces `level3`). The corp's machine complex over the failing core. Signature: **gravity fields** `:` (fall upward inside, walk the ceiling), then tesla arcs `i`, anomaly walls `n`, rhythm blocks `[` `]`, dampeners `-`, the echo `?`. ↓ → 23 screens, backdrop STYLE_REACTOR.
 - a Security docks (7): first field over a safe pit a01, stakes a02, field lifts a03, tesla intro a04, ceiling spikes a05, winged a06, guard post a07.
 - b Processing plant (7): belts b01, anomaly wall intro b02, floating blocks b03, technician's booth b04, sorting hall with ceiling crawlers b05 (+ gauntlet b05b), rhythm blocks b06.
 - c Reactor approach (7): dampener intro c01, pump shaft, arc hall, Vesper in person c04, echo chases c05–c06, gantry c07.
 - d Core (7): gate gallery d01, field cascade, coolant hall, control booth d04, shaft rim d05, the reactor shaft d06 (1×3), the reactor door d07 → `boss_room`.
-- 28 rooms, 12 crystals, 15 enemies, 4 checkpoints.
+- 32 rooms, 12 crystals, 15 enemies, 4 checkpoints.
 
 **Boss: Reactor Warden** (corporate mech). BUILT (P1 + P2): arena `c7_boss` is one screen (`LEVEL_boss.md` → `boss_room.tscn`), checkpoint per phase; P3 below is still only a plan.
 - P1: steam-bolt volleys + piston slams; slam exposes the core → wrench/hook it.

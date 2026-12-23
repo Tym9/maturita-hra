@@ -1,0 +1,57 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_xlq8g"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_wml0b"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_s4ns2"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="4_8ihfm"]
+[ext_resource type="PackedScene" path="res://mechanics/rhythm_block.tscn" id="5_qpdxh"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_uocki"]
+[ext_resource type="PackedScene" path="res://mechanics/molten_slag.tscn" id="7_oxvko"]
+
+[node name="c5_b03b" type="Node2D" unique_id=656082467]
+script = ExtResource("1_xlq8g")
+room_id = "c5_b03b"
+
+[node name="Background" type="ColorRect" parent="." unique_id=853877096]
+z_index = -10
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.11, 1)
+
+[node name="Decor" type="Node2D" parent="." unique_id=304314810]
+script = ExtResource("2_wml0b")
+style = 4
+
+[node name="Back" type="TileMapLayer" parent="." unique_id=388169306]
+z_index = -2
+tile_set = ExtResource("3_s4ns2")
+collision_enabled = false
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=204316605]
+tile_map_data = PackedByteArray("AAAAAAIAAAACAAIAAAABAAIAAAACAAIAAAACAAIAAAACAAIAAAADAAIAAAACAAIAAAAAAAMAAAACAAIAAAABAAMAAAACAAIAAAACAAMAAAACAAIAAAADAAMAAAACAAIAAAAAAAQAAAACAAIAAAABAAQAAAACAAIAAAACAAQAAAACAAIAAAAAAAUAAAACAAIAAAABAAUAAAACAAIAAAACAAUAAAACAAIAAAAAAAYAAAACAAIAAAABAAYAAAACAAIAAAACAAYAAAACAAIAAAAAAAcAAAACAAIAAAABAAcAAAACAAIAAAACAAcAAAACAAIAAAAAAAgAAAACAAIAAAABAAgAAAACAAIAAAACAAgAAAACAAIAAAADAAgAAAACAAIAAAAOAAgAAAACAAIAAAAAAAkAAAACAAIAAAABAAkAAAACAAIAAAACAAkAAAACAAIAAAADAAkAAAACAAIAAAAEAAkAAAACAAIAAAAFAAkAAAACAAIAAAAGAAkAAAACAAIAAAAHAAkAAAACAAIAAAAIAAkAAAACAAIAAAAJAAkAAAACAAIAAAAKAAkAAAACAAIAAAALAAkAAAACAAIAAAAMAAkAAAACAAIAAAANAAkAAAACAAIAAAAOAAkAAAACAAIAAAASAAkAAAACAAIAAAATAAkAAAACAAIAAAAAAAoAAAACAAIAAAABAAoAAAACAAIAAAACAAoAAAACAAIAAAADAAoAAAACAAIAAAAEAAoAAAACAAIAAAAFAAoAAAACAAIAAAAGAAoAAAACAAIAAAAHAAoAAAACAAIAAAAIAAoAAAACAAIAAAAJAAoAAAACAAIAAAAKAAoAAAACAAIAAAALAAoAAAACAAIAAAAMAAoAAAACAAIAAAANAAoAAAACAAIAAAAOAAoAAAACAAIAAAASAAoAAAACAAIAAAATAAoAAAACAAIAAAA=")
+tile_set = ExtResource("3_s4ns2")
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1937190519]
+position = Vector2(24, 23)
+script = ExtResource("4_8ihfm")
+
+[node name="RhythmA" parent="." unique_id=964346602 instance=ExtResource("5_qpdxh")]
+position = Vector2(112, 48)
+size = Vector2i(3, 1)
+period = 4.0
+
+[node name="RhythmB" parent="." unique_id=1429273055 instance=ExtResource("5_qpdxh")]
+position = Vector2(208, 48)
+size = Vector2i(3, 1)
+set_b = true
+period = 4.0
+
+[node name="Clock" type="Node2D" parent="." unique_id=2083639804]
+position = Vector2(152, 104)
+script = ExtResource("6_uocki")
+kind = 8
+
+[node name="Slag" parent="." unique_id=1022434542 instance=ExtResource("7_oxvko")]
+position = Vector2(144, 131)
+size = Vector2(160, 13)

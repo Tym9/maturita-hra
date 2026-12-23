@@ -63,6 +63,7 @@ start_items wrench gravity_coil
 kit dash hook drill
 c6_a01 0 0
 c6_a02 2 0
+c6_a02b 3 0
 c6_a03 2 1
 c6_a04 3 2
 c6_a05 4 3
@@ -72,6 +73,7 @@ c6_a08 6 5
 c6_b01 8 5
 c6_b02 9 6
 c6_b03 10 7
+c6_b03b 12 7
 c6_b04 11 8
 c6_b05 12 8
 c6_b05b 13 8
@@ -81,6 +83,7 @@ c6_c01 16 10
 c6_c02 17 11
 c6_c02h 15 12
 c6_c03 18 12
+c6_c03b 20 12
 c6_c04 19 13
 c6_c05 20 13
 c6_c06 21 14
@@ -178,6 +181,34 @@ X initial_items = Array[String](["grapple_hook", "health_pack", "vision_pill"])
 ```props
 
 ```
+
+### c6_a02b — the hanging gallery
+```
+   01234567890123456789
+21 ...........#########
+20 ...............#####
+19 .................###
+18 .......+.........###
+17 .@l..............###
+16 ###...........######
+15 ##............######
+14 ##..............####
+13 #................###
+12 #..........x.....###
+11 #.......#######..###
+10 ........#######...##
+ 9 ........######....##
+ 8 ...............+..##
+ 7 ..................##
+ 6 l@..............x.##
+ 5 ##.......###########
+ 4 ##.......###########
+ 3 ##.......###########
+ 2 ##.......###########
+ 1 ###...^^^###########
+ 0 ###...##############
+```
+- Second way a02 -> a04 around the lift shaft: down on the right, back on the left.
 
 ### c6_a03 — the old lift shaft
 ```
@@ -393,6 +424,27 @@ room checkpoint = true
 +3 period = 2.5
 ```
 
+### c6_b03b — the breathing vein
+```
+   01234567890123456789
+10 ####################
+ 9 ####..........######
+ 8 ###.............####
+ 7 .................###
+ 6 ........##.......###
+ 5 ....[[..##..]]....##
+ 4 ........##........##
+ 3 .@l.....##.......l##
+ 2 ####^^^^##^^...#####
+ 1 ############...#####
+ 0 ############...#####
+```
+```props
+[ period = 4.0
+] period = 4.0
+```
+- Second way b03 -> b05: swapping blocks on both sides of a crystal rib (or just climb the rib).
+
 ### c6_b04 — the miner's niche
 ```
    01234567890123456789
@@ -423,7 +475,7 @@ room checkpoint = true
 17 ....................
 16 ................+...
 15 ..........+.........
-14 .@.l.........e...x@.
+14 .@.l.........@...x@.
 13 #####......%%%%..%%%
 12 #####..e...%%%%..%%%
 11 #####.%%%........%%%
@@ -587,10 +639,10 @@ C message = Array[String](["Zavřeli za námi vrata. Výtah stojí, telefon mlč
  9 ...............UUUUUUUU..UUUUUUU...UUUUU
  8 ...............UUUUUUUU............UUUUU
  7 ...................rr......D............
- 6 .........+....+....rr................UUU
- 5 ...................rr................UUU
- 4 ...................rr................UUU
- 3 ..@.xx.............UU.x.^^^..x.....l.UUU
+ 6 .........+....+....rr...................
+ 5 ...................rr...................
+ 4 ...................rr...................
+ 3 ..@.xx.............UU.x.^^^..x.....l....
  2 UUUUUU.............UUUUUUUUUUU....UUUUUU
  1 UUUUUU.............UUUUUUUUUUU....UUUUUU
  0 UUUUUU.............UUUUUUUUUUU....UUUUUU
@@ -598,6 +650,23 @@ C message = Array[String](["Zavřeli za námi vrata. Výtah stojí, telefon mlč
 ```props
 D patrol_distance = 24.0
 ```
+
+### c6_c03b — the driller's shortcut
+```
+   01234567890123456789
+10 UUUUUUUUUUUUUUUUUUUU
+ 9 UUUUUUUUUUUUUUUUUUUU
+ 8 UUUUU........rr.UUUU
+ 7 UU...........rr..UUU
+ 6 ..........UUUrr...UU
+ 5 ........lHUUUrr....U
+ 4 .......UUUUUUrr....U
+ 3 .@lx...UUUUUUrr....U
+ 2 UUUUUUUUUUUUUUUU...U
+ 1 UUUUUUUUUUUUUUUU...U
+ 0 UUUUUUUUUUUUUUUU...U
+```
+- Second way c03 -> c05: drill through, land in the middle of the crawler pillars.
 
 ### c6_c04 — survey niche
 ```
@@ -627,7 +696,7 @@ D patrol_distance = 24.0
  9 .............+.......+.....UUUUUUU....UU
  8 ...........................UUUUUUU....UU
  7 ..............................rr......UU
- 6 .........e.......e.......e....rr......UU
+ 6 .........e.......@.......e....rr......UU
  5 ........UUU.....UUU.....UUU...rr......L.
  4 .@.x.l..UUU.....UUU..K..UUU.x.rr.x...xLC
  3 UUUUUU..UUU.....UUU.UUU.UUUUUUUUUU...UUU

@@ -1,0 +1,84 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_t2qlg"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_pjmo3"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_1iro4"]
+[ext_resource type="PackedScene" path="res://mechanics/pressure_spring.tscn" id="4_phmds"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="5_bkbyj"]
+[ext_resource type="PackedScene" path="res://mechanics/crumbling_platform.tscn" id="6_7ml85"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_ttwsy"]
+[ext_resource type="PackedScene" path="res://enemies/patrol_guard.tscn" id="8_m4u2q"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="9_mb3hq"]
+
+[node name="c4_b02b" type="Node2D" unique_id=455094877]
+script = ExtResource("1_t2qlg")
+room_id = "c4_b02b"
+screens = Vector2i(2, 1)
+
+[node name="Background" type="ColorRect" parent="." unique_id=76967915]
+z_index = -10
+offset_right = 640.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.11, 1)
+
+[node name="Decor" type="Node2D" parent="." unique_id=302304850]
+script = ExtResource("2_pjmo3")
+style = 3
+altitude = true
+
+[node name="Back" type="TileMapLayer" parent="." unique_id=703759790]
+z_index = -2
+tile_set = ExtResource("3_1iro4")
+collision_enabled = false
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1508473251]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAIAAAABAAAAAAABAAIAAAACAAAAAAABAAIAAAADAAAAAAABAAIAAAAEAAAAAAABAAIAAAAFAAAAAAABAAIAAAAdAAAAAAABAAIAAAAeAAAAAAABAAIAAAAfAAAAAAABAAIAAAAlAAAAAAABAAIAAAAmAAAAAAABAAIAAAAnAAAAAAABAAIAAAAhAAMAAAABAAIAAAAiAAMAAAABAAIAAAAjAAMAAAABAAIAAAAkAAMAAAABAAIAAAAlAAMAAAABAAIAAAAmAAMAAAABAAIAAAAnAAMAAAABAAIAAAAhAAQAAAAAAAIAAAAiAAQAAAAAAAIAAAAjAAQAAAAAAAIAAAAkAAQAAAAAAAIAAAAlAAQAAAAAAAIAAAAmAAQAAAAAAAIAAAAnAAQAAAAAAAIAAAAhAAUAAAAAAAIAAAAiAAUAAAAAAAIAAAAjAAUAAAAAAAIAAAAkAAUAAAAAAAIAAAAlAAUAAAAAAAIAAAAmAAUAAAAAAAIAAAAnAAUAAAAAAAIAAAAOAAYAAAABAAIAAAAPAAYAAAABAAIAAAAQAAYAAAABAAIAAAARAAYAAAABAAIAAAASAAYAAAABAAIAAAAhAAYAAAAAAAIAAAAiAAYAAAAAAAIAAAAjAAYAAAAAAAIAAAAkAAYAAAAAAAIAAAAlAAYAAAAAAAIAAAAmAAYAAAAAAAIAAAAnAAYAAAAAAAIAAAAIAAcAAAABAAIAAAAJAAcAAAABAAIAAAAKAAcAAAABAAIAAAAOAAcAAAAAAAIAAAAPAAcAAAAAAAIAAAAQAAcAAAAAAAIAAAARAAcAAAAAAAIAAAASAAcAAAAAAAIAAAAhAAcAAAAAAAIAAAAiAAcAAAAAAAIAAAAjAAcAAAAAAAIAAAAkAAcAAAAAAAIAAAAlAAcAAAAAAAIAAAAmAAcAAAAAAAIAAAAnAAcAAAAAAAIAAAAIAAgAAAAAAAIAAAAJAAgAAAAAAAIAAAAKAAgAAAAAAAIAAAAOAAgAAAAAAAIAAAAPAAgAAAAAAAIAAAAQAAgAAAAAAAIAAAARAAgAAAAAAAIAAAASAAgAAAAAAAIAAAAbAAgAAAABAAIAAAAcAAgAAAABAAIAAAAdAAgAAAABAAIAAAAeAAgAAAABAAIAAAAhAAgAAAAAAAIAAAAiAAgAAAAAAAIAAAAjAAgAAAAAAAIAAAAkAAgAAAAAAAIAAAAlAAgAAAAAAAIAAAAmAAgAAAAAAAIAAAAnAAgAAAAAAAIAAAAAAAkAAAABAAIAAAABAAkAAAABAAIAAAACAAkAAAABAAIAAAADAAkAAAABAAIAAAAEAAkAAAABAAIAAAAFAAkAAAABAAIAAAAGAAkAAAABAAIAAAAHAAkAAAABAAIAAAAIAAkAAAAAAAIAAAAJAAkAAAAAAAIAAAAKAAkAAAAAAAIAAAALAAkAAAABAAIAAAAMAAkAAAABAAIAAAANAAkAAAABAAIAAAAOAAkAAAAAAAIAAAAPAAkAAAAAAAIAAAAQAAkAAAAAAAIAAAARAAkAAAAAAAIAAAASAAkAAAAAAAIAAAATAAkAAAABAAIAAAAUAAkAAAABAAIAAAAVAAkAAAABAAIAAAAWAAkAAAABAAIAAAAXAAkAAAABAAIAAAAYAAkAAAABAAIAAAAZAAkAAAABAAIAAAAaAAkAAAABAAIAAAAbAAkAAAAAAAIAAAAcAAkAAAAAAAIAAAAdAAkAAAAAAAIAAAAeAAkAAAAAAAIAAAAfAAkAAAABAAIAAAAgAAkAAAABAAIAAAAhAAkAAAAAAAIAAAAiAAkAAAAAAAIAAAAjAAkAAAAAAAIAAAAkAAkAAAAAAAIAAAAlAAkAAAAAAAIAAAAmAAkAAAAAAAIAAAAnAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAADAAoAAAAAAAIAAAAEAAoAAAAAAAIAAAAFAAoAAAAAAAIAAAAGAAoAAAAAAAIAAAAHAAoAAAAAAAIAAAAIAAoAAAAAAAIAAAAJAAoAAAAAAAIAAAAKAAoAAAAAAAIAAAALAAoAAAAAAAIAAAAMAAoAAAAAAAIAAAANAAoAAAAAAAIAAAAOAAoAAAAAAAIAAAAPAAoAAAAAAAIAAAAQAAoAAAAAAAIAAAARAAoAAAAAAAIAAAASAAoAAAAAAAIAAAATAAoAAAAAAAIAAAAUAAoAAAAAAAIAAAAVAAoAAAAAAAIAAAAWAAoAAAAAAAIAAAAXAAoAAAAAAAIAAAAYAAoAAAAAAAIAAAAZAAoAAAAAAAIAAAAaAAoAAAAAAAIAAAAbAAoAAAAAAAIAAAAcAAoAAAAAAAIAAAAdAAoAAAAAAAIAAAAeAAoAAAAAAAIAAAAfAAoAAAAAAAIAAAAgAAoAAAAAAAIAAAAhAAoAAAAAAAIAAAAiAAoAAAAAAAIAAAAjAAoAAAAAAAIAAAAkAAoAAAAAAAIAAAAlAAoAAAAAAAIAAAAmAAoAAAAAAAIAAAAnAAoAAAAAAAIAAAA=")
+tile_set = ExtResource("3_1iro4")
+
+[node name="Spring" parent="." unique_id=92622570 instance=ExtResource("4_phmds")]
+position = Vector2(536, 48)
+
+[node name="Lantern" type="Node2D" parent="." unique_id=1284575486]
+position = Vector2(568, 48)
+script = ExtResource("5_bkbyj")
+
+[node name="Grate" parent="." unique_id=760778535 instance=ExtResource("6_7ml85")]
+position = Vector2(352, 69)
+
+[node name="Grate2" parent="." unique_id=1877845553 instance=ExtResource("6_7ml85")]
+position = Vector2(384, 69)
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1665686676]
+position = Vector2(264, 87)
+script = ExtResource("7_ttwsy")
+
+[node name="DeadTree" type="Node2D" parent="." unique_id=2029892323]
+position = Vector2(296, 96)
+script = ExtResource("5_bkbyj")
+kind = 3
+
+[node name="RespawnPoint2" type="Marker2D" parent="." unique_id=1360388182]
+position = Vector2(456, 119)
+script = ExtResource("7_ttwsy")
+
+[node name="Guard" parent="." unique_id=2093977332 instance=ExtResource("8_m4u2q")]
+position = Vector2(488, 116)
+
+[node name="RespawnPoint3" type="Marker2D" parent="." unique_id=745960517]
+position = Vector2(40, 135)
+script = ExtResource("7_ttwsy")
+
+[node name="Lantern2" type="Node2D" parent="." unique_id=739573090]
+position = Vector2(56, 144)
+script = ExtResource("5_bkbyj")
+
+[node name="Spikes" type="Area2D" parent="." unique_id=56446061]
+position = Vector2(176, 144)
+script = ExtResource("9_mb3hq")
+count = 3
+
+[node name="Spikes2" type="Area2D" parent="." unique_id=460395802]
+position = Vector2(304, 144)
+script = ExtResource("9_mb3hq")
+count = 8

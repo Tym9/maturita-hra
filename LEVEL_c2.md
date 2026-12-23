@@ -38,10 +38,12 @@ chapter res://levels/c2/chapter2.tscn
 start_items wrench
 c2_a01 0 0
 c2_a02 2 -1
+c2_a02b 3 -1
 c2_a03 2 -2
 c2_a04 3 -3
 c2_a05 3 -4
 c2_a06 5 -5
+c2_a06b 6 -5
 c2_a07 5 -6
 c2_b01 6 -6
 c2_b02 7 -8
@@ -61,6 +63,7 @@ c2_c06 15 -16
 c2_d01 16 -16
 c2_d02 18 -16
 c2_d03 18 -18
+c2_d03b 19 -17
 c2_d04 19 -18
 c2_d05 20 -19
 c2_d06 20 -20
@@ -141,9 +144,9 @@ room checkpoint = true
 17 #....l.......#######
 16 #_______.....#######
 15 ########...........#
-14 ########...........#
-13 ########...........#
-12 ########....p....x.#
+14 ########............
+13 ########............
+12 ########....p....x..
 11 ########...____%%%%#
 10 ########...#########
  9 ########...#########
@@ -159,6 +162,23 @@ room checkpoint = true
 ```
 - Entry L at h1 (alcove cols 0-7, hay grate step at h3), exit through the top row cols 3-5 (a03 floor hole cols 3-5). Climb: face col 8 up to T1 h6 (cols 8-10, wall-jump shaft cols 8-10), C face up to T2 h12 (cols 11-14 rest), leap left onto B face col 7, T3 h17 (cols 0-7) under the hole. A fall always lands on T1/T2/floor, never on spikes.
 - Skill crystal: the shelf (cols 13-19, h18) overhangs T2; from T2 col 12 double-jump up the shelf end and climb its 2-row face. Visible from T2.
+
+### c2_a02b — root cellar
+```
+   01234567890123456789
+10 ####...#############
+ 9 #.........O........#
+ 8 #..................#
+ 7 #..................#
+ 6 #.......____.......#
+ 5 #.......####.......#
+ 4 #............==....#
+ 3 ...................#
+ 2 .................__#
+ 1 .@l..III...III...###
+ 0 ____________________
+```
+- Second way a02 -> a04 (skips the furrow): crate, grate, ledge, hole.
 
 ### c2_a03 — the furrow
 ```
@@ -206,7 +226,7 @@ room checkpoint = true
  3 .......###...FFFF###
  2 .......###...FFcF###
  1 .@y....###..lFFFF###
- 0 ####################
+ 0 ####...#############
 ```
 - Entry L at h1 (corridor cols 0-3, `@` col 1), 3-wide wall-jump chimney cols 4-6 (wall face col 3 vs boulder column cols 7-9) up to R1 h10; leap the 3-wide cleft (cols 10-12, falling rocks at cols 10 and 12 row 20) and climb the terrace face (col 13) to T2 h17; blight patch `II` cols 15-16 on T2, exit through the top row cols 16-18 (a05 floor hole cols 16-18).
 - Secret: the cleft floor (cols 10-12, row 0) is a dead-end shelf that runs straight into the terrace wall; the pocket cols 13-16, h1-h3 is all `F`, crystal `c` at col 15 h3. A lantern on the shelf (col 12) is the only hint; return by wall jumps up the 3-wide cleft.
@@ -235,9 +255,9 @@ room checkpoint = true
 21 ###...##############
 20 #..................#
 19 #..................#
-18 #....l..x..........#
-17 __________.........#
-16 ##########.........#
+18 #....l..x...........
+17 __________..........
+16 ##########..........
 15 ##########.......WWW
 14 ##########==.....WWW
 13 ##########.......L.#
@@ -257,6 +277,23 @@ room checkpoint = true
 ```
 - Entry L at h1 (cols 0-4, `@` col 2), climb the well drum face col 5 (h6), cross the 4-wide hollow (key `K` col 11, spikes cols 8-9 on its floor; leave by climbing the right rim face) to the plank fence face col 14 -> T2 h12 (cols 14-16), leap left to the cliff face col 9 (rest on the hay grate h15, cols 10-11) -> T3 h18 under the top hole cols 3-5 (a07 floor hole cols 3-5).
 - Key/backtrack: caged crystal `C` col 18 h12 behind key block `L` (col 17, h12-13) under a plank slab; bring the key from the well. Falling from the fence drops into the shaft/hollow right half (safe), spikes only on the left half.
+
+### c2_a06b — under the street
+```
+   01234567890123456789
+10 ###...##############
+ 9 ##.......O.O......##
+ 8 #..................#
+ 7 .._____............#
+ 6 ...................#
+ 5 .@l.........II.....#
+ 4 WWW...___..____....#
+ 3 ###...###..####....#
+ 2 ###...###..####...##
+ 1 ###^^^###^^####^^^##
+ 0 ####################
+```
+- Second way a06 -> b01: from the fence into the cellar, back over the entrance and up into the street.
 
 ### c2_a07 — village edge
 ```
@@ -292,8 +329,8 @@ room checkpoint = true
  4 ........xRRRRR..WWWWWWW.WWWWWWWWWW######
  3 ........%WWWWW..WWWWWWW.WWWWWWWWWW######
  2 .......%%WWWWW..WWWWWWW.WWWWWWWWWW######
- 1 ..@x.y%%%WWWWW^^WWWWWWW.WWWWWWWWWW######
- 0 ______%%%____%%%_______%________________
+ 1 ..@...%%%WWWWW^^WWWWWWW.WWWWWWWWWW######
+ 0 ___...%%%____%%%_______%________________
 ```
 ```props
 room checkpoint = true
@@ -685,15 +722,32 @@ D patrol_distance = 24.0
  7 #kxkkkkkkkkkkkk....#
  6 ####kkkkkkkkkkk....#
  5 ####kkkkkkkkkkk....#
- 4 #######kkkkkkkk....#
- 3 #######kkkkkkkk....#
- 2 ##########kkkkk....#
+ 4 #######kkkkkkkk.....
+ 3 #######kkkkkkkk.....
+ 2 ##########kkkkk.....
  1 ##########k@kkk...##
  0 _%%%%#####___.....##
 ```
 - Arrive through the floor hole (cols 13-17, from d02); floor ledge cols 10-12 with `@` (col 11). Switchback 1 climbs left: A h3 -> B h5 -> C h7 (cols 7-9 / 4-6 / 1-3), switchback 2 returns right over crumbling grates (h9, cols 5-8) onto the guard shelf (h11, cols 9-14, guard patrols it, a rock hangs over it at col 12). Falling off the grates drops onto B (safe).
 - Main path: shelf -> F (h13, cols 15-19) -> exit plate G (h15, cols 16-19), a rock over F (col 15). Exit R at h15 (rows 15-18 open) into d04's plate at h4 (same row).
 - Skill detour (crystal visible in the notch, h18 cols 5-7): from the shelf's left end climb the face (col 7, h13-h17) in the shaft cols 8-10 and mantle onto the notch; a rock at the ceiling (col 8) shakes loose while you climb - step off or time it. Dead end, drop back down.
+
+### c2_d03b — shepherd's cellar
+```
+   01234567890123456789
+10 ##############...###
+ 9 ##.................#
+ 8 #..................#
+ 7 #.............S....#
+ 6 #..........____....#
+ 5 #.....==...####....#
+ 4 ...........####....#
+ 3 ....##.....####....#
+ 2 .@l.##.II..####.xp.#
+ 1 ______%%%%%____%%%%#
+ 0 ####################
+```
+- Second way d03 -> d04: up through the floor of the hut.
 
 ### c2_d04 — shepherd's hut
 ```
@@ -704,11 +758,11 @@ D patrol_distance = 24.0
  7 ...wwwwwwwwwww......
  6 ...wwbwwwwwoww......
  5 ...wwwwdwwwwww......
- 4 .@.wwwwdw5wwHwlxxp..
- 3 _______________%%%__
- 2 ####################
- 1 ####################
- 0 ####################
+ 4 .@.wwwwdw5wwHw...p..
+ 3 ______________...%__
+ 2 ##############...###
+ 1 ##############...###
+ 0 ##############...###
 ```
 ```props
 5 dialogue_pages = Array[String](["Ty lezeš taky až sem? Znám zkratku, kudy chodí kozy... Jenže babička zůstala ve zvonici!", "Vrátím se pro ni. Ty lez dál a řekni odboji, že Smallville se nevzdá!"])

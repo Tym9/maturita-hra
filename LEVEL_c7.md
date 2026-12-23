@@ -70,8 +70,10 @@ start_items wrench gravity_coil grapple_hook drill
 kit dash hook drill
 c7_a01 0 0
 c7_a02 2 0
+c7_a02b 3 0
 c7_a03 2 1
 c7_a04 3 2
+c7_a04b 5 2
 c7_a05 4 3
 c7_a06 5 4
 c7_a07 5 5
@@ -79,6 +81,7 @@ c7_b01 6 5
 c7_b01h 8 5
 c7_b02 7 6
 c7_b03 8 7
+c7_b03b 10 7
 c7_b04 9 8
 c7_b05 10 8
 c7_b05b 11 8
@@ -180,6 +183,34 @@ room checkpoint = true
 
 ```
 
+### c7_a02b — upside-down corridor
+```
+   01234567890123456789
+21 ZZZZZZZZZZZZZZZZZZZZ
+20 ......:::::::::.....
+19 ......:::::::::.....
+18 ......:::::::::.....
+17 ......:::::::::.....
+16 ......:::::::::.....
+15 ......:::::::::.....
+14 .@l...:::::::::.....
+13 BBBBBB^^^^^^^^^.....
+12 BBBBBBBBBBBBBBB...BB
+11 BBBBBBBBBBBBBBB...BB
+10 Z.....::::::::....ZZ
+ 9 Z.....::::::::....ZZ
+ 8 Z.....::::::::....ZZ
+ 7 Z.....::::::::....ZZ
+ 6 Z.....::::::::.BBBBB
+ 5 Z..............BBBBB
+ 4 Z.....^^^^^^^^^BBBBB
+ 3 Z..BBBBBBBBBBBBBBBBB
+ 2 Z..BBBBBBBBBBBBBBBBB
+ 1 Z..BBBBBBBBBBBBBBBBB
+ 0 Z..BBBBBBBBBBBBBBBBB
+```
+- Second way a02 -> a04 around the cargo lift: over the spikes on the ceiling, then the same back in a lower room.
+
 ### c7_a03 — the cargo lift shaft
 ```
    01234567890123456789
@@ -227,6 +258,34 @@ room checkpoint = true
 ```props
 
 ```
+
+### c7_a04b — two membranes
+```
+   01234567890123456789
+21 ZZZZZZZZZZZZZZZZZZZZ
+20 ZZZZZZZZnn.........Z
+19 ZZZ.....nn.........Z
+18 ........nn.........Z
+17 .@l.....nn.......l.Z
+16 ZZZZZZZZZZ....ZZZZZZ
+15 ZZZZZZZZZZ....ZZZZZZ
+14 ZZZZZZZZZZ....ZZZZZZ
+13 ZZZZ....nn........ZZ
+12 ZZ......nn........ZZ
+11 Z.......nn........ZZ
+10 Z.......nn........ZZ
+ 9 Z.......nn........ZZ
+ 8 Z.......nn........ZZ
+ 7 Z.......nn........ZZ
+ 6 Z.......nn........ZZ
+ 5 Z.......nn.......lZZ
+ 4 Z...^^^^BBBBBBBBBBBB
+ 3 Z...BBBBBBBBBBBBBBBB
+ 2 Z...BBBBBBBBBBBBBBBB
+ 1 Z...BBBBBBBBBBBBBBBB
+ 0 Z...BBBBBBBBBBBBBBBB
+```
+- Second way a04 -> a06: dash right through the first wall, fall, dash left through the second one over the spikes.
 
 ### c7_a05 — the loading crevice
 ```
@@ -389,6 +448,27 @@ C message = Array[String](["Robin, jestli tohle slyšíš, jsi blízko. Krystaly
 ```props
 ```
 
+### c7_b03b — the metronome
+```
+   01234567890123456789
+10 ZZZZZZZZZZZZZZZZZZZZ
+ 9 ....................
+ 8 ....-----------.....
+ 7 ....-----\-----.....
+ 6 ....-----------.....
+ 5 ....-----------.....
+ 4 ....-[[[---]]]-.....
+ 3 ....-----------.....
+ 2 .@l.-----------.l...
+ 1 &&&&^^^^^^^^^^^&&...
+ 0 &&&&UUUUUUUUUUU&&...
+```
+```props
+[ period = 4.0
+] period = 4.0
+```
+- Second way b03 -> b05: no dash in the dampener, so the clock blocks are the only bridge.
+
 ### c7_b04 — the technician's booth
 ```
    01234567890123456789
@@ -419,7 +499,7 @@ C message = Array[String](["Robin, jestli tohle slyšíš, jsi blízko. Krystaly
 17 ..............D.....
 16 ....................
 15 ....................
-14 ..@.........l....l..
+14 ..@.........l....l@.
 13 &&&&&&&&&&&&.....&&&
 12 &&&&&&&&&&&&.....FF&
 11 &&&.Z............Fc&

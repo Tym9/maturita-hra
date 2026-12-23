@@ -62,6 +62,7 @@ start_items wrench
 hint_up_exits
 c4_a01 0 0
 c4_a02 2 -1
+c4_a02b 3 -1
 c4_a03 2 -2
 c4_a04 3 -2
 c4_a05 5 -3
@@ -69,6 +70,7 @@ c4_a06 5 -4
 c4_a07 6 -4
 c4_b01 7 -4
 c4_b02 8 -6
+c4_b02b 9 -5
 c4_b03 9 -6
 c4_b04 11 -6
 c4_b05 11 -8
@@ -84,6 +86,7 @@ c4_c06h 19 -12
 c4_c07 19 -13
 c4_d01 20 -13
 c4_d02 21 -15
+c4_d02b 22 -14
 c4_d03 22 -15
 c4_d04 23 -15
 c4_d05 23 -17
@@ -184,6 +187,23 @@ room checkpoint = true
 - Enter L (bottom screen) at h4 (rows 0-3 solid at col 0). `@` col 2. Boulders and ledges climb right: h4, h3, h5, h7, h10, then the overhang mass (top h13, cols 6-15); falling rocks `O` hang under it (cols 8, 12) over the h5 step, each drops once as you pass (4-tile clearance, run on). Climb left up the stair (h15, h17, h20) and cross the big slab (top h20, cols 5-16): two more rocks under it (cols 9, 13) over the h13 mass. No wind.
 - Exit T: open air above the slab, leave anywhere on cols 5-16 (a03's hole at cols 13-14 is the way up). Falling back down is safe.
 
+### c4_a02b — ice hollow
+```
+   01234567890123456789
+10 JJJJJJJJJ....JJJJJJJ
+ 9 ..JJJJJJ......JJJJJJ
+ 8 ....JJJ........JJJJJ
+ 7 ................JJJJ
+ 6 .......====......JJJ
+ 5 .................JJJ
+ 4 ...............JJJJJ
+ 3 ...............JJJJJ
+ 2 ............JJJJJJJJ
+ 1 .@l.....y...JJJJJJJJ
+ 0 JJJJJJJJJJJJJJJJJJJJ
+```
+- Second way a02 -> a04, and the net under the first grates of a04: who falls lands here instead of dying.
+
 ### c4_a03 — the first gust
 ```
    01234567890123456789
@@ -210,7 +230,7 @@ room checkpoint = true
  8 ................JJ......................
  7 ...............JJJ......................
  6 .....@.........JJJ......................
- 5 JJJJJJJJJ====JJJJJJJJJ====JJJ...====JJJJ
+ 5 JJJJJJJJJ..==JJJJJJJJJ====JJJ...====JJJJ
  4 JJJJJJJJJ....JJJJJJJJJ....JJJ.......JJJJ
  3 JJJJJJJJJ....JJJJJJJJJ....JJJ.......JJJJ
  2 JJJJJJJJJ....JJJJJJJJJ....JJJ.......JJJJ
@@ -350,6 +370,23 @@ S2 direction = Vector2(1, -1)
 ```
 - Arrive through the hole cols 12-14 (b01 cols 32-34) onto the ledge cols 8-11 h2 (`@` col 10; the lattice leg col 7 shelters it from the wind). Climb the right face of the leg (col 8: the wind pins you into it) ~8 tiles to the arm h10 (cols 10-14, rest). Spring S (col 10) + double jump onto the top slab h17 (cols 12-19) ; exit R at col 19, rows 17-21 open above the solid rows 11-16 (b03 floor h6).
 - Trick crystal: the angled spring S2 (col 14, direction (1,-1)) flings you onto the cable bracket h13 (cols 16-18, under the slab), crystal col 17 row 14; step off the bracket's left end to fall back to the arm. Wind `}` left (cycle default): wait in the lee of the leg between wall climbs; the arm is the rest.
+
+### c4_b02b — the gorge under the cable
+```
+   0123456789012345678901234567890123456789
+10 JJJJJJ.......................JJJ.....JJJ
+ 9 ........................................
+ 8 .................................S.l....
+ 7 .................................JJJJJJJ
+ 6 .....................====........JJJJJJJ
+ 5 ................@.y..............JJJJJJJ
+ 4 ..............JJJJJ..............JJJJJJJ
+ 3 ........JJJ...JJJJJ.........@.G..JJJJJJJ
+ 2 ..@l....JJJ^^^JJJJJ^^^^^^^^JJJJ..JJJJJJJ
+ 1 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+ 0 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
+```
+- Second way b02 -> b03 and the net under b03: gaps of b03 lead here, the spring throws you out behind the last pillar.
 
 ### c4_b03 — under the cable
 ```
@@ -728,6 +765,23 @@ V2 offset = 1.0
 - Arrive from below through the gap cols 11-13 (d01 exit cols 32-35 is d02 cols 12-15); the deck cols 14-17 (h3) with `@` col 16 is sheltered by the outer wall. Springs S: col 9 (floor cols 8-10) -> landing L1 cols 11-15 (h8, vent V col 13: cross in its 2 s idle) -> S col 15 -> landing L2 cols 8-14 (h12) -> S col 14 -> outer deck cols 15-19 (h15). Exit RIGHT at h15 (col 19 rows 15-17 open, rows 11-14 solid = d03 h4).
 - Turret T col 8 on L2 is covered by the block cols 10-11 (rows 12-13): stay right of it, the only exposure is the moment you spring up. Windows (cols 18-19, rows 5-9) open the shaft to the sky.
 - Crystal (skill detour): niche cut in the cliff cols 5-7, rows 8-10, floor h8. Spring col 9 and steer left onto col 7; the vent col 6 guards the way to the crystal col 5 (jump it in the idle).
+
+### c4_d02b — chimney under the walkway
+```
+   01234567890123456789
+10 JJJJJ......JJ..JJJJJ
+ 9 ...........JJ...JJJJ
+ 8 ................JJJJ
+ 7 ...................J
+ 6 .....==.....====...J
+ 5 .@l................J
+ 4 BBBB....JJ.......JJJ
+ 3 JJJJ....JJ.......JJJ
+ 2 JJJJ^^^^JJ^^^^^^^JJJ
+ 1 JJJJJJJJJJJJJJJJJJJJ
+ 0 JJJJJJJJJJJJJJJJJJJJ
+```
+- Second way d02 -> d03: wall jumps up the chimney past both drones.
 
 ### c4_d03 — searchlight walkway
 ```

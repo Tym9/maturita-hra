@@ -1,0 +1,54 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_r0fvq"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_41a5k"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_70uw0"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_bqgs2"]
+[ext_resource type="PackedScene" path="res://enemies/patrol_guard.tscn" id="5_81133"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="6_yru7h"]
+
+[node name="c3_b01b" type="Node2D" unique_id=453781152]
+script = ExtResource("1_r0fvq")
+room_id = "c3_b01b"
+
+[node name="Background" type="ColorRect" parent="." unique_id=565868086]
+z_index = -10
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.11, 1)
+
+[node name="Decor" type="Node2D" parent="." unique_id=735657390]
+script = ExtResource("2_41a5k")
+style = 2
+altitude = true
+
+[node name="Back" type="TileMapLayer" parent="." unique_id=1433781099]
+z_index = -2
+tile_set = ExtResource("3_70uw0")
+collision_enabled = false
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=34530888]
+tile_map_data = PackedByteArray("AAAQAAYAAAAHAAAAAAARAAYAAAAHAAAAAAASAAYAAAAHAAAAAAATAAYAAAAHAAAAAAAQAAcAAAAHAAAAAAARAAcAAAAHAAAAAAASAAcAAAAHAAAAAAATAAcAAAAHAAAAAAAQAAgAAAAHAAAAAAARAAgAAAAHAAAAAAASAAgAAAAHAAAAAAATAAgAAAAHAAAAAAAJAAkAAAAHAAAAAAAQAAkAAAAHAAAAAAARAAkAAAAHAAAAAAASAAkAAAAHAAAAAAATAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAABAAoAAAAHAAAAAAACAAoAAAAHAAAAAAADAAoAAAAHAAAAAAAEAAoAAAAHAAAAAAAFAAoAAAAHAAAAAAAGAAoAAAAHAAAAAAAHAAoAAAAHAAAAAAAIAAoAAAAHAAAAAAAJAAoAAAAHAAAAAAAKAAoAAAAHAAAAAAALAAoAAAAHAAAAAAAMAAoAAAAHAAAAAAAQAAoAAAAHAAAAAAARAAoAAAAHAAAAAAASAAoAAAAHAAAAAAATAAoAAAAHAAAAAAA=")
+tile_set = ExtResource("3_70uw0")
+
+[node name="Clock" type="Node2D" parent="." unique_id=1200924165]
+position = Vector2(88, 56)
+script = ExtResource("4_bqgs2")
+kind = 8
+
+[node name="Lantern" type="Node2D" parent="." unique_id=527090737]
+position = Vector2(280, 96)
+script = ExtResource("4_bqgs2")
+
+[node name="CorpBanner" type="Node2D" parent="." unique_id=1867914853]
+position = Vector2(40, 160)
+script = ExtResource("4_bqgs2")
+kind = 7
+
+[node name="Guard" parent="." unique_id=1369675168 instance=ExtResource("5_81133")]
+position = Vector2(88, 148)
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1717879399]
+position = Vector2(184, 151)
+script = ExtResource("6_yru7h")

@@ -1,0 +1,62 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_4jxmw"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_ohfpy"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_oyqh8"]
+[ext_resource type="PackedScene" path="res://mechanics/pressure_spring.tscn" id="4_67khu"]
+[ext_resource type="PackedScene" path="res://mechanics/crumbling_platform.tscn" id="5_k14d3"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="6_lmb15"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="7_mat6w"]
+[ext_resource type="PackedScene" path="res://mechanics/crystal_spikes.tscn" id="8_e4hyv"]
+
+[node name="c2_d03b" type="Node2D" unique_id=1362426683]
+script = ExtResource("1_4jxmw")
+room_id = "c2_d03b"
+
+[node name="Background" type="ColorRect" parent="." unique_id=3245246]
+z_index = -10
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.11, 1)
+
+[node name="Decor" type="Node2D" parent="." unique_id=1009370035]
+script = ExtResource("2_ohfpy")
+style = 1
+altitude = true
+
+[node name="Back" type="TileMapLayer" parent="." unique_id=313418407]
+z_index = -2
+tile_set = ExtResource("3_oyqh8")
+collision_enabled = false
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1878396994]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAALAAQAAAAGAAAAAAAMAAQAAAAGAAAAAAANAAQAAAAGAAAAAAAOAAQAAAAGAAAAAAATAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAATAAUAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAATAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAATAAgAAAAAAAAAAAAAAAkAAAAGAAAAAAABAAkAAAAGAAAAAAACAAkAAAAGAAAAAAADAAkAAAAGAAAAAAAEAAkAAAAGAAAAAAAFAAkAAAAGAAAAAAAGAAkAAAAFAAAAAAAHAAkAAAAFAAAAAAAIAAkAAAAFAAAAAAAJAAkAAAAFAAAAAAAKAAkAAAAFAAAAAAALAAkAAAAGAAAAAAAMAAkAAAAGAAAAAAANAAkAAAAGAAAAAAAOAAkAAAAGAAAAAAAPAAkAAAAFAAAAAAAQAAkAAAAFAAAAAAARAAkAAAAFAAAAAAASAAkAAAAFAAAAAAATAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAA=")
+tile_set = ExtResource("3_oyqh8")
+
+[node name="Spring" parent="." unique_id=1913386885 instance=ExtResource("4_67khu")]
+position = Vector2(232, 64)
+
+[node name="Grate" parent="." unique_id=1162563396 instance=ExtResource("5_k14d3")]
+position = Vector2(112, 85)
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1021052010]
+position = Vector2(24, 135)
+script = ExtResource("6_lmb15")
+
+[node name="Lantern" type="Node2D" parent="." unique_id=1541402007]
+position = Vector2(40, 144)
+script = ExtResource("7_mat6w")
+
+[node name="CrystalSpikes" parent="." unique_id=1599411413 instance=ExtResource("8_e4hyv")]
+position = Vector2(128, 144)
+
+[node name="Blight" type="Node2D" parent="." unique_id=827830800]
+position = Vector2(264, 144)
+script = ExtResource("7_mat6w")
+kind = 4
+
+[node name="Pylon" type="Node2D" parent="." unique_id=1391319411]
+position = Vector2(280, 144)
+script = ExtResource("7_mat6w")
+kind = 5

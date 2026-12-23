@@ -52,12 +52,14 @@ start_items wrench
 hint_up_exits
 c3_a01 0 0
 c3_a02 1 -2
+c3_a02b 2 -1
 c3_a03 2 -2
 c3_a04 3 -4
 c3_a05 4 -4
 c3_a06 5 -5
 c3_a07 5 -6
 c3_b01 6 -6
+c3_b01b 7 -7
 c3_b02 8 -7
 c3_b03 8 -8
 c3_b04 9 -8
@@ -172,9 +174,9 @@ room checkpoint = true
  6 &qqqoqqqqVqqqqqqqlq&
  5 &qqqqqqqqBqBBBBBBBB&
  4 &qqqoqqqqqqqqqqqqqq&
- 3 &qlqqqqqqVqqqqqqqqq&
- 2 &BBBBBBBqBqqqqqqqqq&
- 1 &qlxqqgqqqq@qqqqqqq&
+ 3 &qlqqqqqqVqqqqqqqqqq
+ 2 &BBBBBBBqBqqqqqqqqqq
+ 1 &qlxqqgqqqq@qqqqqqqq
  0 BBBBBBBBBBBBBBB...BB
 ```
 ```props
@@ -184,6 +186,26 @@ V3 offset = 2.0
 ```
 - Entry: floor hole cols 15-17 (a01 cols 35-37), ledge cols 3-14 h1 (`@` col 11). Slabs h3 (cols 1-7), h6 (cols 11-18), h9 (cols 1-7), h12 (cols 11-18): rises 2/3/3/3 across 3-wide gaps (cols 8-10) that each hold a pipe stub with a vent (idle 2.0 / warn 0.5 / blast 1.0 s, offsets 0 / 1.0 / 2.0): jump in the quiet window; a hit is 1 HP + knockback, never death.
 - Top slab h12: 2-high pipe block (cols 13-14) is the cover from the turret (col 17); hop it, then jump or stomp the turret to the exit R at h12-h15 (a03 h1-h4). A fall always lands on a lower slab or the entry floor.
+
+### c3_a02b — overflow chamber
+```
+   01234567890123456789
+10 &&&&&&&&&&...&&&&&&&
+ 9 &qqqqqqqqqqqqqqqqqq&
+ 8 &qqqoqqqqqqqqqqoqqq&
+ 7 &qqqqqqqq==qqqqqqqq&
+ 6 &qqqqqqqqqqqqqqqqqq&
+ 5 &qqoqqqqqqqqqqBBBBB&
+ 4 &qqqqqqqqqqqqqqqqqq&
+ 3 qqqqqqqqqqqqqqqqqqq&
+ 2 qqqqqqqqqqqqqqqqBBB&
+ 1 q@lqqVqqqVqqqqqqBBB&
+ 0 BBBBBBBBBBBBBBBBBBB&
+```
+```props
+V2 offset = 1.0
+```
+- Second way a02 -> a03: skips the upper culvert with the turret.
 
 ### c3_a03 — freight yard
 ```
@@ -198,7 +220,7 @@ V3 offset = 2.0
  3 .qqqoqqqqqqqqqqqqZZZoZZZZZq.&&&&&....BBB
  2 .qqqqqqqqqqqqWWqqZZZZZZZZZq.&&&&&....BBB
  1 .l@gqqqqqWqqqWWlqZZZZZZZZZx.&&&&&xl.gBBB
- 0 &ZZZZ~~~~~~~ZZZZZZZZZZZZZZ%%&&&&&ZZZZBBB
+ 0 &ZZZZ~~~~~...ZZZZZZZZZZZZZ%%&&&&&ZZZZBBB
 ```
 - Entry ledge cols 1-4 h1, belt cols 5-11 (along the travel direction; a crate at col 9 to hop), crate stack h3 (cols 13-14), container roof h4 (cols 17-25) with the guard (hop or stomp), gap 2, terrace h6 (cols 28-32) under the top hole cols 29-31 (a04 floor hole cols 9-11). Falls land on the yard floor.
 - Skill crystal: crane tower (cols 37-39, top h7, crystal col 38) is visible from the whole yard; reach it with a running jump from the terrace edge (4-tile gap, +1) or climb the tower face from the yard floor.
@@ -316,16 +338,16 @@ P4 offset = 1.2
 ### c3_b01 — factory gate
 ```
    0123456789012345678901234567890123456789
-10 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
+10 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&...&&&&
  9 &qqqqqqqqqqqqqqqqqBBBBBBBBBBBBBBqqqqqqq&
  8 &qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq&
  7 &qqoqqqoqqqoqqqqoqqqqqoqqqoqqqoqqqoqqqq&
  6 &qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq&
  5 &qqqqqqqqoqqqqqqqqqqqqqqoqqqqqqqoqqqqqq&
  4 .qqqqqqqqqqqqqqqqqqqqqlqqGqqgqqqqqqqqqq.
- 3 .qqqqqqqqqqqqqqqqqqqBBBBBBBBBBqqqqqqqqq.
- 2 .qqqqqqqqqqqqqqqqqWWZZZZZZZZZZqqqqqqqqq.
- 1 .g@q!pqqqqqqqlqxqqWWZZZZZZZZZZqqgqqqlql.
+ 3 .qqqqqqqqqqqqqqqqqqqBBBBBBBBBBqqqqSqqqq.
+ 2 .qqqqqqqqqqqqqqqqqWWZZZZZZZZZZqqqqWqqqq.
+ 1 .g@q!pqqqqqqqlqxqqWWZZZZZZZZZZqqgqWqlql.
  0 &BBBBBB~~~~~~~BBBBBBBBBBBBBBBBBBBBBBBBB&
 ```
 ```props
@@ -336,18 +358,35 @@ room checkpoint = true
 - Entry h1 (col 0, rows 1-4 open, row 0 solid), safe plate cols 0-6 with `@`, the loudspeaker pylon and a corp banner; exit h1 at col 39 (rows 1-4 open) into the bottom screen of b02. Belt cols 7-13 (optional, runs right).
 - Loading dock: crate stairs h2 -> h3, steel deck h4 (cols 20-29, 10 wide) with a guard patrolling it (hop or stomp), then a 3-tile drop to the street plate cols 30-39.
 
+### c3_b01b — factory roof
+```
+   01234567890123456789
+10 ....................
+ 9 ....................
+ 8 ....................
+ 7 .....\..............
+ 6 ....................
+ 5 .................l..
+ 4 ................&&&&
+ 3 ................&&&&
+ 2 ................&&&&
+ 1 ..g..G...&.@....&&&&
+ 0 &&&&&&&&&&&&&...&&&&
+```
+- Second way b01 -> b02: spring through the skylight; the first tower clock, long before the clock roofs.
+
 ### c3_b02 — press stairs
 ```
    01234567890123456789
 21 &&&&&&&&&&&&&....&&&
 20 &qqqqqqqPPqqqqqqqqq&
 19 &qqqqqqqqqqoqqqqqqq&
-18 &qqoqqqqqqqqqqqqoqq&
-17 &qqqqqqqqqqqqWWWWqq&
-16 &qqqqlqqqqqqqWWWWql&
+18 qqqoqqqqqqqqqqqqoqq&
+17 qqqqqqqqqqqqqWWWWqq&
+16 qqqqqlqqqqqqqWWWWql&
 15 &qqqqB~~~~~~BBBBBBB&
 14 &qqqqqqqqqqqqqqCBq<&
-13 &qqqqqqqqqqqqqqqBq<&
+13 &q@qqqqqqqqqqqqqBq<&
 12 &WWWWqqqqqqqqqqqqq<&
 11 &WWWWqqqqqqqqqqqqq<&
 10 &WWWWqqqqqPPqqqqoq<&

@@ -62,8 +62,10 @@ start_items wrench
 kit dash
 c5_a01 0 0
 c5_a02 2 0
+c5_a02b 3 0
 c5_a03 2 1
 c5_a04 3 2
+c5_a04b 5 2
 c5_a05 4 3
 c5_a06 5 4
 c5_a07 5 5
@@ -71,6 +73,7 @@ c5_b01 6 5
 c5_b01h 8 5
 c5_b02 7 6
 c5_b03 8 7
+c5_b03b 10 7
 c5_b04 9 8
 c5_b05 10 8
 c5_b05b 11 8
@@ -172,6 +175,34 @@ X initial_items = Array[String](["gravity_coil", "health_pack", "stim_pill"])
 ```props
 ```
 
+### c5_a02b — the old hoist
+```
+   01234567890123456789
+21 ...............UUUUU
+20 .................UUU
+19 ..................UU
+18 ..................UU
+17 ..................UU
+16 .l@...............UU
+15 UUU...............UU
+14 UU.......====.....UU
+13 U.................UU
+12 U.................UU
+11 U.............UUUUUU
+10 ..............UUUUUU
+ 9 .............<UUUUUU
+ 8 .............<UUUUUU
+ 7 ....====.....<UUUUUU
+ 6 .............<UUUUUU
+ 5 .l@..........<UUUUUU
+ 4 UUUU........UUUUUUUU
+ 3 UUUUU.......UUUUUUUU
+ 2 UUUUU^^^...^UUUUUUUU
+ 1 UUUUUUUU...UUUUUUUUU
+ 0 UUUUUUUU...UUUUUUUUU
+```
+- Second way a02 -> a04: dash over the main drop, then fall and steer between the spikes. Also reachable from the top of a03.
+
 ### c5_a03 — shaft-head scaffolding
 ```
    01234567890123456789
@@ -218,6 +249,34 @@ X initial_items = Array[String](["gravity_coil", "health_pack", "stim_pill"])
 ```
 ```props
 ```
+
+### c5_a04b — the ventilation shaft
+```
+   01234567890123456789
+21 ....................
+20 ....................
+19 ....................
+18 .................UUU
+17 .@l.............UUUU
+16 UUUU............UUUU
+15 UUUU............UUUU
+14 UUU......ZZZ.....UUU
+13 UUU......Z.Z.....UUU
+12 UU................UU
+11 U.............====UU
+10 ..................UU
+ 9 .................<UU
+ 8 ......ZZZZ.......<UU
+ 7 ......Z..Z.......<UU
+ 6 .................<UU
+ 5 .@l..............<UU
+ 4 UUUU............UUUU
+ 3 UUUU^...........UUUU
+ 2 UUUUU..^^^^^^^^^UUUU
+ 1 UUUUU..UUUUUUUUUUUUU
+ 0 UUUUU..UUUUUUUUUUUUU
+```
+- Second way a04 -> a06 around the crevice; a side door halfway down leads back into a05.
 
 ### c5_a05 — the crevice
 ```
@@ -379,6 +438,27 @@ V2 offset = 1.0
 ```
 ```props
 ```
+
+### c5_b03b — the ladle swing
+```
+   01234567890123456789
+10 ....................
+ 9 .@..................
+ 8 UUUU................
+ 7 UUUU...[[[...]]]....
+ 6 UUU.................
+ 5 UUU.................
+ 4 UUU......\..........
+ 3 UUU.................
+ 2 UUUUmmmmmmmmmmU.....
+ 1 UUUUUUUUUUUUUUU...UU
+ 0 UUUUUUUUUUUUUUU...UU
+```
+```props
+[ period = 4.0
+] period = 4.0
+```
+- Second way b03 -> b05: the high road over the shaft, clock blocks above slag (4 s period, clock behind them).
 
 ### c5_b04 — Hron's corner
 ```

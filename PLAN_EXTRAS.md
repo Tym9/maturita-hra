@@ -220,7 +220,8 @@ Proč: všech 7 kapitol je jedna čára s krátkými odbočkami, Matěj chce mé
 **Pořadí:**
 1. `DONE (2026-12-23)`: zkušební místnost, Matějovi se líbila (jen chtěl menší kontrast); je z ní `c3_c04b`, zkušební scéna smazaná.
 2. `DONE (2026-12-23)`: rozcestí `c3_c04` + 6 místností (`c04b`–`c04e` zákulisí, `c04f`–`c04g` hodinové střechy). Odchylky: páka zároveň otevírá dveře zpátky, zákulisí ústí do hodinové místnosti `c3_c03`. Podle Matěje navíc proměnlivé bloky (mění se po 2 s) a „život“ všech místností (`RoomLife`).
-3. Další na řadě: proměnlivé bloky a členitější místnosti (pravidla „Alive like Celeste“ v LEVEL_DESIGN §1) i do c4–c6, rozcestí 4–6 místností v c5 a c6. Kapitoly 1 a 2 zůstanou přímé.
+3. `DONE (2026-12-23)`: Matěj chtěl větvení vícekrát v každé kapitole. 19 nových místností, 2–3 okruhy v každé kapitole (c1 střechy a sklepy, c2 sklep / pod ulicí / sklep pastýře, c3 stoka a střecha továrny, c4 ledová dutina / rokle / komín, c5–c7 zdviž, šachta, bloky, vrt, membrány), proměnlivé bloky v c5–c7, svět reaguje na hráče.
+4. Další na řadě (po Matějově vyzkoušení): velké rozcestí s bránami jako v c3 i do c5 nebo c6; tvary nejstarších místností c1–c3 (pořád krabice).
 
 **Časový plán (3 měsíce):** do půlky ledna export, první tester a c3; do půlky února c5, c6 a opravy podle testerů; potom už nic nového, jen ladění, dokumentace a obhajoba.
 
