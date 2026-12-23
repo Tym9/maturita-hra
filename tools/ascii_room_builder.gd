@@ -77,6 +77,7 @@ const LEGEND := {
 	"p": {"type": "Node2D", "script": "res://mechanics/decor_prop.gd", "anchor": "floor", "props": {"kind": DecorProp.Kind.CORP_PYLON}, "name": "Pylon"},
 	"h": {"type": "Node2D", "script": "res://mechanics/decor_prop.gd", "anchor": "floor", "props": {"kind": DecorProp.Kind.FIRE}, "name": "Fire"},
 	"g": {"type": "Node2D", "script": "res://mechanics/decor_prop.gd", "anchor": "floor", "props": {"kind": DecorProp.Kind.CORP_BANNER}, "name": "CorpBanner"},
+	"\\": {"type": "Node2D", "script": "res://mechanics/decor_prop.gd", "props": {"kind": DecorProp.Kind.CLOCK}, "name": "Clock"}, # věžní hodiny (střed; props "\\ period = 4.0" = perioda bloků)
 	# hra
 	"@": {"type": "Marker2D", "script": "res://mechanics/respawn_point.gd", "anchor": "floor", "offset": Vector2(0, -9), "name": "RespawnPoint"},
 	"^": {"type": "Area2D", "script": "res://mechanics/grid_spikes.gd", "run": "h", "count_prop": "count", "anchor": "bottom_left", "props": {"orientation": GridSpikes.ORIENTATION_UP}, "name": "Spikes"},
@@ -122,6 +123,9 @@ const LEGEND := {
 	")": {"scene": "res://enemies/cable_patrol.tscn", "name": "Gondola"}, # c4 Lanovková hlídka (střed kabiny; props ") ride_from", ") dock_x")
 	"{": {"scene": "res://enemies/shadow_echo.tscn", "anchor": "floor", "offset": Vector2(0, -9), "name": "Shadow"}, # c7 Stín (ozvěna hráče)
 	"|": {"type": "StaticBody2D", "script": "res://mechanics/gate.gd", "bbox": true, "props": {"arena": true}, "name": "ArenaGate"},
+	# páka a brána v různých místnostech: props "\" flag = \"c3_c04g/Switch\"" (= místnost páky / jméno uzlu)
+	"'": {"type": "Area2D", "script": "res://mechanics/gate_switch.gd", "name": "Switch"},
+	"\"": {"type": "StaticBody2D", "script": "res://mechanics/gate.gd", "bbox": true, "name": "FlagGate"},
 	"?": {"scene": "res://enemies/anomaly_echo.tscn", "anchor": "top_left", "name": "Echo"},
 	"G": {"scene": "res://enemies/patrol_guard.tscn", "anchor": "floor", "offset": Vector2(0, -12), "name": "Guard"},
 	"T": {"scene": "res://enemies/shooter.tscn", "name": "Turret"},
@@ -328,6 +332,13 @@ static func build_room(id: String, room_data: Dictionary, path: String, overwrit
 				if e.get("hidden", false):
 					fake_cells.append(cell)
 					spawned[ch].back().z_index = -1 # pod dlaždicemi: záře nepřesahuje přes okolní zeď
+	for y in rows.size(): # za blokem / polem pokračuje zadní stěna, která je nad ním (zhasnutý rytmický blok by v ní byl díra)
+		for x in rows[y].length():
+			var bch := rows[y][x]
+			if LEGEND.get(bch, {}).get("bbox", false) and y > 0:
+				var above := back.get_cell_atlas_coords(Vector2i(x, y - 1))
+				if above != Vector2i(-1, -1):
+					back.set_cell(Vector2i(x, y), 0, LEGEND["q"]["tile"] if above == LEGEND["o"]["tile"] else above)
 	for i in range(1, layers.size()):
 		_build_depth_layer(room, layers[i], i == 2, spawned, unknown)
 	if not fake_cells.is_empty():

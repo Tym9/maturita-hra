@@ -1,12 +1,13 @@
 extends SceneTree
 
-## Dvě vrstvy v místnosti (DepthLayer, DepthArch) na zkušební místnosti c3_e01: bot ji projde jen vstupy hráče,
+## Dvě vrstvy v místnosti (DepthLayer, DepthArch) na místnosti c3_c04b: bot ji projde jen vstupy hráče,
 ## neaktivní vrstva nemá kolizi a nezabíjí, smrt vrátí vrstvu respawnu.
 ## Spuštění: godot --headless --fixed-fps 60 --path . -s res://test/test_depth_layers.gd
 
 var _save_backup := FileAccess.get_file_as_string("user://save.json")
 var fails := 0
 var player
+var o := Vector2.ZERO # počátek místnosti
 
 func _finalize():
 	if not _save_backup.is_empty():
@@ -30,7 +31,7 @@ func _wait(n: int):
 func _left_to(x: float):
 	Input.action_press("move_left")
 	for i in 180:
-		if player.global_position.x <= x:
+		if player.global_position.x - o.x <= x:
 			break
 		await physics_frame
 	Input.action_release("move_left")
@@ -61,14 +62,17 @@ func _solid(pos: Vector2) -> bool:
 	return not player.get_world_2d().direct_space_state.intersect_point(q).is_empty()
 
 func _run():
-	change_scene_to_file("res://levels/test_chapter/vrstvy.tscn")
+	change_scene_to_file("res://levels/c3/chapter3.tscn")
 	await _wait(20)
 	player = current_scene.get_node("Player")
+	current_scene.teleport_to("c3_c04b")
+	o = current_scene.current.global_position
+	await _wait(20)
 	var room = current_scene.current
 	var front = room.get_node("FrontLayer")
 	var back = room.get_node("BackLayer")
-	var front_wall := Vector2(200, 136)
-	var back_step := Vector2(184, 120)
+	var front_wall := o + Vector2(200, 136)
+	var back_step := o + Vector2(184, 120)
 	_ok(front.active and not back.active, "start v popředí")
 	_ok(_solid(front_wall) and not _solid(back_step), "v popředí platí cihlová zeď, mosazný schod ne")
 
@@ -92,7 +96,7 @@ func _run():
 	_ok(_solid(back_step) and not _solid(front_wall), "v pozadí platí mosazný schod, cihlová zeď ne")
 	await _left_to(236.0) # z oblouku ven, ať se vrstva nepřepne podruhé
 	await _wait(15)
-	spikes.position.x = player.global_position.x - 8.0
+	spikes.position.x = player.global_position.x - o.x - 8.0
 	await _wait(60)
 	_ok(died[0] == 1 and player.global_position.distance_to(home) < 4.0, "bodáky aktivní vrstvy zabíjí")
 	_ok(front.active and _solid(front_wall), "smrt vrátí vrstvu respawnu")
@@ -103,15 +107,15 @@ func _run():
 	await _left_to(240.0)
 	await _wait(15)
 	await _jump_left(false)
-	_ok(back.active and absf(player.global_position.y - 103.0) < 3.0, "skok na mosazný schod (%s)" % player.global_position.round())
+	_ok(back.active and absf(player.global_position.y - o.y - 103.0) < 3.0, "skok na mosazný schod (%s)" % player.global_position.round())
 	await _jump_left(true)
-	_ok(absf(player.global_position.y - 39.0) < 3.0, "dvojskok ze schodu na římsu (%s)" % player.global_position.round())
+	_ok(absf(player.global_position.y - o.y - 39.0) < 3.0, "dvojskok ze schodu na římsu (%s)" % player.global_position.round())
 	await _left_to(116.0)
 	await _wait(5)
 	_ok(front.active, "druhý oblouk vrátí popředí")
 	await _left_to(104.0)
 	await _jump_left(false)
 	await _left_to(12.0)
-	_ok(player.global_position.x < 13.0 and player.global_position.y < 60.0, "východ vlevo (%s)" % player.global_position.round())
+	_ok(current_scene.current.room_id == "c3_c04c" or (player.global_position.x - o.x < 13.0 and player.global_position.y - o.y < 60.0), "východ vlevo (%s)" % player.global_position.round())
 	print("Výsledek: %d chyb" % fails)
 	quit(1 if fails else 0)

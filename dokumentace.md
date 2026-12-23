@@ -52,7 +52,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Rozmístění nepřátelé | 10 | 105 v kapitolách 1–7 (bez bossů) |
 | Boss | 2 útoky nebo fáze | Správce reaktoru: 2 útoky, 2 fáze, obracení gravitace; navíc 7 minibossů |
 | Hrozby prostředí | 3 typy | bodáky, parní trysky, lisy, pily, struska, tesla oblouky, padající kameny, krystalové bodce |
-| Úrovně | 3 | prolog, 7 kapitol (197 místností) a aréna bosse |
+| Úrovně | 3 | prolog, 7 kapitol (203 místností) a aréna bosse |
 | NPC | 3 | 9: Otis, Mira, Brann, Elda, Tobi, Vesper, Hron, Rusty, Kvido; v epilogu navíc Nela |
 | Dialogové scény a události | 5 | 49 spouštěčů událostí a 20 setkání s NPC |
 | Předměty | 3 typy | 4 nástroje, lékárnička, klíč, 3 druhy pilulek, krystaly |
@@ -229,6 +229,12 @@ Kapitola (`Chapter`) obsahuje místnosti (`Room`) položené hranou k hraně. M�
 
 *Obrázek 4: Co se děje při opuštění místnosti a při smrti.*
 
+**Rozcestí (kapitola 3, `c3_c04`).** Cestu dál zavírají dvě brány. Každou otevře páka na konci jedné větve, pořadí si hráč volí sám: nahoře hodinové střechy s bloky, které se střídají v rytmu věžních hodin, vlevo zákulisí věže se dvěma vrstvami. Obě větve se vracejí zkratkou zpátky. Stav pák se ukládá (`GateSwitch`, vlastnost `flag` u `Gate`).
+
+**Dvě vrstvy (`DepthLayer`, `DepthArch`).** Místnost má popředí a pozadí, průchod svítícím obloukem je prohodí. Neaktivní vrstva je vybledlá, nemá kolizi a nezabíjí.
+
+**Život místnosti (`mechanics/room_life.gd`).** Kapitola při načtení přidá každé místnosti povrch stěn (hmota místo jednotlivých kostek, světlé hrany, tráva, sníh, stíny), houpající se řetězy, částice podle prostředí, světlo lamp a ptáky, kteří před hráčem uletí. Je to jen kresba, kolize se nemění.
+
 - Za okrajem je jiná místnost: kamera přejede, hra na 0,3 s stojí a nastaví se nový bod oživení.
 - Za bočním nebo horním okrajem nic není: hráče zastaví neviditelná zeď.
 - Pod dolním okrajem nic není: hráč zemře.
@@ -325,7 +331,7 @@ Příběh vede nejdřív nahoru na horu (kapitoly 1–4) a pak dovnitř a dolů 
 | Prolog: Na povrchu | 6 | 3 | běh, dvojskok, lezení | – |
 | 1 Základna odboje | 21 | 7 | hasák, pružiny, strážní, pára, dopravník | Kapitán hlídky |
 | 2 Smallville | 29 | 12 | krystalové bodce, dron, padající kameny | Matka dronů |
-| 3 Parní město | 29 | 12 | parní lis, dopravníky, výtahy | Věžní kanonýr |
+| 3 Parní město | 35 | 12 | parní lis, dopravníky, výtahy, proměnlivé bloky, dvě vrstvy místnosti, rozcestí | Věžní kanonýr |
 | 4 Severní stěna | 29 | 12 | horský vítr, otevřené místnosti | Lanovková hlídka |
 | 5 Slévárna | 29 | 12 | dash, struska, dash krystaly, pily | Struskový golem |
 | 6 Krystalové doly | 31 | 12 | hák, kotvy, důlní vozíky, miny, lezci, vrták | Krystalový červ |

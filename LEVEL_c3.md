@@ -70,6 +70,12 @@ c3_c02 13 -12
 c3_c03 14 -14
 c3_c03h 15 -12
 c3_c04 14 -15
+c3_c04b 13 -15
+c3_c04c 12 -15
+c3_c04d 12 -14
+c3_c04e 13 -14
+c3_c04f 14 -17
+c3_c04g 13 -17
 c3_c05 15 -15
 c3_c06 15 -16
 c3_d01 16 -16
@@ -555,9 +561,9 @@ T detection_range = 160.0
 31 #qqqqqqqooooqqqqqqq#
 30 #qqqqqooqkkqooqqqqq#
 29 #qqqqoqqBBBBBqo^^qC#
-28 #qqqqoqqkkkkqqoBBBB#
-27 #qqBBBBoqkkqooqqqqq#
-26 #qlqqqqqoooolqqqqqq#
+28 .qqqqoqqkkkkqqoBBBB#
+27 .qqBBBBoqkkqooqqqqq#
+26 .ql@qqqqoooolqqqqqq#
 25 #&&&&&&&&&&&&&qqqqq#
 24 #&&&&&&&&&PP&&qqqqq#
 23 #qqqqqqqqqqqoqqqqqq#
@@ -629,27 +635,233 @@ P5 offset = 1.0
 ```
 - Loop: the belt drags you back under three hammers that strike in a wave (run on the retract of the first one and keep going), spring (col 17), two more hammers on the way back above, then leap at the crystal over the spiked hole (cols 2-3) and fall home.
 
-### c3_c04 — Tower gallery
+### c3_c04 — Tower gallery (the hub)
 ```
    01234567890123456789
-10 ####################
- 9 #qqqq........kkkkk.#
- 8 #qqoq........kkkkk.#
- 7 #qqqq.........kkk..#
- 6 #qoqq.........kkk..#
- 5 #qqqq.........kkk..#
- 4 #qqqqq........kkk...
- 3 #qqqoq........kkk...
- 2 #qoqqq........kkk...
- 1 #qpqgq.......l@.!Hl.
+10 ####....#####&&&&&&&
+ 9 #qqq....qqqqq&&&&&&&
+ 8 #qoq....qqoqqqq&&&&&
+ 7 #qqq..BBBBqqqqq&&&&&
+ 6 #qqq....qqqqqoq&&&&&
+ 5 #qqq....qqqqqqq&&&&&
+ 4 .qqBBB..qqoqqqq"q"..
+ 3 .qqqq...qqqqqqq"q"..
+ 2 .qoqq...qqqqqqq"q"..
+ 1 .lqgq.......l@!"q"H.
  0 &&&&&&&.....&&&&&&&&
 ```
 ```props
+room checkpoint = true
+"1 flag = "c3_c04g/Switch"
+"2 flag = "c3_c04e/Switch"
 ! speaker_name = "Vesper (vysílačka)"
 ! portrait_texture = "res://assets/npc/vesper_portrait.png"
-! dialogue_pages = Array[String](["Vidím tě z rafinerie! Nad tebou je už jen citadela a za ní holá severní stěna.", "Sídlo korporace je vysoko ve skále nad ní. A Robin... v citadele tě korporace nebude jen hledat. Bude tě lovit."])
+! dialogue_pages = Array[String](["Vidím tě z rafinerie! Nad tebou je už jen citadela a za ní holá severní stěna.", "Cestu ale zavírají dvě brány. Jedna páka je nahoře na hodinových střechách, druhá vlevo v zákulisí věže. Začni, kde chceš.", "Sídlo korporace je vysoko ve skále nad ní. A Robin... v citadele tě korporace nebude jen hledat. Bude tě lovit."])
 ```
-- Breather on the tower gallery: arrive through the floor hole (cols 7-11), ledge right of it with `@` col 14, Vesper's radio `!` col 16, health pack col 17, exit right at h1. The citadel is the dark silhouette beyond the open balustrade; no hazards.
+- Crossroads and checkpoint: arrive through the floor hole (cols 7-11). The way on (right, h1) is closed by two gates in a row; each opens from a lever at the end of one branch, in any order, and slides away in front of you when you come back.
+- **Up** (hole cols 4-7, over the brass ledges h4 -> h7): the clock roofs `c3_c04f` -> `c3_c04g`, blocks swapping with the clock. **Left** (h1-h4): backstage of the tower `c3_c04b` -> `c3_c04e`, two layers. Both branches loop back by a door that only their own lever opens.
+
+### c3_c04b — backstage: first arch
+```
+   01234567890123456789
+10 ####################
+ 9 .qqqqqq./...&&qqqqq#
+ 8 .qoqqqq./...&&qoqqq#
+ 7 .qq&&q#####.&&qqqqq#
+ 6 ##qqqqq.....&&qqqqq#
+ 5 #qqqqqq.....&&qqqqq#
+ 4 #qoqqqq.....&&qoqqq.
+ 3 #qqqqqq.....&&qqqqq.
+ 2 #qqqqqq.....&&q/qqq.
+ 1 #lqqqqq.....&&q/q@l.
+ 0 ####################
+```
+```back
+   01234567890123456789
+10 ####################
+ 9 .qqqqBB./.........q#
+ 8 .qoqqBB./.........q#
+ 7 .qqqqB#####.......q#
+ 6 ##qqqBB...........q#
+ 5 #qqqqBB...........q#
+ 4 #qoqqBB...........q.
+ 3 #qqqqBB....BB.....q.
+ 2 #qqqqBB......../..q.
+ 1 #lqqqBB......../.@l.
+ 0 ####################
+```
+- In from the hub on the right. The brick wall (cols 12-13) closes the front layer: touch the arch (col 15), the wall fades and the brass step (cols 11-12, h3) of the background becomes solid. Two jumps, step and ledge (h7).
+- On the ledge the brass wall (cols 5-6) closes the background: the second arch (col 8) brings you back to the front, the brick step (cols 3-4) leads to the exit on the left. No hazards.
+
+### c3_c04c — backstage: arches in flight
+```
+   01234567890123456789
+10 ####################
+ 9 #qqq..../...../.qoq.
+ 8 #qqq..../...../.qqq.
+ 7 #qoq..../...../.l.@.
+ 6 #qqq..../...../.####
+ 5 #qqq..../...../.####
+ 4 #...&&&./...../.qqq#
+ 3 #......./...../.qqq#
+ 2 #......./.......qqq#
+ 1 #...^^^^^^^^^^^^^^^#
+ 0 #...################
+```
+```back
+   01234567890123456789
+10 ####################
+ 9 #qqq..../...../.qoq.
+ 8 #qqq..../...../.qqq.
+ 7 #qoq..../...../.l.@.
+ 6 #qqq..../...../.####
+ 5 #qqq..../.BBB./.####
+ 4 #......./...../.qqq#
+ 3 #......./...../.qqq#
+ 2 #......./.......qqq#
+ 1 #...^^^^^^^^^^^^^^^#
+ 0 #...################
+```
+- Two full-height arches stand in the air over spikes, so every jump goes through one: jump at a platform that is still a ghost, it becomes solid in flight. Start ledge h6 -> arch (col 14) -> brass platform (cols 10-12, h5, back) -> arch (col 8) -> brick platform (cols 4-6, h4, front) -> drop through the hole (cols 1-3) to c3_c04d.
+
+### c3_c04d — backstage: press or spikes
+```
+   01234567890123456789
+10 #...################
+ 9 #qqq################
+ 8 #qqq################
+ 7 #qqq##########PP####
+ 6 #qqqq/qq&&qqqqqqqqq#
+ 5 #qoqq/qo&&qoqqqqqoq#
+ 4 #qqqq/qq&&qqqqqqqqq#
+ 3 #qqqq/qq&&qqqqqqqqq.
+ 2 #qqqq/qq&&qq/qqqqqq.
+ 1 #@qlq/qq&&qq/qqqqql.
+ 0 ####################
+```
+```back
+   01234567890123456789
+10 #...################
+ 9 #qqq################
+ 8 #qqq################
+ 7 #qqq####PP##########
+ 6 #qqqq/qqqqqqqqqqqqq#
+ 5 #qoqq/qoqqqoqqqqqoq#
+ 4 #qqqq/qqqqqqqqqqqqq#
+ 3 #qqqq/qqqqqqqqqqqqq.
+ 2 #qqqq/qqqqqq/qqqqqq.
+ 1 #@qlq/qqqqqq/q^^^ql.
+ 0 ####################
+```
+```props
+P reach = 6
+P period = 2.2
+P2 offset = 1.1
+```
+- In through the ceiling (cols 1-3). The first arch (col 5) is forced (brick wall in front): in the background you run under a press (cols 8-9). The second arch (col 12) is only 2 tall, a choice: walk through it and time the front press (cols 14-15), or jump over it and jump the spikes (cols 14-16) of the background.
+
+### c3_c04e — backstage: the lever
+```
+   01234567890123456789
+10 ####################
+ 9 #qqqq/qqqqqqq/qqqqq#
+ 8 #qoqq/qqqoqqq/qqqoq#
+ 7 #qqqq/qqqqqqq/qqqqq#
+ 6 #qqqq/qqqqqqq/qqqqq"
+ 5 #qqqq/qqqq]]q/qqqqq"
+ 4 #qqqq/qqqqqqq/qqq'@"
+ 3 .qqqq/qqqqqqq/q#####
+ 2 .qqqq/qqqqqqq/q#####
+ 1 .@ql^^^^^^^^^^^#####
+ 0 ####################
+```
+```back
+   01234567890123456789
+10 ####################
+ 9 #qqqq/qqqqqqq/qBqqq#
+ 8 #qoqq/qqqoqqq/qBqoq#
+ 7 #qqqq/qqqqqqq/qBqqq#
+ 6 #qqqq/qqqqqqq/qBqqq"
+ 5 #qqqq/qqqq]]q/qBqqq"
+ 4 #qqqq/qqqqqqq/qBq'@"
+ 3 .qqqq/qBBqqqq/q#####
+ 2 .qqqq/qqqqqqq/q#####
+ 1 .@ql^^^^^^^^^^^#####
+ 0 ####################
+```
+```props
+" flag = "c3_c04e/Switch"
+] period = 3.2
+```
+- Everything together: arch (col 5) in flight -> brass platform (cols 7-8, h3, back) -> clock block (cols 10-11, h5, both layers) on the beat -> arch (col 13) in flight, because the brass wall (col 15) closes the ledge in the background. The lever (col 17) opens hub gate 2 and the door (col 19) into the clock chamber of c3_c03, right under the hub.
+
+### c3_c04f — clock roofs: tick
+```
+   01234567890123456789
+21 ..........qq........
+20 .........qqqq.......
+19 ........qqqqqq......
+18 ........qqqqqq......
+17 ........qqq\qq......
+16 ........qqqqqq......
+15 ..@..l..qqqqqq......
+14 RRRRRRR.qqqqqq......
+13 &&&&&...]]]qqq......
+12 &&&&&...qqqqqq......
+11 &&&&&...qqqq[[[.....
+10 &.......qqqqqq......
+ 9 &.......qoqqoq...l..
+ 8 &.......qqqqqqRRRRRR
+ 7 &.......qqqqqqqqq&&&
+ 6 &.......qqq[[[qqq&&&
+ 5 &.......qoqqqqqoq&&&
+ 4 &.......qqqqoqqqq&&&
+ 3 .......]]]qqqqqqq&&&
+ 2 ........qoqqqqqoq&&&
+ 1 ........q@qqlqqqq&&&
+ 0 &&&&....&&&&&&&&&&&&
+```
+```props
+[ period = 4.0
+] period = 4.0
+\ period = 4.0
+```
+- Clock blocks intro, a fall is always safe: teal (`]`) and brass (`[`) blocks swap every 2 s, the strip on each block shows how long it lasts. h3 -> h6 -> the right roof h8 (rest) -> h11 -> h13 -> the left roof h14, exit left. Eaves keep walls from being climbed around it. The closed door at the bottom left (it stands in c3_c04g) is the way back.
+
+### c3_c04g — clock roofs: tock
+```
+   01234567890123456789
+21 ........qq..........
+20 .......qqqq.........
+19 ......qqqqqq........
+18 ......qqq\qq........
+17 ......qqqqqq........
+16 ......qqqqqq........
+15 ......qq]]qq....l.@.
+14 ....[[qqqqqq[[..RRRR
+13 ......qqqqqq....&&&&
+12 ......qqqqqq....&&&&
+11 ...^^^^^^^^^^^^^&&&&
+10 ...&&&&&&&&&&&&&&&&&
+ 9 &..qqq[[qqq]]qqqqqq&
+ 8 &qqqqq[[qqq]]qqqqqq&
+ 7 &qqoqq[[qoq]]qqoqqq&
+ 6 &qqqqq[[qqq]]qqqqqq&
+ 5 &qqqqq[[qqq]]qqqqqq&
+ 4 &qqoqq[[qoq]]qqoqqq&
+ 3 &qqqqq[[qqq]]qqqqqq"
+ 2 &qqqqq[[qqq]]qqqqqq"
+ 1 &qqqlq[[qVq]]qVq'q@"
+ 0 &&&&&&&&&&&&&&&&&&&&
+```
+```props
+[ period = 3.2
+] period = 3.2
+\ period = 3.2
+V2 offset = 1.7
+" flag = "c3_c04g/Switch"
+```
+- The same blocks with stakes: three hops over the spiked roof (h14, h15, h14, a swap every 1.6 s), then drop down the shaft (cols 1-2) into the hall. There the blocks are walls: wait for each to vanish, mind the vents between them. The lever (col 16) opens hub gate 1 and the door back to c3_c04f.
 
 ### c3_c05 — Cable gantry
 ```

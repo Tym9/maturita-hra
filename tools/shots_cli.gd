@@ -21,6 +21,7 @@ func _run():
 		await process_frame
 	var player = current_scene.get_node("Player")
 	for target in args.slice(2):
+		if root.get_node("DialogueManager").is_active: root.get_node("DialogueManager").close_dialogue()
 		if "," in target:
 			player.global_position = Vector2(float(target.get_slice(",", 0)), float(target.get_slice(",", 1)))
 			player.spawn_point = player.global_position

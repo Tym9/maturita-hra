@@ -66,6 +66,10 @@ func _draw():
 	if solid or Engine.is_editor_hint():
 		draw_rect(Rect2(Vector2.ZERO, px), base.darkened(0.45 if blink else 0.25))
 		draw_rect(Rect2(Vector2.ZERO, px), base, false, 1.0)
+		if not Engine.is_editor_hint(): # ubývající proužek: kolik času blok ještě vydrží
+			var half := period / 2.0
+			var left := 1.0 - fmod(BeatClock.phase(period, offset), half) / half
+			draw_rect(Rect2(3, 3, floorf((px.x - 6.0) * left), 2), base.lightened(0.45))
 	else:
 		# Duch: čárkovaný obrys; před zpevněním bliká
 		var c := Color(base.r, base.g, base.b, 0.8 if blink else 0.35)

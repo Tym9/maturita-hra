@@ -4,7 +4,7 @@ extends Node2D
 
 ## Dekorace bez kolize (placeholder tvary). Počátek = podlaha pod předmětem, střed buňky.
 
-enum Kind { LANTERN, BANNER, ANTENNA, DEAD_TREE, BLIGHT_CRYSTAL, CORP_PYLON, FIRE, CORP_BANNER }
+enum Kind { LANTERN, BANNER, ANTENNA, DEAD_TREE, BLIGHT_CRYSTAL, CORP_PYLON, FIRE, CORP_BANNER, CLOCK }
 
 const BRASS = Color(0.88, 0.66, 0.28)
 const LAMP = Color(1.0, 0.8, 0.4)
@@ -18,11 +18,14 @@ const DARK = Color(0.14, 0.11, 0.12)
 		kind = val
 		queue_redraw()
 
+## Jen CLOCK: ručička poskočí každou půlku periody, tedy přesně s výměnou rytmických bloků.
+@export var period: float = 4.0
+
 var t := 0.0
 
 func _ready():
 	z_index = -1
-	set_process(kind in [Kind.LANTERN, Kind.ANTENNA, Kind.BLIGHT_CRYSTAL, Kind.CORP_PYLON, Kind.FIRE] and not Engine.is_editor_hint())
+	set_process(kind in [Kind.LANTERN, Kind.ANTENNA, Kind.BLIGHT_CRYSTAL, Kind.CORP_PYLON, Kind.FIRE, Kind.CLOCK] and not Engine.is_editor_hint())
 
 func _process(delta):
 	t += delta
@@ -72,6 +75,19 @@ func _draw():
 			draw_rect(Rect2(-5, -32, 10, 4), Color(0.3, 0.28, 0.32))
 			draw_rect(Rect2(-2, -24, 4, 4), CORP_RED if fmod(t, 1.0) < 0.6 else CORP_RED.darkened(0.6))
 			draw_line(Vector2(-3, -10), Vector2(3, -16), Color(0.4, 0.38, 0.42), 1.0)
+		Kind.CLOCK: # ciferník věžních hodin (počátek = střed)
+			var half := period / 2.0
+			var now: float = 0.0 if Engine.is_editor_hint() else BeatClock.time
+			var step := floorf(now / half) + smoothstep(0.0, 0.12, fmod(now, half)) - 1.0 # krátké cuknutí po výměně
+			draw_circle(Vector2.ZERO, 34.0, Color(LAMP, 0.05))
+			draw_circle(Vector2.ZERO, 27.0, BRASS.darkened(0.6))
+			draw_circle(Vector2.ZERO, 24.0, Color(0.36, 0.31, 0.23))
+			for k in 12:
+				var d := Vector2.from_angle(k * TAU / 12.0)
+				draw_line(d * 19.0, d * 22.0, BRASS.darkened(0.15), 2.0 if k % 3 == 0 else 1.0)
+			draw_line(Vector2.ZERO, Vector2.from_angle(-PI / 2.0 + step * TAU / 12.0) * 18.0, DARK, 2.0)
+			draw_line(Vector2.ZERO, Vector2.from_angle(-PI / 2.0 + step * TAU / 144.0) * 11.0, DARK, 3.0)
+			draw_circle(Vector2.ZERO, 3.0, BRASS.darkened(0.2))
 		Kind.CORP_BANNER: # propagandistický prapor korporace (rudý s mosazným kruhem)
 			draw_rect(Rect2(-1, -34, 2, 34), DARK)
 			draw_rect(Rect2(-7, -33, 14, 2), BRASS.darkened(0.3))

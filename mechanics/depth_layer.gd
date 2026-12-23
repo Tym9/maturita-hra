@@ -3,7 +3,7 @@ extends CanvasGroup
 
 ## Jedna ze dvou vrstev místnosti (popředí / pozadí, v ASCII blok ```back). Co je v obou mřížkách stejné, leží
 ## přímo v místnosti a platí pořád; tady jsou jen dlaždice ("Tiles") a uzly jediné vrstvy. Aktivní vrstva má plné barvy
-## a světlý obrys, neaktivní je šedá, tmavá, za hráčem a nic nedělá (bez kolize, nezabíjí). Přepíná DepthArch;
+## a jemný světlý obrys, neaktivní je vybledlá, tmavší, za hráčem a nic nedělá (bez kolize, nezabíjí). Přepíná DepthArch;
 ## vstup do místnosti a smrt vrátí vrstvu, ve které leží respawn.
 ## CanvasGroup: shader dostane celou vrstvu najednou, takže obrys jde kolem tvaru, ne kolem každé dlaždice.
 ## Uzly ve vrstvě proto nesmí mít vlastní z_index (vypadly by ze skupiny).
@@ -19,8 +19,8 @@ void fragment() {
 	vec2 px = vec2(1.0 / 320.0, 1.0 / 180.0); // jeden pixel hry
 	float around = min(min(textureLod(screen_texture, SCREEN_UV + vec2(px.x, 0.0), 0.0).a, textureLod(screen_texture, SCREEN_UV - vec2(px.x, 0.0), 0.0).a),
 		min(textureLod(screen_texture, SCREEN_UV + vec2(0.0, px.y), 0.0).a, textureLod(screen_texture, SCREEN_UV - vec2(0.0, px.y), 0.0).a));
-	vec3 lit = mix(c.rgb, vec3(0.80, 1.0, 0.94), around < 0.5 ? 0.75 : 0.0);
-	vec3 dim = mix(vec3(dot(c.rgb, vec3(0.3, 0.59, 0.11))), c.rgb, 0.15) * 0.45;
+	vec3 lit = mix(c.rgb, vec3(0.80, 1.0, 0.94), around < 0.5 ? 0.35 : 0.0);
+	vec3 dim = mix(vec3(dot(c.rgb, vec3(0.3, 0.59, 0.11))), c.rgb, 0.5) * 0.62;
 	COLOR = vec4(mix(dim, lit, on), c.a * mix(0.7, 1.0, on));
 }"
 

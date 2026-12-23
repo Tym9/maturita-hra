@@ -20,6 +20,14 @@
 - Deadly = red/orange glow. Helpful = teal/brass. Attacks/activations telegraph ~0.4 s (flash, hiss, shake).
 - Deadly hitboxes 2–4 px smaller than visuals; helpful ones larger.
 
+**Alive like Celeste** (researched 2026-12-23; new rooms must meet these)
+- A room has a place and a reason, not only platforms: one landmark tied to its mechanic (the tower clock ticks exactly when the clock blocks swap).
+- Flow: the next jump starts where the last one lands; the player never walks back over solved ground. Branches loop home through a one-way door or a drop.
+- Bait the lesson: put the thing in the way of the obvious jump (an arch in flight), so doing the natural thing teaches the rule.
+- Same mechanic, three uses: safe platform -> over spikes -> as a wall.
+- Silhouette: no plain box. Overhangs, eaves, uneven ceilings, open sky; dark mass inside, bright edges.
+- Something moves in every room even when the player stands still (`RoomLife` does the basics: motes, chains, birds, lamp light). Decor is never red, orange or teal.
+
 **Enemies**
 - Platforming obstacle first, fight second: each forces a movement choice.
 - Stomp/hit pays back: bounce + dash and double-jump refill.
@@ -60,7 +68,8 @@
 | Bellows wind ✔ | B | Constant push in one direction; bellows-less mountain gusts `}` on a cycle | Streaks, dust; first snow streaks | Ride or fight it; wait out gusts in shelter | c4 |
 | Gravity anomaly field ✔ | B | Flips gravity (toggle / while inside) | Violet-teal shimmer | When to flip | c7 |
 | Anomaly wall ✔ | B | Dash in → glide straight through; blocked exit kills | Teal starfield | Line up the angle | c7 |
-| Rhythm blocks ✔ | B | Two sets swap solid/ghost on a beat | Tick + flicker | Move on the beat | c7 |
+| Rhythm blocks ✔ | B | Two sets swap solid/ghost on a beat | Shrinking strip + flicker, clock hand | Move on the beat | c3 |
+| Depth arch ✔ | B | Flips the room between front and back layer | Teal glow; other layer faded | Which layer to be in | c3 |
 | Dampener field ✔ | B | Disables chosen abilities inside | Grey tint, crossed icon | Reduced kit | c7 |
 | Clockwork guard ✔ | E | Patrols, turns only at walls/ledges; stompable | Wind-up click at turns | Stomp-bounce or hop over | c1 |
 | Steam turret ✔ | E | Slow aimed bolt; slash it for a refill | Laser sight | Dodge or slash | c1 |
@@ -80,7 +89,8 @@ Totals: 8 hazards, 12 obstacles, 6 enemies (min 3 each).
 - b Factory tiers (8): loudspeaker gate b01, press stairs b02, boiler-hall drone, Hron's canteen b04, refinery (+ stamping-room gauntlet b05b), lift shaft, refinery roof.
 - c Upper city (6): Corporate Plaza alarm c01, barricade turret, 1×3 Clock Tower hammers c03, Vesper on the radio c04, cable gantry over the abyss, inner wall walk.
 - d Citadel (7): blast-door gate d01, 2×2 security court (drones), press shaft, drill log terminal d04, steam elevator, terrace view d06, back workshops d07 → c4.
-- 28 rooms, 12 crystals, 17 enemies, 4 checkpoints.
+- Crossroads c04 (2026-12-23): two gates, levers at the end of two branches in any order: clock roofs c04f-c04g (rhythm blocks), backstage c04b-c04e (two layers).
+- 35 rooms with the big crystal room, 12 crystals, 17 enemies, 5 checkpoints.
 
 **c4 The North Face — the climb to the HQ** (`LEVEL_c4.md`). Bare rock, snow and wind above the city; the corp cable car hauls crystals up to the HQ gate in the cliff. First chapter with **open rooms** (no ceilings or framing walls; edges without a neighbour are invisible walls). Signature: **mountain wind** (`}` gusts across a room: telegraph, gust, calm) on open faces; ↑ → 19 screens, altitude backdrop (STYLE_MOUNTAIN).
 - a Scree above the city (7): citadel back gate a01, scree field, wind intro a03, miners' trail, chimney, overhang, refuge hut a07.
@@ -126,7 +136,7 @@ Totals: 8 hazards, 12 obstacles, 6 enemies (min 3 each).
 ## 6. ASCII rooms (`LEVEL_cN.md` → scenes)
 - `### <room_id> — name` heading, then one ``` block: column ruler `   0123…`, rows labelled with the height of their top surface (`10`…`0` for 1 screen tall, `21`…`0` for 2). 1 char = 1 tile; 20×11 tiles per screen.
 - Optional ```props block under it: `<target> <property> = <Godot value>`; target `room`, `decor`, a legend symbol (all its nodes) or symbol+index (`S2`). Strings in quotes, dialogue as `Array[String](["…", "…"])`.
-- Optional ```back block = the second (background) grid of the room, same size: the same character in the same cell of both grids is shared, anything else belongs to one layer only; arch `/` (vertical run, in both grids, free cells beside it in both) flips the layers. One-layer-only so far: tiles, spikes, `@`, decor, timed hazards; springs, crystals, keys, anchors must be shared (level_check says so). Props index order: shared, front, back.
+- Optional ```back block = the second (background) grid of the room, same size: the same character in the same cell of both grids is shared, anything else belongs to one layer only; arch `/` (vertical run, in both grids, free cells beside it in both) flips the layers. Lever and gate in different rooms: `'` lever, `"` gate (`" flag = "<room>/Switch"`; put the way-back door in the lever's room so it opens at once), `\` tower clock (`\ period` = the period of the blocks). One-layer-only so far: tiles, spikes, `@`, decor, timed hazards; springs, crystals, keys, anchors must be shared (level_check says so). Props index order: shared, front, back.
 - One ```layout block per chapter: `chapter res://levels/cN/chapterN.tscn`, optional `start_items <id> …`, then `<room_id> <sx> <sy>` in screens (top-left), first room = start. Branch rooms end with a letter (`c1_c02b`).
 - Legend (full list in `tools/ascii_room_builder.gd` LEGEND): solid `#` stone, `J` mountain rock (snow cap added on exposed tops), `B` brass, `W` planks, `Z` scrap metal, `R` roof, `%` blight soil, `_` dead-grass ground, `&` brick, `L` key block, `~` conveyor, `=` crumbling grate (2-tile pieces). Back wall, no collision: `w` planks, `z` scrap, `o` lit window, `b` boarded window, `d` door, `t` tarp, `q` brick, `k` dark rock. Decor: `l` lantern, `f` banner, `a` antenna, `y` dead tree, `x` blight crystal, `p` corp pylon, `h` fire (harmless). `decor burning = true` adds fire glow and smoke to the backdrop; `*_texture` props take a `"res://..."` path. Play: `@` respawn (air cell on a floor), `^ v < >` spikes, `S` spring, `V` steam vent, `I` crystal spikes (floor), `O` falling rock (hangs under a ceiling), `G` guard, `T` turret, `D` drone, `M` mine, `C` crystal, `*` dash shard, `K` key, `H` health pack, `X` chest, `F` fake wall (drawn like the wall around it), `c` crystal hidden behind fake wall, `!` event trigger, `E` level end, `N` generic NPC, `1` Otis, `2` Mira, `3` Brann, `4` Elda, `5` Tobi, `6` Rusty, `7` Vesper, `8` Hron, `$` Kvido the shopkeeper (one per chapter, next to a checkpoint respawn; `$ dialogue_pages` = his first-visit line, `$ stock`). Steam City: `P` press housing (head down, `P reach = n`), `g` corp banner. North Face: `}` wind gusts across the whole room (`} direction`, `strength`, `period`, `on_time`, `offset`). Foundry (c5): `U` basalt, `Y` hot rock, `m` molten slag (one row, solid under it), `Q` cog saw (`Q rail = PackedVector2Array(0, 0, 64, 0)` flat px pairs, `Q period`, `Q loop`, `Q offset`), `u` slag flood pouring from the room's top (finale). Mines (c6): `+` grapple anchor (`+2 rail_end`, `+3 breakable`), `r` drillable rock (vertical run = one block), `e` cave crawler. Complex (c7): `:` gravity field and `-` dampener field (one node per connected group, its bounding rectangle), `n` anomaly wall and `[` `]` rhythm blocks A / B (filled rectangles), `i` tesla arc (a run, coil at each end), `?` echo (top-left of its 3×8 start zone).
 - Check: `python tools/level_check.py LEVEL_cN.md [--room id] [--map out.png --scale 6]` simulates the player and must print `OK` with every crystal reached. Dash (8 directions, refills on ground, springs, shards `*`) only with `kit dash` in the layout block or `--dash`; `--nodash` turns it off (winged crystals); same for `hook` (anchors, 5.5 tiles, line of sight) and `drill`. Gravity fields, anomaly walls (dash-through, blocked exit = death) and dampeners are simulated; rhythm blocks count as solid; tesla arcs and the echo are ignored. `--room` also lists bottom drops (`propad dnem B<col>`: a down-exit or a pit). Build: run `tools/ascii_room_builder.gd` (File > Run); chapters listed in its `CHAPTERS`.

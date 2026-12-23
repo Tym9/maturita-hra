@@ -7,6 +7,9 @@ extends StaticBody2D
 
 @export var size: Vector2 = Vector2(16, 48)
 @export var arena: bool = false
+## Brána, kterou otevírá přepínač v jiné místnosti (ASCII `"`): klíč jeho vlajky, např. "c3_c04g/Switch".
+## Otevře se, až když ji hráč uvidí (vstup do její místnosti).
+@export var flag: String = ""
 
 var col: CollisionShape2D = null
 var tween: Tween = null
@@ -25,6 +28,17 @@ func _ready():
 	if arena:
 		add_to_group("arena_gates")
 		open(false)
+	if flag != "":
+		add_to_group("flag_gates")
+		if SaveManager.get_flag(flag):
+			open(false)
+		Global.room_entered.connect(func(id: String):
+			if Room.of(self) and id == Room.of(self).room_id:
+				check_flag())
+
+func check_flag():
+	if not is_open() and SaveManager.get_flag(flag):
+		open()
 
 func is_open() -> bool:
 	return col.disabled

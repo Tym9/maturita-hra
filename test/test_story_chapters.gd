@@ -7,7 +7,7 @@ extends Node2D
 const CHAPTERS := [
 	{"path": "res://levels/c1/chapter1.tscn", "rooms": 21, "next": "res://levels/c2/chapter2.tscn", "index": 1, "style": RoomDecor.STYLE_OUTPOST, "crystals": 7, "checkpoints": 3},
 	{"path": "res://levels/c2/chapter2.tscn", "rooms": 29, "next": "res://levels/c3/chapter3.tscn", "index": 2, "style": RoomDecor.STYLE_VILLAGE, "crystals": 12, "checkpoints": 4},
-	{"path": "res://levels/c3/chapter3.tscn", "rooms": 29, "next": "res://levels/c4/chapter4.tscn", "index": 3, "style": RoomDecor.STYLE_CITY, "crystals": 12, "checkpoints": 4},
+	{"path": "res://levels/c3/chapter3.tscn", "rooms": 35, "next": "res://levels/c4/chapter4.tscn", "index": 3, "style": RoomDecor.STYLE_CITY, "crystals": 12, "checkpoints": 5},
 	{"path": "res://levels/c4/chapter4.tscn", "rooms": 29, "next": "res://levels/c5/chapter5.tscn", "index": 4, "style": RoomDecor.STYLE_MOUNTAIN, "crystals": 12, "checkpoints": 4},
 	{"path": "res://levels/c5/chapter5.tscn", "rooms": 29, "next": "res://levels/c6/chapter6.tscn", "index": 5, "style": RoomDecor.STYLE_FOUNDRY, "crystals": 12, "checkpoints": 4},
 	{"path": "res://levels/c6/chapter6.tscn", "rooms": 31, "next": "res://levels/c7/chapter7.tscn", "index": 6, "style": RoomDecor.STYLE_MINES, "crystals": 12, "checkpoints": 4},

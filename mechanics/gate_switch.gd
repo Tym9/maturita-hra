@@ -33,6 +33,9 @@ func _on_body_entered(body):
 		return
 	_switch_on(true)
 	SaveManager.set_flag(flag_key)
+	for gate in get_tree().get_nodes_in_group("flag_gates"): # brány téže místnosti hned, ostatní při příchodu
+		if Room.of(gate) == Room.of(self):
+			gate.check_flag()
 	activated.emit()
 
 func _switch_on(animate: bool):
