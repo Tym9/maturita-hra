@@ -34,6 +34,7 @@ func _ready():
 	if hint_up_exits:
 		UpExitHint.add_hints(rooms, _room_at)
 	SeamWalls.add_to_rooms(rooms, _room_at) # zdi sousedních místností vyčnívají do obrazu
+	RoomLife.add_to_rooms(rooms, player)
 	var missing := start_items.filter(func(id): return not player.grid_inventory.has_item(id))
 	if not missing.is_empty():
 		var chest := ChestScene.instantiate()
