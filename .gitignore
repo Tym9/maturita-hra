@@ -9,3 +9,6 @@ graphify-out/
 .graphifyignore
 skills-lock.json
 __pycache__/
+
+# Dokumenty jen v počítači (obrázky pro dokumentace.md už v gitu jsou)
+docs/
