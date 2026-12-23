@@ -17,6 +17,7 @@ Komplex (c7): `:` gravitační pole (obdélník kolem souvislé skupiny; uvnitř
 `n` anomální zeď (pevná; dash jí proletí rovně 300 px/s a vrátí dash i dvojskok, zablokovaný průlet = smrt),
 `[` `]` rytmické bloky (berou se jako pevné), `i` tesla oblouk a `?` ozvěna (časované, ignorují se).
 `,` = důlní vozík: kdo na něm stojí, může stát i na jeho konci (props `, rail_end`); skok za jízdy a skrčení se nepočítají.
+Blok ```back = druhá vrstva místnosti (pozadí): stejný znak v obou mřížkách je společný, oblouk `/` při dotyku přepne vrstvu.
 `m` = roztavená struska (smrt jako bodáky), `Q` = ozubená pila (časovaná, ignoruje se).
 S --room se hlásí i propad dnem (B<sloupec>): výstup do místnosti pod ní, nebo jáma."""
 import math, re, sys, os
@@ -36,7 +37,7 @@ DRILL_RANGE = 28.0  # player.gd DRILL_RANGE
 GLIDE_SPEED = 300.0  # anomaly_wall.gd glide_speed
 
 SOLID = set("#BWZR%_&L~=PAJUYrn[],")  # P = těleso lisu (hlava je časovaná, ignoruje se); A sníh, J skála, U čedič, Y žhavá skála
-KNOWN = SOLID | set(". wzobdtqkFlfayxpgh@^v<>SVIOGTDMCc*KHXN!E12345678$}mQu+ej:-i?9|0s;(){")  # 9 / 0 / s / ; / ( / ) / { minibossové c1 / c2 / c5 / c6 / c3 / c4 / c7, | brána arény (začíná otevřená)  # + kotva háku, r vrtatelná skála (pevná bez `kit drill`), e důlní lezec, j výdřeva (zadní vrstva); } vítr, Q pila, u záplava strusky (časované, ignorují se)
+KNOWN = SOLID | set(". wzobdtqkFlfayxpgh@^v<>SVIOGTDMCc*KHXN!E12345678$}mQu+ej:-i?9|0s;(){/")  # 9 / 0 / s / ; / ( / ) / { minibossové c1 / c2 / c5 / c6 / c3 / c4 / c7, | brána arény (začíná otevřená)  # + kotva háku, r vrtatelná skála (pevná bez `kit drill`), e důlní lezec, j výdřeva (zadní vrstva); } vítr, Q pila, u záplava strusky (časované, ignorují se)
 
 
 # ---------- čtení .md (stejná pravidla jako tools/ascii_room_builder.gd) ----------
@@ -60,13 +61,15 @@ def parse_doc(text):
         if line.startswith("```"):
             if not fence:
                 info = line[3:].strip()
-                fence = info if info in ("props", "layout") else ("grid" if info == "" and rid and rid not in rooms else "other")
+                fence = info if info in ("props", "layout", "back") else ("grid" if info == "" and rid and rid not in rooms else "other")
                 block = []
                 continue
             if fence == "grid":
                 rooms[rid] = {"rows": grid_rows(block), "props": []}
             elif fence == "props" and rid in rooms:
                 rooms[rid]["props"] = [l for l in block if "=" in l]
+            elif fence == "back" and rid in rooms:
+                rooms[rid]["back"] = grid_rows(block)
             elif fence == "layout":
                 layout = {"chapter": "", "rooms": []}
                 for l in block:
@@ -89,6 +92,11 @@ def floats(s):
     return [float(v) for v in re.findall(r"-?\d+(?:\.\d+)?", s)]
 
 
+# Co smí být jen v jedné vrstvě: dlaždice, bodáky, respawn, dekorace a časované věci, které simulace stejně ignoruje.
+# shortcut: pružiny, krystaly, kotvy a pole umí checker jen společné pro obě vrstvy; doplnit, až je bude chtít nějaká místnost.
+ONE_LAYER = set("#BWZR%_&~=PAJUY.^v<> @wzobdtqklfayxpghVIOGTDMQ")
+
+
 class Room:
     def __init__(self, rid, data, sx=0, sy=0):
         self.id, self.rows = rid, data["rows"]
@@ -100,6 +108,8 @@ class Room:
         self.solid = [[(c in SOLID) for c in r.ljust(self.w, ".")] for r in self.rows]
         self.respawns, self.springs, self.spikes, self.crystals, self.keys, self.ends, self.locks = [], [], [], [], [], [], []
         self.shards, self.anchors = [], []
+        self.back = None  # druhá vrstva (blok ```back) jako vlastní Room
+        self.arches = [b for b in self.boxes("/")]
         used = set()
         for y, r in enumerate(self.rows):
             for x, c in enumerate(r):
@@ -179,6 +189,16 @@ class Room:
                         self.springs[i][4] = v[0]
                     elif m.group(2) == "side_lock" and v:
                         self.springs[i][5] = v[0]
+        if data.get("back"):
+            self.back = Room(rid, {"rows": data["back"], "props": []}, sx, sy)
+            self.sides = {q: 0 for q in self.respawns}  # respawn -> vrstva
+            for q in self.back.respawns:
+                self.sides.setdefault(q, 1)
+            self.respawns = list(self.sides)
+
+    def side_at(self, x, y):
+        """Vrstva nejbližšího respawnu (DepthLayer._to_respawn)."""
+        return self.sides[min(self.sides, key=lambda q: math.dist(q, (x, y)))] if self.back else 0
 
     def boxes(self, ch):
         """Obdélníky (px) kolem souvislých skupin znaku ch (8 sousedů): pole gravitace / tlumení."""
@@ -223,6 +243,8 @@ class World:
                     self.cell[(r.sx + i, r.sy + j)] = r
         self.springs = [s for r in rooms for s in r.springs]
         self.spikes = [s for r in rooms for s in r.spikes]
+        self.back_spikes = [s for r in rooms for s in (r.back or r).spikes]
+        self.side = 0  # vrstva hráče, který se právě simuluje (P.side)
         self.shards = [s for r in rooms for s in r.shards]
         self.anchors = [a for r in rooms for a in r.anchors]
         n = 0
@@ -255,6 +277,8 @@ class World:
         if r is None:
             return False
         tx, ty = int((px - r.ox) // TILE), int((py - r.oy) // TILE)
+        if self.side and r.back:
+            r = r.back
         if 0 <= ty < r.h and 0 <= tx < r.w and r.solid[ty][tx]:
             c = r.rows[ty][tx]
             if c == "r":
@@ -287,7 +311,7 @@ class World:
 
     def deadly(self, x, y, room=None):
         x0, x1, y0, y1 = x - HW, x + HW, y - HH, y + HH
-        for a, b, c, d in self.spikes:
+        for a, b, c, d in self.back_spikes if self.side else self.spikes:
             if x0 < c and x1 > a and y0 < d and y1 > b:
                 return True
         if self.room_at(x, y) is not None:
@@ -298,7 +322,7 @@ class World:
 # ---------- hráč ----------
 class P:
     __slots__ = ("x", "y", "vx", "vy", "floor", "wall", "normal", "coyote", "air", "stamina", "lock", "cut", "cool", "room",
-                 "dash", "dcool", "dt", "last", "hx", "hy", "g", "gl", "dead", "br")
+                 "dash", "dcool", "dt", "last", "hx", "hy", "g", "gl", "dead", "br", "side", "arch")
 
     def __init__(self, x, y):
         self.x, self.y, self.vx, self.vy = x, y, 0.0, 0.0
@@ -308,6 +332,7 @@ class P:
         self.dash, self.dcool, self.dt = True, 0.0, 0.0
         self.last, self.hx, self.hy = -1, 0.0, 0.0  # poslední kotva háku v tomto letu, směr přitažení
         self.g, self.gl, self.dead = 1, None, False  # směr gravitace (-1 v poli `:`), směr průletu anomální zdí, smrt při průletu
+        self.side, self.arch = 0, False  # vrstva místnosti (0 popředí, 1 pozadí), hráč se právě dotýká oblouku
         self.br = frozenset()  # provrtané skály aktuální místnosti (smrt = nový stav od startu, skály zpět)
 
     def copy(self):
@@ -401,7 +426,7 @@ def step(w, p, dirn, press, release, held, dash=None):
 
 def move(w, p):
     """Posun po osách s kolizí (move_and_slide), neviditelné boky a strop bez souseda."""
-    w.broken = p.br
+    w.broken, w.side = p.br, p.side
     w.ghost = p.gl is not None
     p.wall = False
     nx = p.x + p.vx * DT
@@ -445,6 +470,12 @@ def move(w, p):
         ny, p.vy = r.oy - TOP_OVER, max(p.vy, 0.0)
     p.y = ny
     p.room = w.room_at(p.x, p.y) or r
+    if p.room is not r and p.room:
+        p.side = p.room.side_at(p.x, p.y)
+    arch = bool(p.room and p.room.arches) and any(p.x - HW < a + 11 and p.x + HW > a + 5 and p.y - HH < d and p.y + HH > b for a, b, c, d in p.room.arches)
+    if arch and not p.arch:  # depth_arch.gd: dotyk pásu 6 px uprostřed přepne vrstvu
+        p.side = 1 - p.side
+    p.arch, w.side = arch, p.side
     if p.br and p.room is not r:  # shortcut: skály opuštěné místnosti zapomene (návrat = zase pevné), jinak stavy dalších místností násobí
         p.br = p.br & p.room.rock_ids
 
@@ -702,7 +733,8 @@ def search(w, starts, allow=None, stop=None, budget=10 ** 9):
     """BFS. allow(room)->bool omezí rozbalování; stop(state)->bool ukončí. Vrací (navštívené stavy, dotčené cíle)."""
     seen, goals, q = {}, set(), deque()
     for p in starts:
-        k = key_of("floor", p) + (p.br,)
+        p.side = (w.room_at(p.x, p.y) or w.rooms[0]).side_at(p.x, p.y)
+        k = key_of("floor", p) + (p.br, p.side, p.arch)
         seen[k] = p
         q.append((k, p))
     while q and budget > 0:
@@ -712,7 +744,7 @@ def search(w, starts, allow=None, stop=None, budget=10 ** 9):
         r = w.room_at(p.x, p.y)
         if allow and not allow(r):
             continue
-        w.broken = p.br
+        w.broken, w.side = p.br, p.side
         succ = []
         sim = lambda *a, **kw: simulate(*a, extras=succ, **kw)
         if k[0] == "F":
@@ -741,6 +773,7 @@ def search(w, starts, allow=None, stop=None, budget=10 ** 9):
             for dy in (-6, 6):  # lezení po stěně
                 c = base.copy()
                 c.y += dy
+                w.side = c.side
                 side = c.x - HW - 1 if c.normal == 1 else c.x + HW + 1
                 if not w.hits(c.x, c.y) and (w.solid(side, c.y - HH + 2) or w.solid(side, c.y) or w.solid(side, c.y + HH - 2)) and not w.deadly(c.x, c.y, c.room):
                     succ.append(("wall", c, -1))
@@ -805,7 +838,7 @@ def search(w, starts, allow=None, stop=None, budget=10 ** 9):
             if res is None:
                 continue
             kind, s, si = res
-            nk = key_of(kind, s, si) + (s.br,)
+            nk = key_of(kind, s, si) + (s.br, s.side, s.arch)
             if nk not in seen:
                 seen[nk] = s
                 q.append((nk, s))
@@ -825,6 +858,25 @@ def lint(rooms, layout):
             errors += 1
         if r.w % SW or r.h % SH:
             print(f"VAROVÁNÍ {r.id}: {r.w}x{r.h} dlaždic není násobek 20x11")
+        if r.back:
+            if (r.back.w, r.back.h) != (r.w, r.h):
+                print(f"CHYBA {r.id}: pozadí má jiný rozměr než popředí")
+                errors += 1
+            for y in range(r.h):
+                for x in range(r.w):
+                    a, b = r.at(x, y), r.back.at(x, y)
+                    if a != b and not {a, b} <= ONE_LAYER:
+                        print(f"CHYBA {r.id} ({x},{r.h - 1 - y}): '{a}' / '{b}' musí být v obou vrstvách stejně")
+                        errors += 1
+                    # kolem oblouku: po stranách volno, jinde (podlaha, strop) nesmí být blok jen v jedné vrstvě
+                    near = [(r.at(x + dx, y + dy) in SOLID, r.back.at(x + dx, y + dy) in SOLID, dx and not dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)
+                            if r.at(x + dx, y + dy)] if a == "/" else []
+                    if any(f != g or (side and f) for f, g, side in near):
+                        print(f"CHYBA {r.id} ({x},{r.h - 1 - y}): u oblouku musí být v obou vrstvách volno")
+                        errors += 1
+        elif r.arches:
+            print(f"CHYBA {r.id}: oblouk / bez bloku ```back")
+            errors += 1
         if any(len(row) != r.w for row in r.rows):
             print(f"VAROVÁNÍ {r.id}: řádky mají různou délku")
     return errors

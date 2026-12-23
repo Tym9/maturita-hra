@@ -196,7 +196,7 @@ Po každé změně místností: `python tools/level_check.py LEVEL_cN.md --room 
 - Ceny: lékárnička 3, stimulant 4, psychedelikum 5, tlumič 4, klíč 2 (Matěj 2026-12-01: klíč k zamčeným krystalům půjde koupit u Kvida); GRAND krystal = 5, miniboss = 5. Krám prodá nejvýš 3 lékárničky v batohu.
 - Jeden krámek na kapitolu (potulný kramář Kvido).
 
-## 7. Rozcestí a skákání v pozadí (návrh 2026-12-23, NEPOSTAVENO)
+## 7. Rozcestí a skákání v pozadí (návrh 2026-12-23, postavena jen zkušební místnost)
 Proč: všech 7 kapitol je jedna čára s krátkými odbočkami, Matěj chce méně jednoznačnou cestu a bonus „vejdeš do pozadí a skáčeš po něm“. Matějovi se líbí rozcestí a u pozadí chce určitě variantu se dvěma vrstvami v jedné místnosti. Konkrétní plán místností viděl, stavbu ještě výslovně nepotvrdil.
 
 **Dvě vrstvy v jedné místnosti (nová mechanika):**
@@ -218,7 +218,7 @@ Proč: všech 7 kapitol je jedna čára s krátkými odbočkami, Matěj chce mé
 - c3 naroste z 29 na 35 místností. Vesper v c04 řekne, že jsou zavřené dvě brány (rod Robin neprozradit).
 
 **Pořadí:**
-1. Jedna zkušební místnost (13,-15) s vrstvami, obrázky Matějovi: je hned poznat, na čem se dá stát?
+1. `DONE (2026-12-23)`, čeká na Matějovo vyzkoušení: `LEVEL_vrstvy.md`, scéna `levels/test_chapter/vrstvy.tscn` (F6), zatím mimo kampaň; mechanika `DepthLayer` + `DepthArch`, blok ` ```back `. Krok 2 začít až po jeho souhlasu (místnost přesunout do `LEVEL_c3.md`). Jedna zkušební místnost (13,-15) s vrstvami, obrázky Matějovi: je hned poznat, na čem se dá stát?
 2. Zbytek rozcestí c3, kontroly a testy, dokumentace.
 3. Když to bude bavit, rozcestí 4–6 místností i v c5 a c6. Kapitoly 1 a 2 zůstanou přímé.
 

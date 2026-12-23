@@ -7,6 +7,8 @@ extends EditorScript
 ##                          pravítko sloupců "   0123..." a čísla řádků vlevo se odříznou, popisky vpravo taky)
 ##   ```props               volitelně pod mřížkou: řádky "<cíl> <vlastnost> = <hodnota v zápisu Godotu>",
 ##                          cíl = room | decor | znak legendy (všechny jeho uzly) | znak+pořadí (N2 = druhé N)
+##   ```back                volitelně: druhá mřížka místnosti = pozadí (DepthLayer). Stejný znak ve stejné buňce obou mřížek
+##                          je společný, jinak patří jen té jedné vrstvě; pořadí N2 v props: společné, popředí, pozadí
 ##   ```layout              kapitola: "chapter <res://...tscn>", "start_items <id> ...", "hint_up_exits", "<room_id> <sx> <sy>"
 ##                          (sx, sy v obrazovkách 320x180; první místnost = start hráče)
 
@@ -22,6 +24,7 @@ const CHAPTER_SCRIPT := preload("res://mechanics/chapter.gd")
 const DECOR_SCRIPT := preload("res://mechanics/room_decor.gd")
 const TILESET := preload("res://mechanics/room_tileset.tres")
 const FAKE_WALL_SCRIPT := preload("res://mechanics/fake_wall.gd")
+const DEPTH_LAYER_SCRIPT := preload("res://mechanics/depth_layer.gd")
 const PLAYER_SCENE := "res://player.tscn"
 const AIR := ". "
 ## Styl pozadí (RoomDecor) podle předpony room_id; přebije ho "decor style = ..." v props
@@ -144,6 +147,7 @@ const LEGEND := {
 	"$": {"scene": "res://npc/kvido.tscn", "anchor": "floor", "offset": Vector2(0, -8), "name": "Kvido"}, # kramář: krám (props "$ dialogue_pages", "$ stock")
 	"!": {"scene": "res://mechanics/event_trigger.tscn", "anchor": "floor", "offset": Vector2(0, -32), "name": "Event"},
 	"E": {"scene": "res://level_end.tscn", "name": "LevelEnd"},
+	"/": {"type": "Area2D", "script": "res://mechanics/depth_arch.gd", "run": "v", "count_prop": "height", "anchor": "top_left", "name": "Arch"}, # oblouk mezi popředím a pozadím
 	# horský vítr v nárazech přes celou místnost (props "} direction = Vector2(1, 0)", "} offset = 1.0")
 	"}": {"type": "Node2D", "script": "res://mechanics/bellows_wind.gd", "room_wide": true, "props": {"bellows": false, "direction": Vector2.LEFT, "strength": 80.0, "period": 3.2, "on_time": 1.2}, "name": "Wind"},
 }
@@ -182,13 +186,15 @@ static func parse_doc(text: String) -> Dictionary:
 		if line.begins_with("```"):
 			if fence == "":
 				var info := line.substr(3).strip_edges()
-				fence = info if info in ["props", "layout"] else ("grid" if info == "" and id != "" and not rooms.has(id) else "other")
+				fence = info if info in ["props", "layout", "back"] else ("grid" if info == "" and id != "" and not rooms.has(id) else "other")
 				block.clear()
 				continue
 			if fence == "grid":
 				rooms[id] = {"rows": grid_rows(block), "props": []}
 			elif fence == "props" and rooms.has(id):
 				rooms[id].props = parse_props(block)
+			elif fence == "back" and rooms.has(id):
+				rooms[id].back = grid_rows(block)
 			elif fence == "layout":
 				layout = parse_layout(block)
 			fence = ""
@@ -247,7 +253,8 @@ static func build_room(id: String, room_data: Dictionary, path: String, overwrit
 	if FileAccess.file_exists(path) and not overwrite:
 		push_warning("ASCII rooms: %s existuje, přeskočeno (OVERWRITE = true ho přepíše)" % path)
 		return false
-	var rows: PackedStringArray = room_data.rows
+	var layers := split_layers(room_data.rows, room_data.get("back", PackedStringArray()))
+	var rows: PackedStringArray = layers[0]
 	var grid := Vector2i(0, rows.size())
 	for r in rows:
 		grid.x = maxi(grid.x, r.length())
@@ -321,6 +328,8 @@ static func build_room(id: String, room_data: Dictionary, path: String, overwrit
 				if e.get("hidden", false):
 					fake_cells.append(cell)
 					spawned[ch].back().z_index = -1 # pod dlaždicemi: záře nepřesahuje přes okolní zeď
+	for i in range(1, layers.size()):
+		_build_depth_layer(room, layers[i], i == 2, spawned, unknown)
 	if not fake_cells.is_empty():
 		var fake := _layer(room, "FakeWall", FAKE_WALL_SCRIPT)
 		var tile_of := {} # celá oblast jednou dlaždicí, jinak by remíza sousedů udělala šev
@@ -340,6 +349,51 @@ static func build_room(id: String, room_data: Dictionary, path: String, overwrit
 	for p in room_data.props:
 		_apply_prop(id, room, decor, spawned, p[0], p[1], p[2])
 	return _save(room, path)
+
+## Dvě mřížky místnosti -> [společné, jen popředí, jen pozadí]; bez pozadí jen [popředí].
+## Zadní stěny (bez kolize) jsou vždy společné, při neshodě platí popředí.
+static func split_layers(front: PackedStringArray, back: PackedStringArray) -> Array[PackedStringArray]:
+	if back.is_empty():
+		return [front]
+	var out: Array[PackedStringArray] = [PackedStringArray(), PackedStringArray(), PackedStringArray()]
+	for y in front.size():
+		var line := ["", "", ""]
+		for x in front[y].length():
+			var a := _at(front, Vector2i(x, y))
+			var b := _at(back, Vector2i(x, y))
+			var wall_a: bool = LEGEND.get(a, {}).get("layer", "") == "back"
+			var wall_b: bool = LEGEND.get(b, {}).get("layer", "") == "back"
+			line[0] += a if a == b or wall_a else (b if wall_b else ".")
+			line[1] += "." if a == b or wall_a else a
+			line[2] += "." if a == b or wall_b else b
+		for i in 3:
+			out[i].append(line[i])
+	return out
+
+static func _build_depth_layer(room: Node2D, rows: PackedStringArray, is_back: bool, spawned: Dictionary, unknown: Dictionary) -> void:
+	var layer := CanvasGroup.new()
+	layer.set_script(DEPTH_LAYER_SCRIPT)
+	layer.name = "BackLayer" if is_back else "FrontLayer"
+	layer.set("is_back", is_back)
+	_add(room, layer)
+	var tiles := _layer(layer, "Tiles")
+	var used := {}
+	for y in rows.size():
+		for x in rows[y].length():
+			var cell := Vector2i(x, y)
+			var ch := rows[y][x]
+			if used.has(cell) or AIR.contains(ch) or ch.is_empty():
+				continue
+			if not LEGEND.has(ch):
+				unknown[ch] = true
+				continue
+			var e: Dictionary = LEGEND[ch]
+			if e.has("tile"):
+				tiles.set_cell(cell, 0, e["cap"] if e.has("cap") and not _solid_tile(rows, cell + Vector2i.UP) else e["tile"])
+				continue
+			if not spawned.has(ch):
+				spawned[ch] = []
+			spawned[ch].append(_spawn_bbox(layer, rows, cell, ch, e, used) if e.get("bbox", false) else _spawn(layer, rows, cell, ch, e, used))
 
 static func build_chapter(layout: Dictionary, rooms: Dictionary, out_dir: String, overwrite: bool) -> bool:
 	var path: String = layout.chapter
@@ -553,7 +607,7 @@ static func _at(rows: PackedStringArray, c: Vector2i) -> String:
 ## Uzel se uloží do scény jen s owner = kořen; vnitřek instancí si drží vlastní scéna.
 static func _add(root: Node, node: Node) -> void:
 	root.add_child(node, true)
-	node.owner = root
+	node.owner = root.owner if root.owner else root # uzel ve vrstvě (DepthLayer) patří místnosti
 
 static func _self_check() -> void:
 	var doc := parse_doc("## Map\n```\n[a01]\n```\n### r1 — x\n```\n   0123\n 1 #@.^   ← a\n 0 ####\n     ↓\n```\n```props\nroom checkpoint = true\nN2 npc_name = \"Mira\"\n```\n```layout\nchapter res://c.tscn\nstart_items wrench\nr1 0 -1\n```\n")
@@ -561,6 +615,7 @@ static func _self_check() -> void:
 	assert(doc.rooms["r1"].rows == PackedStringArray(["#@.^", "####"]), "grid_rows: pravítko, čísla řádků a popisky pryč")
 	assert(doc.rooms["r1"].props == [["room", "checkpoint", true], ["N2", "npc_name", "Mira"]], "parse_props")
 	assert(doc.layout.chapter == "res://c.tscn" and doc.layout.start_items == ["wrench"] and doc.layout.rooms == [["r1", Vector2i(0, -1)]], "parse_layout")
+	assert(split_layers(PackedStringArray(["#&q."]), PackedStringArray(["#qBB"])) == [PackedStringArray(["#qq."]), PackedStringArray([".&.."]), PackedStringArray(["..BB"])], "split_layers")
 	assert(_anchor(Rect2(16, 0, 32, 16), "floor") == Vector2(32, 16))
 	assert(_fake_region(PackedStringArray(["&&&&", "&Fc&", "&&#&"]), Vector2i(1, 1)) == [[Vector2i(1, 1), Vector2i(2, 1)], Vector2i(7, 0)], "_fake_region: oblast F/c a dlaždice okolních cihel")
 	assert(not _solid_tile(PackedStringArray([".J"]), Vector2i(0, 0)) and _solid_tile(PackedStringArray(["FJ"]), Vector2i(0, 0)), "_solid_tile: falešná zeď kryje sníh pod sebou")

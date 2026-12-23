@@ -4,6 +4,7 @@ sys.path.insert(0, "tools")
 import level_check as lc
 datas, layout = lc.parse_doc(open(sys.argv[1], encoding="utf-8").read())
 SOL = lc.SOLID | set("Fc")
+datas |= {rid + " (pozadí)": {"rows": d["back"], "props": []} for rid, d in datas.items() if d.get("back")}
 for rid, d in datas.items():
     rows = d["rows"]; H = len(rows); W = max(len(r) for r in rows)
     at = lambda x, y: rows[y][x] if 0 <= y < H and 0 <= x < len(rows[y]) else ""
