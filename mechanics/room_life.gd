@@ -9,6 +9,7 @@ extends Node2D
 const TILE := 16
 const FRAMED := [Vector2i(0, 0), Vector2i(1, 0)] # dlaždice s vlastním rámečkem (kámen, mosaz): uvnitř zdi se zakryje
 const N8 := [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1)]
+const LAMP_WAKE := 64.0 # px, na tuhle vzdálenost se lucerna rozsvítí a už svítí
 const BIRD_FEAR := 46.0 # px, na tuhle vzdálenost ptáci uletí
 ## Částice podle stylu RoomDecor: [barva, rychlost px/s, počet na obrazovku]
 const MOTES := {
@@ -29,6 +30,9 @@ var style: int = 0
 var size := Vector2.ZERO
 var player: Node2D = null
 var hangers: Array = [] # [bod závěsu, délka]
+var swings: Array[Vector2] = [] # ke každému závěsu [výchylka px, rychlost]
+var lamps: Array = [] # [DecorProp, světlo]
+var eyes: Array = [] # korporátní sloupy, dívají se za hráčem
 var birds: Array = [] # [místo, letí od (s, -1 = sedí), směr]
 var t: float = 0.0
 
@@ -96,6 +100,8 @@ func _light_lamps(room: Room):
 		_glow.fill_from = Vector2(0.5, 0.5)
 		_glow.fill_to = Vector2(1.0, 0.5)
 	for p in room.find_children("*", "Node2D", true, false):
+		if p is DecorProp and p.kind == DecorProp.Kind.CORP_PYLON:
+			eyes.append(p)
 		if not (p is DecorProp and p.kind in [DecorProp.Kind.LANTERN, DecorProp.Kind.BLIGHT_CRYSTAL]):
 			continue
 		var lamp: bool = p.kind == DecorProp.Kind.LANTERN
@@ -107,6 +113,10 @@ func _light_lamps(room: Room):
 		light.modulate = Color(1.0, 0.72, 0.4, 0.2) if lamp else Color(0.6, 0.35, 1.0, 0.3)
 		light.position = Vector2(0, -24 if lamp else -8)
 		p.add_child(light)
+		if lamp:
+			p.lit = 0.0
+			light.modulate.a = 0.03
+			lamps.append([p, light])
 
 func _place_birds(room: Room, solids: Array):
 	if not style in OUTDOOR:
@@ -132,11 +142,32 @@ func _process(delta):
 	t += delta
 	if player:
 		var p := to_local(player.global_position)
+		_notice_player(delta)
 		for b in birds:
 			if b[1] < 0.0 and p.distance_to(b[0]) < BIRD_FEAR:
 				b[1] = t
 				b[2] = signf(b[0].x - p.x) if absf(b[0].x - p.x) > 2.0 else b[2]
 	queue_redraw()
+
+## Svět si hráče všímá: lucerny se za ním rozsvěcejí (je vidět, kudy už šel), řetězy se rozhoupou, oči korporace ho sledují.
+func _notice_player(delta: float):
+	var at := player.global_position
+	for l in lamps:
+		if l[0].lit < 1.0 and (l[0].lit > 0.0 or l[0].global_position.distance_to(at) < LAMP_WAKE):
+			l[0].lit = minf(l[0].lit + delta * 2.5, 1.0)
+			l[1].modulate.a = 0.03 + 0.17 * l[0].lit + 0.25 * sin(l[0].lit * PI) # při zapálení krátce blikne
+	for e in eyes:
+		e.look = e.look.lerp((at - e.global_position - Vector2(0, -22)).normalized(), minf(delta * 6.0, 1.0))
+	swings.resize(hangers.size())
+	var p := to_local(at)
+	for i in hangers.size():
+		var from: Vector2 = hangers[i][0]
+		var s := swings[i]
+		if absf(p.x - from.x) < 8.0 and p.y - 9.0 < from.y + hangers[i][1] and p.y + 9.0 > from.y:
+			s.y = clampf(player.velocity.x * 0.5, -70.0, 70.0)
+		s.y += (-40.0 * s.x - 2.0 * s.y) * delta
+		s.x += s.y * delta
+		swings[i] = s
 
 func _draw():
 	var m: Array = MOTES.get(style, MOTES[RoomDecor.STYLE_CITY])
@@ -147,9 +178,10 @@ func _draw():
 		var c: Color = m[0]
 		c.a *= 0.6 + 0.4 * sin(t * 1.7 + i * 2.0)
 		draw_rect(Rect2(Vector2(fposmod(pos.x, size.x), fposmod(pos.y, size.y)).floor(), Vector2.ONE * (2.0 if h > 0.8 else 1.0)), c)
-	for hang in hangers: # řetěz / kabel / kořen, dole se houpe nejvíc
+	for i in hangers.size(): # řetěz / kabel / kořen, dole se houpe nejvíc
+		var hang: Array = hangers[i]
 		var from: Vector2 = hang[0]
-		var sway := sin(t * 1.1 + from.x * 0.05) * 2.0
+		var sway := sin(t * 1.1 + from.x * 0.05) * 2.0 + (swings[i].x if i < swings.size() else 0.0)
 		var n := int(hang[1] / 3.0)
 		for k in n:
 			var q := from + Vector2(roundf(sway * k * k / float(n * n)), k * 3.0)
