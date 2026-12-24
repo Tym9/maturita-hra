@@ -217,3 +217,6 @@
 - 2026-12-24 changed: game name "PPJ 2d" -> "Steampunk Odyssey" (config/name, same as the menu), so user:// is now app_userdata/Steampunk Odyssey; saves copied, the old folder stays as a backup. Do not rename again once testers have the game.
 - files touched: project.godot, dokumentace.md, PLAN_EXTRAS.md
 - what to test: Continue in the menu and the crystal count are the same as before. CONTINUE FROM: PLAN_EXTRAS §7 step 5.
+- 2026-12-24 checked: gamepad (user request); test_gamepad.gd now also covers the hook (RB), wall grab (LT) and the shop, 47 checks pass, no game code changed. Simulated events only, no physical pad was connected.
+- files touched: test/test_gamepad.gd
+- what to test: a real pad: stick and trigger feel, reconnecting mid-game, the reactor valve and epilogue. CONTINUE FROM: PLAN_EXTRAS §7 step 5.

@@ -202,6 +202,80 @@ func _run():
 	dm.close_dialogue()
 	npc.is_player_nearby = false
 
+	# --- Hák (RB) a držení zdi (LT) ---
+	var global = root.get_node("Global")
+	var settings_backup := _read(global.SETTINGS_PATH)
+	if global.grab_mode != global.GRAB_BUTTON:
+		global.grab_mode = global.GRAB_BUTTON
+	current_scene.teleport_to("c1_b01")
+	await _phys(30)
+	dm.close_dialogue()
+	await _phys(10)
+	if not player.grid_inventory.has_item("grapple_hook"):
+		player.grid_inventory.add_item_auto(load("res://mechanics/item_data.gd").create("grapple_hook"))
+	player.grid_inventory.unequip_item(player.grid_inventory.slot_of("gravity_coil")) # sloty jsou jen dva
+	_ok(player.is_item_ready("grapple_hook"), "Hák je připravený")
+	var anchor = load("res://mechanics/grapple_point.tscn").instantiate()
+	current_scene.add_child(anchor)
+	anchor.global_position = player.global_position + Vector2(0, -60)
+	_axis(JOY_AXIS_RIGHT_Y, -1.0)
+	await _phys(2)
+	_btn(JOY_BUTTON_RIGHT_SHOULDER, true)
+	await _phys(2)
+	_ok(player.is_grappling, "Pravá páčka nahoru + RB: hák se chytí kotvy")
+	_btn(JOY_BUTTON_RIGHT_SHOULDER, false)
+	_axis(JOY_AXIS_RIGHT_Y, 0.0)
+	player.release_grapple()
+	anchor.queue_free()
+	await _phys(60)
+	var wall := StaticBody2D.new()
+	var wall_shape := CollisionShape2D.new()
+	wall_shape.shape = RectangleShape2D.new()
+	wall_shape.shape.size = Vector2(16, 120)
+	wall.add_child(wall_shape)
+	current_scene.add_child(wall)
+	wall.global_position = player.global_position + Vector2(16, -50)
+	await _phys(2)
+	player.global_position.y -= 40.0
+	player.velocity = Vector2.ZERO
+	_axis(JOY_AXIS_LEFT_X, 1.0)
+	_axis(JOY_AXIS_TRIGGER_LEFT, 1.0)
+	await _phys(8)
+	var y0: float = player.global_position.y
+	await _phys(10)
+	_ok(player.is_grabbing_wall and absf(player.global_position.y - y0) < 1.0, "LT drží zeď")
+	_axis(JOY_AXIS_LEFT_Y, -1.0)
+	await _phys(10)
+	_ok(player.global_position.y < y0 - 3.0, "LT + páčka nahoru leze")
+	_axis(JOY_AXIS_LEFT_Y, 0.0)
+	_axis(JOY_AXIS_TRIGGER_LEFT, 0.0)
+	await _phys(3)
+	_ok(not player.is_grabbing_wall, "Puštěné LT zeď pustí")
+	_axis(JOY_AXIS_LEFT_X, 0.0)
+	wall.queue_free()
+	await _phys(40)
+	_restore(global.SETTINGS_PATH, settings_backup)
+
+	# --- Krám ---
+	var kvido = current_scene.find_children("*", "Shopkeeper", true, false)[0]
+	kvido.is_player_nearby = true
+	kvido.nearby_player = player
+	sm.reward(20)
+	await _tap(JOY_BUTTON_Y)
+	for i in 20:
+		if dm.is_active:
+			await _tap(JOY_BUTTON_A)
+	_ok(kvido.window != null and paused, "Y osloví Kvida, A dočte a otevře se krám")
+	if kvido.window:
+		var wallet: int = sm.wallet()
+		await _tap(JOY_BUTTON_DPAD_DOWN)
+		_ok(root.gui_get_focus_owner() == kvido.window._rows[1], "Křížek vybírá zboží")
+		await _tap(JOY_BUTTON_A)
+		_ok(sm.wallet() < wallet, "A koupí")
+		await _tap(JOY_BUTTON_B)
+		_ok(kvido.window == null and not paused and player.is_on_floor(), "B krám zavře, pauza se neotevře")
+	kvido.is_player_nearby = false
+
 	# --- Pauza ---
 	await _tap(JOY_BUTTON_START)
 	_ok(paused, "Start otevře pauzu")
