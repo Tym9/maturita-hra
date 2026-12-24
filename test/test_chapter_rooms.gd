@@ -35,6 +35,7 @@ func _ready():
 
 	# 1. Start: statická kamera v 1-obrazovkové místnosti, vzdálené místnosti vypnuté
 	_ok(chapter.current == a1 and entered == ["tc_a01"], "Start v tc_a01, room_entered(tc_a01)")
+	_ok(chapter.room_label.text == "1 · tc_a01", "Číslo místnosti začíná od 1")
 	_ok(cam.global_position == a1.bounds().get_center(), "Kamera stojí ve středu 1-obrazovkové místnosti")
 	_ok(a2.process_mode == PROCESS_MODE_INHERIT and a3.process_mode == PROCESS_MODE_DISABLED, "Zpracovává se jen aktuální místnost a sousedé")
 
@@ -121,6 +122,7 @@ func _ready():
 	f2.pressed = true
 	chapter._unhandled_input(f2)
 	_ok(chapter.current == a2, "F2 teleportuje na další místnost")
+	_ok(chapter.room_label.text == "2 · tc_a02", "Číslo místnosti se po přechodu změní")
 
 	# 7. Continue po ukončení hry: save z checkpointu postaví hráče do uložené místnosti
 	chapter.queue_free()

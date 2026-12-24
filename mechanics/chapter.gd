@@ -10,6 +10,8 @@ extends Node2D
 const TRANSITION_FREEZE: float = 0.3
 const EDGE_HALF_WIDTH: float = 7.0 # polovina šířky hráče (player.tscn 14x18): tělo nevyjede z obrazu
 const TOP_OVERSHOOT: float = 24.0
+## Testovací verze: vpravo nahoře číslo místnosti v kapitole (od 1) a její id. Před odevzdáním vypnout.
+const SHOW_ROOM_NUMBER := true
 const ChestScene = preload("res://mechanics/chest.tscn")
 
 ## Předměty pro hráče, který je ještě nemá (výběr kapitoly z menu): leží v truhle u startu první místnosti,
@@ -24,6 +26,7 @@ var player: CharacterBody2D = null
 var camera: Camera2D = null
 var transitioning: bool = false
 var debug_overlay := Node2D.new()
+var room_label := Label.new()
 
 func _ready():
 	for c in get_children():
@@ -43,6 +46,7 @@ func _ready():
 		rooms[0].add_child(chest)
 		var spawn := rooms[0].nearest_respawn(player.global_position)
 		chest.global_position = spawn.global_position if spawn else player.global_position
+	_add_room_label()
 	camera.chapter = self
 	camera.process_mode = Node.PROCESS_MODE_ALWAYS # kamera klouže i během zmrazení přechodu
 	var start := _room_at(player.global_position)
@@ -64,6 +68,19 @@ func _ready():
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--room="):
 			teleport_to.call_deferred(arg.trim_prefix("--room="))
+
+func _add_room_label():
+	var layer := CanvasLayer.new()
+	layer.layer = 100 # i nad pauzou a dialogem, ať je číslo na každém snímku obrazovky
+	layer.visible = SHOW_ROOM_NUMBER
+	room_label.add_theme_font_size_override("font_size", 8)
+	room_label.add_theme_color_override("font_outline_color", Color.BLACK)
+	room_label.add_theme_constant_override("outline_size", 3)
+	room_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	room_label.position = Vector2(210, 21) # pod počtem zabití
+	room_label.size.x = 100
+	layer.add_child(room_label)
+	add_child(layer)
 
 func _physics_process(_delta):
 	if transitioning or player.is_dying:
@@ -132,6 +149,7 @@ func _set_current(room: Room):
 		Global.room_exited.emit(current.room_id)
 	current = room
 	camera.room_rect = room.bounds()
+	room_label.text = "%d · %s" % [rooms.find(room) + 1, room.room_id]
 	# Zpracovává se jen aktuální místnost a její sousedé (dotýkají se hranou nebo rohem)
 	var near := room.bounds().grow(1.0)
 	for r in rooms:
