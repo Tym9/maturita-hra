@@ -214,3 +214,6 @@
 - 2026-12-24 added (user: numbers on every screen for testers): room number in the chapter + room id top right in c1-c7, switch `SHOW_ROOM_NUMBER` in chapter.gd (turn off before submission); numbers shift when rooms are inserted, the id does not.
 - files touched: mechanics/chapter.gd, test/test_chapter_rooms.gd, GAME_BRIEF.md, PLAN_EXTRAS.md
 - what to test: number readable in every chapter; testers report chapter + number / id. CONTINUE FROM: PLAN_EXTRAS §7 step 5.
+- 2026-12-24 changed: game name "PPJ 2d" -> "Steampunk Odyssey" (config/name, same as the menu), so user:// is now app_userdata/Steampunk Odyssey; saves copied, the old folder stays as a backup. Do not rename again once testers have the game.
+- files touched: project.godot, dokumentace.md, PLAN_EXTRAS.md
+- what to test: Continue in the menu and the crystal count are the same as before. CONTINUE FROM: PLAN_EXTRAS §7 step 5.

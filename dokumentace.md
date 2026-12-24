@@ -399,7 +399,7 @@ Létající klíč (`CelesteKey`) po sebrání následuje hráče. Když hráč 
 
 ### 4.15 Ukládání
 
-Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app_userdata\PPJ 2d`).
+Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app_userdata\Steampunk Odyssey`).
 
 | Soubor | Obsah | Kdy se zapisuje |
 |---|---|---|

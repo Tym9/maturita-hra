@@ -228,4 +228,4 @@ Proč: všech 7 kapitol je jedna čára s krátkými odbočkami, Matěj chce mé
 
 **Před odevzdáním:** vypnout čísla místností (`SHOW_ROOM_NUMBER` v `mechanics/chapter.gd`).
 
-**Export, co vyřešit před testery:** chybí `export_presets.cfg` i exportní šablony (asi 1 GB, stáhnout až po souhlasu Matěje); písmo menu a krámu je systémové (Palatino, `main_menu.gd`, `ui/shop_window.gd`), jistější je přibalit volné písmo; název „PPJ 2d“ určuje složku `user://`, změnit ho před testery, jinak přijdou o uložené pozice; zkusit na cizím počítači.
+**Export, co vyřešit před testery:** chybí `export_presets.cfg` i exportní šablony (asi 1 GB, stáhnout až po souhlasu Matěje); písmo menu a krámu je systémové (Palatino, `main_menu.gd`, `ui/shop_window.gd`), jistější je přibalit volné písmo; `HOTOVO 2026-12-24` název hry je „Steampunk Odyssey“ (určuje složku `user://`, už neměnit, jinak testeři přijdou o uložené pozice); zkusit na cizím počítači.
