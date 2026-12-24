@@ -220,3 +220,6 @@
 - 2026-12-24 checked: gamepad (user request); test_gamepad.gd now also covers the hook (RB), wall grab (LT) and the shop, 47 checks pass, no game code changed. Simulated events only, no physical pad was connected.
 - files touched: test/test_gamepad.gd
 - what to test: a real pad: stick and trigger feel, reconnecting mid-game, the reactor valve and epilogue. CONTINUE FROM: PLAN_EXTRAS §7 step 5.
+- 2026-12-24 added (user): double-click in the backpack uses a health pack or pill (pad: A twice within 0.4 s); exactly the clicked piece is consumed, full health keeps the pack, other items do nothing, chest window unchanged.
+- files touched: ui/grid_inventory_view.gd, ui/backpack_window.gd, player.gd, autoload/pad.gd, test/test_inventory_chest.gd, test/test_gamepad.gd, dokumentace.md, GAME_BRIEF.md
+- what to test: double-click with a real mouse and pad. CONTINUE FROM: PLAN_EXTRAS §7 step 5.

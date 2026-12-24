@@ -176,6 +176,11 @@ func _run():
 	pad.cursor.position = view.get_global_transform_with_canvas() * Vector2(view.cell_size * 2.5, view.cell_size * 1.5)
 	await _tap(JOY_BUTTON_A)
 	_ok(view.held_item_data == null and not player.grid_inventory.get_item_at(2, 1).is_empty(), "A ho položí jinam")
+	await create_timer(0.5).timeout # ať další stisk není dvojklik s položením
+	player.health = 20
+	await _tap(JOY_BUTTON_A)
+	await _tap(JOY_BUTTON_A)
+	_ok(player.health == 60 and view.held_item_data == null and not player.grid_inventory.has_item("health_pack"), "Dvakrát A použije lékárničku z batohu")
 	await _tap(JOY_BUTTON_B)
 	_ok(not player.backpack_window.visible and not paused, "B batoh zavře, pauza se neotevře")
 	_ok(player.is_on_floor(), "Klikání v batohu neskáče")

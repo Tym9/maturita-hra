@@ -5,6 +5,7 @@ extends Control
 
 signal item_selected(item_entry)
 signal item_moved(item_entry)
+signal item_double_clicked(item_entry) ## první klik předmět zvedl, druhý ho vrátil na místo
 
 const GridInventory = preload("res://mechanics/grid_inventory.gd")
 const ItemData = preload("res://mechanics/item_data.gd")
@@ -52,6 +53,10 @@ func _gui_input(event):
 			var cell_x = int(event.position.x / cell_size)
 			var cell_y = int(event.position.y / cell_size)
 			_handle_click(cell_x, cell_y)
+			if event.double_click and held_item_data == null:
+				var item: Dictionary = inventory.get_item_at(cell_x, cell_y)
+				if not item.is_empty():
+					item_double_clicked.emit(item)
 			accept_event()
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			# Pravý klik může otočit držený předmět

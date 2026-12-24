@@ -91,6 +91,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Otočit předmět v batohu nebo truhle | `R` nebo pravé tlačítko myši |
 | Lékárnička | `Q` |
 | Pilulky: stimulant / krystalový prach / tlumič | `R` / `V` / `T` |
+| Použít lékárničku nebo pilulku přímo v batohu | dvojklik levým tlačítkem |
 | Mluvit s postavou, otevřít krám | `X` |
 | Další stránka dialogu | `X`, `E`, `Mezerník`, `Enter` nebo levé tlačítko myši |
 | Otevřít truhlu | `E` |
@@ -111,7 +112,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Hák | `RB`, míří se pravou páčkou (bez ní směrem levé páčky) | `R1`, míří se stejně |
 | Přepnout slot | `LB` | `L1` |
 | Lékárnička / stimulant / krystalový prach / tlumič | křížek nahoru / vlevo / vpravo / dolů | stejně |
-| Batoh | `View`; páčka posouvá kurzor, `A` vezme a položí, `X` otočí | `Share`; `✕` vezme a položí, `□` otočí |
+| Batoh | `View`; páčka posouvá kurzor, `A` vezme a položí, dvakrát `A` použije lékárničku nebo pilulku, `X` otočí | `Share`; `✕` vezme a položí, dvakrát `✕` použije, `□` otočí |
 | Pauza | `Start` | `Options` |
 
 ### 3.3 Hlavní menu
@@ -469,7 +470,7 @@ Pravidla, která platí pro všechno níže:
 - **Test:** `test/test_shop.gd` (peněženka, Kvido v každé kapitole, dialog → krám, nákup, nedostatek krystalů, limit 3 lékárniček, plný batoh, Esc).
 
 ### 5.3 Pilulky a toxicita
-- **Předměty (`mechanics/item_data.gd`, 1 × 1):** ▲ **Parní stimulant** `[R]`, ◉ **Krystalový prach** `[V]` (psychedelikum) a ▼ **Tlumič** `[T]`. Stačí je mít v batohu, jako lékárničku. Získají se v krámku a po jednom kusu v první truhle c5 (stimulant) a c6 (prach). Žádná místnost pilulku nevyžaduje.
+- **Předměty (`mechanics/item_data.gd`, 1 × 1):** ▲ **Parní stimulant** `[R]`, ◉ **Krystalový prach** `[V]` (psychedelikum) a ▼ **Tlumič** `[T]`. Stačí je mít v batohu, jako lékárničku; použít je jde i dvojklikem v okně batohu. Získají se v krámku a po jednom kusu v první truhle c5 (stimulant) a c6 (prach). Žádná místnost pilulku nevyžaduje.
 - **Stimulant:** 10 s běh ×1,4, s gravitační cívkou navíc druhý dash ve vzduchu. Pak 10 s **dojezd**: běh ×0,7 a jen polovina staminy na lezení. Nový stimulant dojezd přeruší.
 - **Krystalový prach:** 8 s falešné zdi zprůhlední (`FakeWall.set_vision`), krystaly se kreslí nad zdmi se září a neodhalené skryté krystaly jako obrys (`CollectibleCrystal.set_vision`); kolem hráče obíhá fialová šipka k nejbližšímu nesebranému krystalu v kapitole (`ui/crystal_compass.gd`).
 - **Tlumič:** 8 s bereš poloviční zásahy (25 → 12, silný útok bosse 35 → 17), ale běžíš pomaleji (×0,75; se stimulantem se násobí). Stamina beze změny, bez dojezdu. Okamžité smrti (bodce, struska, propast, oblouky) ani poškození z toxicity nezmírní. Zásah s tlumičem blikne tyrkysově. Kvido ho prodává od c3 za 4 krystaly.

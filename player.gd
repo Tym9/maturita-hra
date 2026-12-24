@@ -355,6 +355,15 @@ func is_item_ready(item_id: String) -> bool:
 				return true
 	return false
 
+func is_consumable(item_id: String) -> bool:
+	return item_id in ["health_pack", "stim_pill", "vision_pill", "damp_pill"]
+
+## Dvojklik v batohu: totéž co klávesy Q / R / V / T.
+func use_consumable(item_id: String) -> bool:
+	if is_dying or not is_consumable(item_id):
+		return false
+	return use_health_pack() if item_id == "health_pack" else use_pill(item_id)
+
 ## Lékárnička z batohu [Q]: doplní HEALTH_PACK_HEAL životů a spotřebuje se.
 func use_health_pack() -> bool:
 	for item in grid_inventory.items:

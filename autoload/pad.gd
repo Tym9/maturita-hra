@@ -9,6 +9,7 @@ signal changed ## hráč přešel mezi klávesnicí a ovladačem, nebo na ovlada
 const STICK_MIN := 0.4
 const AIM_LENGTH := 60.0
 const CURSOR_SPEED := 130.0
+const DOUBLE_CLICK_MS := 400
 
 ## Texty s klávesami -> ovladač. Nahrazuje se shora dolů, proto je [X] před [Mezerník].
 const TEXTS := {
@@ -24,6 +25,7 @@ const TEXTS := {
 	"[E]": "[Y]",
 	"[LMB / F]": "[B]",
 	"[LMB] Vzít": "[A] Vzít",
+	"[LMB] použije": "[A] použije",
 	"[LMB": "[RT",
 	"[RMB]": "[RB]",
 	"[R/RMB]": "[X]",
@@ -55,6 +57,8 @@ var sony := false
 var cursor := Control.new()
 var _sending := false # vlastní přeložená událost, ne vstup od hráče
 var _trigger_down := false
+var _last_click_ms := -DOUBLE_CLICK_MS
+var _last_click_pos := Vector2.ZERO
 var _names := RegEx.create_from_string("(?<=\\[)[ABXY]\\b|\\b(?:LB|RB|LT|RT|View|Start)\\b") # samotné A je i česká spojka, proto jen v závorce
 
 func _ready():
@@ -199,10 +203,15 @@ func _after_physics(what: Callable):
 
 func _click():
 	_mouse(InputEventMouseMotion.new())
+	var now := Time.get_ticks_msec()
+	var double := now - _last_click_ms < DOUBLE_CLICK_MS and cursor.position.distance_to(_last_click_pos) < 4.0
+	_last_click_ms = -DOUBLE_CLICK_MS if double else now # třetí stisk už je zase obyčejný klik
+	_last_click_pos = cursor.position
 	for pressed in [true, false]:
 		var click := InputEventMouseButton.new()
 		click.button_index = MOUSE_BUTTON_LEFT
 		click.pressed = pressed
+		click.double_click = double and pressed
 		_mouse(click)
 
 func _mouse(event: InputEventMouse):

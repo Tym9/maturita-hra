@@ -252,6 +252,30 @@ func test_equip_hotbar_slots_and_hook_range():
 	assert_true(player.use_health_pack() and player.health == player.max_health, "Lékárnička nepřeleze 100 životů")
 	player.health = player.max_health
 
+	# Dvojklik v batohu použije lékárničku nebo pilulku, na kterou se kliklo
+	for entry in player.grid_inventory.items.duplicate():
+		player.grid_inventory.remove_item(entry)
+	player.grid_inventory.add_item(ItemData.create("health_pack"), 0, 0)
+	player.grid_inventory.add_item(ItemData.create("health_pack"), 3, 1)
+	player.grid_inventory.add_item(ItemData.create("stim_pill"), 1, 0)
+	player.grid_inventory.add_item(ItemData.create("mine_key"), 5, 0)
+	player.backpack_window.open_backpack()
+	_click_cell(player, Vector2i(3, 1), false)
+	_click_cell(player, Vector2i(3, 1), true)
+	assert_true(player.grid_inventory.items.size() == 4, "Dvojklik při plném zdraví lékárničku nespotřebuje")
+	player.health = 30
+	_click_cell(player, Vector2i(3, 1), false)
+	_click_cell(player, Vector2i(3, 1), true)
+	assert_true(player.health == 70 and player.grid_inventory.get_item_at(3, 1).is_empty() and not player.grid_inventory.get_item_at(0, 0).is_empty(), "Dvojklik použije právě tu lékárničku, na kterou se kliklo")
+	_click_cell(player, Vector2i(1, 0), false)
+	_click_cell(player, Vector2i(1, 0), true)
+	assert_true(player.stim_timer > 0.0 and not player.grid_inventory.has_item("stim_pill"), "Dvojklik použije pilulku")
+	_click_cell(player, Vector2i(5, 0), false)
+	_click_cell(player, Vector2i(5, 0), true)
+	assert_true(player.grid_inventory.has_item("mine_key"), "Dvojklik na klíč nic nespotřebuje")
+	player.backpack_window.close_backpack()
+	player.health = player.max_health
+
 	# Staré uložení se třemi sloty: třetí nástroj se neztratí, skončí v batohu
 	var old_inv := GridInventory.new(6, 4, true)
 	old_inv.load_save_data([{"id": "wrench", "x": -1, "y": -1, "equipped_slot": 0}, {"id": "grapple_hook", "x": -1, "y": -1, "equipped_slot": 1}, {"id": "gravity_coil", "x": -1, "y": -1, "equipped_slot": 2}])
@@ -302,3 +326,11 @@ func test_equip_hotbar_slots_and_hook_range():
 	assert_true(not player.backpack_window.visible, "Tab batoh zase zavře")
 	
 	player.queue_free()
+
+func _click_cell(player, cell: Vector2i, double: bool):
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.double_click = double
+	click.position = (Vector2(cell) + Vector2(0.5, 0.5)) * player.backpack_window.grid_view.cell_size
+	player.backpack_window.grid_view._gui_input(click)

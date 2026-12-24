@@ -21,6 +21,7 @@ func _ready():
 		btn_close.pressed.connect(close_backpack)
 	if grid_view:
 		grid_view.item_selected.connect(_on_item_selected)
+		grid_view.item_double_clicked.connect(_on_item_double_clicked)
 	if equip_view:
 		equip_view.item_selected.connect(_on_item_selected)
 
@@ -41,7 +42,7 @@ func open_backpack():
 	if info_label:
 		var crystal: ItemData = ItemData.create("gravity_crystal")
 		info_label.text = "%s %s: %d   Velké: %d
-Vyberte předmět pro zobrazení detailů." % [crystal.icon_symbol, crystal.name, SaveManager.progress.crystals.size(), SaveManager.progress.grand.size()]
+%s" % [crystal.icon_symbol, crystal.name, SaveManager.progress.crystals.size(), SaveManager.progress.grand.size(), Pad.text("2× [LMB] použije lékárničku nebo pilulku.")]
 
 func close_backpack():
 	if grid_view:
@@ -56,6 +57,20 @@ func toggle_backpack():
 		close_backpack()
 	else:
 		open_backpack()
+
+## Dvojklik použije lékárničku nebo pilulku, u ostatních předmětů nic nedělá.
+func _on_item_double_clicked(item_entry):
+	var data: ItemData = item_entry["data"]
+	var player = owner # okno je součástí player.tscn
+	if player == null or not player.is_consumable(data.id):
+		return
+	# Hráč bere první kus daného druhu: ať zmizí ten, na který se kliklo
+	player_inventory.items.erase(item_entry)
+	player_inventory.items.push_front(item_entry)
+	if player.use_consumable(data.id):
+		info_label.text = "Použito: %s" % data.name
+	elif data.id == "health_pack":
+		info_label.text = "Zdraví je plné."
 
 func _on_item_selected(item_entry):
 	if info_label and not item_entry.is_empty():
