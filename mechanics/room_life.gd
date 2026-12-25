@@ -2,12 +2,11 @@ class_name RoomLife
 extends Node2D
 
 ## Život místnosti (vzor Celeste): jen kresba, kolize ani scény se nemění. Přidává ho Chapter všem místnostem s RoomDecor.
-## Surface (na každou vrstvu dlaždic): zdi jako jedna hmota místo mřížky kostek: vnitřek tmavne, okraj svítí, na hranách něco
-## roste nebo visí, pod římsou leží stín. Tenhle uzel: částice kapitoly, houpající se řetězy, světlo lamp, ptáci.
+## Surface (na každou vrstvu dlaždic): zdi jako jedna hmota místo mřížky kostek (textury BlockArt), vnitřek tmavne, na hranách
+## něco roste nebo visí, pod římsou leží stín. BackWall totéž pro zadní stěny. Tenhle uzel: částice kapitoly, houpající se řetězy, světlo lamp, ptáci.
 ## Nic tu není oranžové, červené ani tyrkysové: ty barvy patří pastem a užitečným věcem.
 
 const TILE := 16
-const FRAMED := [Vector2i(0, 0), Vector2i(1, 0)] # dlaždice s vlastním rámečkem (kámen, mosaz): uvnitř zdi se zakryje
 const N8 := [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1), Vector2i(-1, 0), Vector2i(1, 0), Vector2i(-1, 1), Vector2i(0, 1), Vector2i(1, 1)]
 const LAMP_WAKE := 64.0 # px, na tuhle vzdálenost se lucerna rozsvítí a už svítí
 const BIRD_FEAR := 46.0 # px, na tuhle vzdálenost ptáci uletí
@@ -23,7 +22,7 @@ const MOTES := {
 }
 const OUTDOOR := [RoomDecor.STYLE_OUTPOST, RoomDecor.STYLE_VILLAGE, RoomDecor.STYLE_CITY, RoomDecor.STYLE_MOUNTAIN]
 
-static var _colors := {} # nejčastější barva dlaždice atlasu
+static var _colors := {} # nejčastější barva dlaždice atlasu (nádech úlomků na hraně)
 static var _glow: GradientTexture2D = null
 
 var style: int = 0
@@ -56,6 +55,14 @@ static func add_to_rooms(rooms: Array[Room], who: Node2D):
 			var own := room.get_node_or_null(group + "/Tiles") as TileMapLayer
 			if own:
 				life._skin(room, own, shared + [own], true)
+		var back := room.get_node_or_null("Back") as TileMapLayer
+		if back:
+			var wall := BackWall.new()
+			wall.layer = back
+			wall.solids = shared
+			wall.cells = Rect2i(0, 0, int(life.size.x / TILE), int(life.size.y / TILE))
+			back.self_modulate.a = 0.0
+			back.add_child(wall)
 		life._place_birds(room, shared)
 		room.add_child(life)
 		life._light_lamps(room)
@@ -68,6 +75,7 @@ func _skin(room: Room, layer: TileMapLayer, solids: Array, plain: bool):
 	skin.style = style
 	skin.back = room.get_node_or_null("Back")
 	skin.cells = Rect2i(0, 0, int(size.x / TILE), int(size.y / TILE))
+	layer.self_modulate.a = 0.0 # dlaždice TileSetu zakrývá povrch (jeho rohy jsou průhledné)
 	layer.add_child(skin)
 	if not plain:
 		hangers.append_array(skin.find_hangers())
@@ -237,45 +245,65 @@ class Surface extends Node2D:
 				out.append([Vector2(c * TILE) + Vector2(3 + int(RoomLife._hash(c.y, c.x) * 10.0), TILE), 7.0 + RoomLife._hash(c.x, c.y + 5.0) * 14.0])
 		return out
 
+	## Které strany buňky jsou volné (BlockArt).
+	func _open_sides(c: Vector2i) -> int:
+		return (0 if _solid(c + Vector2i.UP) else BlockArt.UP) | (0 if _solid(c + Vector2i.DOWN) else BlockArt.DOWN) \
+			| (0 if _solid(c + Vector2i.LEFT) else BlockArt.LEFT) | (0 if _solid(c + Vector2i.RIGHT) else BlockArt.RIGHT)
+
 	func _draw():
-		for c in layer.get_used_cells():
+		var at := Vector2i((layer.global_position / TILE).round()) # vzor podle světa: přes šev místností pokračuje
+		var cells_here := layer.get_used_cells()
+		for c in cells_here:
 			var o := Vector2(c * TILE)
-			var atlas := layer.get_cell_atlas_coords(c)
-			var base := RoomLife.tile_color(layer, atlas)
-			var up := _solid(c + Vector2i.UP)
-			var down := _solid(c + Vector2i.DOWN)
-			var left := _solid(c + Vector2i.LEFT)
-			var right := _solid(c + Vector2i.RIGHT)
-			var h := RoomLife._hash(c.x, c.y)
-			if atlas in FRAMED: # spáry mezi kostkami pryč, místo nich jen občas prasklina
-				if up: draw_rect(Rect2(o, Vector2(16, 2)), base)
-				if down: draw_rect(Rect2(o + Vector2(0, 15), Vector2(16, 1)), base)
-				if left: draw_rect(Rect2(o, Vector2(1, 16)), base)
-				if right: draw_rect(Rect2(o + Vector2(15, 0), Vector2(1, 16)), base)
-				if h < 0.22:
-					draw_line(o + Vector2(3, 5), o + Vector2(7, 9), base.darkened(0.35), 1.0)
-					draw_line(o + Vector2(7, 9), o + Vector2(6, 13), base.darkened(0.35), 1.0)
-				elif h > 0.8:
-					draw_rect(Rect2(o + Vector2(4, 6), Vector2(7, 1)), base.lightened(0.1))
-			if N8.all(func(d): return _solid(c + d)):
-				var deep := N8.all(func(d): return _solid(c + d * 2))
-				draw_rect(Rect2(o, Vector2(16, 16)), Color(0.04, 0.035, 0.06, 0.68 if deep else 0.42))
-			if not up:
-				_top(o, c, base)
-			if not down:
-				draw_rect(Rect2(o + Vector2(0, 14), Vector2(16, 2)), Color(0, 0, 0, 0.3))
+			var sides := _open_sides(c)
+			draw_texture_rect_region(BlockArt.SHEET, Rect2(o, Vector2(TILE, TILE)), BlockArt.region(BlockArt.ATLAS.get(layer.get_cell_atlas_coords(c), 0), c + at, sides))
+		for c in cells_here: # vnitřní rohy: obrys dvou hran se spojí
+			for d in [Vector2i(-1, -1), Vector2i(1, -1), Vector2i(-1, 1), Vector2i(1, 1)]:
+				if not _solid(c + d) and _solid(c + Vector2i(d.x, 0)) and _solid(c + Vector2i(0, d.y)):
+					draw_rect(Rect2(Vector2(c * TILE) + Vector2(15 if d.x > 0 else 0, 15 if d.y > 0 else 0), Vector2.ONE), Color(0.07, 0.06, 0.09))
+		_draw_depth(cells_here)
+		for c in cells_here:
+			var o := Vector2(c * TILE)
+			if not _solid(c + Vector2i.UP):
+				_top(o, c, RoomLife.tile_color(layer, layer.get_cell_atlas_coords(c)))
 			if plain or back == null:
 				continue
-			if not down and back.get_cell_source_id(c + Vector2i.DOWN) != -1: # stín římsy na zadní stěně
-				for k in 4:
-					draw_rect(Rect2(o + Vector2(0, 16 + k * 3), Vector2(16, 3)), Color(0, 0, 0, 0.32 - k * 0.08))
-			if not right and back.get_cell_source_id(c + Vector2i.RIGHT) != -1:
+			if not _solid(c + Vector2i.DOWN) and back.get_cell_source_id(c + Vector2i.DOWN) != -1: # stín římsy na zadní stěně
+				for k in 5:
+					draw_rect(Rect2(o + Vector2(0, 16 + k * 2), Vector2(16, 2)), Color(0, 0, 0, 0.4 - k * 0.08))
+			if not _solid(c + Vector2i.RIGHT) and back.get_cell_source_id(c + Vector2i.RIGHT) != -1:
 				for k in 3:
 					draw_rect(Rect2(o + Vector2(16 + k * 2, 0), Vector2(2, 16)), Color(0, 0, 0, 0.24 - k * 0.08))
 
-	## Horní hrana: světlá linka a podle kapitoly tráva, sníh, saze nebo úlomky (nejvýš 4 px, ať nesplývají s bodáky).
+	## Čím dál od volného místa, tím tmavší zeď. Plynule přes rohy dlaždic, takže tma nemá hranaté schody.
+	func _draw_depth(used: Array[Vector2i]):
+		var depth := {} # vzdálenost buňky od okraje (0..3)
+		for c in used:
+			depth[c] = 3
+		for ring in 3:
+			var edge: Array[Vector2i] = []
+			for c in used:
+				if depth[c] == 3 and N8.any(func(d): return not _solid(c + d) if ring == 0 else depth.get(c + d, 3) < ring):
+					edge.append(c)
+			for c in edge:
+				depth[c] = ring
+		var dark := func(corner: Vector2i) -> Color:
+			var d := 3
+			for q in [Vector2i(-1, -1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i.ZERO]:
+				d = mini(d, depth.get(corner + q, 3 if _solid(corner + q) else 0))
+			return Color(0.035, 0.03, 0.055, [0.0, 0.4, 0.66, 0.78][d])
+		for c in used:
+			if depth[c] == 0:
+				continue
+			var o := Vector2(c * TILE)
+			var ring := [o, o + Vector2(TILE, 0), o + Vector2(TILE, TILE), o + Vector2(0, TILE)]
+			var shade := [dark.call(c), dark.call(c + Vector2i.RIGHT), dark.call(c + Vector2i.ONE), dark.call(c + Vector2i.DOWN)]
+			var mid: Color = (shade[0] + shade[1] + shade[2] + shade[3]) / 4.0
+			for k in 4:
+				draw_primitive([ring[k], ring[(k + 1) % 4], o + Vector2(8, 8)], [shade[k], shade[(k + 1) % 4], mid], [])
+
+	## Na horní hraně podle kapitoly tráva, sníh, saze nebo úlomky (nejvýš 4 px, ať nesplývají s bodáky).
 	func _top(o: Vector2, c: Vector2i, base: Color):
-		draw_rect(Rect2(o, Vector2(16, 1)), base.lightened(0.3))
 		for i in 6:
 			var h := RoomLife._hash(c.x * 6.0 + i, c.y + 40.0)
 			var x := i * 3.0 - 1.0 + floorf(h * 3.0)
@@ -284,10 +312,42 @@ class Surface extends Node2D:
 					if h > 0.45:
 						draw_rect(Rect2(o + Vector2(x, -1.0 - floorf(h * 3.0)), Vector2(1, 2.0 + floorf(h * 3.0))), Color(0.42, 0.4, 0.28) if h < 0.8 else Color(0.5, 0.46, 0.34))
 				RoomDecor.STYLE_MOUNTAIN:
-					draw_rect(Rect2(o + Vector2(i * 3.0 - 1.0, -floorf(h * 2.0)), Vector2(3, 2.0 + floorf(h * 2.0))), Color(0.8, 0.85, 0.93))
+					draw_rect(Rect2(o + Vector2(i * 3.0 - 1.0, -floorf(h * 2.0)), Vector2(3, 2.0 + floorf(h * 2.0))), Color(0.9, 0.93, 0.97))
 				RoomDecor.STYLE_CITY, RoomDecor.STYLE_FOUNDRY:
 					if h > 0.6: # saze a mech v hraně, občas nýt
 						draw_rect(Rect2(o + Vector2(x, 0), Vector2(2, 1.0 + floorf(h * 3.0))), base.darkened(0.4))
 				_:
 					if h > 0.72:
 						draw_rect(Rect2(o + Vector2(x, -1), Vector2(2, 1)), base.lightened(0.15))
+
+
+## Zadní stěna (vrstva Back): stejné kreslení s okraji, kde stěna končí; okna a dveře mají pod sebou okolní zeď.
+class BackWall extends Node2D:
+	var layer: TileMapLayer
+	var solids: Array
+	var cells: Rect2i
+
+	func _covered(c: Vector2i) -> bool:
+		return not cells.has_point(c) or layer.get_cell_source_id(c) != -1 or Surface.filled(solids, c)
+
+	func _draw():
+		var at := Vector2i((layer.global_position / TILE).round())
+		for c in layer.get_used_cells():
+			var atlas := layer.get_cell_atlas_coords(c)
+			var sides := (0 if _covered(c + Vector2i.UP) else BlockArt.UP) | (0 if _covered(c + Vector2i.DOWN) else BlockArt.DOWN) \
+				| (0 if _covered(c + Vector2i.LEFT) else BlockArt.LEFT) | (0 if _covered(c + Vector2i.RIGHT) else BlockArt.RIGHT)
+			var r := Rect2(Vector2(c * TILE), Vector2(TILE, TILE))
+			draw_texture_rect_region(BlockArt.SHEET, r, BlockArt.region(_wall(c, atlas), c + at, sides))
+			if BlockArt.OPENINGS.has(atlas):
+				draw_texture_rect_region(BlockArt.SHEET, r, BlockArt.opening(atlas))
+
+	## Materiál zdi; u okna, dveří a plachty ten, který je nejblíž kolem.
+	func _wall(c: Vector2i, atlas: Vector2i) -> int:
+		if BlockArt.ATLAS.has(atlas):
+			return BlockArt.ATLAS[atlas]
+		for step in [1, 2, 3]:
+			for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+				var near := layer.get_cell_atlas_coords(c + d * step)
+				if BlockArt.ATLAS.has(near):
+					return BlockArt.ATLAS[near]
+		return BlockArt.BACK_WOOD

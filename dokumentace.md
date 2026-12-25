@@ -431,10 +431,13 @@ Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app
 
 - **Hlavní postava:** stání, chůzi, skok a lezení nakreslil autor v Aseprite. Dalších sedm animací (skrčení, visení, hasák, vrták, hák, dash, zásah) vytváří skript `tools/create_player_anims.py` ve stejné paletě a z částí autorových snímků.
 - **Výběr animace:** jediné místo, `Player.pick_animation()`, podle priority od zásahu po stání.
-- **NPC, nepřátelé a dlaždice:** pixel art generovaný skripty v Pythonu (`tools/create_*.py`, `tools/make_room_tiles.py`).
+- **NPC, nepřátelé, bloky a pozadí:** pixel art generovaný skripty v Pythonu (`tools/create_*.py`, `tools/make_room_tiles.py`).
+- **Bloky:** 16 materiálů (kámen, mosaz, prkna, plech, šindel, cihly, skála, čedič, zadní stěny…) je v `assets/blocks/blocks.png`. Každý materiál je navazující vzor 5×5 dlaždic v 16 verzích podle toho, které strany bloku jsou volné. Verzi vybírá třída `BlockArt`, kreslí ji `RoomLife`, takže zeď vypadá jako jedna hmota s okraji. TileSet zůstal kvůli kolizím a editoru, úrovně se nezměnily. Stejné textury mají plošiny v prologu (`GridPlatform`), vrtatelná skála a pruhy sousedních zdí na švech místností.
+- **Pozadí:** třída `Panorama`. Venkovní kapitoly a prolog mají 4 vrstvy (obloha, dálka, střed, popředí) široké 640 px, které se s kamerou posouvají různě rychle (paralaxa) a vodorovně navazují. Uvnitř hory (kap. 5 až 7) se dvě vrstvy opakují oběma směry. Poloha se počítá ze světových souřadnic, takže obraz přes hranici místností pokračuje. Styl kapitoly vybírá `RoomDecor`, v horách obzor s výškou klesá a objeví se polární záře. Pozadí je tlumené, výrazné barvy zůstávají pro pasti a pomůcky.
 - **Barvy nepřátel a pastí:** stroje korporace mají tmavou ocel, mosaz a rudé oko, smrtící věci jsou rudé a oranžové. Bodáky, krystalové bodce, drolící plošiny (dřevo, nebo rezavý rošt podle kapitoly) a hodinové bloky mají textury ze skriptu `tools/create_enemy_assets.py`.
 - **Minibossové a Správce:** pixel art po dílech (tělo, nohy, hlaveň, štít, oko) ze skriptu `tools/create_boss_assets.py` v `assets/bosses/`; díly skládá podle stavu souboje třída `BossArt`. Před útokem se kolem celého těla rozsvítí oranžový obrys, tyrkysová barva ukazuje odkryté slabé místo. Stín a anomální ozvěny přehrávají zaznamenané snímky animace hráče.
-- **Pozadí, ostatní pasti a většina UI:** kreslí kód. Každá kapitola má vlastní styl pozadí (`RoomDecor`).
+- **Ostatní pasti, dekorace a většina UI:** kreslí kód.
+- **Test:** `test/test_look.gd` (každá dlaždice má texturu, materiály mají všechny verze okrajů, pozadí pokryje záběr a navazuje).
 
 ### 4.18 Spuštění a sestavení ze zdrojů
 

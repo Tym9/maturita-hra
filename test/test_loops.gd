@@ -38,6 +38,9 @@ func _finalize():
 		FileAccess.open("user://save.json", FileAccess.WRITE).store_string(_save)
 
 func _run():
+	var settings = root.get_node("Global")
+	var grab: int = settings.grab_mode
+	settings.grab_mode = settings.GRAB_BUTTON # s automatickým lezením by se bot chytal zdí
 	var chapter := ""
 	for c in CASES:
 		var n: String = c[0].substr(1, 1)
@@ -48,6 +51,7 @@ func _run():
 				await process_frame
 			current_scene.get_node("Player").player_died.connect(func(): deaths += 1)
 		await _case(c)
+	settings.grab_mode = grab
 	print("Výsledek: %d chyb z %d" % [fails, CASES.size()])
 	quit(1 if fails else 0)
 

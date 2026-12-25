@@ -92,6 +92,9 @@ func _run():
 	saves = root.get_node("SaveManager")
 	var backup: Dictionary = saves.progress.duplicate(true)
 	var save_backup := FileAccess.get_file_as_string("user://save.json")
+	var settings = root.get_node("Global")
+	var grab: int = settings.grab_mode
+	settings.grab_mode = settings.GRAB_BUTTON # s automatickým lezením by se bot chytal zdí
 	saves.progress = {"crystals": {}, "grand": {}, "flags": {}, "wallet": {}}
 	for n in ENTRIES:
 		var e: Array = ENTRIES[n]
@@ -136,6 +139,7 @@ func _run():
 			var calm := await _any_delay(secret, Vector2(2, 5), 1, 17.0, [[8.8, 1], [12.3, 14]])
 			_ok(calm > 0 and calm < 10, "c4: rošty jdou přejít v bezvětří, ne kdykoli (%d z 10 časů)" % calm)
 	_ok(saves.wallet() == 7 * saves.GRAND_VALUE + saves.progress.crystals.size() and saves.progress.grand.size() == saves.GRAND_TOTAL, "Sedm velkých krystalů = %d k utracení" % saves.wallet())
+	settings.grab_mode = grab
 	saves.progress = backup
 	saves._save_progress()
 	if not save_backup.is_empty():

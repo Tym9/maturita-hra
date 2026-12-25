@@ -131,25 +131,25 @@ Zadní stěny (bez kolize):
 [MÁ] t  plachta odboje
 [MÁ] q  cihlová zeď
 [MÁ] k  tmavá skála (jeskyně)
-Doporučení: pro hlavní materiály (kámen, skála, sníh, mosaz, cihly, hlína) udělat
-okrajové varianty (rohy, hrany, výplň – sada 16 nebo 47 dlaždic) pro autotiling.
-Staré levely 1–3 a tutoriál kreslí plošiny kódem ve 7 stylech: Steam Bronze, Industrial
-Slate, Rust Mines, High Tech, Surface Grass, Wood Timber, Stone Masonry.
+Ve hře se kreslí textury z assets/blocks/blocks.png (tools/make_room_tiles.py): 16 materiálů, každý
+jako navazující vzor 5×5 dlaždic v 16 verzích podle volných stran. room_tiles.png je jen pro editor.
+Stejné textury mají plošiny v prologu a starých levelech 1–3, vrtatelná skála a okraje sousedních místností.
 
 ==================================================
 8. POZADÍ (320×180 na obrazovku, vodorovně navazující, ideálně 3–4 vrstvy paralaxy)
 ==================================================
-[KÓD] Prolog / Povrch – krajina za soumraku, slunce, mraky, vzducholodě, jehličnaté kopce
-[KÓD] Kap. 1 Základna odboje – zakouřená obloha, těžní věže, plechové chatrče se světýlky, antény
-[KÓD] Kap. 2 Smallville – chalupy (i rozbité), krystalové jehly, korporátní stožár s kabely
-[KÓD] Kap. 3 Parní město – cihlové továrny, mosazné kopule, komíny s párou, hodinová věž,
-      vzducholoď s reflektorem, potrubí, žlutý smog
-[KÓD] Kap. 4 Severní stěna – zasněžené štíty, moře mraků, záře města pod mraky, lanovka
-      se stožáry a gondolou, světla sídla ve skále, sněhové vločky
-[KÓD] Kap. 5 Staré dílny / Šachta, Kap. 6 Krystalové doly (vchod, interiér, krystaly),
-      Kap. 7 Reaktor (jádro), boss aréna
-Společné prvky: přechod oblohy, zastřené slunce, pásy smogu, levitující kameny s fialovou
-září (anomálie), hřeben s prasklinami nákazy.
+Obrázky assets/backgrounds (tools/create_backgrounds.py), vrstvy obloha / dálka / střed / popředí, 640 px široké.
+[MÁ] Prolog / Povrch – západ slunce, štíty, jehličnaté lesy, vesnička, vzducholoď
+[MÁ] Kap. 1 Základna odboje – plechové chatrče se světýlky a anténami, za nimi rypadla, těžní věže, komíny;
+     při náletu navíc žár a dým
+[MÁ] Kap. 2 Smallville – prázdné chalupy, kostel, větrné mlýny, krystalové jehly, polámaný plot
+[MÁ] Kap. 3 Parní město – továrny, mosazné kopule, komíny s kouřem, hodinová věž, vzducholoď, žlutý smog
+[MÁ] Kap. 4 Severní stěna – zasněžené štíty, lanovka, sídlo ve skále, moře mraků, výš polární záře
+Uvnitř hory 2 vrstvy (stěna / konstrukce před ní), 480×352 px, navazují oběma směry:
+[MÁ] Kap. 5 Slévárna – zdivo, pece, potrubí, ozubená kola, řetězy
+[MÁ] Kap. 6 Krystalové doly – vrstvy sloje, ústí štol, výdřeva, shluky krystalů
+[MÁ] Kap. 7 Komplex a boss aréna – ocelové pláty, trubice s anomálií, průzory do jádra
+[KÓD] Staré levely 1–3 (mimo kampaň)
 
 ==================================================
 9. DEKORACE (bez kolize, stojí na zemi)

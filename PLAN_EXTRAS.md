@@ -229,3 +229,22 @@ Proč: všech 7 kapitol je jedna čára s krátkými odbočkami, Matěj chce mé
 **Před odevzdáním:** vypnout čísla místností (`SHOW_ROOM_NUMBER` v `mechanics/chapter.gd`).
 
 **Export, co vyřešit před testery:** chybí `export_presets.cfg` i exportní šablony (asi 1 GB, stáhnout až po souhlasu Matěje); písmo menu a krámu je systémové (Palatino, `main_menu.gd`, `ui/shop_window.gd`), jistější je přibalit volné písmo; `HOTOVO 2026-12-24` název hry je „Steampunk Odyssey“ (určuje složku `user://`, už neměnit, jinak testeři přijdou o uložené pozice); zkusit na cizím počítači.
+
+## 8. Zbytek grafiky (zadal Matěj 2026-12-25, dělat v další session)
+Bloky, pozadí, nepřátelé, minibossové, Správce, bodáky a drolící plošiny už nový styl mají. Vedle nich bijí do očí věci, které zůstaly postaru. Styl: pixel art s tmavým obrysem ze skriptu v Pythonu (`tools/pixel_art.py`), smrtící = rudá a oranžová, pomocné = tyrkysová a mosaz. Hitboxy, časování ani čísla neměnit. Po každém bodu fotka ze hry, test a commit.
+
+| Pořadí | Co | Kde se to kreslí | Co Matěj řekl |
+|---|---|---|---|
+| 1 | Padající kámen | `mechanics/falling_rock.gd` | „vypadá otřesně“ |
+| 2 | Truhla | `mechanics/chest.gd`, `chest.tscn`, `chest_prompt.gd` | „ve starém stylu“ |
+| 3 | Krystaly jako měna | `mechanics/crystal.gd`, ikona v `ui/crystal_ui.gd`, velké krystaly, `dash_shard.gd` | rework |
+| 4 | Parní trysky | `mechanics/steam_vent.gd` | rework |
+| 5 | Pružiny | `mechanics/pressure_spring.gd` | rework |
+| 6 | Kotevní body pro hák | `mechanics/grapple_point.gd`, zaměřovač `hook_reticle.gd` | „určitě“ |
+| 7 | Vzhled všech věcí do inventáře (11: hasák, hák, cívka, lékárnička, 3 pilulky, klíč, vrták, 2 krystaly) | `mechanics/item_data.gd` (`icon_symbol`), kreslí `ui/grid_inventory_view.gd`; stejný obrázek i v hotbaru, krámku a na zemi (`health_pack.gd`, `celeste_key.gd`) | „ať mají skin“ |
+| 8 | Ukazatel zdraví a celé HUD | `ui/hearts_ui.gd`, `equip_hotbar_view.gd`, `crystal_ui.gd`, `inventory_ui.gd`, `boss_bar.gd`, texty Smrti / Zabití | rework |
+| 9 | Animace vrtáku | `tools/create_player_anims.py`, funkce `drill()` | vrták má být širší, zabírat půlku postavy, teď je moc úzký |
+| 10 | Postavy (NPC, portréty) a ostatní animace hráče | `tools/create_player_anims.py`, `EXTRA_ANIMS` a `ANIMS` v `player.gd`, skripty NPC v `tools/` | upravit postavy, animace taky |
+
+Pozor u bodu 10: stání, chůzi, skok a lezení nakreslil Matěj sám v Aseprite a dokumentace to tak uvádí. Originály v `assets/aseprite/` nepřepisovat, nové snímky dát vedle a v dokumentaci (§4.17) upravit autorství.
+Projít přitom i zbytek, co kreslí kód a není v seznamu (ohně při náletu, sloup páry, lis, pila, tesla, vozík, dopravník, brána, lampy, korouhve), a ukázat Matějovi, co ještě vyčnívá.

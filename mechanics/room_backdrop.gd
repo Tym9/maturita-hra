@@ -1,6 +1,6 @@
 @tool
 class_name RoomBackdrop
-extends Node2D
+extends Panorama
 
 ## Pozadí místnosti mřížky (320x180 px)
 ## Vykresluje atmosférické tmavé industriální pozadí s jemnou mřížkou 16x16 bodů.
@@ -76,10 +76,14 @@ func _ready():
 	_title_layer.draw.connect(_draw_title_layer)
 	add_child(_title_layer)
 	_update_position()
+	set_process(style == STYLE_SURFACE or style == STYLE_MINE_ENTRANCE) # jen krajina má paralaxu
 	queue_redraw()
 
 func _update_position():
 	position = Vector2(float(room_x) * room_width, float(room_y) * room_height)
+
+func _area() -> Vector2:
+	return Vector2(room_width, room_height)
 
 func _draw():
 	match style:
@@ -143,20 +147,6 @@ func _hash(n: float) -> float:
 func _world_x(local_x: float) -> float:
 	return float(room_x) * room_width + local_x
 
-func _ridge_height(local_x: float, base: float, amp1: float, f1: float, amp2: float, f2: float, phase: float) -> float:
-	var gx = _world_x(local_x)
-	return base + sin(gx * f1 + phase) * amp1 + sin(gx * f2 + phase * 2.3) * amp2
-
-func _draw_ridge(base: float, amp1: float, f1: float, amp2: float, f2: float, phase: float, color: Color, rim: Color, from_x: float = 0.0):
-	var step = 4.0
-	var x = from_x
-	while x < room_width:
-		var h = _ridge_height(x, base, amp1, f1, amp2, f2, phase)
-		draw_rect(Rect2(x, h, step + 0.5, room_height - h), color)
-		if rim.a > 0.0:
-			draw_rect(Rect2(x, h, step + 0.5, 1.0), rim)
-		x += step
-
 func _draw_glow(center: Vector2, radius: float, color: Color):
 	for i in range(4):
 		var t = float(i) / 3.0
@@ -169,123 +159,10 @@ func _draw_glow(center: Vector2, radius: float, color: Color):
 # ---------------------------------------------------------------------------
 
 func _draw_surface(entrance: bool):
-	_draw_sky()
-	_draw_sun()
-	_draw_clouds()
-	_draw_airships()
-	
-	# Vzdálené hory, střední pohoří a blízké zalesněné kopce
-	_draw_ridge(100.0, 26.0, 0.0105, 9.0, 0.031, 0.7, Color(0.33, 0.25, 0.40, 1.0), Color(0.98, 0.66, 0.52, 0.55))
-	_draw_ridge(124.0, 14.0, 0.017, 6.0, 0.045, 2.1, Color(0.21, 0.20, 0.31, 1.0), Color(0.90, 0.55, 0.48, 0.30))
-	_draw_ridge(142.0, 8.0, 0.024, 3.0, 0.060, 4.0, Color(0.11, 0.17, 0.20, 1.0), Color(0.0, 0.0, 0.0, 0.0))
-	
-	var tree_limit = 100.0 if entrance else room_width
-	_draw_pines(142.0, 8.0, 0.024, 3.0, 0.060, 4.0, tree_limit)
-	
+	_draw_land(&"surface")
 	if entrance:
 		_draw_mountain_entrance()
-	
 	_draw_lamps()
-
-func _draw_sky():
-	var bands = 24
-	var top = Color(0.09, 0.13, 0.28, 1.0)
-	var mid = Color(0.58, 0.34, 0.46, 1.0)
-	var low = Color(0.98, 0.70, 0.40, 1.0)
-	var band_h = room_height / float(bands)
-	for i in range(bands):
-		var t = float(i) / float(bands - 1)
-		var c: Color
-		if t < 0.55:
-			c = top.lerp(mid, t / 0.55)
-		else:
-			c = mid.lerp(low, (t - 0.55) / 0.45)
-		draw_rect(Rect2(0, float(i) * band_h, room_width, band_h + 1.0), c)
-	
-	# První hvězdy v horní tmavé části oblohy
-	for i in range(14):
-		var sx = _hash(float(room_x * 31 + i)) * room_width
-		var sy = _hash(float(room_x * 57 + i) * 3.1) * room_height * 0.38
-		var alpha = 0.30 + 0.45 * _hash(float(i + room_x * 7))
-		draw_rect(Rect2(sx, sy, 1.0, 1.0), Color(1.0, 0.98, 0.88, alpha))
-
-func _draw_sun():
-	# Zapadající slunce má pevnou světovou pozici (X = 560) a svítí přes hranici místností
-	var local_x = 560.0 - float(room_x) * room_width
-	if local_x < -50.0 or local_x > room_width + 50.0:
-		return
-	var c = Vector2(local_x, 108.0)
-	draw_circle(c, 38.0, Color(1.0, 0.72, 0.38, 0.10))
-	draw_circle(c, 29.0, Color(1.0, 0.75, 0.40, 0.16))
-	draw_circle(c, 21.0, Color(1.0, 0.86, 0.52, 1.0))
-	draw_circle(c, 15.0, Color(1.0, 0.94, 0.72, 1.0))
-
-func _draw_clouds():
-	for i in range(3):
-		var cx = _hash(float(room_x * 13 + i) * 1.7) * (room_width - 40.0) + 20.0
-		var cy = 26.0 + _hash(float(room_x * 29 + i) * 2.3) * 46.0
-		for k in range(5):
-			var px = cx + float(k) * 9.0 - 18.0
-			var py = cy + sin(float(k) * 1.6) * 3.0
-			var r = 7.0 + float((k * 5 + i * 3) % 4)
-			draw_circle(Vector2(px, py), r, Color(1.0, 0.82, 0.78, 0.17))
-			draw_circle(Vector2(px, py + 2.0), r * 0.7, Color(0.95, 0.72, 0.72, 0.12))
-
-func _draw_airships():
-	# Vzducholodě s pevnými světovými pozicemi (steampunk atmosféra)
-	var ships = [Vector2(1100.0, 46.0), Vector2(2050.0, 38.0), Vector2(380.0, 54.0)]
-	for s in ships:
-		var local_x = s.x - float(room_x) * room_width
-		if local_x > -60.0 and local_x < room_width + 60.0:
-			_draw_airship(Vector2(local_x, s.y))
-
-func _draw_airship(pos: Vector2):
-	var hull = Color(0.24, 0.15, 0.21, 1.0)
-	# Balón
-	var pts = PackedVector2Array()
-	for a in range(24):
-		var ang = float(a) / 24.0 * TAU
-		pts.append(pos + Vector2(cos(ang) * 28.0, sin(ang) * 12.0))
-	draw_colored_polygon(pts, hull)
-	# Mosazné pásy a švy
-	draw_arc(pos, 12.0, -0.9, 0.9, 10, COLOR_BRASS, 1.0)
-	draw_line(pos + Vector2(-26, 0), pos + Vector2(26, 0), Color(0.75, 0.50, 0.26, 0.8), 1.0)
-	draw_line(pos + Vector2(-10, -11), pos + Vector2(-10, 11), Color(0.75, 0.50, 0.26, 0.6), 1.0)
-	draw_line(pos + Vector2(10, -11), pos + Vector2(10, 11), Color(0.75, 0.50, 0.26, 0.6), 1.0)
-	# Lana a gondola
-	draw_line(pos + Vector2(-8, 10), pos + Vector2(-6, 17), hull, 1.0)
-	draw_line(pos + Vector2(8, 10), pos + Vector2(6, 17), hull, 1.0)
-	draw_rect(Rect2(pos.x - 9, pos.y + 17, 18, 7), hull)
-	draw_rect(Rect2(pos.x - 7, pos.y + 19, 3, 2), COLOR_LANTERN)
-	# Vrtule a parní oblak
-	draw_rect(Rect2(pos.x + 28, pos.y - 1, 3, 3), COLOR_BRASS)
-	draw_line(pos + Vector2(30, -6), pos + Vector2(30, 7), Color(0.9, 0.7, 0.4, 0.6), 1.0)
-	for k in range(3):
-		draw_circle(pos + Vector2(-32.0 - float(k) * 7.0, 2.0 + float(k)), 2.5 + float(k), Color(1.0, 0.9, 0.85, 0.20 - float(k) * 0.05))
-
-func _draw_pines(base: float, amp1: float, f1: float, amp2: float, f2: float, phase: float, limit_x: float):
-	var x = 6.0
-	var idx = 0
-	while x < limit_x:
-		var jitter = _hash(float(room_x * 101 + idx)) * 14.0
-		var tx = x + jitter
-		if tx < limit_x:
-			var ground = _ridge_height(tx, base, amp1, f1, amp2, f2, phase) + 2.0
-			var h = 14.0 + _hash(float(room_x * 53 + idx) * 1.3) * 10.0
-			var w = h * 0.42
-			var col = Color(0.07, 0.15, 0.15, 1.0)
-			var col_light = Color(0.12, 0.24, 0.20, 1.0)
-			draw_rect(Rect2(tx - 1.0, ground - 3.0, 2.0, 4.0), COLOR_WOOD_DARK)
-			for tier in range(3):
-				var ty = ground - 3.0 - float(tier) * h * 0.26
-				var tw = w * (1.0 - float(tier) * 0.28)
-				var th = h * 0.42
-				draw_colored_polygon(PackedVector2Array([
-					Vector2(tx - tw, ty), Vector2(tx + tw, ty), Vector2(tx, ty - th)
-				]), col)
-				draw_line(Vector2(tx, ty - th), Vector2(tx + tw * 0.8, ty - 1.0), col_light, 1.0)
-		x += 22.0
-		idx += 1
 
 func _draw_lamps():
 	if ground_y < 0.0:
