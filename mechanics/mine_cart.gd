@@ -8,6 +8,10 @@ extends AnimatableBody2D
 ## (`fling_factor`). Pak se vozík pomalu vrátí. Počátek = střed vozíku na začátku kolejnice.
 ## Obnoví se při room_reset (skupina "room_reset").
 
+const RAIL := preload("res://assets/props/cart_rail.png") # klid, jede
+const CARGO := preload("res://assets/props/cart_cargo.png")
+const WHEEL := preload("res://assets/props/cart_wheel.png") # 2 polohy
+
 enum State { IDLE, RATTLE, RUN, IMPACT, RETURN }
 
 ## Konec kolejnice relativně k začátku
@@ -35,6 +39,7 @@ var cart_velocity: Vector2 = Vector2.ZERO
 var home: Vector2 = Vector2.ZERO
 var last_target: Vector2 = Vector2.ZERO
 var touch_area: Area2D = null
+var body_box := PropArt.bar(preload("res://assets/props/cart.png"), 8, 4)
 
 func _ready():
 	home = position
@@ -106,18 +111,20 @@ func _impact(dir: Vector2):
 	speed = 0.0
 
 func _draw():
-	# Kolejnice je statická - kreslí se od výchozí pozice vůči skutečné pozici uzlu
+	# Kolejnice je statická - kreslí se od výchozí pozice vůči skutečné pozici uzlu, vodorovná vede pod koly
 	var dir := rail_end.normalized()
-	var start := home - position
-	var lit := state != State.IDLE
-	draw_line(start, start + rail_end, Color(0.55, 0.4, 0.2), 2.0)
-	for i in int(rail_end.length() / 16.0) + 1:
-		var p := start + dir * i * 16.0
-		draw_circle(p, 1.5, Color(1.0, 0.85, 0.4) if lit else Color(0.4, 0.3, 0.2))
-	var shake := Vector2(randf_range(-1.0, 1.0), 0.0) if state == State.RATTLE or state == State.IMPACT else Vector2.ZERO
+	var under := Vector2(0, size.y / 2.0) if absf(dir.x) > 0.5 else Vector2.ZERO
+	var lit := 16.0 if state != State.IDLE else 0.0
+	draw_set_transform(home - position + under, dir.angle())
+	var x := -size.x / 2.0
+	while x < rail_end.length() + size.x / 2.0:
+		var w := minf(16.0, rail_end.length() + size.x / 2.0 - x)
+		draw_texture_rect_region(RAIL, Rect2(x, 0, w, 8), Rect2(lit, 0, w, 8))
+		x += 16.0
+	var shake := Vector2(randi_range(-1, 1), 0) if state == State.RATTLE or state == State.IMPACT else Vector2.ZERO
+	draw_set_transform(shake)
 	var hs := size / 2.0
-	draw_rect(Rect2(-hs + shake, size), Color(0.35, 0.22, 0.12))
-	draw_rect(Rect2(-hs + shake, size), Color(0.85, 0.65, 0.28), false, 1.0)
-	draw_rect(Rect2(Vector2(-hs.x + 3, -hs.y - 3) + shake, Vector2(size.x - 6, 3)), Color(0.25, 0.9, 0.75)) # náklad krystalů
-	for x in [-hs.x + 7, hs.x - 7]:
-		draw_circle(Vector2(x, hs.y) + shake, 3.0, Color(0.2, 0.18, 0.2))
+	draw_texture_rect(CARGO, Rect2(-hs.x + 4.0, -hs.y - 4.0, size.x - 8.0, 5), true)
+	draw_style_box(body_box, Rect2(-hs, size - Vector2(0, 3)))
+	for wheel in [-hs.x + 9.0, hs.x - 9.0]:
+		draw_texture_rect_region(WHEEL, Rect2(wheel - 4.5, hs.y - 9.0, 9, 9), Rect2(int(travelled / 6.0) % 2 * 9.0, 0, 9, 9))

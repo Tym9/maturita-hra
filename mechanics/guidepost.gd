@@ -6,12 +6,10 @@ extends Node2D
 ## Když hráč přijde blízko, nad cedulí se rozvine pergamen s návodem (`text`), po odchodu zmizí.
 
 const POST_HEIGHT := 18.0
-const BOARD_HEIGHT := 11.0
+const BOARD_HEIGHT := 12.0
 const SHOW_RANGE := Vector2(56.0, 72.0) # vodorovně / svisle od paty kůlu
 const FADE_SPEED := 5.0
-const WOOD := Color(0.36, 0.23, 0.13)
-const WOOD_DARK := Color(0.22, 0.14, 0.08)
-const BRASS := Color(0.88, 0.7, 0.28)
+const POST := preload("res://assets/props/sign_post.png")
 const INK := Color(0.25, 0.16, 0.08)
 
 @export var key_text: String = "W":
@@ -23,6 +21,7 @@ const INK := Color(0.25, 0.16, 0.08)
 @export_multiline var pad_text: String = ""
 
 var panel: Label = null
+var sign_box := PropArt.bar(preload("res://assets/props/sign.png"), 4, 4)
 
 func _ready():
 	z_index = -1 # za hráčem
@@ -34,11 +33,8 @@ func _ready():
 	panel.add_theme_font_size_override("font_size", 8)
 	panel.add_theme_color_override("font_color", INK)
 	panel.add_theme_constant_override("line_spacing", -3)
-	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color(0.93, 0.86, 0.66)
-	paper.border_color = BRASS
-	paper.set_border_width_all(1)
-	paper.set_content_margin_all(2)
+	var paper := PropArt.bar(preload("res://assets/props/paper.png"), 3, 3)
+	paper.set_content_margin_all(4)
 	panel.add_theme_stylebox_override("normal", paper)
 	panel.modulate.a = 0.0
 	panel.z_index = 10 # nad hráčem i dlaždicemi
@@ -77,9 +73,8 @@ func _board_width() -> float:
 	return maxf(16.0, _key().length() * 5.0 + 6.0)
 
 func _draw():
-	draw_rect(Rect2(-1.5, -POST_HEIGHT, 3.0, POST_HEIGHT), WOOD_DARK)
+	draw_texture(POST, Vector2(-2, -POST_HEIGHT))
 	var w := _board_width()
-	var board := Rect2(-w / 2.0, -POST_HEIGHT - BOARD_HEIGHT + 2.0, w, BOARD_HEIGHT)
-	draw_rect(board, WOOD)
-	draw_rect(board, BRASS, false, 1.0)
+	var board := Rect2(roundf(-w / 2.0), -POST_HEIGHT - BOARD_HEIGHT + 2.0, w, BOARD_HEIGHT)
+	draw_style_box(sign_box, board)
 	draw_string(ThemeDB.fallback_font, Vector2(board.position.x, board.end.y - 3.0), _key(), HORIZONTAL_ALIGNMENT_CENTER, w, 8, Color(1.0, 0.92, 0.7))

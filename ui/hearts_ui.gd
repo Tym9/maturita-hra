@@ -32,7 +32,7 @@ var flash_timer: float = 0.0
 var pulse_time: float = 0.0
 var first_set: bool = true
 var toxicity: float = 0.0
-var pills: Array = [] # aktivní účinky a dojezd: [ikona nebo null, text], vedle počtu smrtí (nahoře je ukazatel bosse)
+var pills: Array = [] # aktivní účinky a dojezd: [ikona nebo null, text], pod sloty výstroje (nahoře je ukazatel bosse)
 var frame := PropArt.bar(BossBar.FRAME, 2, 2)
 
 ## Stav pilulek od hráče (každý snímek, dokud nějaký účinek nebo toxicita trvá).
@@ -112,11 +112,11 @@ func _draw():
 			tox_col = tox_col.lightened(0.45)
 		draw_rect(Rect2(o.x, ty, BAR_W * minf(toxicity, 100.0) / 100.0, 2), tox_col)
 		draw_rect(Rect2(o.x + BAR_W * TOX_LIMIT / 100.0, ty - 1, 1, 4), COL_FRAME)
-	var x := 40.0
+	var x := 59.0 # vlevo je počet krystalů
 	for p in pills:
 		if p[0]:
-			draw_texture(p[0], Vector2(x, 14))
+			draw_texture(p[0], Vector2(x, 30))
 			x += 17.0
-		draw_string_outline(ThemeDB.fallback_font, Vector2(x, 25), p[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 3, COL_BACK)
-		draw_string(ThemeDB.fallback_font, Vector2(x, 25), p[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, COL_TOX_HIGH.lightened(0.5))
+		draw_string_outline(ThemeDB.fallback_font, Vector2(x, 41), p[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 3, COL_BACK)
+		draw_string(ThemeDB.fallback_font, Vector2(x, 41), p[1], HORIZONTAL_ALIGNMENT_LEFT, -1, 8, COL_TOX_HIGH.lightened(0.5))
 		x += 22.0

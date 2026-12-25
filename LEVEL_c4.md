@@ -850,10 +850,9 @@ V2 offset = 1.0
  0 ....................
 ```
 ```props
-P reach = 4
+P reach = 3
+P2 reach = 3
 P2 offset = 0.6
-P3 reach = 3
-P4 reach = 3
 P4 offset = 0.6
 ```
 - Arrive from below through the hole cols 5-9 (d04 roof exit); land on the floor cols 10-19 (h3, `@` col 12). No wind. Stair carved in the cliff: # steps cols 16-19 (h5), 18-19 (h7), then the lower corridor (floor h9, cols 0-15) running LEFT.

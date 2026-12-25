@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwha50qk2h77n"
-path="res://.godot/imported/crusher_rod.png-5e15ea493832dcf4f367bd4a611e7d15.ctex"
+uid="uid://cmgui5tb3ldtj"
+path="res://.godot/imported/prompt.png-d92128a0f217c1f195a57fc6a7de09f7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/props/crusher_rod.png"
-dest_files=["res://.godot/imported/crusher_rod.png-5e15ea493832dcf4f367bd4a611e7d15.ctex"]
+source_file="res://assets/hud/prompt.png"
+dest_files=["res://.godot/imported/prompt.png-d92128a0f217c1f195a57fc6a7de09f7.ctex"]
 
 [params]
 

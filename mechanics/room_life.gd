@@ -119,7 +119,7 @@ func _light_lamps(room: Room):
 		light.material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 		light.scale = Vector2.ONE * (2.0 if lamp else 1.1)
 		light.modulate = Color(1.0, 0.72, 0.4, 0.2) if lamp else Color(0.6, 0.35, 1.0, 0.3)
-		light.position = Vector2(0, -24 if lamp else -8)
+		light.position = Vector2(0, -21 if lamp else -8)
 		p.add_child(light)
 		if lamp:
 			p.lit = 0.0
@@ -165,7 +165,7 @@ func _notice_player(delta: float):
 			l[0].lit = minf(l[0].lit + delta * 2.5, 1.0)
 			l[1].modulate.a = 0.03 + 0.17 * l[0].lit + 0.25 * sin(l[0].lit * PI) # při zapálení krátce blikne
 	for e in eyes:
-		e.look = e.look.lerp((at - e.global_position - Vector2(0, -22)).normalized(), minf(delta * 6.0, 1.0))
+		e.look = e.look.lerp((at - e.global_position - Vector2(0, -27)).normalized(), minf(delta * 6.0, 1.0))
 	swings.resize(hangers.size())
 	var p := to_local(at)
 	for i in hangers.size():

@@ -1,7 +1,7 @@
 class_name BossBar
 extends CanvasLayer
 
-## Ukazatel životů bosse nahoře uprostřed (ve stropě arény; dole by ho zakryly sloty výstroje).
+## Ukazatel životů bosse nahoře uprostřed (ve stropě arény).
 ## Mosazný rámeček, jméno, právě ubraný kus chvíli svítí bíle a dojíždí. Používá ho Správce reaktoru
 ## i minibossové: vytvoří ho BossBar.create() a každý snímek dostane hodnotu přes set_hp().
 

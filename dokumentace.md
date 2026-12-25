@@ -313,7 +313,7 @@ Každá aktivní past se předem ohlásí třesem, světlem nebo syčením, obvy
 |---|---|
 | Bodáky | okamžitá smrt |
 | Parní tryska | 2 s klid, 0,5 s varování, 1 s pára: 25 životů a odhození |
-| Parní lis | v rytmu udeří a pomalu se zatáhne, zabíjí |
+| Parní lis | v rytmu udeří a pomalu se zatáhne, zabíjí; vysunutý sloup je pevný a nejde přeskočit |
 | Důlní vozík | rozjede se, když na něj hráč stoupne, a na konci kolejnice ho vymrští; skok za jízdy přičte rychlost vozíku |
 | Ozubená pila | jezdí po viditelné kolejnici, zabíjí |
 | Tesla oblouk | výboj mezi cívkami se v rytmu zapíná a vypíná, zabíjí |
@@ -437,11 +437,11 @@ Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app
 - **Barvy nepřátel a pastí:** stroje korporace mají tmavou ocel, mosaz a rudé oko, smrtící věci jsou rudé a oranžové. Bodáky, krystalové bodce, drolící plošiny (dřevo, nebo rezavý rošt podle kapitoly) a hodinové bloky mají textury ze skriptu `tools/create_enemy_assets.py`.
 - **Minibossové a Správce:** pixel art po dílech (tělo, nohy, hlaveň, štít, oko) ze skriptu `tools/create_boss_assets.py` v `assets/bosses/`; díly skládá podle stavu souboje třída `BossArt`. Před útokem se kolem celého těla rozsvítí oranžový obrys, tyrkysová barva ukazuje odkryté slabé místo. Stín a anomální ozvěny přehrávají zaznamenané snímky animace hráče.
 - **Herní prvky:** padající kámen, truhla, krystaly, trysky a pára, pružiny, kotvy a mířidla háku, lisy, pásy, zámek s klíčem, oheň a láva mají textury v `assets/props/` ze skriptu `tools/create_prop_assets.py`. Animaci (výběr snímku, posun, třes) řídí skript prvku; lis, pás a zámek se roztahují na libovolnou velikost přes `PropArt`.
-- **Předměty a HUD:** každý předmět má obrázek ve velikosti svých políček (`assets/items/<id>.png`) a ikonu 16×16 do lišt. Načítá je `ItemData`, takže batoh, truhla, krámek i sloty ukazují totéž. HUD (`assets/hud/`) má srdce a prosklený ukazatel zdraví, stejný rámeček má i boss; smrti a zabití mají ikonu, sloty výstroje a léčiva v batohu se kreslí jako obrázky s klávesou a počtem.
+- **Předměty a HUD:** každý předmět má obrázek ve velikosti svých políček (`assets/items/<id>.png`) a ikonu 16×16 do lišt. Načítá je `ItemData`, takže batoh, truhla, krámek i sloty ukazují totéž. HUD (`assets/hud/`) má srdce a prosklený ukazatel zdraví, stejný rámeček má i boss; smrti a zabití mají ikonu, sloty výstroje a léčiva v batohu jsou malé ikony pod ukazatelem zdraví, vybraný nástroj má mosaznou linku.
 - **Okna:** batoh, truhla, krámek, pauza, dialog, konec kapitoly a závěrečný souhrn mají společný motiv `GameTheme` (`ui/game_theme.gd`): mosazný rám s nýty, štítek s nadpisem, tlačítka s tyrkysovým světlem u vybraného a texty v prohlubni.
 - **Hlavní menu:** pixelové ozubené kolo, karta kapitoly ve stejném rámu a hrdina u ohně na zasněžené římse; rozložení a písmo zůstaly.
 - **Postavy:** deset NPC má ve stejném stylu sprite 24×24 se dvěma snímky dýchání a plochý portrét 32×32 do dialogu; vytváří je `tools/create_npc_assets.py`.
-- **Ostatní pasti a dekorace:** kreslí kód.
+- **Dekorace:** lampy, vlajky (6 snímků vlnění), anténa odboje, kamera korporace, která se otáčí za hráčem, krystalová nákaza, strom, věžní hodiny, cedule, důlní vozík s kolejí a světlo u cíle mají textury ze skriptu `tools/create_decor_assets.py`. Pilu, teslu, bránu a pole kreslí kód.
 - **Test:** `test/test_look.gd` (každá dlaždice má texturu, materiály mají všechny verze okrajů, pozadí pokryje záběr a navazuje).
 
 ### 4.18 Spuštění a sestavení ze zdrojů

@@ -313,7 +313,7 @@ for shape, color in ((CROSS, "#c4b8a4"), (RING, "#ecc878"), (CORNERS, "#ff4a2c")
     frames.append(px)
 save("props/reticle.png", beside(*frames))
 
-# --- Lis: těleso 32x18 (levý kraj 8, střed 16, pravý kraj 8), hlava 32x12, píst 8x8, kontrolka 8x8 (klid, výstraha) ---
+# --- Lis: těleso 32x18 (levý kraj 8, střed 16, pravý kraj 8), hlava 32x12, kontrolka 8x8 (klid, výstraha) ---
 px = blank(32, 16)
 for y in range(16):
     for x in range(32):
@@ -339,7 +339,6 @@ for y in range(12):
             c = "." if tooth > half else "K" if tooth > half - 1.0 or y == 11 else "W" if x % 8 < 4 else "L"
         px[y][x] = PAL[c]
 save("props/crusher_head.png", px)
-save("props/crusher_rod.png", art("KWLLssSK\n" * 6 + "KLsssSSK\nKSSSSSSK"))
 save("props/crusher_lamp.png", beside(art("..KKKK..\n.KYBBbK.\nKYrrrrbK\nKBrORrbK\nKBrRrrbK\nKBrrrrbK\n.KbbbbK.\n..KKKK.."), art("..KKKK..\n.KYBBbK.\nKYRRRRbK\nKBRwwRbK\nKBRwORbK\nKBRRRRbK\n.KbbbbK.\n..KKKK..")))
 
 # --- Pás: rám 32x16 (levý kraj 8, střed 16, pravý kraj 8) a posuvný vzor 32x16 (řádek 0 doprava, 1 doleva) ---

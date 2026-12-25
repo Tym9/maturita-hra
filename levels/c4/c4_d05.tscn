@@ -36,10 +36,12 @@ tile_set = ExtResource("3_uvucm")
 
 [node name="Crusher" parent="." unique_id=1052746633 instance=ExtResource("4_hjhbt")]
 position = Vector2(144, 16)
+reach = 3
 
 [node name="Crusher2" parent="." unique_id=1044228922 instance=ExtResource("4_hjhbt")]
 position = Vector2(224, 16)
 offset = 0.6
+reach = 3
 
 [node name="Belt" parent="." unique_id=578997666 instance=ExtResource("5_w6s14")]
 position = Vector2(256, 80)
@@ -47,12 +49,10 @@ width = 3
 
 [node name="Crusher3" parent="." unique_id=40280155 instance=ExtResource("4_hjhbt")]
 position = Vector2(128, 128)
-reach = 3
 
 [node name="Crusher4" parent="." unique_id=1743647505 instance=ExtResource("4_hjhbt")]
 position = Vector2(208, 128)
 offset = 0.6
-reach = 3
 
 [node name="Lantern" type="Node2D" parent="." unique_id=298035702]
 position = Vector2(168, 208)

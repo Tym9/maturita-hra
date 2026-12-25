@@ -4,11 +4,12 @@ extends Node2D
 
 ## Pístový drtič: v rytmu sdílených hodin (BeatClock) prudce vysune hlavu o `reach` dlaždic,
 ## chvíli ji drží a pomalu zatáhne. 0.4 s předem se těleso třese a kontrolka bliká rudě.
-## Zabíjí jen vysouvající se / vysunutý píst. Počátek = střed úchytu, `direction` = směr úderu.
+## Zabíjí jen vysouvající se / vysunutý píst. Vysunutý sloup je pevný, dokud se nezatáhne: nejde projít ani přeskočit,
+## jen podběhnout, když se zvedne dost vysoko. Počátek = střed úchytu, `direction` = směr úderu.
 
 const BODY := preload("res://assets/props/crusher_body.png")
 const HEAD_TEXTURE := preload("res://assets/props/crusher_head.png")
-const ROD := preload("res://assets/props/crusher_rod.png")
+const SHAFT := preload("res://assets/props/crusher_shaft.png")
 const LAMP := preload("res://assets/props/crusher_lamp.png") # klid, výstraha
 const TILE := 16.0
 const HOUSING := 16.0
@@ -38,6 +39,8 @@ const HITBOX_MARGIN := 3.0
 
 var body_box := PropArt.bar(BODY, 8)
 var head_box := PropArt.bar(HEAD_TEXTURE, 8)
+var shaft_box := PropArt.bar(SHAFT, 4)
+var barrier: CollisionShape2D = null
 var extension: float = 0.0
 var warning: bool = false
 var dangerous: bool = false
@@ -59,6 +62,10 @@ func _ready():
 	housing_col.shape.size = Vector2(width * TILE, HOUSING)
 	housing_col.position = Vector2(0, HOUSING / 2.0)
 	housing.add_child(housing_col)
+	barrier = CollisionShape2D.new()
+	barrier.shape = RectangleShape2D.new()
+	barrier.disabled = true
+	housing.add_child(barrier)
 	pivot.add_child(housing)
 	kill_area = Area2D.new()
 	kill_area.collision_layer = 0
@@ -111,6 +118,12 @@ func _physics_process(_delta):
 		HazardKill.check(kill_area)
 
 	var closed := extension >= 1.0
+	barrier.shape.size = Vector2(width * TILE, maxf(1.0, length))
+	barrier.position = kill_col.position
+	if extension <= 0.0:
+		barrier.disabled = true
+	elif closed and HazardKill.player_in(kill_area) == null: # s cheaty může hráč stát uvnitř, toho nezazdít
+		barrier.disabled = false
 	if closed and not was_closed:
 		dust.restart()
 	was_closed = closed
@@ -127,7 +140,8 @@ func _draw():
 	# Telegraf: těleso se třese a kontrolka bliká rudě
 	var shake := Vector2(randf_range(-1.0, 1.0), 0.0) if warning else Vector2.ZERO
 	var head_top := _head_top()
-	draw_texture_rect(ROD, Rect2(-4.0, HOUSING, 8.0, head_top - HOUSING), true)
+	if head_top > HOUSING:
+		draw_style_box(shaft_box, Rect2(-w / 2.0 + 2.0, HOUSING, w - 4.0, head_top - HOUSING))
 	draw_style_box(head_box, Rect2(-w / 2.0, head_top, w, HEAD))
 	draw_style_box(body_box, Rect2(Vector2(-w / 2.0, 0.0) + shake, Vector2(w, HOUSING)))
 	var blink := warning and fmod(BeatClock.time, 0.1) < 0.05 # v editoru je warning false

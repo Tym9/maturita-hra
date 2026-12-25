@@ -53,6 +53,8 @@ const STYLE_REACTOR_CORE = 6
 		lamp_xs = val
 		queue_redraw()
 
+const STREET_LAMP := preload("res://assets/props/street_lamp.png")
+const GLOW_WARM := preload("res://assets/props/glow_warm.png")
 const COLOR_BG = Color(0.07, 0.07, 0.11, 1.0)
 const COLOR_GRID_DOT = Color(0.13, 0.13, 0.18, 0.7)
 const COLOR_BORDER = Color(0.10, 0.10, 0.15, 0.4)
@@ -115,12 +117,12 @@ func _draw_title(color: Color):
 		_title_layer.queue_redraw()
 
 func _draw_title_layer():
-	# 4. Označení sektoru / místnosti v levém horním rohu (tmavý obrys = čitelné i přes dlaždice)
+	# 4. Označení sektoru / místnosti v levém horním rohu pod HUD (tmavý obrys = čitelné i přes dlaždice)
 	if not room_title.is_empty():
 		var font = ThemeDB.get_fallback_font()
 		if font:
-			_title_layer.draw_string_outline(font, Vector2(18, 28), room_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color(0, 0, 0, 0.6))
-			_title_layer.draw_string(font, Vector2(18, 28), room_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, _title_color)
+			_title_layer.draw_string_outline(font, Vector2(7, 46), room_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, 2, Color(0, 0, 0, 0.6))
+			_title_layer.draw_string(font, Vector2(7, 46), room_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 8, _title_color)
 
 func _draw_industrial():
 	# 1. Základní výplň místnosti
@@ -170,22 +172,10 @@ func _draw_lamps():
 	for lx in lamp_xs:
 		_draw_steam_lamp(Vector2(lx, ground_y))
 
-## Litinová parní lampa s ozubeným kolem a hřejivě zářící lucernou.
+## Pouliční parní lampa s ramenem a tečkovanou září.
 func _draw_steam_lamp(base: Vector2):
-	var iron = Color(0.17, 0.12, 0.10, 1.0)
-	draw_rect(Rect2(base.x - 1.5, base.y - 34.0, 3.0, 34.0), iron)
-	draw_rect(Rect2(base.x - 4.0, base.y - 3.0, 8.0, 3.0), iron)
-	# Ozubené kolo na sloupu
-	draw_arc(base + Vector2(0, -16), 4.0, 0.0, TAU, 12, COLOR_BRASS, 1.0)
-	for k in range(6):
-		var ang = float(k) / 6.0 * TAU
-		draw_line(base + Vector2(0, -16) + Vector2(cos(ang), sin(ang)) * 4.0, base + Vector2(0, -16) + Vector2(cos(ang), sin(ang)) * 6.0, COLOR_BRASS, 1.0)
-	# Rameno a lucerna
-	draw_line(base + Vector2(0, -34), base + Vector2(7, -34), iron, 2.0)
-	var lamp_pos = base + Vector2(7, -30)
-	_draw_glow(lamp_pos, 30.0, Color(1.0, 0.78, 0.36, 0.14))
-	draw_rect(Rect2(lamp_pos.x - 3.0, lamp_pos.y - 4.0, 6.0, 8.0), iron)
-	draw_rect(Rect2(lamp_pos.x - 2.0, lamp_pos.y - 3.0, 4.0, 6.0), COLOR_LANTERN)
+	draw_texture(GLOW_WARM, base + Vector2(-21, -58))
+	draw_texture(STREET_LAMP, base + Vector2(-3, 1.0 - STREET_LAMP.get_height()))
 
 # ---------------------------------------------------------------------------
 # Vchod do dolu: skalní masiv s dřevěně vyztuženým portálem
