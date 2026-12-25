@@ -49,6 +49,8 @@ func _ready():
 func _physics_process(delta):
 	hover_time += delta
 	queue_redraw()
+	var hot := state == State.LOCK and fmod(state_timer, 0.12) < 0.06
+	sprite.self_modulate = Color(2.0, 0.9, 0.8) if hot else Color.WHITE # telegraf: při zaměření rudě bliká
 
 	if is_dead:
 		velocity.y += gravity * delta
@@ -187,10 +189,9 @@ func _draw():
 		return
 	match state:
 		State.LOCK:
-			# Telegraf: rudé zaměřovací paprsky na hráče a blikající oko
+			# Telegraf: rudý zaměřovací paprsek na hráče
 			var blink := fmod(state_timer, 0.12) < 0.06
 			draw_line(Vector2.ZERO, to_local(charge_target), Color(1.0, 0.2, 0.15, 0.7 if blink else 0.3), 1.0)
-			draw_circle(Vector2(0, -1), 3.0, Color(1.0, 0.15, 0.1) if blink else Color(1.0, 0.6, 0.2))
 		State.STUNNED:
 			# Omráčení: kroužící jiskry nad dronem
 			for i in 3:

@@ -8,6 +8,8 @@ extends Node2D
 ## Počátek = střed základny na povrchu, `direction` = kam bodce míří. Obnoví se při room_reset
 ## (skupina "room_reset": kamera je po smrti v místnosti postaví znovu ze scény).
 
+const SHARDS := preload("res://assets/hazards/crystal_spikes.png") # 3 varianty 16x48, hrot nahoře
+const SEEDS := preload("res://assets/hazards/crystal_seeds.png") # zárodky 16x8: klid, žhnutí
 const TILE := 16.0
 const HITBOX_MARGIN := 3.0
 const BURST_TIME := 0.08
@@ -104,19 +106,19 @@ func _draw():
 	var hw := count * TILE / 2.0
 	if Engine.is_editor_hint():
 		draw_rect(Rect2(-hw, -reach * TILE, count * TILE, reach * TILE), Color(1.0, 0.3, 0.3, 0.15))
-	# Krystalové bodce: rudooranžové (smrtící), po dvou na dlaždici
-	var height := extension * reach * TILE
-	if height > 0.5:
-		for i in count * 2:
-			var x0 := -hw + i * TILE / 2.0
-			var tip := Vector2(x0 + TILE / 4.0, -height * (0.85 if i % 2 else 1.0))
-			draw_colored_polygon(PackedVector2Array([Vector2(x0, 0), tip, Vector2(x0 + TILE / 2.0, 0)]), Color(1.0, 0.3, 0.25, 0.85))
-			draw_line(Vector2(x0 + 2.0, -1.0), tip, Color(1.0, 0.85, 0.8, 0.8), 1.0)
-	# Základna s prasklinou; 0.4 s před výpadem praskliny rudě blikají (telegraf)
-	draw_rect(Rect2(-hw, -2.0, count * TILE, 3.0), Color(0.35, 0.25, 0.4))
-	var glowing := state == State.WARN and fmod(timer, 0.1) < 0.06
-	var crack := Color(1.0, 0.2, 0.15) if glowing or state == State.OUT else Color(0.6, 0.3, 0.45)
+	# Krystalové bodce: rudé (smrtící), vyjíždějí ze země; delší než textura pokračují opakovanou patou
+	var height := roundf(extension * reach * TILE)
+	var glowing := state == State.WARN and fmod(timer, 0.1) < 0.06 or state == State.OUT
 	for i in count:
-		var cx := -hw + i * TILE + TILE / 2.0
-		draw_line(Vector2(cx - 5.0, -1.0), Vector2(cx, -3.0), crack, 1.0)
-		draw_line(Vector2(cx, -3.0), Vector2(cx + 4.0, -1.0), crack, 1.0)
+		var x := -hw + i * TILE
+		var variant := posmod(i * 2 + int(position.x / TILE), 3) * TILE
+		var tip := minf(height, 48.0)
+		if tip > 0.0:
+			draw_texture_rect_region(SHARDS, Rect2(x, -height, TILE, tip), Rect2(variant, 0.0, TILE, tip))
+		var y := -height + tip
+		while y < 0.0:
+			var h := minf(8.0, -y)
+			draw_texture_rect_region(SHARDS, Rect2(x, y, TILE, h), Rect2(variant, 40.0, TILE, h))
+			y += h
+		# Zárodky v povrchu; 0.4 s před výpadem rudě blikají (telegraf)
+		draw_texture_rect_region(SEEDS, Rect2(x, -7.0, TILE, 8.0), Rect2(TILE if glowing else 0.0, 0.0, TILE, 8.0))

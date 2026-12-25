@@ -3,7 +3,7 @@ class_name GridSpikes
 extends Area2D
 
 ## Modulární čtvercové nebezpečné bodáky (16x16 px)
-## Vysoký vizuální kontrast (karmínové a oranžové hroty), okamžitá smrt při dotyku.
+## Kované trny rozžhavené k hrotu do ruda (textura z tools/create_enemy_assets.py), okamžitá smrt při dotyku.
 
 const ORIENTATION_UP = 0
 const ORIENTATION_DOWN = 1
@@ -30,10 +30,7 @@ const ORIENTATION_RIGHT = 3
 
 var col_shape: CollisionShape2D = null
 
-const COLOR_BASE = Color(0.18, 0.10, 0.14, 1.0)
-const COLOR_SPIKE = Color(0.92, 0.18, 0.22, 1.0)
-const COLOR_TIP = Color(1.0, 0.82, 0.35, 1.0)
-const COLOR_OUTLINE = Color(0.10, 0.04, 0.06, 1.0)
+const TEXTURE := preload("res://assets/hazards/spikes.png") # 4 varianty 16x16, hrot nahoru, pata na spodním okraji
 
 func _ready():
 	if not body_entered.is_connected(_on_body_entered):
@@ -77,43 +74,12 @@ func _update_collision():
 			col_shape.position = Vector2(cell_size * 0.5 - 2.0, count * cell_size * 0.5)
 
 func _draw():
-	var tooth_w = cell_size / 2.0
-	var total_teeth = count * 2
-	
-	for i in range(total_teeth):
-		var offset = float(i) * tooth_w
-		var p1 = Vector2.ZERO
-		var p2 = Vector2.ZERO
-		var p_tip = Vector2.ZERO
-		
-		match orientation:
-			ORIENTATION_UP:
-				p1 = Vector2(offset, 0.0)
-				p2 = Vector2(offset + tooth_w, 0.0)
-				p_tip = Vector2(offset + tooth_w * 0.5, -cell_size + 2.0)
-			ORIENTATION_DOWN:
-				p1 = Vector2(offset, 0.0)
-				p2 = Vector2(offset + tooth_w, 0.0)
-				p_tip = Vector2(offset + tooth_w * 0.5, cell_size - 2.0)
-			ORIENTATION_LEFT:
-				p1 = Vector2(0.0, offset)
-				p2 = Vector2(0.0, offset + tooth_w)
-				p_tip = Vector2(-cell_size + 2.0, offset + tooth_w * 0.5)
-			ORIENTATION_RIGHT:
-				p1 = Vector2(0.0, offset)
-				p2 = Vector2(0.0, offset + tooth_w)
-				p_tip = Vector2(cell_size - 2.0, offset + tooth_w * 0.5)
-		
-		# Tělo bodáku
-		draw_colored_polygon(PackedVector2Array([p1, p2, p_tip]), COLOR_SPIKE)
-		
-		# Ostrá špička (zvýraznění)
-		var mid_l = p1.lerp(p_tip, 0.6)
-		var mid_r = p2.lerp(p_tip, 0.6)
-		draw_colored_polygon(PackedVector2Array([mid_l, mid_r, p_tip]), COLOR_TIP)
-		
-		# Tmavá spodní základna
-		draw_line(p1, p2, COLOR_BASE, 2.0)
-		
-		# Obrys
-		draw_polyline(PackedVector2Array([p1, p_tip, p2]), COLOR_OUTLINE, 1.0)
+	var s := float(cell_size)
+	for i in count:
+		match orientation: # pata trnů leží na povrchu, hrot míří ven
+			ORIENTATION_UP: draw_set_transform(Vector2(i * s, 0.0))
+			ORIENTATION_DOWN: draw_set_transform(Vector2((i + 1) * s, 0.0), PI)
+			ORIENTATION_LEFT: draw_set_transform(Vector2(0.0, (i + 1) * s), -PI / 2.0)
+			ORIENTATION_RIGHT: draw_set_transform(Vector2(0.0, i * s), PI / 2.0)
+		var variant := posmod(i * 3 + int(position.x / s) + int(position.y / s), 4)
+		draw_texture_rect_region(TEXTURE, Rect2(0.0, -s, s, s), Rect2(variant * 16.0, 0.0, 16.0, 16.0))

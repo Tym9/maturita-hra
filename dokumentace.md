@@ -432,7 +432,8 @@ Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app
 - **Hlavní postava:** stání, chůzi, skok a lezení nakreslil autor v Aseprite. Dalších sedm animací (skrčení, visení, hasák, vrták, hák, dash, zásah) vytváří skript `tools/create_player_anims.py` ve stejné paletě a z částí autorových snímků.
 - **Výběr animace:** jediné místo, `Player.pick_animation()`, podle priority od zásahu po stání.
 - **NPC, nepřátelé a dlaždice:** pixel art generovaný skripty v Pythonu (`tools/create_*.py`, `tools/make_room_tiles.py`).
-- **Pozadí, pasti a většina UI:** kreslí kód. Každá kapitola má vlastní styl pozadí (`RoomDecor`).
+- **Barvy nepřátel a pastí:** stroje korporace mají tmavou ocel, mosaz a rudé oko, smrtící věci jsou rudé a oranžové. Bodáky, krystalové bodce, drolící plošiny (dřevo, nebo rezavý rošt podle kapitoly) a hodinové bloky mají textury ze skriptu `tools/create_enemy_assets.py`.
+- **Pozadí, ostatní pasti, bossové a většina UI:** kreslí kód. Každá kapitola má vlastní styl pozadí (`RoomDecor`).
 
 ### 4.18 Spuštění a sestavení ze zdrojů
 

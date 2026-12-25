@@ -9,6 +9,7 @@ extends Node2D
 
 enum State { CRAWL, DEAD }
 
+const TEXTURE := preload("res://assets/enemies/crawler.png") # 2 snímky 16x10, kouká doprava, nohy dole
 const HALF_LEN := 6.0
 const HALF_H := 4.0
 
@@ -99,15 +100,9 @@ func take_hit(damage: int = 1, _direction: Vector2 = Vector2.ZERO):
 
 func _draw():
 	# Místní souřadnice: povrch je pod tělem (+y), dopředu je ±x podle směru lezení
-	var front := 1.0 if clockwise else -1.0
-	for i in 3:
-		var lx := -4.0 + i * 4.0
-		var lift := 1.5 if int(anim * 12.0 + i) % 2 == 0 else 0.0 # cvakání nohou
-		draw_line(Vector2(lx, 2), Vector2(lx - 1.5 * front, HALF_H - lift), Color(0.3, 0.2, 0.18), 1.0)
-	draw_rect(Rect2(-HALF_LEN, -HALF_H, HALF_LEN * 2.0, HALF_H * 1.6), Color(0.35, 0.22, 0.2))
-	draw_rect(Rect2(-HALF_LEN, -HALF_H, HALF_LEN * 2.0, HALF_H * 1.6), Color(0.15, 0.08, 0.06), false, 1.0)
+	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0 if clockwise else -1.0, 1.0))
+	var frame := int(anim * 12.0) % 2 # cvakání nohou
+	draw_texture_rect_region(TEXTURE, Rect2(-8.0, HALF_H - 10.0, 16.0, 10.0), Rect2(frame * 16.0, 0.0, 16.0, 10.0))
 	var player = get_tree().get_first_node_in_group("player") if is_inside_tree() else null
-	var near: bool = player != null and global_position.distance_to(player.global_position) < 48.0
-	var eye := Color(1.0, 0.35, 0.15) if near else Color(0.8, 0.45, 0.2)
-	draw_circle(Vector2(4.0 * front, -2.0), 1.5 if near else 1.0, eye)
-	draw_circle(Vector2(2.0 * front, -2.0), 1.5 if near else 1.0, eye)
+	if player != null and global_position.distance_to(player.global_position) < 48.0:
+		draw_rect(Rect2(4.0, -2.0, 3.0, 3.0), Color(1.0, 0.75, 0.35)) # oči zjasní, když je hráč blízko

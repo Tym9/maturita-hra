@@ -42,11 +42,13 @@ func _physics_process(delta):
 			if state_timer <= 0.0:
 				_turn_around()
 				state = State.PATROL
+				sprite.play()
 		State.HURT:
 			velocity.x = move_toward(velocity.x, 0, 360.0 * delta)
 			state_timer -= delta
 			if state_timer <= 0.0:
 				state = State.PATROL
+				sprite.play()
 		State.DEAD:
 			move_and_slide()
 			return
@@ -56,6 +58,7 @@ func _physics_process(delta):
 	if state == State.PATROL and (is_on_wall() or (is_on_floor() and not raycast_floor.is_colliding())):
 		state = State.TURN
 		state_timer = turn_pause
+		sprite.stop() # první snímek = stojí
 
 	if hurt_area and EnemyContact.resolve(self, hurt_area, Vector2.UP, state != State.HURT) == EnemyContact.STOMP:
 		take_hit(max_health, Vector2.DOWN)
@@ -66,6 +69,7 @@ func _turn_around():
 		sprite.flip_h = (direction > 0)
 	if raycast_floor:
 		raycast_floor.position.x = direction * 12
+	queue_redraw() # klíček přejde na druhou stranu zad
 
 func take_hit(amount: int = 1, from_dir: Vector2 = Vector2.ZERO):
 	if is_dead:
@@ -115,10 +119,10 @@ func _die():
 	tw.chain().tween_callback(queue_free)
 
 func _draw():
-	# Telegraf otočky: natahovací klíček na zádech se točí
-	if state == State.TURN:
-		var key_pos := Vector2(-direction * 9.0, -6.0)
-		var a := (turn_pause - state_timer) * 20.0
+	# Natahovací klíček na zádech; telegraf otočky: točí se
+	if not is_dead:
+		var key_pos := Vector2(-direction * 8.5, 4.0)
+		var a := PI / 2.0 + ((turn_pause - state_timer) * 20.0 if state == State.TURN else 0.0)
 		draw_line(key_pos + Vector2.RIGHT.rotated(a) * 4.0, key_pos - Vector2.RIGHT.rotated(a) * 4.0, Color(0.85, 0.65, 0.28), 2.0)
 		draw_circle(key_pos, 1.5, Color(0.55, 0.4, 0.2))
 

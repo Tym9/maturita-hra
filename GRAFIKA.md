@@ -56,12 +56,12 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 ==================================================
 4. NEPŘÁTELÉ
 ==================================================
-[MÁ]    Strážce (patrol_guard): chůze (3 – patrol_0..2), [CHYBÍ] natahování klíčku před otočkou (3), zásah, smrt
+[MÁ]    Strážce (patrol_guard): chůze (3 – patrol_0..2), klíček na zádech se točí v kódu, [CHYBÍ] zásah, smrt
 [MÁ]    Střelec / turret (shooter.png 48×24): [CHYBÍ] míření (laser), výstřel, zničení
 [MÁ]    Parní střela (steam_bullet.png 12×12)
 [MÁ]    Dron (drone_0..2): hlídka; [CHYBÍ] zaměření (rudé oko), nálet, omráčení (hvězdičky), smrt
-[KÓD]   Tlaková mina: klid, nafukování (3), výbuch (4)
-[KÓD]   Jeskynní plazivec (cave crawler): lezení po zdi/stropu (4), smrt
+[MÁ]    Tlaková mina (mine.png 32×32): klid, nafukování (3), rozžhavená; [KÓD] výbuch
+[MÁ]    Jeskynní plazivec (crawler.png 16×10): lezení (2); [CHYBÍ] smrt
 [KÓD]   Anomální ozvěna (fialový stín hráče – může být shader/tint hráčových snímků)
 [CHYBÍ] BOSS Reactor Warden (korporátní mech): klid, salva střel, úder pístem, odhalené jádro,
         fáze 2 (gravitace, teslovy výboje), fáze 3 (přetížení), zničení; aréna 2×1 obrazovky
@@ -83,15 +83,15 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 ==================================================
 6. PASTI A PŘEKÁŽKY (stavy v závorce)
 ==================================================
-[KÓD] Bodáky 16×16 – nahoru / dolů / doleva / doprava
+[MÁ]  Bodáky 16×16 (hazards/spikes.png, 4 varianty) – nahoru / dolů / doleva / doprava
 [KÓD] Parní tryska (klid, syčení – varování, výtrysk páry 4 dlaždice vysoký)
-[KÓD] Drolící mříž / shnilé prkno 32×16 (klid, třes, zřícení, návrat)
+[MÁ]  Drolící mříž / shnilé prkno 32×16 (hazards/crumble.png) (klid, třes, zřícení, návrat)
 [KÓD] Lis / píst (těleso 32×16, tyč, hlava; rudé varovné světlo, úder)
 [KÓD] Ozubená pila + kolejnice
 [KÓD] Teslova cívka ×2 + výboj mezi nimi (klid, rozzáření, výboj)
 [KÓD] Padající kámen (visí, prach + třes, pád, rozpad)
 [KÓD] Roztavená struska (hladina animovaná, bubliny, stoupání)
-[KÓD] Nestabilní krystalové bodce (prasklina, žhnoucí prasklina, vysunuté bodce)
+[MÁ]  Nestabilní krystalové bodce (hazards/crystal_spikes.png, crystal_seeds.png) (prasklina, žhnoucí prasklina, vysunuté bodce)
 [KÓD] Pružina (klid, stlačená, šikmá varianta)
 [KÓD] Dash střep (plný, vypotřebovaný – tlumený, dorůstání)
 [KÓD] Dopravní pás (levý konec, střed, pravý konec; animované šipky)
@@ -100,7 +100,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [KÓD] Vrtatelná skála (popraskaná dlaždice) + úlomky
 [KÓD] Měch (klid, nafukování) + proudnice větru
 [KÓD] Horský vítr (sněhové proudnice, varování = první vločky)
-[KÓD] Rytmické bloky A / B (pevný, duch)
+[MÁ]  Rytmické bloky A / B (hazards/clock_block.png, clock_gear.png) (pevný, duch)
 [KÓD] Gravitační anomálie (pole, třpyt)
 [KÓD] Anomální zeď (hvězdné pole)
 [KÓD] Tlumicí pole (šedé pole + přeškrtnutá ikona)

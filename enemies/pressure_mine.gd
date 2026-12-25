@@ -8,6 +8,7 @@ extends Node2D
 
 enum State { IDLE, INFLATE, GONE }
 
+const TEXTURE := preload("res://assets/enemies/mine.png") # 32x32: 3 stupně nafouknutí, druhý řádek rozžhavený
 const BODY_RADIUS := 7.0
 
 @export var trigger_radius: float = 40.0
@@ -80,15 +81,10 @@ func _draw():
 		if timer < 0.5 and fmod(timer, 0.1) < 0.05:
 			draw_arc(Vector2.ZERO, BODY_RADIUS, 0.0, TAU, 12, Color(1.0, 0.5, 0.2, 0.5), 1.0)
 		return
-	var swell := 1.0
-	var col := Color(0.85, 0.35, 0.15)
+	var swell := 0
+	var hot := false
 	if state == State.INFLATE:
-		swell = 1.0 + 0.6 * (1.0 - timer / inflate_time)
-		if fmod(timer, 0.1) < 0.05:
-			col = Color(1.0, 0.15, 0.1)
-	var r := BODY_RADIUS * swell
-	for i in 8:
-		var a := i * TAU / 8.0 + anim * 0.5
-		draw_line(Vector2.RIGHT.rotated(a) * r, Vector2.RIGHT.rotated(a) * (r + 3.0), Color(0.3, 0.12, 0.08), 2.0)
-	draw_circle(Vector2.ZERO, r, col)
-	draw_circle(Vector2(-2, -2) * swell, 1.5, Color(1.0, 0.85, 0.6))
+		swell = clampi(int((1.0 - timer / inflate_time) * 3.0), 0, 2)
+		hot = fmod(timer, 0.1) < 0.05
+	var bob := roundf(sin(anim * 2.0)) if state == State.IDLE else 0.0
+	draw_texture_rect_region(TEXTURE, Rect2(-16.0, -16.0 + bob, 32.0, 32.0), Rect2(swell * 32.0, 32.0 if hot else 0.0, 32.0, 32.0))

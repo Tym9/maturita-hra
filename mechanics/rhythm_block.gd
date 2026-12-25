@@ -7,6 +7,8 @@ extends StaticBody2D
 ## Blok nezpevní, dokud v něm hráč je (jako kazetové bloky v Celeste). Počátek = levý horní roh.
 
 const TILE := 16.0
+const PLATE := preload("res://assets/hazards/clock_block.png") # rám 24x24: vlevo sada A (mosaz), vpravo B (tyrkys)
+const GEAR := preload("res://assets/hazards/clock_gear.png") # 9x9, stejné pořadí
 
 @export var size: Vector2i = Vector2i(2, 1):
 	set(val):
@@ -24,8 +26,13 @@ var col: CollisionShape2D = null
 var overlap: Area2D = null
 var solid: bool = true
 var warning: bool = false
+var plate := StyleBoxTexture.new()
 
 func _ready():
+	plate.texture = PLATE
+	plate.set_texture_margin_all(6.0)
+	plate.axis_stretch_horizontal = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
+	plate.axis_stretch_vertical = StyleBoxTexture.AXIS_STRETCH_MODE_TILE
 	if Engine.is_editor_hint():
 		return
 	collision_layer = 1
@@ -64,12 +71,20 @@ func _draw():
 	var base := Color(0.25, 0.9, 0.75) if set_b else Color(0.85, 0.65, 0.28)
 	var blink := warning and fmod(BeatClock.time if not Engine.is_editor_hint() else 0.0, 0.1) < 0.05
 	if solid or Engine.is_editor_hint():
-		draw_rect(Rect2(Vector2.ZERO, px), base.darkened(0.45 if blink else 0.25))
-		draw_rect(Rect2(Vector2.ZERO, px), base, false, 1.0)
+		var tint := Color(0.7, 0.7, 0.7) if blink else Color.WHITE
+		var set_x := 1.0 if set_b else 0.0
+		plate.region_rect = Rect2(set_x * 24.0, 0.0, 24.0, 24.0)
+		plate.modulate_color = tint
+		draw_style_box(plate, Rect2(Vector2.ZERO, px))
+		var bar := Rect2(5.0, floorf(px.y / 2.0) - 2.0, px.x - 10.0, 4.0)
+		if size.x > 1: # vlevo ozubené kolečko, vedle něj budík se zbývajícím časem
+			draw_texture_rect_region(GEAR, Rect2(4.0, floorf(px.y / 2.0) - 5.0, 9.0, 9.0), Rect2(set_x * 9.0, 0.0, 9.0, 9.0), tint)
+			bar = Rect2(15.0, bar.position.y, px.x - 20.0, 4.0)
 		if not Engine.is_editor_hint(): # ubývající proužek: kolik času blok ještě vydrží
 			var half := period / 2.0
 			var left := 1.0 - fmod(BeatClock.phase(period, offset), half) / half
-			draw_rect(Rect2(3, 3, floorf((px.x - 6.0) * left), 2), base.lightened(0.45))
+			draw_rect(bar, Color(0.09, 0.07, 0.1))
+			draw_rect(Rect2(bar.position + Vector2.ONE, Vector2(floorf((bar.size.x - 2.0) * left), 2)), base.lightened(0.45))
 	else:
 		# Duch: čárkovaný obrys; před zpevněním bliká
 		var c := Color(base.r, base.g, base.b, 0.8 if blink else 0.35)
