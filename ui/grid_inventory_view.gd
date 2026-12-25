@@ -14,6 +14,7 @@ const CELL := preload("res://assets/hud/cell.png")
 @export var cell_size: float = 16.0
 @export var title: String = "Batoh"
 
+var frame := GameTheme.inset()
 var inventory = null
 var hovered_cell: Vector2i = Vector2i(-1, -1)
 
@@ -123,8 +124,8 @@ func _draw():
 	var w = inventory.cols * cell_size
 	var h = inventory.rows * cell_size
 	
-	# 1. Pozadí a buňky mřížky
-	draw_rect(Rect2(0, 0, w, h), Color(0.08, 0.07, 0.11, 0.95))
+	# 1. Prohlubeň kolem mřížky a buňky
+	draw_style_box(frame, Rect2(-3, -3, w + 6, h + 6))
 	
 	for y in range(inventory.rows):
 		for x in range(inventory.cols):

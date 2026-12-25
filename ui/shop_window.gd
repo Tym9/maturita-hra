@@ -3,7 +3,7 @@ extends CanvasLayer
 
 ## Okno krámku (potulný kramář Kvido): zboží s cenou v krystalech, platí se z peněženky (SaveManager.wallet()).
 ## Koupený předmět jde do batohu. Hra stojí, dokud je okno otevřené; Esc / X / E / Tab ho zavře.
-## Vzhled jako hlavní menu: mosaz, patkové písmo.
+## Vzhled společný s batohem a pauzou (GameTheme).
 
 signal closed
 
@@ -12,12 +12,8 @@ const ItemData = preload("res://mechanics/item_data.gd")
 const PRICES := {"health_pack": 3, "stim_pill": 4, "vision_pill": 5, "damp_pill": 4, "mine_key": 2}
 ## Kolik kusů smí být v batohu, aby krám prodal další: bohatý hráč jinak bosse přetankuje (PLAN_EXTRAS §4 krok 11).
 const LIMITS := {"health_pack": 3}
-const BRASS := Color(0.88, 0.66, 0.28)
-const BRASS_LIGHT := Color(1.0, 0.86, 0.5)
-const CREAM := Color(0.93, 0.88, 0.78)
 const DIM := Color(0.66, 0.61, 0.54)
 const CRYSTAL := Color(0.35, 0.95, 1.0)
-const INK := Color(0.03, 0.025, 0.04)
 const BAD := Color(1.0, 0.5, 0.42)
 
 var player: Node = null
@@ -77,7 +73,7 @@ func _unhandled_input(event):
 		get_viewport().set_input_as_handled()
 
 func _refresh():
-	_wallet.text = "Krystaly k utracení: %d ◆" % SaveManager.wallet()
+	_wallet.text = "Krystaly k utracení: %d" % SaveManager.wallet()
 	for i in _rows.size():
 		var ok: bool = SaveManager.wallet() >= PRICES.get(stock[i], 0) and not _at_limit(stock[i])
 		_rows[i].modulate.a = 1.0 if ok else 0.55
@@ -93,7 +89,7 @@ func _say(text: String, color: Color):
 
 func _build():
 	var root := Control.new()
-	root.theme = _theme()
+	root.theme = GameTheme.make()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(root)
 	var shade := ColorRect.new()
@@ -107,61 +103,58 @@ func _build():
 	center.add_child(panel)
 	var box := VBoxContainer.new()
 	box.custom_minimum_size = Vector2(176, 0)
-	box.add_theme_constant_override("separation", 3)
+	box.add_theme_constant_override("separation", 2)
 	panel.add_child(box)
-	box.add_child(_label("Kvido · potulný kramář", 10, BRASS_LIGHT))
-	_wallet = _label("", 8, CRYSTAL)
-	box.add_child(_wallet)
+	var title := _label("Kvido · potulný kramář", "Title")
+	title.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	box.add_child(title)
+	_wallet = _label("", "")
+	_wallet.add_theme_color_override("font_color", CRYSTAL)
+	var purse := HBoxContainer.new()
+	purse.alignment = BoxContainer.ALIGNMENT_CENTER
+	purse.add_child(_wallet)
+	purse.add_child(_gem())
+	box.add_child(purse)
 	for id in stock:
 		var item = ItemData.create(id)
 		var b := Button.new()
 		b.icon = item.icon
-		b.text = "%s   %d ◆" % [item.name, PRICES.get(id, 0)]
+		b.text = item.name
+		b.custom_minimum_size.y = 16
+		var price := HBoxContainer.new() # cena u pravého okraje řádku
+		price.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		price.offset_right = -12
+		price.alignment = BoxContainer.ALIGNMENT_END
+		price.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		price.add_child(_label(str(PRICES.get(id, 0)), ""))
+		price.add_child(_gem())
+		b.add_child(price)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.pressed.connect(buy.bind(id))
 		b.focus_entered.connect(_say.bind(item.description, DIM))
 		b.mouse_entered.connect(b.grab_focus)
 		box.add_child(b)
 		_rows.append(b)
-	_info = _label("", 7, DIM)
+	_info = _label("", "Info")
 	_info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_info.custom_minimum_size = Vector2(176, 20)
+	_info.custom_minimum_size = Vector2(176, 22)
 	box.add_child(_info)
-	var leave := _label("[Esc] odejít", 7, DIM)
+	var leave := _label("[Esc] odejít", "Hint")
+	leave.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	Pad.track(leave)
 	box.add_child(leave)
 	if not _rows.is_empty():
 		_rows[0].grab_focus.call_deferred()
 
-func _label(text: String, font_size: int, color: Color) -> Label:
+func _label(text: String, variation: String) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", font_size)
-	l.add_theme_color_override("font_color", color)
+	l.theme_type_variation = variation
 	return l
 
-func _theme() -> Theme:
-	var t := Theme.new()
-	var serif := SystemFont.new()
-	serif.font_names = PackedStringArray(["Palatino Linotype", "Book Antiqua", "Georgia", "Cambria", "Times New Roman", "serif"])
-	t.default_font = serif
-	t.default_font_size = 8
-	t.set_stylebox("panel", "PanelContainer", _box(Color(INK, 0.95), BRASS, 7))
-	t.set_stylebox("normal", "Button", _box(Color(0.12, 0.1, 0.14), Color(0.35, 0.27, 0.15), 4))
-	for state in ["hover", "focus", "pressed"]:
-		t.set_stylebox(state, "Button", _box(Color(0.22, 0.16, 0.09), BRASS, 4))
-	t.set_color("font_color", "Button", CREAM)
-	for state in ["font_hover_color", "font_focus_color", "font_pressed_color"]:
-		t.set_color(state, "Button", BRASS_LIGHT)
-	return t
-
-## Řádek zboží je vysoký přesně jako ikona (16 px), jinak se pět věcí nevejde na obrazovku.
-func _box(bg: Color, border: Color, margin: int) -> StyleBoxFlat:
-	var b := StyleBoxFlat.new()
-	b.bg_color = bg
-	b.border_color = border
-	b.set_border_width_all(1)
-	b.set_content_margin_all(margin)
-	b.content_margin_top = 0 if margin < 6 else margin
-	b.content_margin_bottom = 0 if margin < 6 else margin
-	return b
+func _gem() -> TextureRect:
+	var g := TextureRect.new()
+	g.texture = preload("res://assets/props/crystal_icon.png")
+	g.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return g

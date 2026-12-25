@@ -12,6 +12,7 @@ extends Control
 @onready var crystals_label = $CenterContainer/Panel/VBoxContainer/CrystalsLabel
 
 func _ready():
+	theme = GameTheme.make()
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
 	if btn_resume:
@@ -41,7 +42,7 @@ func _ready():
 			row.add_child(VolumeSlider.new(bus))
 		btn_grab_mode.add_sibling(row)
 		var panel: Control = $CenterContainer/Panel
-		panel.custom_minimum_size.y = panel.get_node("VBoxContainer").get_combined_minimum_size().y + 8 # panel neroste s obsahem
+		(func(): panel.custom_minimum_size.y = panel.get_node("VBoxContainer").get_combined_minimum_size().y + 5).call_deferred() # panel neroste s obsahem; až po nasazení motivu
 
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:

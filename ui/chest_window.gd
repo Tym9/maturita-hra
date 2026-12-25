@@ -17,6 +17,7 @@ var current_chest = null
 var current_player = null
 
 func _ready():
+	theme = GameTheme.make()
 	Pad.track($CenterContainer/Panel/VBoxContainer/HintLabel)
 	visible = false
 	if btn_close:

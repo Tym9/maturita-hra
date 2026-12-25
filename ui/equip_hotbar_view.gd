@@ -13,11 +13,8 @@ var inventory = null
 @onready var slot_btns: Array = [$HBox/Slot0, $HBox/Slot1]
 
 func _ready():
-	custom_minimum_size = Vector2(96, 22)
+	custom_minimum_size = Vector2(96, 20)
 	$HBox/Slot2.visible = false # dřív třetí slot; hráč má naráz jen dva nástroje
-	var title := get_node_or_null("Label") as Label
-	if title:
-		title.text = "VÝSTROJ [1-2], jen dva nástroje:"
 	for i in slot_btns.size():
 		for state in ["normal", "hover", "pressed"]: # stejný rámeček jako sloty v HUD
 			var box := PropArt.bar(preload("res://assets/hud/slot.png"), 3, 3)

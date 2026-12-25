@@ -170,9 +170,9 @@ Uvnitř hory 2 vrstvy (stěna / konstrukce před ní), 480×352 px, navazují ob
 [MÁ] HUD: srdíčka (plné, prázdné, animace ztráty), počítadlo krystalů s ikonou
 [MÁ] Hotbar vybavení (sloty)
 [MÁ] Batoh: okno + buňka mřížky 16×16 (prázdná / obsazená / zvýrazněná)
-[KÓD] Okno truhly
+[MÁ] Okno truhly
 [KÓD] Dialogové okno: rámeček, jmenovka, rámeček portrétu, šipka „pokračovat“
-[KÓD] Pauza menu
+[MÁ] Pauza menu
 [KÓD] Obrazovka konce kapitoly (statistiky) + závěrečný souhrn
 [CHYBÍ] Titulní karta kapitoly / sekce
 [KÓD] Výzva k interakci (klávesa E)

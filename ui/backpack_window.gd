@@ -14,6 +14,7 @@ const ItemData = preload("res://mechanics/item_data.gd")
 var player_inventory = null
 
 func _ready():
+	theme = GameTheme.make()
 	Pad.track($CenterContainer/Panel/VBoxContainer/HintLabel)
 	visible = false
 	add_to_group("backpack_windows") # Esc v pauze ho zavře jako první

@@ -1,5 +1,5 @@
 """Textury herních prvků (assets/props): kámen, truhla, krystaly, trysky, pružiny, kotvy, mířidla, lis, pás, zámek, klíč, oheň a láva;
-předměty do inventáře (assets/items, 16 px na buňku, *_small = 16x16 pro lišty) a HUD (assets/hud).
+předměty do inventáře (assets/items, 16 px na buňku, *_small = 16x16 pro lišty) a HUD s okny (assets/hud).
 Smrtící = rudá a oranžová, pomocné = tyrkys a mosaz.
 Spuštění: python tools/create_prop_assets.py [zvětšený náhled.png], potom godot --headless --import"""
 import math
@@ -821,5 +821,82 @@ for k in range(1, 15):
     px[1][k] = px[k][1] = rgb("#191420")
     px[14][k] = px[k][14] = rgb("#332a3c")
 save("hud/cell.png", px)
+
+# --- Okna (batoh, truhla, krámek, pauza): rám 48x48 na okraje 12, štítek nadpisu 24x13, prohlubeň 12x12, tlačítka 28x16, jezdec 7x9 ---
+px = blank(48, 48)
+for y in range(48):
+    for x in range(48):
+        edge = min(x, y, 47 - x, 47 - y)
+        light = x == edge or y == edge
+        if edge in (0, 4): c = PAL["K"]
+        elif edge == 1: c = PAL["Y" if light else "b"]
+        elif edge == 2: c = PAL["B"]
+        elif edge == 3: c = PAL["b" if light else "B"]
+        elif edge == 5: c = rgb("#120e16")
+        else: c = rgb("#231c28" if noise(x, y, 91) > 0.12 else "#1f1924")
+        px[y][x] = c
+CORNER = art("""
+KKKKKKKKKKK
+KYYYYYYYYBK
+KYBBBBBBBbK
+KYBKKBBBBbK
+KYKWLKBBbK.
+KYKLsKBbK..
+KYBKKBbK...
+KYBBBbK....
+KYBBbK.....
+KBbbK......
+KKKK.......
+""")
+blit(px, CORNER, 0, 0)
+blit(px, [r[::-1] for r in CORNER], 37, 0)
+blit(px, CORNER[::-1], 0, 37)
+blit(px, [r[::-1] for r in CORNER[::-1]], 37, 37)
+save("hud/window.png", px)
+save("hud/title.png", art("""
+.KKKKKKKKKKKKKKKKKKKKKK.
+KYYYYYYYYYYYYYYYYYYYYYBK
+KYBBBBBBBBBBBBBBBBBBBBbK
+KYBBBBBBBBBBBBBBBBBBBBbK
+KYBKKBBBBBBBBBBBBBBKKBbK
+KYKWLKBBBBBBBBBBBBKWLKbK
+KYKLsKBBBBBBBBBBBBKLsKbK
+KYBKKBBBBBBBBBBBBBBKKBbK
+KYBBBBBBBBBBBBBBBBBBBBbK
+KYBBBBBBBBBBBBBBBBBBBBbK
+KYBBBBBBBBBBBBBBBBBBBBbK
+KBbbbbbbbbbbbbbbbbbbbbbK
+.KKKKKKKKKKKKKKKKKKKKKK.
+"""))
+px = blank(12, 12)
+for y in range(12):
+    for x in range(12):
+        edge = min(x, y, 11 - x, 11 - y)
+        dark = x == edge or y == edge
+        px[y][x] = PAL["K"] if edge == 1 else (rgb("#0f0b13") if dark else PAL["S"]) if edge == 0 else rgb("#17121c")
+save("hud/inset.png", px)
+
+
+def button(edge_light, edge_dark, face, low, gem=None):
+    px = blank(28, 16)
+    for y in range(16):
+        for x in range(28):
+            edge = min(x, y, 27 - x, 15 - y)
+            px[y][x] = PAL["K"] if edge in (0, 2) else (edge_light if x == 1 or y == 1 else edge_dark) if edge == 1 else low if y > 10 else face
+    for x, y in ((0, 0), (27, 0), (0, 15), (27, 15)):
+        px[y][x] = CLEAR
+    if gem:  # vybrané tlačítko má po stranách tyrkysové světlo
+        for x in (4, 20):
+            blit(px, art(".KK.\nKaTK\nKTtK\n.KK."), x, 6)
+    return px
+
+
+save("hud/button.png", beside(
+    button(PAL["s"], PAL["S"], rgb("#352c36"), rgb("#2c2430")),
+    button(PAL["Y"], PAL["B"], rgb("#5a3f28"), rgb("#4a321f"), True),
+    button(PAL["b"], PAL["Y"], rgb("#3a2818"), rgb("#442f1c"), True)))
+KNOB = "..KKK..\n.KhhhK.\nKhBBBbK\nKhBKBbK\nKhBKBbK\nKhBKBbK\nKhBBBbK\n.KbbbK.\n..KKK.."
+save("hud/knob.png", art(KNOB, {"h": PAL["Y"]}))
+save("hud/knob_lit.png", art(KNOB, {"h": PAL["w"], "B": PAL["Y"], "b": PAL["B"], "K": PAL["t"]}))
 
 finish()
