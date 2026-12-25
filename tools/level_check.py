@@ -11,7 +11,8 @@ Prohledává makra (rozběh, výdrž skoku, směr ve vzduchu, otočka, čas dvoj
 mřížky se berou jako pevné; KeyBlock (L) se pro krystaly bere jako otevřený, když je klíč dosažitelný.
 Dash (8 směrů, 400 px/s na 0.2 s, obnova na zemi / pružinou / krystalem dashe `*`) jen s `kit dash`
 v bloku ```layout nebo s přepínačem --dash (--nodash ho vypne: okřídlené krystaly). Hák (`kit hook` / --hook / --nohook): kotvy `+`,
-dosah 88 px na dohled, přitažení 380 px/s, u kotvy dolet s hybností, katapult skokem nebo puštění; obnoví dash i dvojskok.
+dosah 88 px na dohled, lano s houpáním a navíjením (hook_swings zkouší pár způsobů), odraz skokem s hybností; obnoví dvojskok.
+Dash má po použití 5 s nabíjení: ve vzduchu tedy jeden (další jen krystal `*`, pružina, anomální zeď), na pevném místě se počítá, že hráč počká.
 Vrták (`kit drill` / --drill): hráč se u vrtatelné skály `r` zastaví a provrtá ji (bere se jako volná).
 Komplex (c7): `:` gravitační pole (obdélník kolem souvislé skupiny; uvnitř gravitace vzhůru), `-` tlumicí pole (bez dashe a háku),
 `n` anomální zeď (pevná; dash jí proletí rovně 300 px/s a vrátí dash i dvojskok, zablokovaný průlet = smrt),
@@ -30,9 +31,9 @@ SLIDE, CLIMB, COYOTE, CUT, STAMINA = 50.0, 60.0, 0.1, 0.5, 8.0
 HW, HH = 7.0, 9.0
 TILE, SW, SH, SCREEN_W, SCREEN_H = 16, 20, 11, 320, 180
 TOP_OVER = 24.0  # chapter.gd TOP_OVERSHOOT: nad otevřený strop jen kousek
-DASH_SPEED, DASH_TIME, DASH_COOL = 400.0, 0.2, 0.4  # player.gd perform_dash
+DASH_SPEED, DASH_TIME, DASH_COOL = 400.0, 0.2, 5.0  # player.gd DASH_*
 DIRS8 = ((1, 0), (-1, 0), (0, -1), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1))
-HOOK_RANGE, HOOK_PULL, HOOK_ARRIVE, HOOK_TIME = 88.0, 380.0, 16.0, 1.6  # player.gd GRAPPLE_*
+HOOK_RANGE, ROPE_MIN, ROPE_REEL, SWING_ACC, SWING_MAX, SWING_DRAG = 88.0, 18.0, 300.0, 450.0, 430.0, 230.0  # player.gd GRAPPLE_RANGE, ROPE_*, SWING_*
 DRILL_RANGE = 28.0  # player.gd DRILL_RANGE
 GLIDE_SPEED = 300.0  # anomaly_wall.gd glide_speed
 
@@ -322,7 +323,7 @@ class World:
 # ---------- hráč ----------
 class P:
     __slots__ = ("x", "y", "vx", "vy", "floor", "wall", "normal", "coyote", "air", "stamina", "lock", "cut", "cool", "room",
-                 "dash", "dcool", "dt", "last", "hx", "hy", "g", "gl", "dead", "br", "side", "arch")
+                 "dash", "dcool", "dt", "last", "sw", "g", "gl", "dead", "br", "side", "arch")
 
     def __init__(self, x, y):
         self.x, self.y, self.vx, self.vy = x, y, 0.0, 0.0
@@ -330,7 +331,7 @@ class P:
         self.coyote, self.air, self.stamina, self.lock, self.cut, self.cool = COYOTE, 1, STAMINA, 0.0, False, 0.0
         self.room = None
         self.dash, self.dcool, self.dt = True, 0.0, 0.0
-        self.last, self.hx, self.hy = -1, 0.0, 0.0  # poslední kotva háku v tomto letu, směr přitažení
+        self.last, self.sw = -1, False  # poslední kotva háku v tomto letu, letí s hybností z lana
         self.g, self.gl, self.dead = 1, None, False  # směr gravitace (-1 v poli `:`), směr průletu anomální zdí, smrt při průletu
         self.side, self.arch = 0, False  # vrstva místnosti (0 popředí, 1 pozadí), hráč se právě dotýká oblouku
         self.br = frozenset()  # provrtané skály aktuální místnosti (smrt = nový stav od startu, skály zpět)
@@ -352,7 +353,7 @@ def step(w, p, dirn, press, release, held, dash=None):
         p.g, p.vy = g, p.vy * 0.5
     if dash is not None and w.kit_dash and p.gl is None and p.dash and p.dcool <= 0 and p.dt <= 0 and not (w.damps and w.in_box(w.damps, p.x, p.y)):
         l = math.hypot(*dash)
-        p.dt, p.dash, p.dcool, p.lock, p.cut = DASH_TIME, False, DASH_COOL, 0.0, False
+        p.dt, p.dash, p.dcool, p.lock, p.cut, p.sw = DASH_TIME, False, DASH_COOL, 0.0, False, False
         p.vx, p.vy = dash[0] / l * DASH_SPEED, dash[1] / l * DASH_SPEED
     if p.gl is None and p.dt > 0 and (p.vx or p.vy):  # dash mířící do anomální zdi -> průlet
         l = math.hypot(p.vx, p.vy)
@@ -390,11 +391,13 @@ def step(w, p, dirn, press, release, held, dash=None):
         p.vy += G * g * DT
         p.coyote -= DT
     else:
-        p.coyote, p.air, p.stamina, p.dash = COYOTE, 1, STAMINA, True
+        p.coyote, p.air, p.stamina, p.dash, p.sw = COYOTE, 1, STAMINA, True, False
         if p.vy * g >= 0:
             p.lock = 0.0
     if p.lock > 0:
         p.lock -= DT
+    elif p.sw and not on_wall and abs(p.vx) > SPEED and dirn * p.vx >= 0:
+        p.vx = toward(p.vx, 0.0, SWING_DRAG * DT)
     elif dirn:
         p.vx = toward(p.vx, dirn * SPEED, ACC * DT)
     elif grabbing:
@@ -496,23 +499,62 @@ def touch(w, p):
     return None
 
 
-def hook_pull(w, p, i):
-    """Hák na kotvu i: přímé přitažení 380 px/s až na 16 px. -> P u kotvy (hx, hy = směr tahu) nebo None."""
+def touch_goals(w, p, goals):
+    for gi, g in enumerate(w.goals):
+        if (g[0] - p.x) ** 2 + (g[1] - p.y) ** 2 < 144 if len(g) == 2 else (p.x - HW < g[2] and p.x + HW > g[0] and p.y - HH < g[3] and p.y + HH > g[1]):
+            goals.add(gi)
+
+
+def hook_swings(w, p, i, goals):
+    """Lano ke kotvě i (player.gd _process_grapple): navinout až ke kotvě, nebo se rozhoupat vlevo / vpravo na plné či zkrácené délce.
+    -> stavy P hned po odrazu skokem (nebo po puštění)."""
     ax, ay = w.anchors[i]
-    p.dt, p.lock, p.cut = 0.0, 0.0, False
-    for _ in range(int(HOOK_TIME * 60)):
-        dx, dy = ax - p.x, ay - p.y
-        d = math.hypot(dx, dy)
-        if d < HOOK_ARRIVE:
-            p.last, p.air, p.dash, p.dcool, p.stamina, p.coyote, p.floor = i, 1, True, 0.0, STAMINA, 0.0, False
-            return p
-        p.hx, p.hy = dx / d, dy / d
-        p.vx, p.vy = p.hx * HOOK_PULL, p.hy * HOOK_PULL
-        x0, y0 = p.x, p.y
-        move(w, p)
-        if w.deadly(p.x, p.y, p.room) or math.hypot(p.x - x0, p.y - y0) < 2.0:
-            return None  # zaseknutí o roh se bere jako neprůchozí (opatrný odhad)
-    return None
+    out = []
+    def let_go(q, jump):
+        c = q.copy()
+        c.sw, c.floor, c.wall = True, False, False
+        if jump:
+            c.vy = (min(c.vy * c.g, 0.0) * 0.5 + AIRJ) * c.g
+        out.append(c)
+    for reel, push in ((99, 0), (0, 1), (0, -1), (9, 1), (9, -1)):
+        q = p.copy()
+        q.dt, q.lock, q.cut, q.last, q.air, q.dash, q.coyote = 0.0, 0.0, False, i, 1, True, 0.0
+        length, marks, near = math.hypot(ax - q.x, ay - q.y), [0.3, 0.7, 1.1], False
+        for f in range(48 if reel == 99 else 80):
+            q.vy += G * q.g * DT
+            q.vx = toward(q.vx, push * SPEED, ACC * DT) if q.floor else q.vx + push * SWING_ACC * DT
+            if f < reel:
+                length = max(length - ROPE_REEL * DT, ROPE_MIN, math.hypot(ax - q.x, ay - q.y) - 10.0)
+            if length <= ROPE_MIN:
+                q.vx, q.vy = q.vx * (1 - 6 * DT), q.vy * (1 - 6 * DT)
+            nx, ny = q.x + q.vx * DT - ax, q.y + q.vy * DT - ay
+            d = math.hypot(nx, ny)
+            if d > length:
+                q.vx, q.vy = (ax + nx / d * length - q.x) / DT, (ay + ny / d * length - q.y) / DT
+            v = math.hypot(q.vx, q.vy)
+            if v > SWING_MAX:
+                q.vx, q.vy = q.vx / v * SWING_MAX, q.vy / v * SWING_MAX
+            q.dcool -= DT
+            move(w, q)
+            if w.deadly(q.x, q.y, q.room):
+                break
+            touch_goals(w, q, goals)
+            if reel == 99:
+                if not near and math.hypot(ax - q.x, ay - q.y) < ROPE_MIN + 12:
+                    near = True
+                    let_go(q, True)
+            else:
+                angle = math.atan2((q.x - ax) * push, (q.y - ay) * q.g)
+                if marks and angle > marks[0] and q.vx * push > 0:
+                    marks.pop(0)
+                    let_go(q, True)
+                elif not marks or (angle > 0 and q.vx * push <= 0 and f > 5):
+                    break
+        else:
+            if reel == 99 and near:  # visí pod kotvou: skok z klidu, nebo puštění
+                let_go(q, True)
+                let_go(q, False)
+    return out
 
 
 def launch(p, spring, vx):
@@ -559,17 +601,16 @@ def simulate(w, p, plan_fn, goals, max_frames=170, extras=None):
                 if p.y > r0.oy + r0.h * TILE:
                     w.drops.add(int((p.x - r0.ox) // TILE))
             return None
-        for gi, g in enumerate(w.goals):
-            if (g[0] - p.x) ** 2 + (g[1] - p.y) ** 2 < 144 if len(g) == 2 else (p.x - HW < g[2] and p.x + HW > g[0] and p.y - HH < g[3] and p.y + HH > g[1]):
-                goals.add(gi)
+        touch_goals(w, p, goals)
         if extras is not None and w.kit_hook and p.gl is None and p.room is not None and p.room.anchor_ids and f % 6 == 0 and not (w.damps and w.in_box(w.damps, p.x, p.y)):
-            for i in p.room.anchor_ids:  # hák: každých 6 snímků v dosahu a na dohled zkus přitažení (vedlejší větev)
+            for i in p.room.anchor_ids:  # hák: každých 6 snímků v dosahu a na dohled zkus lano (vedlejší větve)
                 ax, ay = w.anchors[i]
                 d2 = (ax - p.x) ** 2 + (ay - p.y) ** 2
-                if i != p.last and HOOK_ARRIVE ** 2 < d2 <= HOOK_RANGE ** 2 and w.sight(p.x, p.y, ax, ay):
-                    q = hook_pull(w, p.copy(), i)
-                    if q is not None:
-                        extras.append(("anchor", q, i))
+                if i != p.last and ROPE_MIN ** 2 < d2 <= HOOK_RANGE ** 2:
+                    key = (i, round(p.x / 16), round(p.y / 16), round(p.vx / 150), round(p.vy / 200), p.dcool <= 0, p.br, p.g)
+                    if key not in w.hooked and w.sight(p.x, p.y, ax, ay):
+                        w.hooked.add(key)
+                        extras.extend(("anchor", q, i) for q in hook_swings(w, p, i, goals))
         if extras is not None and w.kit_drill and p.dt <= 0 and p.gl is None and p.room is not None and f % 3 == 0:
             for i in p.room.rock_ids - p.br:  # vrták: skála do DRILL_RANGE na dohled -> stav na místě bez rychlosti, skála pryč
                 a, b, c, d = w.rocks[i]
@@ -715,7 +756,7 @@ def key_of(kind, p, extra=None):
     if kind == "shard":
         return ("D", extra, p.air)
     if kind == "anchor":
-        return ("A", extra, round(math.atan2(p.hy, p.hx) / (math.pi / 4)))
+        return ("A", extra, round(p.x / 20), round(p.y / 20), round(p.vx / 100), round(p.vy / 100), p.dcool <= 0)
     if kind == "drill":
         return ("R", round(p.x / 8), round(p.y / 8), p.air, p.dash)
     return ("S", extra)
@@ -724,14 +765,15 @@ def key_of(kind, p, extra=None):
 def rest(p):
     q = p.copy()
     q.vx = q.vy = 0.0
-    q.lock = 0.0
-    q.last = -1
+    q.lock = q.dcool = 0.0  # v klidu se cívka stihne nabít
+    q.last, q.sw = -1, False
     return q
 
 
 def search(w, starts, allow=None, stop=None, budget=10 ** 9):
     """BFS. allow(room)->bool omezí rozbalování; stop(state)->bool ukončí. Vrací (navštívené stavy, dotčené cíle)."""
     seen, goals, q = {}, set(), deque()
+    w.hooked = set()
     for p in starts:
         p.side = (w.room_at(p.x, p.y) or w.rooms[0]).side_at(p.x, p.y)
         k = key_of("floor", p) + (p.br, p.side, p.arch)
@@ -797,24 +839,19 @@ def search(w, starts, allow=None, stop=None, budget=10 ** 9):
                     d = a1 if sw is None or f < sw[0] else sw[1]
                     return d, dj is not None and dj <= f < dj + 30
                 succ.append(sim(w, p.copy(), fn, goals))
-        elif k[0] == "A":  # u kotvy háku: dolet s hybností tahu, katapult skokem, nebo puštění; dash i dvojskok obnoveny
-            for vx, vy in ((p.hx * HOOK_PULL, -100.0 * p.g), (p.hx * 260.0, JUMP * 0.9 * p.g), (0.0, -100.0 * p.g)):
-                for a1, sw, dj in air_plans((-1, 0, 1)):
-                    budget -= 1
-                    c = p.copy()
-                    c.vx, c.vy = vx, vy
-                    def fn(f, a1=a1, sw=sw, dj=dj):
-                        d = a1 if sw is None or f < sw[0] else sw[1]
-                        return d, dj is not None and dj <= f < dj + 30
-                    succ.append(sim(w, c, fn, goals))
-                if w.kit_dash:
-                    for t0 in (2, 12):
-                        for d in DIRS8:
-                            for dj in (None, 14):
-                                budget -= 1
-                                c = p.copy()
-                                c.vx, c.vy = vx, vy
-                                succ.append(sim(w, c, dash_air_fn(t0, d, dj), goals))
+        elif k[0] == "A":  # odraz z lana: let s hybností, dvojskok obnovený, dash jen nabitý
+            for a1, sw, dj in air_plans((-1, 0, 1)):
+                budget -= 1
+                def fn(f, a1=a1, sw=sw, dj=dj):
+                    d = a1 if sw is None or f < sw[0] else sw[1]
+                    return d, dj is not None and dj <= f < dj + 30
+                succ.append(sim(w, p.copy(), fn, goals))
+            if w.kit_dash and p.dcool <= 0:
+                for t0 in (2, 12):
+                    for d in DIRS8:
+                        for dj in (None, 14):
+                            budget -= 1
+                            succ.append(sim(w, p.copy(), dash_air_fn(t0, d, dj), goals))
         else:
             spring = w.springs[k[1]]
             for vx in (-SPEED, 0.0, SPEED):

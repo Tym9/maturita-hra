@@ -43,9 +43,6 @@ breakable = true
 [node name="Anchor2" parent="." unique_id=1558930104 instance=ExtResource("5_3hloq")]
 position = Vector2(232, 40)
 
-[node name="Anchor3" parent="." unique_id=1675776824 instance=ExtResource("5_3hloq")]
-position = Vector2(40, 56)
-
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=1981689812]
 position = Vector2(24, 119)
 script = ExtResource("6_jn1tn")

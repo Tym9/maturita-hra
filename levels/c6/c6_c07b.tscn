@@ -49,9 +49,6 @@ rail_end = Vector2(-48, 0)
 position = Vector2(264, 208)
 script = ExtResource("5_rx15s")
 
-[node name="Anchor3" parent="." unique_id=1234969141 instance=ExtResource("4_hrx3k")]
-position = Vector2(120, 248)
-
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=1458778972]
 position = Vector2(24, 311)
 script = ExtResource("6_yo3gg")

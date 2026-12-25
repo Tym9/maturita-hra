@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_sl6eo"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_gdej2"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_efo18"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="6_o1ctc"]
 [ext_resource type="PackedScene" path="res://npc/otis.tscn" id="7_nx00j"]
 
 [node name="c1_a08" type="Node2D" unique_id=668389030]
@@ -50,9 +49,6 @@ kind = 2
 position = Vector2(88, 96)
 script = ExtResource("4_gdej2")
 kind = 4
-
-[node name="HealthPack" parent="." unique_id=1785561441 instance=ExtResource("6_o1ctc")]
-position = Vector2(136, 120)
 
 [node name="Otis" parent="." unique_id=1307989796 instance=ExtResource("7_nx00j")]
 position = Vector2(200, 120)

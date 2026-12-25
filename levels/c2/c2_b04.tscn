@@ -7,7 +7,6 @@
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_348pj"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="6_ruaee"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="7_ftd8x"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="8_85hqb"]
 
 [node name="c2_b04" type="Node2D" unique_id=1454391970]
 script = ExtResource("1_5ov0y")
@@ -58,9 +57,6 @@ script = ExtResource("7_ftd8x")
 position = Vector2(168, 144)
 script = ExtResource("7_ftd8x")
 kind = 4
-
-[node name="HealthPack" parent="." unique_id=1410105223 instance=ExtResource("8_85hqb")]
-position = Vector2(264, 136)
 
 [node name="Blight2" type="Node2D" parent="." unique_id=1843708555]
 position = Vector2(296, 144)

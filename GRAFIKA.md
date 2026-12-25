@@ -97,7 +97,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [MÁ] Pružina (klid, stlačená, šikmá varianta)
 [MÁ] Dash střep (plný, vypotřebovaný – tlumený, dorůstání)
 [MÁ] Dopravní pás (levý konec, střed, pravý konec; animované šipky)
-[KÓD] Důlní vozík + kolejnice (jízda, náraz)
+[MÁ] Důlní vozík + kolejnice (jízda, náraz)
 [MÁ] Kotva háku (pevná, pohyblivá, lámavá s prasklinami)
 [KÓD] Vrtatelná skála (popraskaná dlaždice) + úlomky
 [KÓD] Měch (klid, nafukování) + proudnice větru
@@ -155,11 +155,11 @@ Uvnitř hory 2 vrstvy (stěna / konstrukce před ní), 480×352 px, navazují ob
 ==================================================
 9. DEKORACE (bez kolize, stojí na zemi)
 ==================================================
-[KÓD] Lucerna / plynová lampa
-[KÓD] Korouhev odboje (tyrkysová)
-[KÓD] Anténa
-[KÓD] Suchý / větrem ohnutý strom
-[KÓD] Krystal nákazy (fialový)
+[MÁ] Lucerna / plynová lampa
+[MÁ] Korouhev odboje (tyrkysová)
+[MÁ] Anténa
+[MÁ] Suchý / větrem ohnutý strom
+[MÁ] Krystal nákazy (fialový)
 [KÓD] Korporátní stožár s reflektorem
 [MÁ] Oheň / kamna
 [KÓD] Korporátní prapor (rudý)

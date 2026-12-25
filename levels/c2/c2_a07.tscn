@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_il4nv"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_1os75"]
 [ext_resource type="PackedScene" path="res://npc/tobi.tscn" id="6_k4eie"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="7_ifdu2"]
 
 [node name="c2_a07" type="Node2D" unique_id=195579345]
 script = ExtResource("1_1phch")
@@ -57,9 +56,6 @@ repeat_dialogue_pages = Array[String](["Po střechách nahoru! A pozor na komín
 position = Vector2(152, 160)
 script = ExtResource("4_il4nv")
 kind = 4
-
-[node name="HealthPack" parent="." unique_id=311465807 instance=ExtResource("7_ifdu2")]
-position = Vector2(216, 152)
 
 [node name="Lantern" type="Node2D" parent="." unique_id=883665928]
 position = Vector2(296, 160)

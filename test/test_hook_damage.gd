@@ -61,6 +61,7 @@ func _ready():
 	assert(guard_aim.type == "enemy", "Guard musí být identifikován jako 'enemy'!")
 	assert(guard_aim.target == guard, "Target musí být uzel PatrolGuard!")
 	
+	player.hook_cooldown = 0.0
 	player.fire_hook(guard.global_position)
 	print("  Guard HP po zásahu: ", guard.health, " (předtím: ", initial_guard_hp, ")")
 	assert(guard.health < initial_guard_hp, "Stráž musela utrpět poškození hákem!")
@@ -83,6 +84,7 @@ func _ready():
 	assert(shooter_aim.type == "enemy", "Střelec musí být identifikován jako 'enemy'!")
 	assert(shooter_aim.target == shooter, "Target musí být uzel Shooter!")
 	
+	player.hook_cooldown = 0.0
 	player.fire_hook(shooter.global_position)
 	print("  Shooter HP po zásahu: ", shooter.health, " (předtím: ", initial_shooter_hp, ")")
 	assert(shooter.health < initial_shooter_hp, "Střelec musel utrpět poškození hákem!")

@@ -103,6 +103,12 @@ func _ready():
 	_place(c2, Vector2(120, 104))
 	await _frames(2)
 	_ok(not shard.used, "Hráč, který dash má, krystal nespotřebuje")
+	player.can_dash = true
+	player.dash_cooldown = 3.0
+	_place(c2, Vector2(120, 104))
+	await _frames(2)
+	_ok(shard.used and player.dash_cooldown <= 0.0, "Krystal nabije i cívku, která se teprve nabíjí")
+	shard.used = false
 	player.can_dash = false
 	_place(c2, Vector2(120, 104))
 	await _frames(2)
@@ -115,6 +121,29 @@ func _ready():
 	player.die()
 	await Global.room_reset
 	_ok(not shard.used, "room_reset krystal obnoví hned")
+
+	# --- 2b. Nabíjení cívky ---
+	for n in c2.find_children("Shard*", "", false, false): # ať ji krystaly nenabijí samy
+		n.used = true
+		n.timer = 99.0
+	_place(c2, Vector2(60, 104))
+	player.can_dash = true
+	player.dash_cooldown = 0.0
+	player.perform_dash()
+	_ok(player.is_dashing and player.dash_cooldown == player.DASH_COOLDOWN, "Dash spustí nabíjení %.0f s" % player.DASH_COOLDOWN)
+	await _frames(20)
+	_place(c2, Vector2(60, 104))
+	await _frames(20)
+	player.can_dash = true
+	player.perform_dash()
+	_ok(not player.is_dashing, "Druhý dash během nabíjení nejde ani ze země")
+	player.dash_cooldown = 0.01
+	await _frames(3)
+	player.can_dash = true
+	player.perform_dash()
+	_ok(player.is_dashing, "Nabitá cívka zase dashuje")
+	player.is_dashing = false
+	_place(c2, Vector2(60, 104))
 
 	# --- 3. Důlní vozík ---
 	chapter.teleport_to("tc_c03")
@@ -170,7 +199,30 @@ func _ready():
 	await _frames(4)
 	_ok(not player.is_grappling or player.grapple_point_pos == moving.global_position, "Hák sleduje pohyblivou kotvu")
 	_ok(player.lift_timer > 0.0, "Pohyblivá kotva hlásí hráči rychlost pro odskok z háku")
+	# Lano: bez navíjení drží délku a hráč se houpe, navíjení ho přitáhne, skok ho pustí i s rychlostí
+	player.release_grapple()
+	_place(c4, Vector2(moving.position.x - 60, 110))
+	await _frames(1)
+	player.fire_hook(moving.global_position)
+	var rope: float = player.rope_length
+	var far := 0.0
+	var fastest := 0.0
+	for i in 40:
+		await _frames(1)
+		far = maxf(far, player.global_position.distance_to(moving.global_position))
+		fastest = maxf(fastest, player.velocity.length())
+	_ok(player.is_grappling and far <= rope + 3.0 and fastest > 100.0, "Na laně se hráč houpe a dál než lano se nedostane (lano %.0f, nejdál %.0f, rychlost %.0f)" % [rope, far, fastest])
+	Input.action_press("grapple")
+	await _frames(25)
+	Input.action_release("grapple")
+	_ok(player.is_grappling and player.global_position.distance_to(moving.global_position) < 30.0, "Držené tlačítko lano navine")
+	player.velocity = Vector2(250, 0)
+	Input.action_press("jump")
+	await _frames(2)
+	Input.action_release("jump")
+	_ok(not player.is_grappling and player.velocity.x > 150.0 and player.velocity.y < -150.0, "Skok z lana si nechá rychlost (%s)" % player.velocity.round())
 	fragile.break_delay = 0.05
+	BeatClock.time = 0.0 # pohyblivá kotva zpátky na začátku kolejnice
 	_place(c4, Vector2(110, 110))
 	await _frames(1)
 	player.fire_hook(fragile.global_position)
@@ -185,7 +237,7 @@ func _ready():
 	_place(c4, Vector2(50, 110), -1.0)
 	await _frames(1)
 	player.fire_hook(moving.global_position)
-	_ok(player.is_grappling and player.grapple_anchor == moving, "Hák a kotvy fungují i s obrácenou gravitací")
+	_ok(player.is_grappling and player.grapple_anchor == moving, "Hák a kotvy fungují i s obrácenou gravitací (%s, kotva %s)" % [player.global_position - c4.global_position, moving.position])
 
 	# --- 5. Tlumicí pole ---
 	chapter.teleport_to("tc_d01")

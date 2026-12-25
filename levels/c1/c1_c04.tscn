@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://mechanics/gate.gd" id="4_cxv1r"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_b7my6"]
 [ext_resource type="PackedScene" path="res://npc/brann.tscn" id="6_siwai"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="7_jnq38"]
 [ext_resource type="PackedScene" path="res://enemies/guard_captain.tscn" id="8_hlvix"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="9_2fcbe"]
 
@@ -54,9 +53,6 @@ script = ExtResource("5_b7my6")
 position = Vector2(40, 120)
 dialogue_pages = Array[String](["Tábor je ztracený... ale lidi stihli utéct do skal.", "Jenže v síni za mnou čeká Kapitán hlídky. Štít drží jen vepředu: přeskoč ho a vraž mu hasák do zad.", "A když se rozběhne a narazí do zdi, je chvíli omráčený. Pak ho klidně mlať, i shora.", "Pak jdi do Smallville. Starostka Elda ví, kudy do Parního města. Řekni jí, že tě posílá odboj."])
 repeat_dialogue_pages = Array[String](["Štít má jen vepředu. Do zad, nebo když narazí do zdi!"])
-
-[node name="HealthPack" parent="." unique_id=401703507 instance=ExtResource("7_jnq38")]
-position = Vector2(56, 120)
 
 [node name="Captain" parent="." unique_id=1298774617 instance=ExtResource("8_hlvix")]
 position = Vector2(168, 112)

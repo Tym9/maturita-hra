@@ -107,6 +107,7 @@ func _run():
 	_btn(JOY_BUTTON_A, false)
 	_axis(JOY_AXIS_LEFT_X, 0.0)
 	await _phys(60)
+	player.dash_cooldown = 0.0 # cívka se jinak nabíjí 5 s
 	_axis(JOY_AXIS_LEFT_Y, -1.0)
 	await _tap(JOY_BUTTON_X, 2)
 	_ok(player.velocity.y < 0.0, "Páčka nahoru + X: dash nahoru (%s)" % player.velocity)

@@ -46,10 +46,6 @@ position = Vector2(128, 32)
 position = Vector2(296, 40)
 rail_end = Vector2(-48, 0)
 
-[node name="Anchor2" parent="." unique_id=1652776735 instance=ExtResource("5_2u4il")]
-position = Vector2(392, 40)
-breakable = true
-
 [node name="Anchor3" parent="." unique_id=1742327049 instance=ExtResource("5_2u4il")]
 position = Vector2(488, 40)
 

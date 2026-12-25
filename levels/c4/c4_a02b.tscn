@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://mechanics/crumbling_platform.tscn" id="4_y8v4p"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_6qpk4"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_wwx7w"]
+[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="90_pack"]
 
 [node name="c4_a02b" type="Node2D" unique_id=2078649021]
 script = ExtResource("1_ix60h")
@@ -50,3 +51,6 @@ script = ExtResource("6_wwx7w")
 position = Vector2(136, 160)
 script = ExtResource("6_wwx7w")
 kind = 3
+
+[node name="HealthPack" parent="." instance=ExtResource("90_pack")]
+position = Vector2(264, 88)

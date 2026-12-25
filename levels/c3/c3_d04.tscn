@@ -4,7 +4,6 @@
 [ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_ja7ul"]
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_vg53n"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_vhepp"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="5_hnuwe"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="6_7ceqf"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_wqjp4"]
 
@@ -37,9 +36,6 @@ tile_set = ExtResource("3_vg53n")
 [node name="Lantern" type="Node2D" parent="." unique_id=450904571]
 position = Vector2(232, 48)
 script = ExtResource("4_vhepp")
-
-[node name="HealthPack" parent="." unique_id=1215009368 instance=ExtResource("5_hnuwe")]
-position = Vector2(184, 72)
 
 [node name="Blight" type="Node2D" parent="." unique_id=192738906]
 position = Vector2(216, 80)

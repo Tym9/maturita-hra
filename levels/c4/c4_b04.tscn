@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_xdatl"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_tnoyr"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="5_im753"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="6_snckg"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_0e7ec"]
 
 [node name="c4_b04" type="Node2D" unique_id=1269601608]
@@ -42,9 +41,6 @@ script = ExtResource("4_tnoyr")
 position = Vector2(168, 80)
 speaker_name = "Údržbářský deník"
 dialogue_pages = Array[String](["Kladka číslo tři zase zamrzla. Vedení chce provoz i v bouři.", "Nad hřebenem se v noci zvedají kameny do vzduchu. Prý anomálie. Prý to nic není."])
-
-[node name="HealthPack" parent="." unique_id=1930210144 instance=ExtResource("6_snckg")]
-position = Vector2(200, 104)
 
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=1057870743]
 position = Vector2(40, 119)

@@ -4,7 +4,6 @@
 [ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_jsyrj"]
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_stolb"]
 [ext_resource type="Script" path="res://mechanics/gate.gd" id="4_i30lv"]
-[ext_resource type="PackedScene" path="res://mechanics/grapple_point.tscn" id="5_4vghq"]
 [ext_resource type="PackedScene" path="res://enemies/drone.tscn" id="6_tlt6a"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_njbtj"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="8_6rcjg"]
@@ -44,9 +43,6 @@ position = Vector2(128, 64)
 script = ExtResource("4_i30lv")
 size = Vector2(16, 80)
 flag = "c6_c07g/Switch"
-
-[node name="Anchor" parent="." unique_id=768358614 instance=ExtResource("5_4vghq")]
-position = Vector2(248, 72)
 
 [node name="Drone" parent="." unique_id=1538734111 instance=ExtResource("6_tlt6a")]
 position = Vector2(296, 72)

@@ -72,7 +72,7 @@ dialogue_pages = Array[String](["Opuštěná stanice. Ve skříni zůstala vrtn�
 
 [node name="Chest" parent="." unique_id=1046203167 instance=ExtResource("8_ovy0s")]
 position = Vector2(88, 134)
-initial_items = Array[String](["drill", "health_pack"])
+initial_items = Array[String](["drill"])
 
 [node name="Kvido" parent="." unique_id=2020044915 instance=ExtResource("9_m0ca4")]
 position = Vector2(120, 136)

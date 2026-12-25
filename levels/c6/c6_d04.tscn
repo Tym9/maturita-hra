@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_lv3k8"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_dvpmy"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="5_wtpsj"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="6_xf26q"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_cslhc"]
 
 [node name="c6_d04" type="Node2D" unique_id=1268462258]
@@ -41,9 +40,6 @@ script = ExtResource("4_dvpmy")
 position = Vector2(72, 64)
 speaker_name = "Protokol odstřelu"
 dialogue_pages = Array[String](["Nálože rozmístěny v šachtě D-6. Po odpalu bude spojení s horními doly přerušeno.", "Poznámka: žíly reagují na otřesy. Doporučeno neprodlévat."])
-
-[node name="HealthPack" parent="." unique_id=1812455629 instance=ExtResource("6_xf26q")]
-position = Vector2(136, 88)
 
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=878707021]
 position = Vector2(232, 87)

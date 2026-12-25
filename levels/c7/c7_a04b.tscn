@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_1kq2w"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_5mw60"]
 [ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="7_m0xq6"]
+[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="90_pack"]
 
 [node name="c7_a04b" type="Node2D" unique_id=2119364830]
 script = ExtResource("1_50k0v")
@@ -61,3 +62,6 @@ script = ExtResource("6_5mw60")
 position = Vector2(64, 288)
 script = ExtResource("7_m0xq6")
 count = 4
+
+[node name="HealthPack" parent="." instance=ExtResource("90_pack")]
+position = Vector2(264, 264)

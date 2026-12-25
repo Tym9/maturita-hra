@@ -7,7 +7,6 @@
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_x5rmo"]
 [ext_resource type="PackedScene" path="res://mechanics/falling_rock.tscn" id="6_ourje"]
 [ext_resource type="PackedScene" path="res://mechanics/crystal_spikes.tscn" id="7_70jir"]
-[ext_resource type="PackedScene" path="res://mechanics/grapple_point.tscn" id="8_r8e1g"]
 
 [node name="c6_d02" type="Node2D" unique_id=2049701879]
 script = ExtResource("1_48kbr")
@@ -56,9 +55,6 @@ position = Vector2(88, 176)
 
 [node name="Rock4" parent="." unique_id=1910618030 instance=ExtResource("6_ourje")]
 position = Vector2(152, 176)
-
-[node name="Anchor" parent="." unique_id=2029380996 instance=ExtResource("8_r8e1g")]
-position = Vector2(200, 232)
 
 [node name="CrystalSpikes2" parent="." unique_id=2005158193 instance=ExtResource("7_70jir")]
 position = Vector2(128, 256)

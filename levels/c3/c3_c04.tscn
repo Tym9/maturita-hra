@@ -8,7 +8,6 @@
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="6_71k3g"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="7_7h572"]
 [ext_resource type="Texture2D" path="res://assets/npc/vesper_portrait.png" id="8_eyfer"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="9_lnph7"]
 
 [node name="c3_c04" type="Node2D" unique_id=1894815182]
 script = ExtResource("1_82jac")
@@ -72,5 +71,3 @@ speaker_name = "Vesper (vysílačka)"
 portrait_texture = ExtResource("8_eyfer")
 dialogue_pages = Array[String](["Vidím tě z rafinerie! Nad tebou je už jen citadela a za ní holá severní stěna.", "Cestu ale zavírají dvě brány. Jedna páka je nahoře na hodinových střechách, druhá vlevo v zákulisí věže. Začni, kde chceš.", "Sídlo korporace je vysoko ve skále nad ní. A Robin... v citadele tě korporace nebude jen hledat. Bude tě lovit."])
 
-[node name="HealthPack" parent="." unique_id=920622545 instance=ExtResource("9_lnph7")]
-position = Vector2(296, 152)

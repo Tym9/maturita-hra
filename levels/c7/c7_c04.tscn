@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_qm4cj"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_bs5s5"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_87g5d"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="6_g6xfd"]
 [ext_resource type="PackedScene" path="res://npc/vesper.tscn" id="7_k8dla"]
 
 [node name="c7_c04" type="Node2D" unique_id=1069098311]
@@ -40,9 +39,6 @@ script = ExtResource("4_bs5s5")
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=1578550754]
 position = Vector2(264, 87)
 script = ExtResource("5_87g5d")
-
-[node name="HealthPack" parent="." unique_id=1165689868 instance=ExtResource("6_g6xfd")]
-position = Vector2(40, 136)
 
 [node name="Vesper" parent="." unique_id=467395182 instance=ExtResource("7_k8dla")]
 position = Vector2(72, 136)

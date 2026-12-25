@@ -24,6 +24,7 @@ A room edge with **no neighbouring room** is an invisible wall (left, right, top
 
 ## Element rules
 
+- **Dash cooldown 5 s** (2026-12-26): the coil recharges 5 s after every dash (faster only by a shard, spring, stomp or anomaly wall; respawn starts charged). One dash per flight, on a safe ledge the player waits: never require a second dash from a grate, a belt or under a falling hazard. The slag flood (d06) is slower (22 px/s) to leave room for it.
 - **Dash** (new): `Mezerník` + direction, 8 directions, ~5 tiles (400 px/s for 0.2 s, no gravity), then the speed carries: a horizontal dash from a run covers ~8–9 tiles before you land from floor height; dash + jump ~13 across, ~16 with DJ; ~10 up (jump + dash up + DJ). Recharges **only on the ground**, on a spring, or from a dash shard — one dash per airtime otherwise. No dash down from standing (crouch).
   - Teach (a01): the first gap that needs a dash has a **safe floor ~4 tiles below** with steps back up (failure = climb out and retry) and a low ceiling (3 tiles of air) so a plain jump falls short. a02 adds stakes. Before a01's chest the path must not need a dash.
   - Size gaps so a plain running jump + DJ **fails** where a dash is meant: **13–14 tiles** between floors (checker: jump + DJ + a wall grab on the far face clears ≤12 in the open, ≤11 under a 3-tile ceiling; a dash clears ≤17, so 15+ is too tight).
@@ -40,8 +41,8 @@ A room edge with **no neighbouring room** is an invisible wall (left, right, top
 
 ## Dialogue (place via props, text verbatim)
 
-- **a01** `1` (Otis) `dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Nabije se, až se dotkneš země.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])`, `repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Ve vzduchu jednou, na zemi se cívka nabije."])`
-- **a01** `X` `initial_items = Array[String](["gravity_coil", "health_pack"])`
+- **a01** `1` (Otis) `dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Pak se pět vteřin nabíjí, tak si ji šetři.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])`, `repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Pak se cívka pět vteřin nabíjí. Úlomky krystalů ve vzduchu ji nabijí hned."])`
+- **a01** `X` `initial_items = Array[String](["gravity_coil"])`
 - **a07** `!` speaker_name `"Pohled do propasti"`, dialogue_pages `Array[String](["Šachta padá stovky metrů do tmy. Ve stěnách hoří patra pecí a po skále stéká struska.", "Někde hluboko dole hučí reaktor."])`
 - **b01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Směna slévárny, pozor. Kvóta cívek pro reaktor se zvyšuje o třetinu.", "Kdo se dotkne strusky, nebude odškodněn. Korporace děkuje za vaši obětavost."])`
 - **b04** `8` (Hron) `dialogue_pages = Array[String](["Ty? Tady dole? Mě přeložili z lisovny. Prý za flákání.", "Ty modré úlomky, co odletují od pecí, chytni ve vzduchu a cívka se ti nabije znovu. Sbíráme je, aby nepropálily pásy.", "A na strusku nešlapej. Nikdy."])`, `repeat_dialogue_pages = Array[String](["Úlomky nabíjejí cívku. Struska zabíjí. Víc ti neřeknu."])`
@@ -106,25 +107,25 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 | c5_a04 | 2×1 | a03 (L) → a05 (bottom, right screen) | Old ore chute: a rail bridge over the shaft (bottomless under the left screen) — two crumbling grates, a guard on the iron span, then the broken section: a 13-tile dash to the chute pier (spiked rubble under its near half). The pier's raised lip is cover from the turret on the far pier; hop it and drop down the chute. | grates, dash, pits, turret, guard | 3 | **Secret passage**: hidden pocket in the far pier, entered from the dead-end shelf at the bottom of the chute (`F` + `c`). | — |
 | c5_a05 | 1×2 | a04 (top) → a06 (R, bottom screen) | A crevice between the shaft wall and a split-off rock flake: two drop chutes with spikes on alternating faces (steer or dash across mid-fall), a rest ledge with a lamp between them. | spikes, dash | 2 | — | — |
 | c5_a06 | 1×1 | a05 (L) → a07 (bottom) | Winch platform: the winch drum hangs low with teeth on its underside over a spike pit — no room to jump, a flat dash under the teeth carries you into the lift shaft. A **winged** crystal waits on the planks above the entrance — grab it before you dash. | dash, spikes, winged crystal | 2 | **Winged**: reachable from the entrance without dash (`--nodash`). | — |
-| c5_a07 | 1×1 | a06 (top) → b01 (R, h2 fixed) | Breather: the old lift station on a ledge over the shaft (a structure with air around it), health pack, `!` Pohled do propasti. | `!`, `H` | 1 | — | — |
+| c5_a07 | 1×1 | a06 (top) → b01 (R, h2 fixed) | Breather: the old lift station on a ledge over the shaft (a structure with air around it), `!` Pohled do propasti. | `!` | 1 | — | — |
 | c5_b01 | 2×1 | a07 (L, h2 fixed) → b02 (bottom, right screen) | Upper foundry tier: belts carry ingot crates along the tier, loudspeaker `!` Hlas Korporace, a guard on the floor, a turret on a gantry (cover), dash over a gap between the tier's two halves. | belts, guard, turret, `!` | 2 | — | ✔ |
 | c5_b02 | 1×2 | b01 (top) → b03 (R, bottom screen) | **Slag** intro: slag channels cut across the tier floors — the first narrow (jump), then one that needs a dash; steam vents on the way down. | **slag**, vents, dash | 2 | **Key/backtrack**: key on a ledge off the path, caged crystal (`L`) near the exit. | — |
 | c5_b03 | 2×1 | b02 (L) → b04 (bottom, right screen) | **Dash shard** intro: first a shard hanging over a safe floor (dash → shard → dash up to a ledge), then over a slag channel (dash → shard → dash across). | **shards**, slag, dash | 3 | **Mechanic trick**: a shard used unexpectedly (e.g. dash up through a shard to a crystal high above the slag). | — |
-| c5_b04 | 1×1 | b03 (top) → b05 (R) | Breather: Hron's corner by the cooling tanks (a hut of scrap with a lamp), Hron `8`, health pack. | NPC, `H` | 1 | — | — |
+| c5_b04 | 1×1 | b03 (top) → b05 (R) | Breather: Hron's corner by the cooling tanks (a hut of scrap with a lamp), Hron `8`. | NPC | 1 | — | — |
 | c5_b05 | 1×2 | b04 (L, top screen) → b06 (bottom); branch R (top screen) ↔ b05b | Crucible tier: a great brass crucible over a slag pool, belts, a drone patrolling the drop; down through the tier. | slag, belts, drone, dash | 3 | **Secret passage**: hidden niche in the crucible's stone foundation (`F` + `c`). | — |
 | c5_b05b | 1×1 | b05 (its R edge, top screen) ↔ b05 | Side gauntlet: a shard chain over a wide slag pool to a crystal at the far right; return the same way (left edge back to b05). Its right and top edges have no room (invisible walls), bottom edge = pit. | shards, slag | 4 | **Side gauntlet** | — |
 | c5_b06 | 2×1 | b05 (top, left screen) → c01 (R, h2 fixed) | Ingot conveyors over slag: belts running both ways, a guard, a turret on a platform with cover; dash between the belts. | belts, slag, guard, turret, dash | 3 | — | — |
 | c5_c01 | 2×1 | b06 (L, h2 fixed) → c02 (bottom, right screen) | Casting hall entrance: **cog saw** intro — one saw on a horizontal rail along a raised floor, safe lane beside it; mould racks; a turret at the far end with cover. | **saws**, turret | 2 | — | ✔ |
 | c5_c02 | 1×2 | c01 (top) → c03 (R, bottom screen) | Saw shaft: saws on vertical rails flank a dash descent between ledges. | saws, dash | 3 | **Skill detour**: crystal on a ledge between two saw rails. | — |
 | c5_c03 | 2×1 | c02 (L) → c04 (bottom, right screen) | Mould presses over a belt line, shards over a slag gap, a drone in the hall. | presses, belts, shards, slag, drone | 3 | — | — |
-| c5_c04 | 1×1 | c03 (top) → c05 (R) | Breather: a maintenance niche in the rock behind the hall, Vesper on the radio (`!`), health pack. | `!`, `H` | 1 | — | — |
+| c5_c04 | 1×1 | c03 (top) → c05 (R) | Breather: a maintenance niche in the rock behind the hall, Vesper on the radio (`!`). | `!` | 1 | — | — |
 | c5_c05 | 2×1 | c04 (L) → c06 (bottom, right screen) | Saw loop around a stone pillar over slag; shard chain across the hall. | saws, shards, slag, dash | 4 | **Key/backtrack**: key on the pillar's far side, caged crystal near the exit. | — |
 | c5_c06 | 1×2 | c05 (top) → c07 (R, bottom screen) | Cooling shaft: vents blasting up between ledges, drop and dash between them; shards. | vents, shards, dash | 3 | — | — |
 | c5_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | Gantry over the abyss: a drone over the gantry, a shard, slag dripping into a trough. | drone, shard, slag | 3 | **Mechanic trick**: a spring or shard used to reach a crystal under the gantry roof. | — |
-| c5_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | Sluice gallery: alarm `!`, then the **miniboss Struskový golem** (`s`) in the right half: slag lobs, slag floods the floor, stone ledges; arena gates `|` (col 19 and over the exit hole). | `!`, miniboss, `H` | 3 | — | ✔ |
+| c5_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | Sluice gallery: alarm `!`, then the **miniboss Struskový golem** (`s`) in the right half: slag lobs, slag floods the floor, stone ledges; arena gates `|` (col 19 and over the exit hole). | `!`, miniboss | 3 | — | ✔ |
 | c5_d02 | 1×2 | d01 (top) → d03 (R, bottom screen) | Slag cascade: slag pools on stepped tiers, dash down between them; a saw on the last tier. | slag, saws, dash | 3 | — | — |
 | c5_d03 | 2×1 | d02 (L) → d04 (bottom, right screen) | Valve hall: presses and saws combined over a slag channel, shards; a drone. | presses, saws, slag, shards, drone | 4 | **Winged**: reachable without dash from the entrance. | — |
-| c5_d04 | 1×1 | d03 (top) → d05 (R) | Breather: an abandoned smelter control booth, health pack, `!` Deník tavírny. | `!`, `H` | 1 | — | — |
+| c5_d04 | 1×1 | d03 (top) → d05 (R) | Breather: an abandoned smelter control booth, `!` Deník tavírny. | `!` | 1 | — | — |
 | c5_d05 | 1×1 | d04 (L) → d06 (bottom) | Sluice controls: `!` Siréna as you enter; a short drop to a wide hole over the shaft. | `!` | 1 | — | — |
 | c5_d06 | 1×3 | d05 (top) → d07 (bottom) | **Finale: the slag flood** pours from the top (`u`): a non-stop 3-screen descent — dashes between ledges, shards, a few spikes; never wait, never climb. | **slag flood**, shards, dash | 4 | — | — |
 | c5_d07 | 2×1 | d06 (top, left screen) → `E` (right end) | The bottom of the foundry: the slag drains into a grated sump; the mouth of the crystal mines (blue blight crystals `x`), `E` at the gallery entrance on the right. | — | 1 | **Secret passage**: pocket in the gallery's rock (`F` + `c`). | — |
@@ -152,9 +153,9 @@ Travel: ↓ and →; the chapter descends 23 screens to the crystal mines.
 ```
 ```props
 room checkpoint = true
-1 dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Nabije se, až se dotkneš země.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])
-1 repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Ve vzduchu jednou, na zemi se cívka nabije."])
-X initial_items = Array[String](["gravity_coil", "health_pack", "stim_pill"])
+1 dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Pak se pět vteřin nabíjí, tak si ji šetři.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])
+1 repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Pak se cívka pět vteřin nabíjí. Úlomky krystalů ve vzduchu ji nabijí hned."])
+X initial_items = Array[String](["gravity_coil", "stim_pill"])
 ```
 
 ### c5_a02 — the shaft lip
@@ -187,7 +188,7 @@ X initial_items = Array[String](["gravity_coil", "health_pack", "stim_pill"])
 15 UUU...............UU
 14 UU.......====.....UU
 13 U.................UU
-12 U.................UU
+12 U................HUU
 11 U.............UUUUUU
 10 ..............UUUUUU
  9 .............<UUUUUU
@@ -337,7 +338,7 @@ C variant = 1
  5 .....&&&&.......@...
  4 .....&&&&...WWWWWW..
  3 .....&d&&.l.Z.......
- 2 .....&&&&...Z.H...!l
+ 2 .....&&&&...Z.....!l
  1 .....UUUUUUUUUUUUUUU
  0 .....UUUUUUUUUUUUUUU
 ```
@@ -469,7 +470,7 @@ V2 offset = 1.0
  7 UUUZZZZZZZ..........
  6 UUUZ.l...Z.BB.l.....
  5 UUUZ.......BB.......
- 4 UUUZ..8.H..BB....@..
+ 4 UUUZ..8....BB....@..
  3 ####################
  2 ####################
  1 ####################
@@ -632,7 +633,7 @@ P2 offset = 0.6
  8 UUUU...............U
  7 UUUU................
  6 UUUU................
- 5 UUUU...H!.l.....l@..
+ 5 UUUU....!.l.....l@..
  4 UUUUUUUUUUUUUUUUUUUU
  3 UUUUUUUUUUUUUUUUUUUU
  2 UUUUUUUUUUUUUUUUUUUU
@@ -726,7 +727,7 @@ D patrol_distance = 16.0
  5 .........l.........|.......WWW........UU
  4 ...................|..................UU
  3 .........ZZZZZZZZZ.|.UUU.........UUU..UU
- 2 ..@H.!...UUUUUUUUU.|.......s..........UU
+ 2 ..@..!...UUUUUUUUU.|.......s..........UU
  1 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU|||||UUUU
  0 UUUUUUUUUUUUUUUUUUUUUUUUUUUUUUU.....UUUU
 ```
@@ -735,7 +736,7 @@ room checkpoint = true
 ! speaker_name = "Hlas Korporace"
 ! dialogue_pages = Array[String](["Narušitel ve slévárně. Uzavřít licí haly. Připravit stavidlo.", "Aktivovat strážce stavidla."])
 ```
-- **Miniboss Struskový golem** (`s`) in the right half (was two guards and a turret): arena gates `|` at col 19 (rows 2-8, floor to ceiling) and over the exit hole (row 1, cols 31-35, it is floor while closed). He lobs slag blobs in an arc and, every third attack, slams the floor: slag floods the arena floor (+24 px, instant death like all slag) for ~3 s. Stand on the stone ledges (row 3, cols 21-23 / 33-35, 2 tiles up) or the plank shelf (row 5, cols 27-29) until it drains (he stops a tile before a ledge side, so the whole ledge is safe); then he cools grey for 2.5 s: dash through him (4 dmg, wrench 2, max 8 per cooldown). Beating him opens the gates and the hole down to d02 (flag `boss_c5`, +5 crystals). Health pack by the checkpoint.
+- **Miniboss Struskový golem** (`s`) in the right half (was two guards and a turret): arena gates `|` at col 19 (rows 2-8, floor to ceiling) and over the exit hole (row 1, cols 31-35, it is floor while closed). He lobs slag blobs in an arc and, every third attack, slams the floor: slag floods the arena floor (+24 px, instant death like all slag) for ~3 s. Stand on the stone ledges (row 3, cols 21-23 / 33-35, 2 tiles up) or the plank shelf (row 5, cols 27-29) until it drains (he stops a tile before a ledge side, so the whole ledge is safe); then he cools grey for 2.5 s: dash through him (4 dmg, wrench 2, max 8 per cooldown). Beating him opens the gates and the hole down to d02 (flag `boss_c5`, +5 crystals).
 
 
 ### c5_d02 — slag cascade
@@ -805,7 +806,7 @@ Q period = 3.2
  5 ..Zqqlqqqq...ZZZZZZ.
  4 ..Zqqqoqqq..........
  3 ..Zqqqqqqq.......l..
- 2 ..Zqqq!qHq..........
+ 2 ..Zqqq!qqq..........
  1 UUUUUUUUUUUUUUUUUUUU
  0 UUUUUUUUUUUUUUUUUUUU
 ```
@@ -874,7 +875,7 @@ Q period = 3.2
  0 UUUUUUUUUUUUUUUU...U
 ```
 ```props
-u rise_speed = 26.0
+u rise_speed = 22.0
 ```
 
 

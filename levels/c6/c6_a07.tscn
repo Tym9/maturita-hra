@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_snhuc"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_4tes1"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="6_f7nud"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="7_7wmtf"]
 
 [node name="c6_a07" type="Node2D" unique_id=436015282]
 script = ExtResource("1_3s2oh")
@@ -51,5 +50,3 @@ position = Vector2(136, 112)
 speaker_name = "Stará výtahová klec"
 dialogue_pages = Array[String](["Na dveřích klece je vyryto: SMĚNA 3, VŠICHNI DOLE. Pod tím jiným písmem: Krystal zpívá. Neposlouchejte ho.", "A úplně dole, sotva čitelně: N. + R."])
 
-[node name="HealthPack" parent="." unique_id=1461808500 instance=ExtResource("7_7wmtf")]
-position = Vector2(168, 136)

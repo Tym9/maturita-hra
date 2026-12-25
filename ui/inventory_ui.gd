@@ -11,6 +11,7 @@ const USES := [["health_pack", "Q", "↑"], ["stim_pill", "R", "←"], ["vision_
 @onready var hint_label = $HintLabel
 
 var player: CharacterBody2D = null
+var _drawn_cooldown := 0.0
 
 func _ready():
 	player = owner as CharacterBody2D
@@ -29,6 +30,11 @@ func _ready():
 	if inv and not inv.inventory_changed.is_connected(update_ui):
 		inv.inventory_changed.connect(update_ui)
 	update_ui()
+
+func _process(_delta):
+	if is_instance_valid(player) and player.dash_cooldown != _drawn_cooldown:
+		_drawn_cooldown = player.dash_cooldown
+		queue_redraw()
 
 func _on_slot_clicked(slot_index: int):
 	if is_instance_valid(player) and player.has_method("select_hotbar_slot"):
@@ -53,7 +59,14 @@ func _draw():
 			continue
 		var at: Vector2 = slot_btns[i].position
 		var active: bool = i == player.active_slot
-		draw_texture(item.icon, at, Color.WHITE if active else Color(0.5, 0.5, 0.56))
+		var tint := Color.WHITE if active else Color(0.5, 0.5, 0.56)
+		if item.id == "gravity_coil" and player.dash_cooldown > 0.0: # cívka se nabíjí odspodu, číslo = sekundy
+			var full := int(16.0 * (1.0 - player.dash_cooldown / player.DASH_COOLDOWN))
+			draw_texture(item.icon, at, Color(0.28, 0.26, 0.34))
+			draw_texture_rect_region(item.icon, Rect2(at + Vector2(0, 16 - full), Vector2(16, full)), Rect2(0, 16 - full, 16, full), tint)
+			_text(at + Vector2(6, 11), str(ceili(player.dash_cooldown)), Color.WHITE)
+		else:
+			draw_texture(item.icon, at, tint)
 		if active:
 			draw_rect(Rect2(at + Vector2(1, 16), Vector2(14, 3)), INK)
 			draw_rect(Rect2(at + Vector2(2, 17), Vector2(12, 1)), Color(1.0, 0.82, 0.4))

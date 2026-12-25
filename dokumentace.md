@@ -85,7 +85,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Dash (s gravitační cívkou) | `Mezerník` + směr, osm směrů |
 | Použít nástroj ve vybraném slotu | levé tlačítko myši |
 | Hasák | `F` |
-| Hák | pravé tlačítko myši nebo `E`, míří se myší |
+| Hák | pravé tlačítko myši nebo `E`, míří se myší; držet = navíjet lano, `A`/`D` = houpat, skok = odraz |
 | Vybrat slot | `1`, `2` nebo kolečko myši |
 | Batoh | `Tab` |
 | Otočit předmět v batohu nebo truhle | `R` nebo pravé tlačítko myši |
@@ -137,7 +137,7 @@ Barvy mají stálý význam: **červená a oranžová zabíjí, tyrkysová a mos
 
 ### 3.5 Základy hraní
 
-- **Zdraví:** hráč má 100 životů, běžný zásah ubere 25, lékárnička vrátí 40. Bodáky, struska, lisy, pily, oblouky a propast zabíjejí hned.
+- **Zdraví:** hráč má 100 životů, běžný zásah ubere 25, lékárnička vrátí 40. Lékárniček je málo (jedna až dvě na kapitolu, mimo hlavní cestu); nalezená s plným zdravím se uloží do batohu, další prodává Kvido. Bodáky, struska, lisy, pily, oblouky a propast zabíjejí hned.
 - **Smrt:** hráč se objeví na vstupu do místnosti, nepřátelé a pasti se vrátí do původního stavu.
 - **Výdrž:** na zdi vydrží 8 sekund. Obnoví se dopadem na zem.
 - **Nástroje:** fungují jen ty ve dvou slotech. Mění se kdykoli v batohu.
@@ -153,7 +153,7 @@ Barvy mají stálý význam: **červená a oranžová zabíjí, tyrkysová a mos
 |---|---|---|
 | Hasák | kapitola 1, truhla | útok zblízka, rozsekne i parní střelu |
 | Gravitační cívka | kapitola 5, Otis | dash do osmi směrů, průlet zraní nepřítele |
-| Přitahovací hák | kapitola 6, Rusty | přitáhne ke kotvě, zraní nepřítele na dálku |
+| Přitahovací hák | kapitola 6, Rusty | houpání na laně u kotev, zraní nepřítele na dálku |
 | Důlní vrták | kapitola 6, vrtná stanice | za 2 sekundy provrtá popraskanou skálu |
 
 ### 3.7 Ukládání
@@ -263,23 +263,23 @@ Hráč je `CharacterBody2D`, logika je v `player.gd`.
 | Skok po opuštění hrany (coyote time) | 0,1 s |
 | Skluz po zdi / lezení | 50 px/s / 60 px/s |
 | Výdrž na zdi | 8 s |
-| Dash | 400 px/s po dobu 0,2 s, bez gravitace |
-| Hák | dosah 88 px, přitažení 380 px/s |
+| Dash | 400 px/s po dobu 0,2 s, bez gravitace; cívka se pak 5 s nabíjí |
+| Hák | dosah 88 px, lano se navíjí 300 px/s, houpání nejvýš 430 px/s |
 | Nezranitelnost po zásahu | 1 s |
 
 - **Krátký skok:** puštění klávesy zmenší stoupání na polovinu.
-- **Obnovení pohybu:** dash i dvojskok se vracejí na zemi, dupnutím na nepřítele, pružinou a hákem.
+- **Obnovení pohybu:** dvojskok se vrací na zemi, dupnutím na nepřítele, pružinou a hákem. Dash potřebuje dotyk země a nabitou cívku (5 s); hned ji nabije dash krystal, pružina, dupnutí a průlet anomální zdí, po smrti začíná hráč s nabitou. Zbývající sekundy ukazuje ikona cívky ve slotu.
 - **Švy místností:** schod nižší než 12 px se přejde chůzí. Místnosti mají 176 px na obrazovku vysokou 180 px, takže na švech malé schody vznikají.
 
 ### 4.6 Hák a gravitace
 
-**Hák.** Paprsek směrem k myši nejdřív hledá nepřítele, jinak nejbližší kotvu v dosahu s volným výhledem. Kotva hráče přitáhne, skok během tahu ho vystřelí dál. Zeď hák zastaví, ale nezachytí, takže autor úrovně přesně určuje, kde jde použít. Zlatý kroužek zaměřovače znamená kotvu v dosahu, červený rámeček nepřítele, bronzový kroužek nic.
+**Hák.** Paprsek směrem k myši nejdřív hledá nepřítele, jinak nejbližší kotvu v dosahu s volným výhledem. Zachycením vznikne lano dlouhé jako vzdálenost ke kotvě. Na hráče dál působí gravitace a vstup do stran, a kdyby ho další krok dostal dál než délka lana, poloha se vrátí na kružnici kolem kotvy a rychlost se podle toho přepočítá. Tím vzniká kyvadlo bez zvláštního fyzikálního kloubu. Držené tlačítko lano navíjí, skok hráče pustí s celou rychlostí houpání (v letu ji ztrácí pomalu), skrčení ho jen pustí. Zeď hák zastaví, ale nezachytí, takže autor úrovně přesně určuje, kde jde použít. Zlatý kroužek zaměřovače znamená kotvu v dosahu, červený rámeček nepřítele, bronzový kroužek nic.
 
 **Prohození gravitace.** Proměnná `gravity_dir` má hodnotu 1, nebo −1 a násobí všechny svislé výpočty: pád, skok, skluz i odrazy. Díky tomu stejný kód funguje na podlaze i na stropě. Anomálie gravitaci buď přepne při doteku (`TOGGLE`), nebo ji obrací jen uvnitř pole (`WHILE_INSIDE`). Po smrti se gravitace vrátí dolů.
 
 ### 4.7 Souboj a nepřátelé
 
-Hasák, zásah hákem a dash ubírají 2 životy. Dupnutí shora hráče odrazí a vrátí mu dash. Zasažený nepřítel zabliká a po vyčerpání životů zmizí. Společnou logiku dotyku a dupnutí má `EnemyContact`.
+Hasák a dash ubírají 2 životy, hák z dálky 1 (nejvýš jednou za 0,5 s), dash je omezený nabíjením cívky. Dupnutí shora hráče odrazí a vrátí mu dash. Zasažený nepřítel zabliká a po vyčerpání životů zmizí. Společnou logiku dotyku a dupnutí má `EnemyContact`.
 
 | Nepřítel | Životy | Chování |
 |---|---|---|
@@ -379,7 +379,7 @@ Díky tomu jde celou kapitolu po změně znovu zkontrolovat během chvíle a úr
 | Předmět | Velikost | Účinek |
 |---|---|---|
 | Hasák | 1 × 2 | útok zblízka |
-| Přitahovací hák | 2 × 1 | přitažení ke kotvě, útok na dálku |
+| Přitahovací hák | 2 × 1 | lano na kotvy, útok na dálku |
 | Gravitační cívka | 2 × 2 | dash |
 | Důlní vrták | 2 × 1 | vrtání popraskané skály |
 | Lékárnička | 1 × 1 | +40 životů |

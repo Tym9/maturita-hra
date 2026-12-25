@@ -57,9 +57,9 @@ script = ExtResource("5_wyvfv")
 
 [node name="Otis" parent="." unique_id=2089408500 instance=ExtResource("6_f5nlp")]
 position = Vector2(120, 88)
-dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Nabije se, až se dotkneš země.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])
-repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Ve vzduchu jednou, na zemi se cívka nabije."])
+dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Pak se pět vteřin nabíjí, tak si ji šetři.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])
+repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Pak se cívka pět vteřin nabíjí. Úlomky krystalů ve vzduchu ji nabijí hned."])
 
 [node name="Chest" parent="." unique_id=1288722 instance=ExtResource("7_61mjg")]
 position = Vector2(184, 86)
-initial_items = Array[String](["gravity_coil", "health_pack", "stim_pill"])
+initial_items = Array[String](["gravity_coil", "stim_pill"])

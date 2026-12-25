@@ -36,9 +36,6 @@ tile_set = ExtResource("3_qorpy")
 [node name="Crystal" parent="." unique_id=176807947 instance=ExtResource("4_ppc1r")]
 position = Vector2(200, 8)
 
-[node name="Anchor" parent="." unique_id=565934625 instance=ExtResource("5_ckrvh")]
-position = Vector2(216, 56)
-
 [node name="Anchor2" parent="." unique_id=1259396894 instance=ExtResource("5_ckrvh")]
 position = Vector2(104, 72)
 

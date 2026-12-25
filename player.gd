@@ -15,19 +15,24 @@ const CLIMB_SPEED = 60.0
 
 const DASH_SPEED = 400.0
 const DASH_DURATION = 0.2
+const DASH_COOLDOWN = 5.0 # cívka se nabíjí; krystal dashe, pružina a dupnutí ji nabijí hned
+const DASH_MIN_GAP = 0.4 # mezi dvěma dashi (stimulant, cheaty)
 
 # Dvojskok: kolik skoků navíc má hráč ve vzduchu
 const MAX_AIR_JUMPS = 1
 
-# Přitahovací hák (grappling hook) - vyvážený dosah (1/3 původního)
+# Hák (grappling hook) = lano: hráč se na něm houpe, držené tlačítko háku lano navíjí
 const GRAPPLE_RANGE = 88.0
-const GRAPPLE_PULL_SPEED = 380.0
-const GRAPPLE_ARRIVE_DISTANCE = 16.0
-const GRAPPLE_MAX_TIME = 1.6
+const ROPE_MIN = 18.0 # kratší už se nenavíjí, hráč visí pod kotvou
+const ROPE_REEL_SPEED = 300.0
+const SWING_ACCEL = 450.0 # rozhoupání směrem doleva / doprava
+const SWING_MAX_SPEED = 430.0
+const SWING_DRAG = 230.0 # po puštění lana ubírá rychlost nad běh pomaleji než běžné tření
+const HOOK_HIT_COOLDOWN = 0.5
 
 @export var double_jump_enabled: bool = true
 @export var grapple_enabled: bool = true
-@export var hook_damage: int = 2
+@export var hook_damage: int = 1 # z dálky slabší než hasák zblízka
 ## Životy jsou body 0–100 (ukazatel zdraví), ne srdíčka.
 const MAX_HEALTH: int = 100
 const HIT_DAMAGE: int = 25 # běžný zásah (nepřítel, střela, bodce, pára): 4 zásahy = smrt
@@ -48,7 +53,9 @@ var active_slot: int = 0
 var is_hook_equipped: bool = false
 var is_grappling: bool = false
 var grapple_point_pos: Vector2 = Vector2.ZERO
-var grapple_timer: float = 0.0
+var rope_length: float = 0.0
+var swing_flight := false # letí s hybností z lana, dokud nedopadne
+var hook_cooldown := 0.0
 var melee_cooldown: float = 0.0
 
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -669,14 +676,16 @@ func _physics_process(delta):
 	if Global.cheats: # nekonečná výdrž a dashe (jako Assist Mode v Celeste)
 		stamina = stamina_max
 		can_dash = true
+		dash_cooldown = minf(dash_cooldown, DASH_MIN_GAP)
 
 	if is_gliding:
 		velocity = glide_velocity # anomální zeď: rovný let bez gravitace a ovládání
 		move_and_slide()
 		return
 
-	# Pokud probíhá přitahování hákem, řešíme jeho fyziku přednostně
+	# Na laně háku platí jen jeho fyzika
 	if is_grappling:
+		_tick_timers(delta)
 		_process_grapple(delta)
 		return
 
@@ -692,21 +701,7 @@ func _physics_process(delta):
 			move_and_slide()
 			return
 
-	if dash_cooldown > 0:
-		dash_cooldown -= delta
-
-	if lift_timer > 0.0:
-		lift_timer -= delta
-
-	if melee_cooldown > 0:
-		melee_cooldown -= delta
-
-	if invulnerable_timer > 0:
-		invulnerable_timer -= delta
-		if sprite:
-			sprite.modulate.a = 0.35 if fmod(invulnerable_timer, 0.16) > 0.08 else 0.95
-		if invulnerable_timer <= 0 and sprite:
-			sprite.modulate = Color.WHITE
+	_tick_timers(delta)
 
 	if is_drilling:
 		_process_drill(delta)
@@ -772,7 +767,9 @@ func _physics_process(delta):
 	else:
 		coyote_timer = COYOTE_TIME
 		can_dash = true
-		stim_air_dashes = 1 if stim_timer > 0.0 else 0
+		swing_flight = false
+		if dash_cooldown <= 0.0: # stimulant: ke každému nabití cívky jeden dash navíc
+			stim_air_dashes = 1 if stim_timer > 0.0 else 0
 		if velocity.y * gravity_dir >= 0.0: # vymrštění ze země (pružina, vozík) unášení neruší
 			momentum_lock = 0.0
 		air_jumps_left = MAX_AIR_JUMPS
@@ -800,6 +797,8 @@ func _physics_process(delta):
 		
 	if momentum_lock > 0.0:
 		momentum_lock -= delta # unášená rychlost (pružina, vozík) - vstup ani tření ji hned neuberou
+	elif swing_flight and not on_wall and absf(velocity.x) > current_speed and direction * velocity.x >= 0.0:
+		velocity.x = move_toward(velocity.x, 0.0, SWING_DRAG * delta)
 	elif direction:
 		velocity.x = move_toward(velocity.x, direction * current_speed, ACCELERATION * delta)
 		sprite.flip_h = direction < 0
@@ -886,6 +885,28 @@ func _physics_process(delta):
 	elif not (camera and camera.chapter) and (global_position.y > 600 or global_position.y < -400):
 		die()
 
+func _tick_timers(delta: float):
+	if dash_cooldown > 0:
+		dash_cooldown -= delta
+		if dash_cooldown <= 0.0 and is_item_ready("gravity_coil"):
+			Audio.play("crystal", -10.0, 1.5) # cívka je nabitá
+
+	if lift_timer > 0.0:
+		lift_timer -= delta
+
+	if melee_cooldown > 0:
+		melee_cooldown -= delta
+
+	if hook_cooldown > 0.0:
+		hook_cooldown -= delta
+
+	if invulnerable_timer > 0:
+		invulnerable_timer -= delta
+		if sprite:
+			sprite.modulate.a = 0.35 if fmod(invulnerable_timer, 0.16) > 0.08 else 0.95
+		if invulnerable_timer <= 0 and sprite:
+			sprite.modulate = Color.WHITE
+
 ## Stojí na pevné geometrii levelu (GridPlatform) - ne na drolící se plošině, bráně ani pohyblivém bloku.
 ## Chůze do schodu nižšího než STEP_HEIGHT hráče vysadí nahoru a zachová rychlost (bez skoku).
 func _step_up(direction: float, vx: float):
@@ -912,7 +933,7 @@ func is_on_safe_floor() -> bool:
 
 ## Obnoví dash (a staminu). Vrací false, když hráč dash už má - krystal se pak nespotřebuje.
 func refill_dash() -> bool:
-	if can_dash:
+	if can_dash and dash_cooldown <= 0.0:
 		return false
 	can_dash = true
 	dash_cooldown = 0.0
@@ -925,6 +946,7 @@ func launch(v: Vector2, lock_time: float = 0.0):
 	_end_grapple(false)
 	_stop_drill()
 	is_dashing = false
+	swing_flight = false
 	velocity = v
 	momentum_lock = lock_time
 	can_jump_cut = false
@@ -939,7 +961,7 @@ func set_lift_velocity(v: Vector2):
 	lift_velocity = v
 	lift_timer = LIFT_GRACE
 
-## Pustí hák (např. když se kotva ulomí); hráč si nechá polovinu rychlosti.
+## Pustí hák (např. když se kotva ulomí); hráč si nechá rychlost.
 func release_grapple():
 	_end_grapple(true)
 
@@ -977,6 +999,7 @@ func end_glide():
 	velocity = glide_velocity
 	momentum_lock = LIFT_LOCK
 	can_dash = true
+	dash_cooldown = 0.0
 	air_jumps_left = MAX_AIR_JUMPS
 
 ## Vítr (měchy): v tomto snímku hráče posune o v * delta; rychlost a ovládání nemění.
@@ -1016,16 +1039,18 @@ func perform_dash():
 	if not is_item_ready("gravity_coil"):
 		_show_missing_item_popup("Cívka není ve slotu! Batoh: [Tab]")
 		return
-	var stim_dash := not can_dash and stim_air_dashes > 0
-	if (can_dash or stim_dash) and dash_cooldown <= 0 and not is_crouching:
+	var charged: bool = can_dash and dash_cooldown <= 0.0
+	var stim_dash := not charged and stim_air_dashes > 0 and dash_cooldown <= DASH_COOLDOWN - DASH_MIN_GAP
+	if (charged or stim_dash) and not is_crouching:
 		if stim_dash:
 			stim_air_dashes -= 1
 		is_dashing = true
+		swing_flight = false
 		momentum_lock = 0.0
 		can_dash = false
 		dash_timer = DASH_DURATION
 		Audio.play("dash")
-		dash_cooldown = 0.4
+		dash_cooldown = DASH_COOLDOWN
 		dash_hit_enemies.clear()
 		
 		if sprite:
@@ -1119,6 +1144,7 @@ func respawn():
 	stamina = stamina_max
 	air_jumps_left = MAX_AIR_JUMPS
 	melee_cooldown = 0.0
+	dash_cooldown = 0.0
 	health = max_health
 	invulnerable_timer = 0.0
 	if sprite:
@@ -1258,7 +1284,7 @@ func set_gravity_dir(new_dir: float):
 	if sprite:
 		sprite.flip_v = gravity_dir < 0
 
-# --- PŘITAHOVACÍ HÁK (GRAPPLING HOOK) S MÍŘENÍM MYŠÍ A POŠKOZENÍM ---
+# --- HÁK (GRAPPLING HOOK) S MÍŘENÍM MYŠÍ A POŠKOZENÍM ---
 
 func get_hook_aim_info(custom_target_pos: Vector2 = Vector2.INF) -> Dictionary:
 	var mouse_pos = custom_target_pos if custom_target_pos != Vector2.INF else aim_point()
@@ -1342,6 +1368,10 @@ func fire_hook(custom_target_pos: Vector2 = Vector2.INF):
 		return
 		
 	var info = get_hook_aim_info(custom_target_pos)
+	if is_grappling and (info.type != "anchor" or info.target == grapple_anchor):
+		return # na laně tlačítko jen navíjí, přehodit jde na jinou kotvu
+	if info.type == "enemy" and hook_cooldown > 0.0:
+		return
 	var mouse_pos = custom_target_pos if custom_target_pos != Vector2.INF else aim_point()
 	if sprite:
 		sprite.flip_h = (mouse_pos.x < global_position.x)
@@ -1353,17 +1383,20 @@ func fire_hook(custom_target_pos: Vector2 = Vector2.INF):
 			# Zásah nepřítele: udělí poškození
 			var enemy = info.target
 			var hook_dir = (info.pos - global_position).normalized()
+			hook_cooldown = HOOK_HIT_COOLDOWN
 			_hit_enemy(enemy, hook_damage, hook_dir)
 			_play_hook_strike_fx(info.pos, true)
 			
 		"anchor":
-			# Záchyt za kotvu: zahájí přitahování (pohyblivou kotvu hák sleduje, křehká začne praskat)
+			# Záchyt za kotvu: lano dlouhé jako vzdálenost (pohyblivou kotvu hák sleduje, křehká začne praskat)
 			grapple_point_pos = info.pos
 			grapple_anchor = info.target
 			if grapple_anchor.has_method("on_grappled"):
 				grapple_anchor.on_grappled(self)
 			is_grappling = true
-			grapple_timer = GRAPPLE_MAX_TIME
+			rope_length = global_position.distance_to(grapple_point_pos)
+			swing_flight = false
+			momentum_lock = 0.0
 			Audio.play("hook_attach")
 			is_dashing = false
 			can_dash = true
@@ -1378,48 +1411,54 @@ func fire_hook(custom_target_pos: Vector2 = Vector2.INF):
 			# Výstřel do prázdna
 			_play_hook_strike_fx(info.pos, false)
 
+## Držené tlačítko háku (nebo útok s hákem ve slotu) navíjí lano.
+func _is_reeling() -> bool:
+	return Input.is_action_pressed("grapple") or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) or (
+		is_hook_equipped and (Input.is_action_pressed("use_tool") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)))
+
+## Lano: gravitace a vstup mění rychlost, lano nedovolí být dál než jeho délka, tím se pohyb stáčí do oblouku.
+## Skok = odraz s hybností, skrčení = jen pustit.
 func _process_grapple(delta):
-	grapple_timer -= delta
 	if is_instance_valid(grapple_anchor):
 		grapple_point_pos = grapple_anchor.global_position
-	var to_hook = grapple_point_pos - global_position
-	var dist = to_hook.length()
-	
-	# Pokud hráč stiskne skok (W), provede katapultový odskok z háku
 	if Input.is_action_just_pressed("jump"):
-		_end_grapple(false)
-		velocity = to_hook.normalized() * 260.0
-		velocity.y = JUMP_VELOCITY * 0.9 * gravity_dir
-		air_jumps_left = MAX_AIR_JUMPS
-		can_dash = true
-		can_jump_cut = true
+		_end_grapple(true)
+		velocity.y = (minf(velocity.y * gravity_dir, 0.0) * 0.5 + JUMP_VELOCITY * 0.9) * gravity_dir
+		can_jump_cut = false
+		Audio.play("jump")
 		_apply_lift() # pohyblivá kotva přidá svou rychlost
 		return
-		
-	# Skrčení zruší hák
 	if Input.is_action_just_pressed("crouch"):
-		_end_grapple(false)
-		return
-		
-	# Dosažení cíle nebo vypršení limitu
-	if dist < GRAPPLE_ARRIVE_DISTANCE or grapple_timer <= 0.0:
 		_end_grapple(true)
-		velocity.y = -100.0 * gravity_dir # Malé vyskočení na plošinu
 		return
-		
-	# Samotné přitahování k záchytnému bodu
-	var pull_dir = to_hook.normalized()
-	velocity = pull_dir * GRAPPLE_PULL_SPEED
-	
-	if sprite:
-		sprite.flip_h = to_hook.x < 0
-			
+
+	var direction := signf(Input.get_axis("move_left", "move_right"))
+	velocity.y += gravity * gravity_dir * delta
+	if is_on_floor():
+		velocity.x = move_toward(velocity.x, direction * SPEED, ACCELERATION * delta)
+	else:
+		velocity.x += direction * SWING_ACCEL * delta
+	if _is_reeling():
+		# Zaseknutý hráč lano nenavine dopředu, jinak by ho pak vystřelilo
+		rope_length = maxf(rope_length - ROPE_REEL_SPEED * delta, maxf(ROPE_MIN, global_position.distance_to(grapple_point_pos) - 10.0))
+	if rope_length <= ROPE_MIN:
+		velocity *= 1.0 - 6.0 * delta # navinuté lano: hráč zůstane viset, netočí se kolem kotvy
+	var next: Vector2 = global_position + velocity * delta - grapple_point_pos
+	if next.length() > rope_length:
+		velocity = (grapple_point_pos + next.limit_length(rope_length) - global_position) / delta
+	velocity = velocity.limit_length(SWING_MAX_SPEED)
+	if sprite and absf(velocity.x) > 20.0:
+		sprite.flip_h = velocity.x < 0.0
 	move_and_slide()
-	
+
 	if grapple_line:
 		grapple_line.visible = true
-		grapple_line.points = PackedVector2Array([Vector2.ZERO, to_local(grapple_point_pos)])
+		grapple_line.modulate.a = 1.0
+		var end := to_local(grapple_point_pos)
+		var slack := maxf(rope_length - end.length(), 0.0) # volné lano se prověsí
+		grapple_line.points = PackedVector2Array([Vector2.ZERO, end * 0.5 + Vector2(0, slack * 0.4 * gravity_dir), end])
 
+## `keep_momentum`: hráč letí dál rychlostí z houpání a v letu ji ztrácí pomalu.
 func _end_grapple(keep_momentum: bool):
 	if not is_grappling:
 		return
@@ -1430,9 +1469,8 @@ func _end_grapple(keep_momentum: bool):
 		grapple_line.visible = false
 	can_dash = true
 	air_jumps_left = MAX_AIR_JUMPS
-	if keep_momentum:
-		velocity *= 0.5
-	else:
+	swing_flight = keep_momentum
+	if not keep_momentum:
 		velocity = Vector2.ZERO
 
 func _play_hook_strike_fx(target_pos: Vector2, is_hit: bool):

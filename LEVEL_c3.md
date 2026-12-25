@@ -101,11 +101,11 @@ Fixed section boundaries: **a07 → b01**, **b07 → c01** and **c06 → d01** a
 | c3_a04 | 1×2 | a03 (floor hole) → a05 (R, top screen) | Pipe wall: wall jumps between giant vertical pipes, grates on brackets, vents out of pipe joints. | wall jumps, grates, vents | 3 | **Secret passage**: hidden pocket in the wall (`F` + `c`). | — |
 | c3_a05 | 1×1 | a04 (L) → a06 (R) | **Press** intro in the gate's cargo tunnel: from the entry you watch a demo press slam a crate on a dead-end shelf; then one press over the path (period 2.4, 3+ safe tiles both sides); then two as a wave. | **presses**, belt | 2 | — | — |
 | c3_a06 | 1×2 | a05 (L bottom) → a07 (top) | Slum stacks: scrap shacks clinging to the inner wall, stacked up; DIY spring lifts (`S`), grates, tarps. Left wall of the top screen closed. | springs, grates, climb | 2 | **Key/backtrack**: key on a shack roof off the path, caged crystal by the top exit. | — |
-| c3_a07 | 1×1 | a06 (floor hole) → b01 (R, h1 fixed) | Breather: Vesper's hideout in a shack under the pipes, health pack. | Vesper `7`, `H` | 1 | — | — |
+| c3_a07 | 1×1 | a06 (floor hole) → b01 (R, h1 fixed) | Breather: Vesper's hideout in a shack under the pipes. | Vesper `7` | 1 | — | — |
 | c3_b01 | 2×1 | a07 (L, h1 fixed) → b02 (R) | Factory gate: loudspeaker pylon (`!` Hlas Korporace), banners, a belt line, a guard on the loading dock. | belt, guard, `!` | 2 | — | ✔ |
 | c3_b02 | 1×2 | b01 (L bottom) → b03 (top) | Press stairs: a stair of belts and landings climbing up through a column of presses (each press over a belt, stop on the brass plates between them). | presses, belts | 3 | **Mechanic trick**: stand on a press housing (solid) to reach a crystal on a pipe ledge. | — |
 | c3_b03 | 1×1 | b02 (floor hole) → b04 (R) | Boiler hall: a drone patrols between boilers, vents on the boiler tops; bait it into a boiler, stomp it or slip past. | drone, vents | 3 | — | — |
-| c3_b04 | 1×1 | b03 (L) → b05 (top) | Breather: workers' canteen, Hron, health pack; beams up through a hatch. | Hron `8`, `H` | 1 | — | — |
+| c3_b04 | 1×1 | b03 (L) → b05 (top) | Breather: workers' canteen, Hron; beams up through a hatch. | Hron `8` | 1 | — | — |
 | c3_b05 | 2×1 | b04 (floor hole, left screen) → b06 (R); branch up to b05b | Refinery: blight spills burst from the floor (`I`), belts with ore, one press over a belt, a turret on a catwalk; a ceiling hole in the right screen leads up to b05b. | crystal spikes, belt, press, turret | 3 | — | — |
 | c3_b05b | 1×1 | b05 (floor hole) ↔ b05 | Side gauntlet, the stamping room: presses over grates, wall jumps, crystal at the end; drop back down the hole. Left, right and top walls closed. | presses, grates, wall jumps | 4 | **Side gauntlet** | — |
 | c3_b06 | 1×2 | b05 (L bottom) → b07 (top) | Freight lift shaft: springs (pneumatic lifts), grates, vents. Left wall of the top screen closed (b05b is there). | springs, grates, vents | 3 | **Secret passage**: hidden maintenance niche (`F` + `c`). | — |
@@ -113,13 +113,13 @@ Fixed section boundaries: **a07 → b01**, **b07 → c01** and **c06 → d01** a
 | c3_c01 | 2×1 | b07 (L, h1 fixed) → c02 (top, right screen) | Corporate Plaza under alarm (`!`): the CEO statue, plaza steps with 2 guards, a drone over the fountain; climb the grand stair to a balcony hole. | guards ×2, drone, `!` | 2 | — | ✔ |
 | c3_c02 | 1×1 | c01 (floor hole) → c03 (R) | Barricade street: a turret standing on a crate behind the barricade, burst pipes venting, crates as cover. | turret, vents | 3 | — | — |
 | c3_c03 | 1×3 | c02 (L bottom) → c04 (top) | Clock Tower: climb the inside; the clock's hammer presses strike the beams you climb (time each step), brass gear platforms, grates; a rest floor every screen. Left walls of the two upper screens closed. | presses, grates, wall jumps | 3 | **Skill detour**: crystal off the climb near the clock face. | — |
-| c3_c04 | 1×1 | c03 (floor hole) → c05 (R) | Breather on the tower gallery: Vesper on the radio (`!`), health pack, the citadel above. | `!`, `H` | 1 | — | — |
+| c3_c04 | 1×1 | c03 (floor hole) → c05 (R) | Breather on the tower gallery: Vesper on the radio (`!`), the citadel above. | `!` | 1 | — | — |
 | c3_c05 | 1×1 | c04 (L) → c06 (top) | Cable gantry over the abyss: belts on narrow gantries, crumbling grates, pits into the void (nothing below). | belts, grates, pits | 3 | **Key/backtrack** | — |
 | c3_c06 | 1×1 | c05 (floor hole) → d01 (R, h1 fixed) | Top of the inner wall: a guard on the wall walk, a searchlight pylon; short. | guard | 2 | — | — |
 | c3_d01 | 2×1 | c06 (L, h1 fixed) → d02 (R) | Citadel gate under sirens: blast-door presses in the gateway, Kvido; then the **miniboss Věžní kanonýr** (`(`) on a ceiling rail over the inner court, springs, vents; arena gates `|`. | presses, Kvido, miniboss, springs, vents | 3 | — | ✔ |
 | c3_d02 | 2×2 | d01 (L, bottom-left screen) → d03 (top, top-right screen) | Security court: climb a two-screen courtyard of pillars and balconies; two drones, a guard, cover pillars to bait the drones into. | drones ×2, guard | 3 | **Secret passage**: hidden pocket behind a balcony wall (`F` + `c`). | — |
 | c3_d03 | 1×2 | d02 (floor hole) → d04 (R, top screen) | Press shaft: climb a narrow shaft past presses that slam over every ledge; faster rhythm (period 1.6–1.8), wave offsets. | presses, wall jumps | 3 | **Skill detour** | — |
-| c3_d04 | 1×1 | d03 (L) → d05 (top) | Breather: an abandoned control room, the drill log terminal (`!` Deník vrtu), health pack. | `!`, `H` | 1 | — | — |
+| c3_d04 | 1×1 | d03 (L) → d05 (top) | Breather: an abandoned control room, the drill log terminal (`!` Deník vrtu). | `!` | 1 | — | — |
 | c3_d05 | 1×2 | d04 (floor hole) → d06 (R, top screen) | Steam elevator: springs and vents up the citadel tower, a turret on a balcony. | springs, vents, turret | 3 | **Mechanic trick**: an angled spring or a press housing launches you to a high crystal (must also be reachable by the checker). | — |
 | c3_d06 | 1×1 | d05 (L) → d07 (R) | Terrace above the city: the city below, the bare north face and the HQ lights above (`!` Nad městem); short and safe; open air under a solid top row. | `!` | 1 | — | — |
 | c3_d07 | 2×1 | d06 (L) → E (R) | The citadel's back workshops: last presses and belts, a guard; `E` at the back gate on the right (→ c4). | presses, belts, guard | 3 | **Key/backtrack** | — |
@@ -194,7 +194,7 @@ V3 offset = 2.0
  9 &qqqqqqqqqqqqqqqqqq&
  8 &qqqoqqqqqqqqqqoqqq&
  7 &qqqqqqqq==qqqqqqqq&
- 6 &qqqqqqqqqqqqqqqqqq&
+ 6 &qqqqqqqqqqqqqqqqHq&
  5 &qqoqqqqqqqqqqBBBBB&
  4 &qqqqqqqqqqqqqqqqqq&
  3 qqqqqqqqqqqqqqqqqqq&
@@ -325,14 +325,14 @@ P4 offset = 1.2
  4 &qqWqqqqqqqqqqqqqqq.
  3 &qqWqqoqqqbqqqqqqqq.
  2 &qqWqqqqqqqqqqqqqqq.
- 1 &qxWqqfq7qHqqlqqqg@.
+ 1 &qxWqqfq7qqqqlqqqg@.
  0 &ZZZZZZZZZZZZZ...ZZZ
 ```
 ```props
 7 dialogue_pages = Array[String](["Pst! Sem, než tě chytí reflektor. Ty jsi Robin z odboje? Mira hlásila, že přijdeš.", "Jsem Vesper. Dřív jsem korporaci stavěla lisy, teď je rozebírám. Krystaly ze Smallville jedou po pásech do rafinerií a odtud nahoru do citadely.", "Hlavní sídlo korporace je vytesané do skály pod vrcholem hory a z něj vede velká šachta až k jádru.", "Lez přes továrny a Horní město, za citadelou začíná horská stezka. Otis tě čeká ve starých dílnách za branou sídla. Já tě najdu dole u reaktoru."])
 7 repeat_dialogue_pages = Array[String](["Lisy bijí v rytmu. Počkej, až se zvednou, a pak běž."])
 ```
-- Entry: floor hole cols 14-16 (a06 cols 14-16), ledge cols 17-19 h1 (`@` col 18) and floor cols 1-13. Vesper (col 8) in the tarp shack (roof h6, cols 3-12), health pack col 10, resistance banner col 6, blight col 2, corp banner col 17, lit windows, pipes under the ceiling. No hazards.
+- Entry: floor hole cols 14-16 (a06 cols 14-16), ledge cols 17-19 h1 (`@` col 18) and floor cols 1-13. Vesper (col 8) in the tarp shack (roof h6, cols 3-12), resistance banner col 6, blight col 2, corp banner col 17, lit windows, pipes under the ceiling. No hazards.
 - Exit R at h1: row 0 solid across the edge, rows 1-4 open at col 19 (b01 fixed boundary); top row solid.
 
 ### c3_b01 — factory gate
@@ -444,7 +444,7 @@ D patrol_distance = 24.0
  5 &&&&&qqqq.qoqql.....
  4 &&&&&qqo...qqWW.....
  3 &&&&&qoq...qqqqq....
- 2 &&&&&Hqq...WWqqqqqq&
+ 2 &&&&&.qq...WWqqqqqq&
  1 &&&&&WWlq8qqgqqqqxq&
  0 &&&&&BBBBBBBBBBBBBB&
 ```
@@ -452,7 +452,7 @@ D patrol_distance = 24.0
 8 dialogue_pages = Array[String](["Nová tvář? Neboj, křičet nebudu. Dvanáct hodin u lisu a za to talíř polévky.", "Ty krystaly, co tu lisujeme, v noci svítí. A lidi z rafinerie kašlou fialově.", "Směna 3? Pamatuju. Sjeli dolů a výtah se vrátil prázdný. Nahoře řekli: neptat se.", "Jestli jdeš proti nim, jdi přes rafinerii a výtahovou šachtou nahoru na střechy."])
 8 repeat_dialogue_pages = Array[String](["Já tě neviděl. Nikdo tě tu neviděl."])
 ```
-- Breather, no hazards. Enter left at h7 (rows 7-9 open) on the brass mezzanine cols 0-4 (`@`), drop to the canteen floor, Hron at col 9, health pack on the table. Then up the plank beams (h3, h5, h8) to the hatch in the ceiling (cols 15-18).
+- Breather, no hazards. Enter left at h7 (rows 7-9 open) on the brass mezzanine cols 0-4 (`@`), drop to the canteen floor, Hron at col 9. Then up the plank beams (h3, h5, h8) to the hatch in the ceiling (cols 15-18).
 - A corp banner and a blight crack in the corner show the corp and the damage.
 
 ### c3_b05 — refinery
@@ -686,7 +686,7 @@ P5 offset = 1.0
  4 .qqBBB..qqoqqqq"q"..
  3 .qqqq...qqqqqqq"q"..
  2 .qoqq...qqqqqqq"q"..
- 1 .lqgq.......l@!"q"H.
+ 1 .lqgq.......l@!"q"..
  0 &&&&&&&.....&&&&&&&&
 ```
 ```props
@@ -1046,7 +1046,7 @@ P3 offset = 1.2
  9 #q.qqqqqqq.qqqqqoq##
  8 #...qqqqq...oqlqqq##
  7 #..dqqdqo...qq######
- 6 #...qqqqq..Hqx######
+ 6 #...qqqqq...qx######
  5 .qqoqqqqqq##########
  4 .qgqqqq!lq##########
  3 .qqqqq##############
@@ -1058,7 +1058,7 @@ P3 offset = 1.2
 ! speaker_name = "Deník vrtu"
 ! dialogue_pages = Array[String](["Vrt 7: hloubka 11 400 m. Gravitační anomálie v okolí jádra rostou o dvanáct procent denně.", "Rozkaz vedení: těžbu nezastavovat. Evakuaci Smallville urychlit."])
 ```
-- Breather (no hazards): entry plate at row 9 (floor cols 0-5, `@` col 2, rows 5-8 open at col 0) matching d03's exit; the abandoned control room: three steps up (rows 7, 5, 3, rises 2) with the drill log terminal (`!`, col 7) and a health pack (col 11), corp banner, blight crystal in a crack.
+- Breather (no hazards): entry plate at row 9 (floor cols 0-5, `@` col 2, rows 5-8 open at col 0) matching d03's exit; the abandoned control room: three steps up (rows 7, 5, 3, rises 2) with the drill log terminal (`!`, col 7), corp banner, blight crystal in a crack.
 - Exit through the 4-wide hatch (cols 14-17, top row) over the top step (cols 14-19, row 3): double jump up into d05 (its floor is 24 px above this room's top row). Right wall closed.
 
 ### c3_d05 — steam elevator

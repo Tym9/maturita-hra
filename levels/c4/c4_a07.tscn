@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="4_4y1pt"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="5_c8qyj"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_gw6sl"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="7_ol463"]
 
 [node name="c4_a07" type="Node2D" unique_id=140010502]
 script = ExtResource("1_xq0xl")
@@ -51,9 +50,6 @@ script = ExtResource("6_gw6sl")
 position = Vector2(104, 96)
 script = ExtResource("6_gw6sl")
 kind = 6
-
-[node name="HealthPack" parent="." unique_id=1760875476 instance=ExtResource("7_ol463")]
-position = Vector2(136, 88)
 
 [node name="DeadTree" type="Node2D" parent="." unique_id=1522348841]
 position = Vector2(168, 96)

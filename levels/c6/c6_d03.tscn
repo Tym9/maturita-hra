@@ -46,9 +46,6 @@ position = Vector2(360, 56)
 [node name="Anchor" parent="." unique_id=796535518 instance=ExtResource("6_uw7wt")]
 position = Vector2(184, 88)
 
-[node name="Anchor2" parent="." unique_id=1119097497 instance=ExtResource("6_uw7wt")]
-position = Vector2(296, 88)
-
 [node name="DrillRock" parent="." unique_id=527051261 instance=ExtResource("7_8soao")]
 position = Vector2(448, 80)
 size = Vector2i(1, 4)

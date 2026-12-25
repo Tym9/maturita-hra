@@ -50,9 +50,6 @@ patrol_distance = 24.0
 [node name="Anchor" parent="." unique_id=89606736 instance=ExtResource("6_6qxqw")]
 position = Vector2(152, 72)
 
-[node name="Anchor2" parent="." unique_id=1724699048 instance=ExtResource("6_6qxqw")]
-position = Vector2(232, 72)
-
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=79504672]
 position = Vector2(40, 119)
 script = ExtResource("7_q581d")

@@ -7,7 +7,6 @@
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="5_fjd3i"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="6_vlwpm"]
 [ext_resource type="Texture2D" path="res://assets/npc/vesper_portrait.png" id="7_jap6a"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="8_1c6bc"]
 
 [node name="c4_c04" type="Node2D" unique_id=471501426]
 script = ExtResource("1_5hccu")
@@ -48,9 +47,6 @@ position = Vector2(104, 112)
 speaker_name = "Vesper (vysílačka)"
 portrait_texture = ExtResource("7_jap6a")
 dialogue_pages = Array[String](["Robin, slyšíš mě? Bouře to ruší... Jsi na hřebeni? Tak vysoko se nikdo z nás nedostal.", "Brána sídla je ve skále nad sedlem. Otis tě čeká ve starých dílnách za ní — odtud už vede cesta jen dolů, k jádru."])
-
-[node name="HealthPack" parent="." unique_id=722028549 instance=ExtResource("8_1c6bc")]
-position = Vector2(216, 136)
 
 [node name="Lantern2" type="Node2D" parent="." unique_id=1077202448]
 position = Vector2(264, 144)

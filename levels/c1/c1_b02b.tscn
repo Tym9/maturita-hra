@@ -9,7 +9,6 @@
 [ext_resource type="PackedScene" path="res://enemies/patrol_guard.tscn" id="7_tsxgo"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="8_d8ec2"]
 [ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="9_fbdkp"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="10_0rspl"]
 
 [node name="c1_b02b" type="Node2D" unique_id=1876621345]
 script = ExtResource("1_l5cq1")
@@ -93,5 +92,3 @@ position = Vector2(760, 160)
 script = ExtResource("4_lgu8l")
 kind = 2
 
-[node name="HealthPack" parent="." unique_id=1625526931 instance=ExtResource("10_0rspl")]
-position = Vector2(808, 152)

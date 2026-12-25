@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_ql0oj"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_or5cc"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_kpmvk"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="6_m646w"]
 [ext_resource type="PackedScene" path="res://npc/elda.tscn" id="7_wph7a"]
 
 [node name="c2_c03" type="Node2D" unique_id=1814782701]
@@ -41,9 +40,6 @@ script = ExtResource("4_or5cc")
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=401664786]
 position = Vector2(72, 151)
 script = ExtResource("5_kpmvk")
-
-[node name="HealthPack" parent="." unique_id=597259095 instance=ExtResource("6_m646w")]
-position = Vector2(120, 152)
 
 [node name="Elda" parent="." unique_id=2003363756 instance=ExtResource("7_wph7a")]
 position = Vector2(248, 152)

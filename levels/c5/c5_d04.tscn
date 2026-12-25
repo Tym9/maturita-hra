@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="4_ebxqm"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="5_xadh2"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="6_5k2ny"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="7_74t7q"]
 
 [node name="c5_d04" type="Node2D" unique_id=1117746066]
 script = ExtResource("1_o7jhc")
@@ -50,5 +49,3 @@ position = Vector2(104, 112)
 speaker_name = "Deník tavírny"
 dialogue_pages = Array[String](["Den 112. Krystaly ze Smallville se taví hůř. Prý jsou živé. Pece praskají.", "Vedení nařídilo pouštět strusku rovnou do šachty. Doly pod námi to prý vydrží."])
 
-[node name="HealthPack" parent="." unique_id=1754268925 instance=ExtResource("7_74t7q")]
-position = Vector2(136, 136)

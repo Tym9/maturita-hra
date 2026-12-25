@@ -114,25 +114,25 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 | c7_a04 | 2×1 | a03 (L, floor h5) → a05 (bottom, right screen, columns 31–33) | The coil gallery: **tesla arcs** intro. First arc across the corridor over a safe floor (watch, wait, pass), then one over a gap, then a vertical one beside a field lift. A turret at the far end behind cover. | **tesla arcs**, field, turret | 2 | **Secret passage**: hidden pocket (`F` + `c`) in the machine block above the exit, hinted by a dead-end shelf a small field lifts you to. | — |
 | c7_a05 | 1×2 | a04 (top, columns 11–13) → a06 (R, bottom screen, floor h3) | The loading crevice: shelves with fields over them and **ceiling spikes** in the fields: ride up beside the teeth, slip sideways along the clean ceiling, drop to the next shelf. A drone in the open part. | fields, ceiling spikes, drone | 3 | — | — |
 | c7_a06 | 1×1 | a05 (L, floor h3) → a07 (bottom, columns 15–17) | A field over a spike pit under a low machine ceiling. A **winged** crystal on a high ledge: reach it by riding a field, without dashing. | field, spikes, winged crystal | 2 | **Winged**: reachable from the entrance with `--nodash`. | — |
-| c7_a07 | 1×1 | a06 (top, columns 15–17) → b01 (R, h2 fixed) | Breather: a guard post (an iron booth with air around it), health pack, `!` Deník strážného. | `!`, `H` | 1 | — | — |
+| c7_a07 | 1×1 | a06 (top, columns 15–17) → b01 (R, h2 fixed) | Breather: a guard post (an iron booth with air around it), `!` Deník strážného. | `!` | 1 | — | — |
 | c7_b01 | 2×1 | a07 (L, h2 fixed) → b02 (bottom, right screen) | The processing plant: loudspeaker `!`, conveyor belts carrying crystal ore, a guard on the belt line, a turret on a gantry; a field under the gantry lets you pass above the guard, in the turret's sight. | belts, guard, turret, field, `!` | 2 | — | ✔ |
 | c7_b02 | 1×2 | b01 (top) → b03 (R, bottom screen) | **Anomaly walls** intro: `!` Poznámka technika, then a turquoise plug closing a corridor over a safe floor (dash through), then a floor of it you dash **down** through to the lower level. | **anomaly walls**, `!` | 2 | **Key/backtrack**: key on a ledge behind a second wall off the path, caged crystal (`L`) near the exit. | — |
 | c7_b03 | 2×1 | b02 (L) → b04 (bottom, right screen) | Floating anomaly blocks over a long spike channel: dash block to block, each exit gives the dash back. | anomaly walls, spikes | 3 | **Mechanic trick**: dash diagonally up through a block to a crystal above the channel. | — |
-| c7_b04 | 1×1 | b03 (top) → b05 (R) | Breather: a technician's booth (iron lean-to with air around it), health pack, `!` Deník technika. | `!`, `H` | 1 | — | — |
+| c7_b04 | 1×1 | b03 (top) → b05 (R) | Breather: a technician's booth (iron lean-to with air around it), `!` Deník technika. | `!` | 1 | — | — |
 | c7_b05 | 1×2 | b04 (L, top screen) → b06 (bottom); branch R (top screen) ↔ b05b | The sorting hall: hanging machine blocks with **crawlers** circling them, fields beside them so you can walk the ceiling and stomp them upside down; a drone in the drop. | fields, crawlers, drone, spikes | 3 | **Secret passage**: hidden niche in a block's base (`F` + `c`). | — |
 | c7_b05b | 1×1 | b05 (its R edge, top screen) ↔ b05 | Side gauntlet: a chain of anomaly blocks over a spike bed with a ceiling-walk field in the middle (ceiling spikes), crystal at the far right; return the same way. Right and top edges have no room, bottom edge = spikes. | anomaly walls, field, spikes | 4 | **Side gauntlet** | — |
 | c7_b06 | 2×1 | b05 (top, left screen) → c01 (R, h2 fixed) | The pump hall: **rhythm blocks** intro. First three over a safe floor (a raised path to a ledge), then a line of them over a spike channel; a turret behind cover at the far end. | **rhythm blocks**, spikes, turret | 3 | — | — |
 | c7_c01 | 2×1 | b06 (L, h2 fixed) → c02 (bottom, right screen) | The reactor approach: loudspeaker `!`, then the first **dampener field** over a gap that a dash would clear: inside it you only have your jumps (stepping blocks in the gap). Then a second dampener beside a gravity field: the ceiling walk replaces the dash. | **dampener**, field, `!` | 2 | — | ✔ |
 | c7_c02 | 1×2 | c01 (top) → c03 (R, bottom screen) | The pump shaft: rhythm blocks as steps between ledges, a field lift, a guard-free descent. | rhythm blocks, field, spikes | 3 | **Key/backtrack**: key in a niche behind an anomaly plug, caged crystal near the exit. | — |
 | c7_c03 | 2×1 | c02 (L) → c04 (bottom, right screen) | The arc hall: a long ceiling walk in a field with tesla arcs across it (wait upside down), a drone below. | field, tesla arcs, drone, spikes | 3 | — | — |
-| c7_c04 | 1×1 | c03 (top) → c05 (R) | Breather: a maintenance niche, Vesper in person (`7`), health pack. | `7`, `H` | 1 | — | — |
+| c7_c04 | 1×1 | c03 (top) → c05 (R) | Breather: a maintenance niche, Vesper in person (`7`). | `7` | 1 | — | — |
 | c7_c05 | 2×1 | c04 (L) → c06 (bottom, right screen) | **Echo chase 1**: `?` at the entrance. A flowing run: floor, a field ceiling walk over spikes, an anomaly plug, a drop to the exit. Nothing to wait for. | **echo**, field, anomaly wall, spikes | 3 | **Skill detour**: crystal on a higher line through the room (taken on the run, rejoining the path forward, never back). | — |
 | c7_c06 | 1×2 | c05 (top) → c07 (R, bottom screen) | **Echo chase 2**: `?` at the landing. A zig-zag descent that never doubles back on itself: ledges, a field toss, a dash through an anomaly floor, a shard. | echo, field, anomaly wall, shard | 4 | — | — |
 | c7_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | Gantry over the reactor shaft: a drone over the gantry, a field under its roof, an anomaly block in the roof. | drone, field, anomaly wall | 3 | **Mechanic trick**: ride the field up under the gantry roof and dash up through the anomaly block to the crystal on top. | — |
 | c7_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | The core gate gallery: alarm `!`, Kvido, a guard; then the **miniboss Stín** (`{`): your echo chases you through two tesla arcs, lure it into them 3×; arena gates `|`. | `!`, Kvido, guard, miniboss, tesla arcs | 3 | — | ✔ |
 | c7_d02 | 1×2 | d01 (top) → d03 (R, bottom screen) | The field cascade: stepped shelves, each with a field that tosses you up to the next ceiling; ceiling spikes, a tesla arc, a crawler on a hanging block. | fields, ceiling spikes, tesla, crawler | 3 | — | — |
 | c7_d03 | 2×1 | d02 (L) → d04 (bottom, right screen) | The coolant hall: everything combined over a spike channel: a ceiling walk, anomaly blocks, two rhythm blocks, a dampener, a crawler. | field, anomaly walls, rhythm blocks, dampener, crawler, spikes | 4 | **Winged**: reachable with `--nodash` from the entrance. | — |
-| c7_d04 | 1×1 | d03 (top) → d05 (R) | Breather: the reactor control booth, health pack, `!` Protokol reaktoru. | `!`, `H` | 1 | — | — |
+| c7_d04 | 1×1 | d03 (top) → d05 (R) | Breather: the reactor control booth, `!` Protokol reaktoru. | `!` | 1 | — | — |
 | c7_d05 | 1×1 | d04 (L) → d06 (bottom) | The rim of the reactor shaft: `!` Šachta reaktoru as you enter; a short drop to a wide hole over the shaft. | `!` | 1 | — | — |
 | c7_d06 | 1×3 | d05 (top) → d07 (bottom) | **Finale: the reactor shaft**: a 3-screen descent — fields that throw you sideways onto the next ledge, tesla arcs across the shaft (with a ledge to wait on before each), anomaly floors you dash down through, a pair of rhythm blocks, a few spikes. Keep it flowing and readable. | fields, tesla arcs, anomaly walls, rhythm blocks, spikes | 4 | — | — |
 | c7_d07 | 2×1 | d06 (top, left screen) → `E` (right end) | The reactor antechamber: quiet; the great brass reactor door in a brick-and-brass wall, `E` at the door on the right. | — | 1 | **Secret passage**: pocket in the machine block left of the door (`F` + `c`). | — |
@@ -278,7 +278,7 @@ room checkpoint = true
  8 Z.......nn........ZZ
  7 Z.......nn........ZZ
  6 Z.......nn........ZZ
- 5 Z.......nn.......lZZ
+ 5 Z.......nn......HlZZ
  4 Z...^^^^BBBBBBBBBBBB
  3 Z...BBBBBBBBBBBBBBBB
  2 Z...BBBBBBBBBBBBBBBB
@@ -347,7 +347,7 @@ C variant = 1
  5 ...ZZZZZZZ..BBBBBB..
  4 ...ZzzzzzZ..BBBBBB..
  3 ...Zzzzzz...BBBBBB..
- 2 ...ZzHz!z...BBBBBBl.
+ 2 ...Zzzz!z...BBBBBBl.
  1 &&&&&&&&&&&&&&&&&&&&
  0 &&&&&&&&&&&&&&&&&&&&
 ```
@@ -479,7 +479,7 @@ C message = Array[String](["Robin, jestli tohle slyšíš, jsi blízko. Krystaly
  6 .Z..l...Z.....@.....
  5 .Z.........ZZZZZZZ..
  4 .Z.........Z.....Zl.
- 3 .Z.H.!.....Z.....Z..
+ 3 .Z...!.....Z.....Z..
  2 &&&&&&&&&&&&&&&&&&&&
  1 &&&&&&&&&&&&&&&&&&&&
  0 &&&&&&&&&&&&&&&&&&&&
@@ -636,7 +636,7 @@ i2 offset = 1.0
  5 .....l.ZZ.......@...
  4 .......ZZ..ZZZZZZZ..
  3 .......zz...........
- 2 ..H.7..zz...p......l
+ 2 ....7..zz...p......l
  1 ZZZZZZZZZZZZZZZZZZZZ
  0 ZZZZZZZZZZZZZZZZZZZZ
 ```
@@ -802,7 +802,7 @@ C variant = 1
  5 .Zzzzzlzz.....@.....
  4 .Zzzzzzzz..ZZZZZZZ..
  3 .Zzzzzzzz...........
- 2 .ZzzHzz!z...l.......
+ 2 .Zzzzzz!z...l.......
  1 BBBBBBBBBBBBBBBBBBBB
  0 BBBBBBBBBBBBBBBBBBBB
 ```

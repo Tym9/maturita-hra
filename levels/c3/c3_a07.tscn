@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_il2um"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_4h4sp"]
 [ext_resource type="PackedScene" path="res://npc/vesper.tscn" id="5_h11t5"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="6_bbipv"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_8kspq"]
 
 [node name="c3_a07" type="Node2D" unique_id=704520000]
@@ -48,9 +47,6 @@ kind = 1
 position = Vector2(136, 152)
 dialogue_pages = Array[String](["Pst! Sem, než tě chytí reflektor. Ty jsi Robin z odboje? Mira hlásila, že přijdeš.", "Jsem Vesper. Dřív jsem korporaci stavěla lisy, teď je rozebírám. Krystaly ze Smallville jedou po pásech do rafinerií a odtud nahoru do citadely.", "Hlavní sídlo korporace je vytesané do skály pod vrcholem hory a z něj vede velká šachta až k jádru.", "Lez přes továrny a Horní město, za citadelou začíná horská stezka. Otis tě čeká ve starých dílnách za branou sídla. Já tě najdu dole u reaktoru."])
 repeat_dialogue_pages = Array[String](["Lisy bijí v rytmu. Počkej, až se zvednou, a pak běž."])
-
-[node name="HealthPack" parent="." unique_id=20488054 instance=ExtResource("6_bbipv")]
-position = Vector2(168, 152)
 
 [node name="Lantern" type="Node2D" parent="." unique_id=1601314565]
 position = Vector2(216, 160)

@@ -1,7 +1,7 @@
 extends Area2D
 
 # Lékárnička / steampunková souprava první pomoci
-# Obnovuje hráči Player.HEALTH_PACK_HEAL životů, jemně se vznáší a po sebrání zmizí se zábleskem.
+# Obnovuje hráči Player.HEALTH_PACK_HEAL životů, s plným zdravím se uloží do batohu. Je jich málo a leží mimo hlavní cestu.
 
 const TEXTURE := preload("res://assets/items/health_pack.png")
 
@@ -32,10 +32,18 @@ func _on_body_entered(body):
 		return
 	if body.name == "Player":
 		if body.has_method("heal"):
-			var healed = body.heal(Player.HEALTH_PACK_HEAL)
-			if healed:
+			if body.heal(Player.HEALTH_PACK_HEAL) or _store(body):
 				is_collected = true
 				_play_pickup_fx()
+
+func _store(player) -> bool:
+	var inv = player.grid_inventory
+	if inv.items.filter(func(e): return e["data"].id == "health_pack").size() >= ShopWindow.LIMITS["health_pack"]:
+		return false
+	var stored: bool = inv.add_item_auto(ItemData.create("health_pack"))
+	if stored:
+		Audio.play("buy")
+	return stored
 
 func _play_pickup_fx():
 	var tw = create_tween()

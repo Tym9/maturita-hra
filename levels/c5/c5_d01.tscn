@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://mechanics/gate.gd" id="4_l0p46"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="5_ng1wm"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="6_foq02"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="7_aqxvi"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="8_rknta"]
 [ext_resource type="PackedScene" path="res://enemies/slag_golem.tscn" id="9_q4t73"]
 
@@ -49,9 +48,6 @@ script = ExtResource("5_ng1wm")
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=568557530]
 position = Vector2(40, 135)
 script = ExtResource("6_foq02")
-
-[node name="HealthPack" parent="." unique_id=1516318172 instance=ExtResource("7_aqxvi")]
-position = Vector2(56, 136)
 
 [node name="Event" parent="." unique_id=511189470 instance=ExtResource("8_rknta")]
 position = Vector2(88, 112)

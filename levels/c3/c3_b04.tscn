@@ -5,7 +5,6 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_3u4xu"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_31ibn"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_4r3i0"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="6_1fmpi"]
 [ext_resource type="PackedScene" path="res://npc/hron.tscn" id="7_qffn1"]
 
 [node name="c3_b04" type="Node2D" unique_id=1279043959]
@@ -50,9 +49,6 @@ script = ExtResource("4_31ibn")
 [node name="Lantern2" type="Node2D" parent="." unique_id=1102244514]
 position = Vector2(232, 96)
 script = ExtResource("4_31ibn")
-
-[node name="HealthPack" parent="." unique_id=1745220705 instance=ExtResource("6_1fmpi")]
-position = Vector2(88, 136)
 
 [node name="Lantern3" type="Node2D" parent="." unique_id=2007296814]
 position = Vector2(120, 160)

@@ -83,25 +83,25 @@ Fixed section boundaries: **a07 → b01**, **b07 → c01** and **c06 → d01** a
 | c2_a04 | 1×2 | a03 (L bottom) → a05 (top) | Cliff orchard: wall jumps between a terrace wall and a boulder column, falling rocks shaken loose above, a blight patch on a ledge. | wall jumps, falling rocks, crystal spikes | 2 | **Secret passage**: hidden pocket in the terrace wall (`F` + `c`). | — |
 | c2_a05 | 2×1 | a04 (floor hole, left screen) → a06 (R) | Windmill terraces: hayloft grates, a corp surveyor guard on a terrace, crystal spikes; the broken windmill sheds debris. | grates, guard, falling rocks, crystal spikes | 3 | — | — |
 | c2_a06 | 1×2 | a05 (L bottom) → a07 (top) | Dry well and the village fence: climb the fence posts and the well wall, grates. | grates, climb, spikes | 2 | **Key/backtrack**: key down in a side pit of the well, caged crystal (`L`) on the fence top. | — |
-| c2_a07 | 1×1 | a06 (floor hole) → b01 (R, h1 fixed) | Breather at the village edge: Tobi, health pack, first cottages. | Tobi `5`, `H` | 1 | — | — |
+| c2_a07 | 1×1 | a06 (floor hole) → b01 (R, h1 fixed) | Breather at the village edge: Tobi, first cottages. | Tobi `5` | 1 | — | — |
 | c2_b01 | 2×1 | a07 (L, h1 fixed) → b02 (top, right screen) | Lowest street, blocked by a wall of blight (`%`) and a corp barricade with a guard: climb the first houses to the roofs. | houses, guard | 2 | — | ✔ |
 | c2_b02 | 1×2 | b01 (floor hole) → b03 (R, top screen) | The gap between two tall houses: wall-jump up the narrow "chimney" between them; spikes on part of one face. Left wall of the top screen closed. | wall jumps, spikes | 3 | — | — |
 | c2_b03 | 1×1 | b02 (L) → b04 (R) | Crumbling roofs over a street of crystal spikes; keep moving. | grates, crystal spikes | 3 | **Mechanic trick**: let a crumbling roof drop you into an attic with the crystal, climb back out. | — |
-| c2_b04 | 1×1 | b03 (L) → b05 (top) | Breather attic: the eviction notice (`!`), health pack, beams up to the roof hatch. | `!`, `H` | 1 | — | — |
+| c2_b04 | 1×1 | b03 (L) → b05 (top) | Breather attic: the eviction notice (`!`), beams up to the roof hatch. | `!` | 1 | — | — |
 | c2_b05 | 2×1 | b04 (floor hole, left screen) → b06 (R); branch up to b05b | Market roofs on the slope: two guards on flat roofs, debris from a tall chimney, grates; a hole in the ceiling of the right screen leads up to b05b. | guards ×2, falling rocks, grates | 3 | — | — |
 | c2_b05b | 1×1 | b05 (floor hole) ↔ b05 | Side gauntlet: the leaning clock attic — wall jumps, spikes, crystal spikes; crystal at the end; drop back down the hole. Left, right and top walls closed. | wall jumps, spikes, crystal spikes | 4 | **Side gauntlet** | — |
 | c2_b06 | 1×2 | b05 (L bottom) → b07 (top) | Chimney stack climb: chimneys vent steam upward (time the climb), wall jumps between stacks. Left wall of the top screen closed (b05b is there). | vents, wall jumps | 3 | **Secret passage**: hidden attic in a chimney (`F` + `c`). | — |
 | c2_b07 | 1×1 | b06 (floor hole) → c01 (R, h1 fixed) | Churchyard: a turret on the church roof covers the yard; gravestones and a wall as cover. | turret | 2 | — | — |
 | c2_c01 | 1×1 | b07 (L, h1 fixed) → c02 (R) | Church nave: pews, a grate up to the tower door; **miniboss Matka dronů** (`0`) under the vault, arena gates `|`. | grates, miniboss | 1 | — | ✔ |
 | c2_c02 | 1×3 | c01 (L bottom) → c03 (top) | Bell tower: climb the inside on beams (grates) and wall-jump ladders; a rest floor every screen; a fall lands on the floor below. Left walls of the two upper screens closed. | grates, wall jumps | 3 | **Skill detour**: crystal off the beams near the top, guarded by spikes. | — |
-| c2_c03 | 1×1 | c02 (floor hole) → c04 (R) | Bell platform: Elda (dialogue), health pack; open arches show the mountain and the city lights above. | Elda `4`, `H` | 1 | — | — |
+| c2_c03 | 1×1 | c02 (floor hole) → c04 (R) | Bell platform: Elda (dialogue); open arches show the mountain and the city lights above. | Elda `4` | 1 | — | — |
 | c2_c04 | 2×1 | c03 (L) → c05 (top, right screen) | Out of the belfry onto the roof ridge, crumbling slates, then a leap to the cliff; the void below kills (no room under it). | grates, pits | 3 | **Key/backtrack**: key on the spire, caged crystal on the cliff ledge. | — |
 | c2_c05 | 1×1 | c04 (floor hole) → c06 (top) | Cliff face above the village: wall climb with rest ledges, crystal spikes in the rock, falling rocks. | climb, crystal spikes, falling rocks | 3 | **Secret passage**: hidden cave behind fake rock (`F` + `c`). | — |
 | c2_c06 | 1×1 | c05 (floor hole) → d01 (R, h1 fixed) | Lookout ledge: `!` Otřesy — the drill breaks through far below; short and safe. | `!` | 1 | — | — |
 | c2_d01 | 2×1 | c06 (L, h1 fixed) → d02 (R) | The mountain trail as the slope starts to slide: debris falling, crystal spikes erupting, crumbling ground. | falling rocks, crystal spikes, grates | 2 | — | ✔ |
 | c2_d02 | 1×1 | d01 (L) → d03 (top) | **Drone** intro: a corp survey drone over a ledge; cover nearby; bait it into the rock face, stomp it. | drone | 2 | — | — |
 | c2_d03 | 1×2 | d02 (floor hole) → d04 (R, top screen) | Collapsing switchbacks: grates, debris, a guard on a switchback. | grates, falling rocks, guard | 3 | **Skill detour** | — |
-| c2_d04 | 1×1 | d03 (L) → d05 (R) | Breather in a shepherd's hut: Tobi (dialogue), health pack. | Tobi `5`, `H` | 1 | — | — |
+| c2_d04 | 1×1 | d03 (L) → d05 (R) | Breather in a shepherd's hut: Tobi (dialogue). | Tobi `5` | 1 | — | — |
 | c2_d05 | 1×2 | d04 (L bottom) → d06 (top) | The scree chute: climb while rocks fall, crystal spikes, a drone. Left wall of the top screen closed. | falling rocks, crystal spikes, drone | 3 | **Mechanic trick**: stomp-bounce off the drone (bounce + refill) to reach a high crystal. | — |
 | c2_d06 | 2×1 | d05 (floor hole, left screen) → d07 (R) | Corp checkpoint on the mountain road: turret, guard, barricade, a steam pump venting. | turret, guard, vents | 3 | **Key/backtrack** | — |
 | c2_d07 | 1×1 | d06 (L) → E (R) | The old mountain road: Steam City's walls glow above; `E` at the right. | `E` | 1 | — | — |
@@ -308,14 +308,14 @@ room checkpoint = true
  4 ##........wwwwwww...
  3 ##........wwbwwow...
  2 #.........wbwwwww...
- 1 #xy....@5xwwwHdww.l.
+ 1 #xy....@5xwwwwdww.l.
  0 ###...##########%%%#
 ```
 ```props
 5 dialogue_pages = Array[String](["Ty nejsi od korporace? Uf... Táta říkal, ať nikomu neotvírám.", "Ulice jsou zavalené krystaly a hlídají je stráže. Nahoru se dostaneš jen po střechách!", "Babička Elda je úplně nahoře ve zvonici. Ta ví, kudy dál na horu."])
 5 repeat_dialogue_pages = Array[String](["Po střechách nahoru! A pozor na komíny, ty syčí."])
 ```
-- Arrival: floor hole cols 3-5, ledge cols 6-9 h1 (`@` col 7, Tobi col 8), health pack in the cottage porch (col 13). Boarded cottage (roof row 5) and a crumbling chimney; blight under the roof edge.
+- Arrival: floor hole cols 3-5, ledge cols 6-9 h1 (`@` col 7, Tobi col 8). Boarded cottage (roof row 5) and a crumbling chimney; blight under the roof edge.
 - Exit R at h1 (row 0 solid, rows 1-4 open at col 19) into b01, framed by a lantern.
 
 ### c2_b01 - lowest street
@@ -397,7 +397,7 @@ room checkpoint = true
  5 .wwwwwwwwwwwwwbwwwwW
  4 .wwwww==wwwowwwwwwwW
  3 .@w!wwwwwwwwwwwwwwwW
- 2 WWWWWwwlwwxwwwwwHwxW
+ 2 WWWWWwwlwwxwwwwwwwxW
  1 WWWWWWWWWWWWWWWWWWWW
  0 WWWWWWWWWWWWWWWWWWWW
 ```
@@ -405,7 +405,7 @@ room checkpoint = true
 ! speaker_name = "Vyhláška Korporace"
 ! dialogue_pages = Array[String](["Z rozhodnutí Korporace je oblast Smallville určena k těžbě.", "Obyvatelé mají tři dny na vystěhování. Neuposlechnutí bude potrestáno."])
 ```
-- Entry ledge h3 (cols 0-4, @, notice), attic floor h2 with the health pack; two crumbling beams (h5, h7) to the roof hatch cols 12-15. Falling is harmless.
+- Entry ledge h3 (cols 0-4, @, notice), attic floor h2; two crumbling beams (h5, h7) to the roof hatch cols 12-15. Falling is harmless.
 
 ### c2_b05 - market roofs
 ```
@@ -560,14 +560,14 @@ room checkpoint = true
  4 ....................
  3 &&qqqqqqq....qqqqq..
  2 &&qqqbqqq....qbqqq..
- 1 &&lq@qqHq....qq4qx..
+ 1 &&lq@qqqq....qq4qx..
  0 &&&&&&&&&....&&&&%%&
 ```
 ```props
 4 dialogue_pages = Array[String](["Odboj tě posílá? Pak neseš špatné zprávy pozdě. Korporace dnes ráno spustila vrt přímo pod vesnicí.", "Do Parního města vede jen stará horská stezka nad zvonicí. Jestli se svah utrhne, zůstanou jen útesy.", "Lez, dítě. My ostatní... my to tu nějak vydržíme."])
 4 repeat_dialogue_pages = Array[String](["Stezka nad zvonicí. Lez!"])
 ```
-- Arrive from below through the floor hole (cols 9-12); ledges on both sides (left h1 cols 2-8 with `@` and health pack, right cols 13-19 with Elda). Open arches (back wall only up to h3) show the sky; bell hangs from the roof. Exit R at h1 (rows 1-4 open), blight crystals in the floor corner.
+- Arrive from below through the floor hole (cols 9-12); ledges on both sides (left h1 cols 2-8 with `@`, right cols 13-19 with Elda). Open arches (back wall only up to h3) show the sky; bell hangs from the roof. Exit R at h1 (rows 1-4 open), blight crystals in the floor corner.
 
 ### c2_c04 — roof ridge and spire
 ```
@@ -744,7 +744,7 @@ D patrol_distance = 24.0
  5 #.....==...####....#
  4 ...........####....#
  3 ....##.....####....#
- 2 .@l.##.II..####.xp.#
+ 2 .@l.##.II..####Hxp.#
  1 ______%%%%%____%%%%#
  0 ####################
 ```
@@ -759,7 +759,7 @@ D patrol_distance = 24.0
  7 ...wwwwwwwwwww......
  6 ...wwbwwwwwoww......
  5 ...wwwwdwwwwww......
- 4 .@.wwwwdw5wwHw...p..
+ 4 .@.wwwwdw5wwww...p..
  3 ______________...%__
  2 ##############...###
  1 ##############...###
@@ -769,7 +769,7 @@ D patrol_distance = 24.0
 5 dialogue_pages = Array[String](["Ty lezeš taky až sem? Znám zkratku, kudy chodí kozy... Jenže babička zůstala ve zvonici!", "Vrátím se pro ni. Ty lez dál a řekni odboji, že Smallville se nevzdá!"])
 5 repeat_dialogue_pages = Array[String](["Lez! Já se vrátím pro babičku."])
 ```
-- Breather: no hazards. Flat floor h4 (entry from d03's plate, rows 4-8 open at col 0, `@` col 1), a caved-in shepherd's hut (roof gap cols 8-9, boarded window) with Tobi (col 9) and a health pack (col 12); blight crystals and a pylon crowd the exit.
+- Breather: no hazards. Flat floor h4 (entry from d03's plate, rows 4-8 open at col 0, `@` col 1), a caved-in shepherd's hut (roof gap cols 8-9, boarded window) with Tobi (col 9); blight crystals and a pylon crowd the exit.
 - Exit R at h4 (rows 4-8 open at col 19). d05's entry plate is one tile higher (h5): a plain hop up.
 
 ### c2_d05 — scree chute

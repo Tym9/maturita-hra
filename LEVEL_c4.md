@@ -106,25 +106,25 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 | c4_a04 | 2×1 | a03 (L) → a05 (R, right screen) | Old miners' trail: rotten boardwalks (`=`) bolted to the cliff over a bottomless drop, gust ←, boulders to shelter behind between the runs. | wind, grates, pits | 3 | **Skill detour**: crystal on a pinnacle out over the drop, a harder wall-jump line. | — |
 | c4_a05 | 1×2 | a04 (L, bottom screen) → a06 (top) | Chimney: a narrow crack in the face climbed by wall jumps (sheltered, no wind), falling rocks inside, a rest ledge each screen; the crack opens to the sky at the top. | wall jumps, falling rocks | 3 | **Secret passage**: hidden pocket in the chimney wall (`F` + `c`). | — |
 | c4_a06 | 1×1 | a05 (floor) → a07 (R) | Overhang: climb out from under a big overhang onto the open face; gust → pins you to the face while climbing, but throws you when you jump off it. | wind, overhang | 3 | **Key/backtrack**: key on a ledge under the overhang, caged crystal near the exit. | — |
-| c4_a07 | 1×1 | a06 (L) → b01 (R, h2 fixed) | Breather: the abandoned miners' refuge hut on a ledge (planks, stove fire `h`), health pack, `!` Deník horníka; sky all around. | `!`, `H` | 1 | — | — |
+| c4_a07 | 1×1 | a06 (L) → b01 (R, h2 fixed) | Breather: the abandoned miners' refuge hut on a ledge (planks, stove fire `h`), `!` Deník horníka; sky all around. | `!` | 1 | — | — |
 | c4_b01 | 2×1 | a07 (L, h2 fixed) → b02 (top, right screen) | Lower cable-car station: a platform on the cliff, belts carry crystal crates to the gondola dock, a guard on the platform, a turret on the station roof (cover on the approach), `!` Hlas Korporace loudspeaker. | belts, guard, turret, `!` | 2 | — | ✔ |
 | c4_b02 | 1×2 | b01 (floor) → b03 (R, top screen) | First pylon: a steel lattice tower (`B` girders, `Z` braces) climbed by wall jumps and maintenance springs; gusts ← (the climbing faces take the wind). | springs, wall jumps, wind | 3 | **Mechanic trick**: an angled maintenance spring flings you to a cable bracket off the path (checker-reachable via the spring sim). | — |
 | c4_b03 | 2×1 | b02 (L) → b04 (R) | Under the cable: maintenance catwalks hung from the cable (planks, grates) over a bottomless drop; a drone patrols between them; gusts ←. | drone, grates, wind, pits | 3 | — | — |
-| c4_b04 | 1×1 | b03 (L) → b05 (top) | Breather: maintenance shed on a pylon foundation, health pack, `!` Údržbářský deník. | `!`, `H` | 1 | — | — |
+| c4_b04 | 1×1 | b03 (L) → b05 (top) | Breather: maintenance shed on a pylon foundation, `!` Údržbářský deník. | `!` | 1 | — | — |
 | c4_b05 | 1×2 | b04 (floor) → b06 (top); branch L (top screen) ↔ b05b | Second, taller pylon: steam de-icer vents on the girders, grates, a turret on a platform with cover. | vents, grates, turret | 3 | **Secret passage**: hidden niche in the pylon's foundation block (`F` + `c`). | — |
 | c4_b05b | 1×1 | b05 (its R edge) ↔ b05 | Side gauntlet, the frozen pulley: gusts + grates + a spring over bottomless gaps; crystal at the far (left) end; return the same way. Open sky, but its left and top edges have no room (invisible walls). | wind, grates, spring | 4 | **Side gauntlet** | — |
 | c4_b06 | 2×1 | b05 (floor, left screen) → c01 (R, h2 fixed) | Upper station: loading belts, a guard on the dock and a drone in the gondola bay; the bay opens to the sky and the ridge beyond. | belts, guard, drone | 3 | — | — |
 | c4_c01 | 2×1 | b06 (L, h2 fixed) → c02 (R) | Onto the knife-edge ridge: open sky everywhere, a strong **tailwind** gust → (`} direction = Vector2(1, 0)`, `} strength = 100.0`) throws you along the crest; jump the notches (pits) with or without it. `!` Hřeben. | wind →, pits, `!` | 2 | — | ✔ |
 | c4_c02 | 1×1 | c01 (L) → c03 (top) | Avalanche couloirs: rocks hanging under a rock lip, crumbling snow cornices (`=`) over notches, gust ←. | falling rocks, grates, wind | 3 | — | — |
 | c4_c03 | 1×2 | c02 (floor) → c04 (R, top screen) | Ice wall: a big face climb with rest ledges, blight spikes (`I`) bursting from two ledges; gust → into the face (pins you; jump away only in a calm). | wall climb, crystal spikes, wind → | 4 | **Skill detour**: crystal on a pillar standing off the face. | — |
-| c4_c04 | 1×1 | c03 (L) → c05 (R) | Breather: a cave through the ridge, out of the storm (rock above, mouths open on both sides), Vesper on the radio (`!`), health pack. | `!`, `H` | 1 | — | — |
+| c4_c04 | 1×1 | c03 (L) → c05 (R) | Breather: a cave through the ridge, out of the storm (rock above, mouths open on both sides), Vesper on the radio (`!`). | `!` | 1 | — | — |
 | c4_c05 | 2×1 | c04 (L) → c06 (top, right screen) | Blighted ridge: blight crystals burst out of the crest (`I`), a drone hunting over it with boulders to bait it into, gusts ←. | crystal spikes, drone, wind | 3 | **Secret passage**: pocket inside a boulder (`F` + `c`, drawn as rock). | — |
 | c4_c06 | 1×2 | c05 (floor) → c07 (R, top screen) | Summit buttress: climb the last pillar to the cornice; crumbling cornice grates at the top; gusts ←. | wall climb, grates, wind | 4 | **Mechanic trick**: an angled spring on a side ledge launches you to a crystal on a cornice tip (checker-reachable). | — |
 | c4_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | The saddle: the HQ in the cliff across (`!` Hlavní sídlo), then the **miniboss Lanovková hlídka** (`)`): a gondola on a cable, rocks, salvos, flipping wind; stomp it when it docks by the pylon. | `!`, miniboss, wind | 1 | — | — |
 | c4_d01 | 2×1 | c07 (L, h2 fixed) → d02 (top, right screen) | Outer fortifications on the cliff: carved stone ramparts and brass, searchlight pylons, two guards on the ramparts, a turret on a bastion (cover), `!` alarm. | guards ×2, turret, `!` | 3 | — | ✔ |
 | c4_d02 | 1×2 | d01 (floor) → d03 (R, top screen) | Lift shaft cut into the cliff: pneumatic springs and vents up the shaft, windows open to the sky on the outer side, a turret on a landing with cover. | springs, vents, turret | 3 | **Skill detour**: crystal in a window niche off the climb. | — |
 | c4_d03 | 1×1 | d02 (L) → d04 (R) | Searchlight walkway: an outer walkway on the cliff, two drones, pillars to bait them into. | drones ×2 | 3 | — | — |
-| c4_d04 | 1×1 | d03 (L) → d05 (top) | Breather: an abandoned guardroom on a ledge (a structure with sky around), health pack, `!` Rozkaz velení. | `!`, `H` | 1 | — | — |
+| c4_d04 | 1×1 | d03 (L) → d05 (top) | Breather: an abandoned guardroom on a ledge (a structure with sky around), `!` Rozkaz velení. | `!` | 1 | — | — |
 | c4_d05 | 1×2 | d04 (floor) → d06 (R, top screen) | Blast doors: a stair carved up the cliff, presses slam over its landings, a belt; no wind. | presses, belt | 3 | — | — |
 | c4_d06 | 2×1 | d05 (L) → d07 (top of the right screen; d07's left screen sits above it) | Cliff gallery: a long gallery on the face, gusts ←, a guard, grates over gaps. | wind, guard, grates | 3 | **Key/backtrack** | — |
 | c4_d07 | 2×1 | d06 (floor, left screen) → `E` (right end) | The main gate: the great brass gate cut into the mountain, two presses in the gateway, searchlights; `E` at the gate on the right. | presses | 3 | **Secret passage**: pocket in the gate's stonework (`F` + `c`). | — |
@@ -195,7 +195,7 @@ room checkpoint = true
  8 ....JJJ........JJJJJ
  7 ................JJJJ
  6 .......====......JJJ
- 5 .................JJJ
+ 5 ................HJJJ
  4 ...............JJJJJ
  3 ...............JJJJJ
  2 ............JJJJJJJJ
@@ -301,7 +301,7 @@ room checkpoint = true
  8 ..WWWWWWWWW.........
  7 ...WwwwwwW..........
  6 ....wwwdw...........
- 5 .@..!lhdH.y.........
+ 5 .@..!lhd..y.........
  4 JJJJJJJJJJJJ........
  3 JJJJJJJJJJJJ........
  2 JJJJJJJJJJJJJJJ.....
@@ -312,7 +312,7 @@ room checkpoint = true
 ! speaker_name = "Deník horníka"
 ! dialogue_pages = Array[String](["Den 40. Korporace nás vyhnala z chaty. Prý tu povede lanovka k novému sídlu ve skále.", "Na hřebeni fouká v nárazech. Kdo chce projít, čeká v závětří, až vítr na chvíli ztichne."])
 ```
-- Enter L at h5 (rows 0-4 solid at col 0). `@` col 1. Refuge hut on the ledge (planks `W` roof, `w` back, door `d`, stove fire `h`, lamp `l`): `!` Deník horníka at col 4, health pack `H` col 8, doorways open on both sides. Sky all around. The ledge steps down (h5, h3, h2) to the exit R at h2 fixed (rows 0-1 solid at col 19, rows 2-6 open).
+- Enter L at h5 (rows 0-4 solid at col 0). `@` col 1. Refuge hut on the ledge (planks `W` roof, `w` back, door `d`, stove fire `h`, lamp `l`): `!` Deník horníka at col 4, doorways open on both sides. Sky all around. The ledge steps down (h5, h3, h2) to the exit R at h2 fixed (rows 0-1 solid at col 19, rows 2-6 open).
 
 ### c4_b01 — lower cable-car station
 ```
@@ -418,7 +418,7 @@ D patrol_distance = 24.0
  7 .......RRRRRRRRR.BB.
  6 ........qqqqqqqZ.BB.
  5 ........qqqqqqqZ.BB.
- 4 ......WWql!qHqqZ.BB.
+ 4 ......WWql!qqqqZ.BB.
  3 ..@...##########....
  2 JJJJJJ##########....
  1 JJJJJJ##########....
@@ -428,7 +428,7 @@ D patrol_distance = 24.0
 ! speaker_name = "Údržbářský deník"
 ! dialogue_pages = Array[String](["Kladka číslo tři zase zamrzla. Vedení chce provoz i v bouři.", "Nad hřebenem se v noci zvedají kameny do vzduchu. Prý anomálie. Prý to nic není."])
 ```
-- Enter L on ground h3 (cols 0-5, `@` col 2; solid rows 0-2 at col 0 matches b03). Foundation block h4 (cols 6-15) with the shed (back wall q, lamp, health pack col 12, `!` col 10, roof h8 cols 7-15); pylon stub cols 17-18. A crate (cols 6-7, h5) is the doorstep into the shed; from it a double jump reaches the roof; exit: jump up through the top over the roof cols 10-12 (b05 hole cols 10-12).
+- Enter L on ground h3 (cols 0-5, `@` col 2; solid rows 0-2 at col 0 matches b03). Foundation block h4 (cols 6-15) with the shed (back wall q, lamp, `!` col 10, roof h8 cols 7-15); pylon stub cols 17-18. A crate (cols 6-7, h5) is the doorstep into the shed; from it a double jump reaches the roof; exit: jump up through the top over the roof cols 10-12 (b05 hole cols 10-12).
 
 ### c4_b05 — second pylon
 ```
@@ -595,7 +595,7 @@ room checkpoint = true
  5 ...kkkkkkkkkkkkkk...
  4 ...kkkkkkkkkkkkkk...
  3 ...kkkkkkkkkkkkkk...
- 2 .@.lkk!kkkkkkHkkl...
+ 2 .@.lkk!kkkkkkkkkl...
  1 JJJJJJJJJJJJJJJJJJJJ
  0 JJJJJJJJJJJJJJJJJJJJ
 ```
@@ -809,7 +809,7 @@ V2 offset = 1.0
  8 .....RRRRRRRR.......
  7 .....qqqqoqq...JJJ..
  6 .....qqoqqqq...JJJ..
- 5 .@.y.l!qHqdq...JJJ..
+ 5 .@.y.l!qqqdq...JJJ..
  4 JJJJJJJJJJJJJJJJJJJJ
  3 JJJJJJJJJJJJJJJJJJJJ
  2 JJJJJJJJJJJJJJJJJJJJ
@@ -820,7 +820,7 @@ V2 offset = 1.0
 ! speaker_name = "Rozkaz velení"
 ! dialogue_pages = Array[String](["Smallville evakuovat do konce měsíce. Těžbu ve Vrtu 7 nezastavovat.", "Anomálie kolem jádra dál rostou. Pokud reaktor vybuchne, hora to nepřežije.", "Propadnou se doly, Parní město i Smallville. Zaměstnance neinformovat."])
 ```
-- Breather, no hazards. Enter LEFT at h5 (`@` col 1). Walk through the guardroom (open front and back, roof cols 5-12, health pack col 8, `!` col 6), then up the boulder cols 15-17 (h8) and across the 2-tile gap to the roof (h10).
+- Breather, no hazards. Enter LEFT at h5 (`@` col 1). Walk through the guardroom (open front and back, roof cols 5-12, `!` col 6), then up the boulder cols 15-17 (h8) and across the 2-tile gap to the roof (h10).
 - Exit TOP from the roof, cols 5-9 (d05 entry hole cols 5-9).
 
 ### c4_d05 — blast doors

@@ -61,7 +61,7 @@ c1_c05 22 -4
 | c1_a05 | 1×1 | a04 (L, h2) → a06 (R, h2) | Over spikes: grate → h3 platform with a guard → grate → exit; read the guard from the entry ledge. | grates, guard, spikes | 3 | **Secret passage**: cracked off-tone plate above the exit arch → FakeWall pocket. | — |
 | c1_a06 | 1×2 | a05 (L bottom, h2) → a07 (ceiling hole) | Spiked shaft of the wall tower: spring → grate → guard ledge → spring → grate → hole. | springs, grates, guard, spikes | 3 | — | — |
 | c1_a07 | 2×1 | a06 (floor hole) → a08 (R, h6) | Top of the wall: guard between curbs, grate + pillar over spikes, spring to a guarded ledge. | guards ×2, grate, spring, spikes | 3 | **Key/backtrack**: caged crystal on a shelf; key over the last gap. | — |
-| c1_a08 | 1×1 | a07 (L, h6) → b01 (R, h2) | Breather at the camp gate: Otis (dialogue 2), health pack, view of the camp. | Otis `1`, `H` | 1 | — | — |
+| c1_a08 | 1×1 | a07 (L, h6) → b01 (R, h2) | Breather at the camp gate: Otis (dialogue 2), view of the camp. | Otis `1` | 1 | — | — |
 | c1_b01 | 2×1 | a08 (L, h2) → b02 (R) | Into the camp: up onto a row of DIY houses, roof-to-roof running jumps (gaps 2–5), a roof spring up to a plank walkway, down to the square. | houses, spring, grates | 2 | — | ✔ |
 | c1_b02 | 2×1 | b01 (L) → b03 (R) | Camp square breather: Mira's briefing (dialogue 3) by the meeting-hall tent; easy hops over market stalls. | Mira `2`, tents, banners | 1 | — | — |
 | c1_b03 | 1×1 | b02 (L) → b04 (R) | **Steam vent** intro in a boiler alley: vents blast up between houses (1 HP + knockback, not deadly); cross in the idle window. | vents, houses | 2 | **Mechanic trick**: a sideways spring (`S direction = Vector2(1, 0)`) on a chimney flings you across to a hidden roof nook. | — |
@@ -72,7 +72,7 @@ c1_c05 22 -4
 | c1_c02 | 1×1 | c01 (L) → c03 (R); branch up to c02b | **Steam turret** intro: a corp turret on a pole covers the square; move between cover (house walls, crates). A guard below. | turret, guard | 2 | — | — |
 | c1_c02b | 1×1 | c02 (floor hole) ↔ c02 | Side gauntlet: burning attic above the square — debris, fire spikes, grates; crystal at the end, drop back to c02. | debris, spikes, grates | 4 | **Side gauntlet** | — |
 | c1_c03 | 2×1 | c02 (L) → c04 (R) | Collapsing scaffolds: grates fall under you, debris from above, two guards on the planks, springs to the high scaffold. | grates, debris, guards ×2, springs | 3 | — | — |
-| c1_c04 | 1×1 | c03 (L) → c05 (R) | Breather in the ashes: Brann again (dialogue), health pack; then the **miniboss Kapitán hlídky** (`9`) in the burnt hall, arena gates `|`. | Brann `3`, `H`, miniboss | 1 | — | — |
+| c1_c04 | 1×1 | c03 (L) → c05 (R) | Breather in the ashes: Brann again (dialogue); then the **miniboss Kapitán hlídky** (`9`) in the burnt hall, arena gates `|`. | Brann `3`, miniboss | 1 | — | — |
 | c1_c05 | 3×1 | c04 (L) → E (R) | Escape run over the outer roofs: springs, grates, debris, a turret, two guards, vents; the cliff road and `E` at the end. | everything | 3 | **Skill detour**: high roof line with the crystal (harder jumps). | — |
 
 Enemies: guards a04, a05, a06, a07 ×2, c02, c03 ×2, c05 ×2 = 10; turrets c02, c05.
@@ -238,7 +238,7 @@ X initial_items = Array[String](["wrench", "health_pack"])
  6 WWWW.....zzzzzzzBBBB
  5 ZZZZ.x...wowwwowz..z
  4 ZZZZWWW..zzzzzzzz..z
- 3 ZZZZZZZ.Hwww1dwwzlfz
+ 3 ZZZZZZZ..www1dwwzlfz
  2 ZZZZZZZ_____________
  1 ZZZZZZZZZZZZZZZZZZZZ
  0 ZZZZZZZZZZZZZZZZZZZZ
@@ -247,7 +247,7 @@ X initial_items = Array[String](["wrench", "health_pack"])
 1 dialogue_pages = Array[String](["Robin! Povrch máš za sebou. Vítej na Základně — poslední místo, kam korporace ještě nedosáhla.", "Ten hasák z kůlny se ti bude hodit. Seknutím [LMB / F] rozbiješ hodinový strojek každé stráže.", "Velitelka Mira tě čeká na náměstí za branou."])
 1 repeat_dialogue_pages = Array[String](["Mira je na náměstí. Jdi dál do tábora."])
 ```
-- Breather: no hazards. Steps h6 -> h4 -> h2, Otis in front of his hut, health pack, brass lintel gate.
+- Breather: no hazards. Steps h6 -> h4 -> h2, Otis in front of his hut, brass lintel gate.
 
 ### c1_b01 — rooftop crossing
 ```
@@ -304,7 +304,7 @@ $ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramá
  4 ............f....==.....==..................................
  3 ...........RR................V..G........................f..
  2 ..........RRRR......WW.....RRRRRRRR....................RRRR.
- 1 .@l......RRRRRR^^^^^WW^^^^^RRRRRRRR^^^.@.....l.a..H...RRRRRR
+ 1 .@l......RRRRRR^^^^^WW^^^^^RRRRRRRR^^^.@.....l.a......RRRRRR
  0 ZZZZZZ...ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ...ZZZZZZZZZZZZZZZZ
 ```
 - Second way b02 -> b04 over the roofs: from the house roof through the hole in the ceiling, down behind the boiler alley. Birds, open sky.
@@ -547,7 +547,7 @@ decor burning = true
  6 ....|.qqqqqqqqqqq..Z
  5 ....|.qqqqqqqqqqq..|
  4 ....|.qbqqkqqqbqq..|
- 3 .@3H|.qqqq9qqqqyax.|
+ 3 .@3.|.qqqq9qqqqyax.|
  2 ____________________
  1 ZZZZZZZZZZZZZZZZZZZZ
  0 ZZZZZZZZZZZZZZZZZZZZ
@@ -557,7 +557,7 @@ decor burning = true
 3 dialogue_pages = Array[String](["Tábor je ztracený... ale lidi stihli utéct do skal.", "Jenže v síni za mnou čeká Kapitán hlídky. Štít drží jen vepředu: přeskoč ho a vraž mu hasák do zad.", "A když se rozběhne a narazí do zdi, je chvíli omráčený. Pak ho klidně mlať, i shora.", "Pak jdi do Smallville. Starostka Elda ví, kudy do Parního města. Řekni jí, že tě posílá odboj."])
 3 repeat_dialogue_pages = Array[String](["Štít má jen vepředu. Do zad, nebo když narazí do zdi!"])
 ```
-- Breather in the ashes, then the c1 miniboss: Brann + health pack by the entry (`@` col 1), arena gates `|` at col 4 (floor to ceiling) and col 19 (the right exit, rows 3-5). Crossing past col 5 closes both; beating the Captain opens them for good (flag `boss_c1`, +5 crystals).
+- Breather in the ashes, then the c1 miniboss: Brann by the entry (`@` col 1), arena gates `|` at col 4 (floor to ceiling) and col 19 (the right exit, rows 3-5). Crossing past col 5 closes both; beating the Captain opens them for good (flag `boss_c1`, +5 crystals).
 - Arena cols 5-18 (14 tiles), floor h2, ceiling row 10: lunges cross it in under a second, so jump over (3 tiles is enough) or get onto the plank ledges (cols 6-8 and 14-16, top row 7: climb the gate / right wall, or a double jump right at the apex).
 - The planks sit one row higher than at first (2026-12-05): at row 6 a jump under them hit its head at y 89, below the Captain's helmet (hitbox from y 96), so Brann's "jump over him" only worked in the middle; now a plain jump clears him everywhere.
 

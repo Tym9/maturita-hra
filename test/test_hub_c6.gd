@@ -58,7 +58,7 @@ func _put(room: String, col: float, h: int):
 	deaths = 0
 
 func _release():
-	for a in ["move_left", "move_right", "jump"]:
+	for a in ["move_left", "move_right", "jump", "grapple"]:
 		Input.action_release(a)
 
 func _steer(col: float):
@@ -90,10 +90,12 @@ func _land(room: String, col: float, what: String, air_jump := false, frames := 
 func _hook(i: int):
 	Input.action_release("jump")
 	player.fire_hook(ch.current.find_children("Anchor*", "", false, false)[i].global_position)
-	for k in 60:
-		if not player.is_grappling:
+	Input.action_press("grapple") # navíjí
+	for k in 40:
+		if not player.is_grappling or player.global_position.distance_to(player.grapple_point_pos) < 28.0:
 			break
 		await _wait(1)
+	Input.action_release("grapple")
 
 func _gates_open() -> Array:
 	return ch._find("c6_c07").find_children("FlagGate*", "", false, false).map(func(g): return g.is_open())

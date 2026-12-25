@@ -6,7 +6,6 @@
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_01i3e"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="5_iyomn"]
 [ext_resource type="Texture2D" path="res://assets/npc/vesper_portrait.png" id="6_1qlq5"]
-[ext_resource type="PackedScene" path="res://mechanics/health_pack.tscn" id="7_xguxw"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="8_biv0v"]
 
 [node name="c6_c04" type="Node2D" unique_id=274317787]
@@ -48,9 +47,6 @@ position = Vector2(56, 80)
 speaker_name = "Vesper (vysílačka)"
 portrait_texture = ExtResource("6_1qlq5")
 dialogue_pages = Array[String](["Robin, slyšíš mě? Jsi hluboko, signál se láme o krystal.", "Pod doly je těžební komplex a pod ním reaktor. Korporace o tobě ví. Chystají odstřel hlubokých šachet, pospěš si."])
-
-[node name="HealthPack" parent="." unique_id=1008298640 instance=ExtResource("7_xguxw")]
-position = Vector2(104, 104)
 
 [node name="RespawnPoint" type="Marker2D" parent="." unique_id=1657768698]
 position = Vector2(200, 103)
