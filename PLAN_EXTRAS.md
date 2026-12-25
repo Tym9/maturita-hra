@@ -68,7 +68,7 @@ Minibossové za výhru dávají krystaly navíc. Jedna smyčka místo čtyř sam
   - `npc/kvido.tscn` + `npc/shopkeeper.gd` (`Shopkeeper` extends NPCBase, `stock`)
   - `ui/shop_window.gd` (`ShopWindow`, `PRICES`, `buy(id)`, pozastaví hru, Esc zavře)
   - znak `$` v builderu, checkeru a lintu
-  - sprite z `tools/create_story_npcs.py`
+  - sprite z `tools/create_npc_assets.py`
   - test `test/test_shop.gd`
 - Ovládání: první [X] = jeho věta (`$ dialogue_pages` v `LEVEL_cN.md`), pak krám; další [X] rovnou krám.
 - Rozmístění:
@@ -250,5 +250,5 @@ Bloky, pozadí, nepřátelé, minibossové, Správce, bodáky a drolící ploši
 | 13 | Postavy (NPC, portréty) a ostatní animace hráče | `tools/create_player_anims.py`, `EXTRA_ANIMS` a `ANIMS` v `player.gd`, skripty NPC v `tools/` | upravit postavy, animace taky |
 
 Pozor u bodu 13: stání, chůzi, skok a lezení nakreslil Matěj sám v Aseprite a dokumentace to tak uvádí. Originály v `assets/aseprite/` nepřepisovat, nové snímky dát vedle a v dokumentaci (§4.17) upravit autorství.
-`HOTOVO 2026-12-25`: body 1–12 a navíc oheň (dekorace při náletu) a láva (`molten_slag.gd`), obojí přidal Matěj během práce. Zbývá bod 13; postaru vypadají ještě dekorace (lucerna, korouhve, anténa, stožár, krystal nákazy, strom, hodiny), pila, tesla, vozík, brána se spínačem, měch, gravitační a tlumicí pole, cíl úrovně. Všechna okna, dialog, konec kapitoly, závěrečný souhrn a hlavní menu: hotovo (`GameTheme`).
+`HOTOVO 2026-12-25`: body 1–12 a navíc oheň (dekorace při náletu) a láva (`molten_slag.gd`), obojí přidal Matěj během práce. Bod 13: NPC a portréty hotové, zbývá rozhodnout o hlavní postavě; postaru vypadají ještě dekorace (lucerna, korouhve, anténa, stožár, krystal nákazy, strom, hodiny), pila, tesla, vozík, brána se spínačem, měch, gravitační a tlumicí pole, cíl úrovně. Všechna okna, dialog, konec kapitoly, závěrečný souhrn a hlavní menu: hotovo (`GameTheme`).
 Projít přitom i zbytek, co kreslí kód a není v seznamu (ohně při náletu, sloup páry, pila, tesla, vozík, brána, lampy, korouhve), a ukázat Matějovi, co ještě vyčnívá.

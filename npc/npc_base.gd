@@ -55,9 +55,9 @@ func _physics_process(delta):
 		velocity.y += 600.0 * delta
 		move_and_slide()
 		
-	# Jemné dýchání spritu (idle bob)
+	# Dýchání: dva snímky, chodidla zůstávají na zemi
 	if sprite and not DialogueManager.is_active:
-		sprite.position.y = sin(time * 3.0) * 0.8
+		sprite.frame = int(time * 1.6) % 2
 		
 	# Plovoucí nápověda nad hlavou
 	if prompt and prompt.visible:

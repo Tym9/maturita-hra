@@ -440,6 +440,7 @@ Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app
 - **Předměty a HUD:** každý předmět má obrázek ve velikosti svých políček (`assets/items/<id>.png`) a ikonu 16×16 do lišt. Načítá je `ItemData`, takže batoh, truhla, krámek i sloty ukazují totéž. HUD (`assets/hud/`) má srdce a prosklený ukazatel zdraví, stejný rámeček má i boss; smrti a zabití mají ikonu, sloty výstroje a léčiva v batohu se kreslí jako obrázky s klávesou a počtem.
 - **Okna:** batoh, truhla, krámek, pauza, dialog, konec kapitoly a závěrečný souhrn mají společný motiv `GameTheme` (`ui/game_theme.gd`): mosazný rám s nýty, štítek s nadpisem, tlačítka s tyrkysovým světlem u vybraného a texty v prohlubni.
 - **Hlavní menu:** pixelové ozubené kolo, karta kapitoly ve stejném rámu a hrdina u ohně na zasněžené římse; rozložení a písmo zůstaly.
+- **Postavy:** deset NPC má nový portrét (32×32) a sprite se dvěma snímky dýchání; `tools/create_npc_assets.py` je skládá ze stínovaných tvarů.
 - **Ostatní pasti a dekorace:** kreslí kód.
 - **Test:** `test/test_look.gd` (každá dlaždice má texturu, materiály mají všechny verze okrajů, pozadí pokryje záběr a navazuje).
 

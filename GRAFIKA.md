@@ -70,16 +70,16 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 ==================================================
 5. POSTAVY (NPC) – sprite (idle 2–4) + portrét do dialogu (32×32 nebo větší)
 ==================================================
-[MÁ placeholder] Otis       – starý mentor, mechanik
-[MÁ placeholder] Mira       – velitelka odboje v Základně
-[MÁ placeholder] Brann      – odboj, Základna
-[MÁ placeholder] Elda       – Smallville
-[MÁ placeholder] Tobi       – kluk ze Smallville
-[MÁ placeholder] Rusty      – horník v dolech
-[MÁ placeholder] Vesper     – inženýrka odboje (i portrét pro vysílačku)
-[MÁ placeholder] Hron       – dělník z kantýny v Parním městě
+[MÁ] Otis       – starý mentor, mechanik
+[MÁ] Mira       – velitelka odboje v Základně
+[MÁ] Brann      – odboj, Základna
+[MÁ] Elda       – Smallville
+[MÁ] Tobi       – kluk ze Smallville
+[MÁ] Rusty      – horník v dolech
+[MÁ] Vesper     – inženýrka odboje (i portrét pro vysílačku)
+[MÁ] Hron       – dělník z kantýny v Parním městě
 [KÓD]            Obecné NPC (npc_base)
-(teď 24×24 sprite a 32×32 portrét, generované tools/create_story_npcs.py)
+(sprite 2 × 24×24, nádech a výdech, a portrét 32×32; i Kvido a Nela; tools/create_npc_assets.py)
 
 ==================================================
 6. PASTI A PŘEKÁŽKY (stavy v závorce)

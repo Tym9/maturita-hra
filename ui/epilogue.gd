@@ -89,6 +89,8 @@ func _stage(spec: Dictionary):
 		var s := Sprite2D.new()
 		s.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		s.texture = _robin_texture() if who[0] == "robin" else load("res://assets/npc/%s_sprite.png" % ("nela" if who[0] == "miner" else who[0]))
+		if who[0] != "robin":
+			s.hframes = 2 # dýchání, tady stačí první snímek
 		if who[0] == "miner":
 			s.modulate = Color(0.45, 0.45, 0.55)
 		s.scale = Vector2.ONE * 48.0 / s.texture.get_height()
