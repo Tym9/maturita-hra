@@ -12,8 +12,6 @@ const FLASH := Color(3.5, 3.5, 3.5) # zásah
 const ECHO := Color(0.62, 0.3, 1.0) # stín hráče
 const ECHO_RIM := Color(7.0, 2.5, 11.0)
 
-const PLAYER_SCALE := 0.1875 # jako Sprite2D v player.tscn
-
 var on: CanvasItem
 var tint := Color.WHITE
 var shift := Vector2.ZERO
@@ -46,7 +44,7 @@ func echo(tex: Texture2D, at: Vector2, flip: Vector2, alpha: float, flashing := 
 	if tex == null:
 		return
 	var size := tex.get_size()
-	var body := part.bind(tex, Rect2(Vector2.ZERO, size), at, size / 2.0, 0.0, flip * PLAYER_SCALE)
+	var body := part.bind(tex, Rect2(Vector2.ZERO, size), at, size / 2.0, 0.0, flip)
 	rim(body, alpha * 0.6, ECHO_RIM)
 	tint = Color(FLASH if flashing else ECHO, alpha)
 	body.call()

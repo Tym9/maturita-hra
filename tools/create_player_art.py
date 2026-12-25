@@ -1,166 +1,169 @@
-"""Vystínovaná verze hráče: vezme snímky z assets/aseprite (Matějovy kresby i create_player_anims.py) a uloží je
-do assets/player. Pózy a obrys zůstávají, plochy dostanou odstíny, vlasy prameny, obličej oči, kalhoty opasek.
-Originály nemění. Po změně create_player_anims.py spustit znovu. Spuštění: python tools/create_player_art.py [náhled.png]"""
-import os
-import sys
+"""Hráč do assets/player ve stylu Celeste: 1 pixel kresby = 1 pixel hry, dva odstíny na materiál, tmavý obrys,
+dlouhé vlasy složené z kruhů. Snímek 32x32, střed je střed hitboxu 14x18, chodidla na řádku 24. Matějovy originály
+v assets/aseprite nemění. Spuštění: python tools/create_player_art.py [náhled.png]"""
+from make_room_tiles import rgb
+from pixel_art import art, beside, blank, blit, finish, outline, save
 
-from create_player_anims import PAL as SOURCE
-from make_room_tiles import read_png, rgb, write_png
+PAL = {
+    "h": rgb("#8a4a36"), "H": rgb("#5e2f2c"),  # vlasy
+    "f": rgb("#f2c9a0"), "F": rgb("#cf9474"), "k": rgb("#2a1a2c"),  # pleť, oko
+    "r": rgb("#d8432f"), "R": rgb("#982a34"),  # košile
+    "b": rgb("#3f68b4"), "B": rgb("#2a437e"),  # kalhoty
+    "o": rgb("#6a4030"), "O": rgb("#452a28"),  # boty
+    "y": rgb("#e0b458"), "Y": rgb("#9a6a30"), "s": rgb("#a4a8b8"), "S": rgb("#62667a"),  # mosaz, ocel
+}
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets")
-SHEETS = {"postava": 3, "chuze": 8, "lezeni": 4, "SKOK": 9, "skrceni": 2, "zed": 1, "hasak": 3, "vrtak": 3, "hak": 2, "dash": 1, "zasah": 1}
-LETTER = {v: k for k, v in SOURCE.items()}
-
-# Odstíny od světla do stínu, poslední je obrys
-HAIR = ("#b87850", "#8e5440", "#6c3c34", "#4a2830", "#24121a")
-SKIN = ("#fff6d8", "#fde4b8", "#eebf92", "#c98a6c", "#5a2c30")
-COAT = ("#ff8a50", "#e84a2a", "#bc2c2a", "#861c2c", "#380c1a")
-JEANS = ("#5a90e0", "#2f62b8", "#1f4688", "#16305e", "#0a1530")
-BOOT = ("#a8683e", "#7e4a30", "#5c3426", "#40241e", "#1c0e12")
-BELT = ("#e8c070", "#8a5a30")
-GROUPS = {"hair": ("A", HAIR), "inner": ("E", HAIR), "skin": ("DGK", SKIN), "coat": ("CJ", COAT), "sleeve": ("H", COAT), "jeans": ("FI", JEANS), "boot": ("", BOOT)}
-
-
-def load(name):
-    """Snímky listu jako mřížky 32x32 písmen palety (export je ve 4x)."""
-    px = read_png(os.path.join(ROOT, "aseprite", name + ".png"))
-    get = lambda x, y: tuple(px[y * 4][x * 4])
-    return [[[LETTER.get("#%02x%02x%02x" % get(i * 32 + x, y)[:3], "B") if get(i * 32 + x, y)[3] else "." for x in range(32)]
-             for y in range(32)] for i in range(SHEETS[name])]
-
-
-def islands(cells):
-    """Souvislé ostrovy buněk (4 směry)."""
-    left, out = set(cells), []
-    while left:
-        stack, island = [left.pop()], set()
-        while stack:
-            x, y = stack.pop()
-            island.add((x, y))
-            for n in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
-                if n in left:
-                    left.remove(n)
-                    stack.append(n)
-        out.append(island)
-    return out
-
-
-def shade(frame):
-    at = lambda letters: {(x, y) for y in range(32) for x in range(32) if frame[y][x] in letters}
-    part = {k: at(v[0]) for k, v in GROUPS.items()}
-    jeans, coat = part["jeans"], part["coat"]
-    waist = max([y for _, y in coat], default=20)
-    for island in islands(part["hair"]):  # hnědá pod pasem bez spojení s hlavou jsou boty
-        if min(y for _, y in island) > waist:
-            part["boot"] |= island
-    part["hair"] -= part["boot"]
-    out = {}
-
-    def tone(kind, p, k):
-        out[p] = rgb(GROUPS[kind][1][max(0, min(3, k))])
-
-    for kind, cells in part.items():
-        for island in islands(cells):
-            top = min(y for _, y in island)
-            for x, y in island:
-                run = lambda dx, dy: next(n for n in range(33) if (x + dx * (n + 1), y + dy * (n + 1)) not in island)
-                l, r, u, d = run(-1, 0), run(1, 0), run(0, -1), run(0, 1)
-                wide = l + r + 1
-                side = l / max(1, wide - 1) if wide > 1 else 0.5  # 0 = levý kraj (světlo), 1 = pravý
-                if kind == "hair":
-                    strand = (0, 1, 1, 2, 1, 1, 2, 1, 2, 2)[(l + (y - top) // 5) % 10]
-                    k = strand + (1 if r == 0 and wide > 2 else 0) + (1 if d < 2 and y > top + 8 else 0)
-                    if wide < 4: k = max(k, 2)
-                    if y - top in (2, 3) and 0.15 < side < 0.7: k = 0 if (x + y) % 3 else 1  # lesk na temeni
-                    elif u == 0 and y - top < 8: k = min(k, 1)
-                elif kind == "inner":
-                    k = 3 if (x + y // 2) % 4 else 2
-                elif kind == "skin":
-                    k = 0 if l == 0 and u == 0 and wide > 2 else 2 if (r == 0 and wide > 2) or (d == 0 and wide > 2) else 1
-                    if frame[y][x] == "G": k = 3 if d else 2
-                elif kind == "coat":
-                    k = 0 if (u == 0 or l == 0) and side < 0.5 and wide > 3 else 1 if side < 0.62 else 2
-                    if d == 0 or (r == 0 and wide > 3): k = max(k, 2) + (d == 0 and side > 0.5)
-                    if wide > 9 and d in (2, 3) and x % 5 == (y % 2) + 1: k += 1  # záhyby nad pasem
-                elif kind == "sleeve":
-                    k = 1 if l == 0 and wide > 1 else 2 if r or wide == 1 else 3
-                elif kind == "jeans":
-                    k = 1 if frame[y][x] == "I" or (l == 0 and wide > 3) else 3 if (r == 0 and wide > 3) or (d == 0 and wide > 6) else 2
-                    if frame[y][x] == "I" and u < 2: k = 0
-                else:
-                    k = 0 if u == 0 and l < 2 else 3 if d == 0 else 2 if side > 0.6 else 1
-                tone(kind, (x, y), k)
-    for x, y in at("J"):  # knoflíky a jiskry
-        out[x, y] = rgb("#ffd070" if (x, y - 1) in coat or (x, y + 1) in coat else SOURCE["J"])
-    # opasek: první řádek kalhot, kde je jich víc vedle sebe
-    rows = [y for y in range(32) if sum((x, y) in jeans for x in range(32)) >= 4]
-    if rows:
-        xs = [x for x in range(32) if (x, rows[0]) in jeans]
-        for x in xs: out[x, rows[0]] = rgb(BELT[1])
-        mid = xs[len(xs) // 2]
-        for x in (mid - 1, mid): out[x, rows[0]] = rgb(BELT[0])
-    face(frame, part, out)
-    far = [i for i in islands(at("L"))  # závit vrtáku a čáry rychlosti nejsou končetina
-           if len({y for _, y in i}) > 1 and not any((x + a, y) in at("MNO") for x, y in i for a in (-1, 1))]
-    for x, y in at("L"): out[x, y] = rgb(SOURCE["N"] if len(at("MNO")) < 9 else SOURCE["L"])
-    low = max((y for i in far for _, y in i), default=0)
-    for x, y in set().union(*far):  # vzdálená ruka a noha ve stínu
-        out[x, y] = rgb("#3e1420" if y <= waist - 3 else "#24161a" if y >= low - 1 and y > 27 else "#14264a" if (x + 1, y) in at("L") else "#0e1b38")
-    for x, y in at("MNOPQ"): out[x, y] = rgb(SOURCE[frame[y][x]])
-    for x, y in at("B"):  # obrys v nejtmavším odstínu sousední plochy
-        near = [k for a, b in ((x, y + 1), (x + 1, y), (x - 1, y), (x, y - 1)) for k in part if (a, b) in part[k]]
-        out[x, y] = rgb(GROUPS[near[0]][1][4]) if near else rgb("#0c0a10")
-    return out
-
-
-def face(frame, part, out):
-    """Oči, tvář a pusa. Zepředu je kolem obličeje stín vlasů (E), z boku je nos na nejširším řádku."""
-    heads = [i for i in islands(part["skin"]) if len(i) >= 12]
-    if not heads: return
-    skin = min(heads, key=lambda i: min(y for _, y in i))
-    x0, x1, y0 = min(x for x, _ in skin), max(x for x, _ in skin), min(y for _, y in skin)
-    eye, lash, blush, lip = rgb("#2a1a2c"), rgb("#6a3c3a"), rgb("#f4a07c"), rgb("#b4604e")
-    if part["inner"]:
-        for x in (x0 + 3, x1 - 3):
-            out[x, y0 + 2] = out[x, y0 + 3] = eye
-        out[x0 + 2, y0 + 2] = out[x1 - 2, y0 + 2] = lash
-        out[(x0 + x1) // 2, y0 + 5] = out[(x0 + x1) // 2 + 1, y0 + 5] = lip
-        out[x0 + 1, y0 + 4] = out[x0 + 2, y0 + 4] = out[x1 - 1, y0 + 4] = out[x1 - 2, y0 + 4] = blush
-    else:
-        wide = max(range(y0, y0 + 6), key=lambda y: sum((x, y) in skin for x in range(32)))
-        nose = (max(x for x in range(32) if (x, wide) in skin), wide)
-        for y in (nose[1] - 1, nose[1]):
-            if (nose[0] - 2, y) in skin: out[nose[0] - 2, y] = eye
-        if (nose[0] - 3, nose[1] + 1) in skin: out[nose[0] - 3, nose[1] + 1] = blush
-        if (nose[0] - 1, nose[1] + 2) in skin: out[nose[0] - 1, nose[1] + 2] = lip
+HEAD = """
+...hhhh...
+.hhhhhhhh.
+hhhhhhhhhh
+hhhhhhhhhh
+hhhhhffhfh
+hhhhfkffkf
+hhhhfkffkf
+HhhhFfffff
+.HHhhFfff.
+"""
+HURT = HEAD.replace("hhhhfkffkf\nhhhhfkffkf", "hhhhffffff\nhhhhkkffkk")
+TORSO = """
+.rrrr.
+rrrrrr
+rrrrrR
+rrrrrR
+.rrrR.
+"""
+SWAP = str.maketrans("bBoO", "BbOo")  # druhá půlka kroku: prohozená bližší a vzdálenější noha
+STAND = """
+...bbbbBB...
+...bbb.BB...
+...bb..BB...
+...ooo.OOO..
+"""
+WALK = ("""
+...bbbbB....
+..BBB.bbb...
+.OBB...bbo..
+.OO.....oo..
+""", """
+...bbbbB....
+..BBbbb.....
+OBB.bb......
+OO..ooo.....
+""", """
+....bbbb....
+....bbBB....
+..OBbb......
+..O.ooo.....
+""", """
+...bbbBBB...
+...bb..BB...
+..bbb..BOO..
+..ooo.......
+""")
+CLIMB = """
+...bbbbb....
+...bbbBBBB..
+...bb...BO..
+..oo.....O..
+"""
+TUCK = """
+...bbbbbb...
+...BBBbbb...
+...OO.bbo...
+.......oo...
+"""
+HANG = """
+...bbbbBB...
+...bbb.BB...
+..obb..BO...
+..oo...OO...
+"""
+SQUAT = """
+...bbbbbbB..
+..bbbbbBBB..
+..ooo..OOO..
+"""
+DASH = """
+....bbbbb...
+..bbbbBB....
+.oobb.BB....
+.o...OO.....
+"""
+LUNGE = """
+...bbbbBB...
+..bbb..BBB..
+.bbb....BB..
+.ooo....OOO.
+"""
+ARM = {  # bližší ruka: posun od levého horního rohu trupu a kresba
+    "down": (2, 1, "RR\nRR\nRR\nff"), "back": (0, 1, ".RR\nRR.\nRR.\nff."), "front": (2, 1, "RR..\n.RRf\n..Rf"),
+    "ahead": (2, 1, "RRRR\nRRRRff\n....ff"), "up": (3, -4, ".....ff\n.....ff\n....RR\n..RRR\nRRRR"), "reach": (3, -1, ".....ff\n...RRff\nRRRRR"),
+    "grip": (3, 1, "RRRRff\n.RRRff"), "fling": (3, 0, "....ff\n.RRRR\nRRR"), "tail": (-3, 2, "..RR\n.RRR\nff.."),
+}
+FAR = {k: (x + 1, y, t.replace("r", "R").replace("f", "F")) for k, (x, y, t) in ARM.items()}
+HAIR = {  # kruhy od temene ke konečkům: x, y vůči levému hornímu rohu hlavy, poloměr
+    "rest": ((3, 7, 3.2), (2, 10, 2.8), (1.6, 12.5, 2.3), (1.4, 14.4, 1.4)),
+    "sway": ((3, 7, 3.2), (1.6, 10, 2.8), (0.8, 12.2, 2.3), (0.2, 14, 1.4)),
+    "run": ((3, 6.5, 3.2), (1, 9, 2.8), (-1, 11, 2.3), (-2.6, 12.4, 1.4)),
+    "lift": ((3, 5.5, 3.2), (0.6, 7, 2.8), (-1.6, 7.6, 2.3), (-3.4, 7, 1.4)),
+    "fly": ((2, 4.5, 3.2), (-1, 5.2, 2.8), (-4, 6, 2.3), (-6.6, 6.2, 1.5)),
+    "fall": ((3, 5, 3.2), (0, 5.4, 2.8), (-2.6, 4.2, 2.3), (-4.4, 2.6, 1.5)),
+}
+WRENCH = "ss.ss\nsssSS\n.sSS.\n..sS.\n..sS.\n..sS."
+WRENCH_FLAT = ".....ss\nsssss..\nSSSSS..\n.....SS"
+LAUNCHER = "yyyysss\nYYYYSS."
 
 
-def main():
-    os.makedirs(os.path.join(ROOT, "player"), exist_ok=True)
-    rows = []
-    for name, count in SHEETS.items():
-        frames = load(name)
-        done = [shade(f) for f in frames]
-        for f, d in zip(frames, done):  # obrys postavy se nesmí změnit, sedí na něj hitbox
-            assert set(d) == {(x, y) for y in range(32) for x in range(32) if f[y][x] != "."}, name
-        px = [[done[x // 128].get((x % 128 // 4, y // 4), (0, 0, 0, 0)) for x in range(128 * count)] for y in range(128)]
-        write_png(os.path.join(ROOT, "player", name.lower() + ".png"), px)
-        rows.append((frames, done))
-    if len(sys.argv) > 1:  # náhled: originál, pod ním nová verze
-        z, bg, cells = 6, rgb("#4a4048"), []
-        for frames, done in rows:
-            for f, d in zip(frames, done):
-                cells.append(({(x, y): rgb(SOURCE[f[y][x]]) for y in range(32) for x in range(32) if f[y][x] != "."}, d))
-        out = []
-        for i in range(0, len(cells), 10):
-            for k in (0, 1):
-                for y in range(1, 32):
-                    line = [c[k].get((x, y), bg) for c in cells[i:i + 10] for x in range(3, 32)]
-                    line = [c for c in line + [bg] * (290 - len(line)) for _ in range(z)]
-                    out += [line] * z
-        write_png(sys.argv[1], out)
-    print("Hotovo: assets/player,", sum(SHEETS.values()), "snímků")
+def drill(phase):
+    """Brusný kužel přes půl postavy, šikmé pruhy se posouvají dopředu."""
+    half = (4, 4, 4, 3, 3, 2, 2, 1, 1, 0)
+    rows = ["".join("sSs"[(x * 2 + y + phase) % 3] if -half[x] <= y < max(1, half[x]) else "." for x in range(10)) for y in range(-4, 4)]
+    return "\n".join(("yyY" if y < 5 else "YYY") + r for y, r in enumerate(rows))
 
 
-if __name__ == "__main__":
-    main()
+def frame(legs=STAND, dx=0, dy=0, arm="down", far=None, hair="rest", head=HEAD, hx=0, hy=0, low=21, lx=0, tool=None):
+    """dx, dy posune trup s hlavou, hx, hy jen hlavu; low je první řádek nohou, lx jejich posun; tool = (kresba, x, y)."""
+    px = blank(32, 32)
+    tx, ty = 13 + dx, 16 + dy
+    x0, y0 = tx - 2 + hx, ty - 9 + hy
+    for color, off, less in (("H", 0, 0), ("h", 0.6, 0.35)):
+        for cx, cy, r in HAIR[hair]:
+            for y in range(32):
+                for x in range(32):
+                    if (x - x0 - cx + off) ** 2 + (y - y0 - cy + off) ** 2 <= (r - less) ** 2 and (off == 0 or px[y][x][3]): px[y][x] = PAL[color]
+    put = lambda text, x, y: blit(px, art(text, PAL), x, y)
+    if far: put(FAR[far][2], tx + FAR[far][0], ty + FAR[far][1])
+    if low == 21: put(legs, 10 + lx, 21)
+    if dy < 0: put(TORSO, tx, ty + 1)  # protažený pas, ať mezi trupem a nohama není díra
+    put(TORSO if low == 21 else ".rrrr.\nrrrrrr\nrrrrrR", tx, ty)
+    if low > 21: put(legs, 10 + lx, low)  # v podřepu jsou kolena před trupem
+    put(head, x0, y0)
+    if tool: put(*tool)
+    if arm: put(ARM[arm][2], tx + ARM[arm][0], ty + ARM[arm][1])
+    outline(px)
+    return px
+
+
+walk = [frame(legs, 0, dy, arm, far, hair) for legs, dy, arm, far, hair in (
+    (WALK[0], 0, "back", "front", "run"), (WALK[1], 1, "back", "front", "sway"), (WALK[2], 0, "down", None, "sway"), (WALK[3], -1, "down", None, "run"),
+    (WALK[0].translate(SWAP), 0, "front", None, "run"), (WALK[1].translate(SWAP), 1, "front", None, "sway"),
+    (WALK[2].translate(SWAP), 0, "down", None, "sway"), (WALK[3].translate(SWAP), -1, "down", None, "run"))]
+climb = [frame(CLIMB, 1, 0, "up", "grip", lx=1), frame(HANG, 1, -1, "reach", None, "sway", lx=1),
+         frame(CLIMB.translate(SWAP), 1, 0, "grip", "up", lx=1), frame(HANG.translate(SWAP), 1, -1, "reach", None, "sway", lx=1)]
+jump = [frame(STAND, 0, 1, "back"), frame(HANG, 0, -1, "back"), frame(HANG, 0, -1, "back"), frame(TUCK, 0, -1, "front", None, "sway"),
+        frame(TUCK, 0, -1, "front", None, "run"), frame(TUCK, 0, -1, "front", None, "lift"), frame(HANG, 0, -1, "fling", None, "lift"),
+        frame(HANG, 0, -1, "fling", None, "fall"), frame(HANG, 0, -1, "fling", None, "fall")]
+for name, frames in {
+    "postava": [frame(), frame(dy=1), frame(dy=1, hair="sway")],
+    "chuze": walk, "lezeni": climb, "skok": jump,
+    "skrceni": [frame(SQUAT, 0, 3, "", low=22), frame(SQUAT, 0, 5, "", hair="run", low=22)],
+    "zed": [frame(CLIMB, 1, 0, "reach", "grip", lx=1)],
+    "hasak": [frame(STAND, 0, 0, "up", tool=(WRENCH, 19, 6)), frame(LUNGE, 1, 1, "ahead", hair="lift", tool=(WRENCH_FLAT, 21, 17)),
+              frame(LUNGE, 1, 1, "front", hair="run", tool=(WRENCH_FLAT, 20, 19))],
+    "vrtak": [frame(LUNGE, -2, 1, "ahead", hair="run", tool=(drill(p), 17, 15)) for p in (0, 1, 2)],
+    "hak": [frame(STAND, 0, 0, "ahead", tool=(LAUNCHER, 19, 17)), frame(DASH, 0, -1, "up", hair="lift", tool=(LAUNCHER, 21, 11))],
+    "dash": [frame(DASH, 2, 1, "tail", None, "fly", hx=1, hy=1, lx=1)],
+    "zasah": [frame(HANG, -1, -1, "fling", "ahead", "fall", HURT, hx=-1)],
+}.items():
+    save("player/%s.png" % name, beside(*frames))
+finish()

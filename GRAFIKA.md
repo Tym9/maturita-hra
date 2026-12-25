@@ -6,7 +6,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 ==================================================
 1. HRÁČ (Robin, z odboje)
 ==================================================
-(hra čte vystínované listy z assets/player/, dělá je tools/create_player_art.py z originálů v assets/aseprite/)
+(hra čte listy z assets/player/, snímky 32×32 ve stylu Celeste z tools/create_player_art.py; originály z Aseprite v assets/aseprite/ zůstávají jako předloha)
 [MÁ]    stání / idle (3)                – assets/aseprite/postava.png (snímky 128×128)
 [MÁ]    chůze / běh (8)                 – chuze.png
 [MÁ]    skok (9)                        – SKOK.png
@@ -80,7 +80,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [MÁ] Vesper     – inženýrka odboje (i portrét pro vysílačku)
 [MÁ] Hron       – dělník z kantýny v Parním městě
 [KÓD]            Obecné NPC (npc_base)
-(sprite 2 × 32×32 ve stejné jemnosti jako hráč, nádech a výdech, a portrét 32×32; i Kvido a Nela; tools/create_npc_assets.py)
+(sprite 2 × 24×24 ve stylu Celeste jako hráč, nádech a výdech, a plochý portrét 32×32; i Kvido a Nela; tools/create_npc_assets.py)
 
 ==================================================
 6. PASTI A PŘEKÁŽKY (stavy v závorce)

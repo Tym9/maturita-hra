@@ -246,9 +246,8 @@ func _build_camp():
 	var player := (load("res://player.tscn") as PackedScene).instantiate()
 	var robin := AnimatedSprite2D.new()
 	robin.sprite_frames = player.get_node("Sprite2D").sprite_frames
-	robin.scale = player.get_node("Sprite2D").scale
 	player.free()
-	robin.position = Vector2(50, 1)
+	robin.position = Vector2(50, 4)
 	_camp.add_child(robin)
 	robin.play(&"idle")
 

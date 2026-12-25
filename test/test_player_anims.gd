@@ -1,6 +1,6 @@
 extends SceneTree
 
-## Animace hráče: každá animace z Player.EXTRA_ANIMS je ve SpriteFrames se správným počtem snímků 128×128
+## Animace hráče: každá animace z Player.EXTRA_ANIMS je ve SpriteFrames se správným počtem snímků 32×32
 ## a pick_animation() vybírá podle stavu (vzduch = skok, zeď, lezení, dash, hák, úder, vrták, zásah,
 ## skrčení, chůze, stání). Úder hasákem a zásah spustí svou animaci i skutečnou akcí.
 ## Hráč stojí v prázdném světě s podlahou, nic se neukládá (save.json a progress.json se pro jistotu vrátí).
@@ -50,8 +50,8 @@ func _run():
 		var ok: bool = frames.has_animation(anim) and frames.get_frame_count(anim) == want
 		if ok:
 			var tex := frames.get_frame_texture(anim, 0)
-			ok = tex != null and tex.get_size() == Vector2(128, 128)
-		_ok(ok, "animace %s: %d snímků 128×128" % [anim, want])
+			ok = tex != null and tex.get_size() == Vector2(32, 32)
+		_ok(ok, "animace %s: %d snímků 32×32" % [anim, want])
 
 	_ok(p.is_on_floor(), "hráč stojí na podlaze")
 	p.set_physics_process(false) # stav nastavuje test, ne vstup a fyzika

@@ -72,8 +72,8 @@ def finish():
         out, bg, zoom = [], rgb("#4a4048"), 6
         for px in sheets.values():
             for row in px:
-                line = [(c if c[3] else bg) for c in (row + [CLEAR] * 160)[:160] for _ in range(zoom)]
+                line = [(c if c[3] else bg) for c in (row + [CLEAR] * 288)[:288] for _ in range(zoom)]
                 out += [line] * zoom
-            out += [[bg] * 160 * zoom] * zoom * 2
+            out += [[bg] * 288 * zoom] * zoom * 2
         write_png(sys.argv[1], out)
     print("Hotovo:", ", ".join(sheets))

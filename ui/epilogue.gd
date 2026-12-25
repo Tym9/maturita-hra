@@ -93,8 +93,8 @@ func _stage(spec: Dictionary):
 			s.hframes = 2 # dýchání, tady stačí první snímek
 		if who[0] == "miner":
 			s.modulate = Color(0.45, 0.45, 0.55)
-		s.scale = Vector2.ONE * 48.0 / s.texture.get_height()
-		s.position = Vector2(who[1], FLOOR_Y - 22.0 - (26.0 if who[0] == "kvido" else 0.0))
+		s.scale = Vector2(2, 2)
+		s.position = Vector2(who[1], FLOOR_Y - (18.0 if who[0] == "robin" else 16.0) - (26.0 if who[0] == "kvido" else 0.0))
 		actors.add_child(s)
 	queue_redraw()
 

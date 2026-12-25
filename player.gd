@@ -190,8 +190,8 @@ const GridInventory = preload("res://mechanics/grid_inventory.gd")
 const ItemData = preload("res://mechanics/item_data.gd")
 var grid_inventory = GridInventory.new(6, 4, true)
 
-## Animace navíc ke snímkům v player.tscn (stání, chůze, skok, lezení): list v assets/player (snímky 128×128
-## vedle sebe, generuje tools/create_player_anims.py) → [soubor, snímky, snímků za sekundu, dokola].
+## Animace navíc ke snímkům v player.tscn (stání, chůze, skok, lezení): list v assets/player (snímky 32×32
+## vedle sebe, generuje tools/create_player_art.py) → [soubor, snímky, snímků za sekundu, dokola].
 const EXTRA_ANIMS := {
 	&"crouch": ["skrceni", [0, 1], 14.0, false],
 	&"wall": ["zed", [0], 1.0, false],
@@ -603,7 +603,7 @@ func pick_animation() -> StringName:
 		return &"idle"
 	if is_grabbing_wall and not is_on_floor():
 		return &"climb" if absf(velocity.y) >= 1.0 else &"wall"
-	if not is_on_floor(): # nahoru i při pádu Matějova animace skoku (vlastní snímek pádu se nelíbil)
+	if not is_on_floor(): # nahoru i při pádu animace skoku (vlastní snímek pádu se nelíbil)
 		return &"jump"
 	if is_crouching:
 		return &"crouch"
@@ -624,7 +624,7 @@ func _add_animations():
 		for i in d[1]:
 			var tex := AtlasTexture.new()
 			tex.atlas = sheet
-			tex.region = Rect2(i * 128, 0, 128, 128)
+			tex.region = Rect2(i * 32, 0, 32, 32)
 			frames.add_frame(anim, tex)
 
 ## Fialový stín na místě, kudy hráč při dashi proletěl (zmizí za 0,22 s).
