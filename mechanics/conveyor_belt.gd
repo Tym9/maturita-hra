@@ -6,6 +6,9 @@ extends StaticBody2D
 ## `speed` (constant_linear_velocity); seskok do 0.1 s přičte rychlost pásu (player.set_lift_velocity).
 ## Šipky na pásu ukazují směr. Počátek = levý horní roh, `width` v dlaždicích, záporná `speed` = doleva.
 
+const FRAME := preload("res://assets/props/belt.png")
+const MOVE := preload("res://assets/props/belt_move.png") # řádek 0 doprava, 1 doleva
+const WHEEL := preload("res://assets/props/belt_wheel.png")
 const TILE := 16.0
 
 @export var width: int = 4:
@@ -14,6 +17,7 @@ const TILE := 16.0
 		queue_redraw()
 @export var speed: float = 60.0
 
+var frame_box := PropArt.bar(FRAME, 8)
 var rider_area: Area2D = null
 var anim: float = 0.0
 
@@ -48,16 +52,11 @@ func _physics_process(delta):
 
 func _draw():
 	var w := width * TILE
-	draw_rect(Rect2(0, 0, w, TILE), Color(0.25, 0.22, 0.24))
-	draw_rect(Rect2(0, 0, w, 3), Color(0.4, 0.36, 0.34))
-	# Šipky plují ve směru pásu
-	var dir := signf(speed) if speed != 0.0 else 1.0
-	var step := 10.0
-	var shift := fposmod(anim * speed, step)
-	var x := shift
-	while x < w:
-		var tip := Vector2(x + 3.0 * dir, 8)
-		draw_polyline(PackedVector2Array([Vector2(x - 2.0 * dir, 5), tip, Vector2(x - 2.0 * dir, 11)]), Color(0.85, 0.65, 0.28), 1.0)
-		x += step
-	for rx in [4.0, w - 4.0]:
-		draw_circle(Vector2(rx, 8), 3.0, Color(0.55, 0.4, 0.2))
+	draw_style_box(frame_box, Rect2(0, 0, w, TILE))
+	# Články a šipky plují ve směru pásu (vzor se opakuje po 8 px)
+	var from := Rect2(floorf(fposmod(-anim * speed, TILE)), 16.0 if speed < 0.0 else 0.0, TILE, TILE)
+	for i in width:
+		draw_texture_rect_region(MOVE, Rect2(i * TILE, 0, TILE, TILE), from)
+	var turn := Rect2(8.0 * (int(anim * absf(speed) / 6.0) % 2), 0, 8, 8)
+	for x in [0.0, w - 8.0]:
+		draw_texture_rect_region(WHEEL, Rect2(x, 6, 8, 8), turn)

@@ -7,6 +7,7 @@ extends Node2D
 ## Zabíjí jen během pádu. Počátek = horní střed kamene. Obnoví se při room_reset
 ## (skupina "room_reset": kamera ho po smrti v místnosti postaví znovu ze scény).
 
+const TEXTURE := preload("res://assets/props/rock.png") # klid, uvolněný
 const TILE := 16.0
 const HITBOX_MARGIN := 3.0
 
@@ -129,14 +130,6 @@ func _draw():
 		draw_rect(Rect2(-size.x / 2.0, size.y, size.x, trigger_length * TILE), Color(1.0, 0.5, 0.2, 0.12))
 	if state == State.GONE:
 		return
-	var shake := Vector2(randf_range(-1.5, 1.5), 0.0) if state == State.SHAKING else Vector2.ZERO
-	var o := Vector2(0.0, travelled) + shake
-	var hw := size.x / 2.0
-	var poly := PackedVector2Array([o + Vector2(-hw, 0), o + Vector2(hw, 0), o + Vector2(hw - 2, size.y * 0.7),
-		o + Vector2(hw * 0.3, size.y), o + Vector2(-hw * 0.4, size.y - 1), o + Vector2(-hw + 1, size.y * 0.6)])
-	draw_colored_polygon(poly, Color(0.42, 0.36, 0.33))
-	draw_polyline(poly + PackedVector2Array([poly[0]]), Color(0.2, 0.15, 0.13), 1.0)
-	# Žhavé praskliny: nebezpečný předmět = oranžová
-	var crack := Color(1.0, 0.45, 0.15) if state != State.IDLE else Color(0.75, 0.35, 0.15)
-	draw_line(o + Vector2(-hw * 0.5, size.y * 0.3), o + Vector2(0, size.y * 0.55), crack, 1.0)
-	draw_line(o + Vector2(0, size.y * 0.55), o + Vector2(hw * 0.4, size.y * 0.35), crack, 1.0)
+	var shake := randf_range(-1.5, 1.5) if state == State.SHAKING else 0.0
+	# Uvolněný kámen má rozžhavené praskliny
+	draw_texture_rect_region(TEXTURE, Rect2(Vector2(-size.x / 2.0 + shake, travelled), size), Rect2(0.0 if state == State.IDLE else 16.0, 0, 16, 16))

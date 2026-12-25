@@ -6,6 +6,7 @@ extends Node2D
 
 enum Kind { LANTERN, BANNER, ANTENNA, DEAD_TREE, BLIGHT_CRYSTAL, CORP_PYLON, FIRE, CORP_BANNER, CLOCK }
 
+const FIRE := preload("res://assets/props/fire.png") # 8 snímků
 const BRASS = Color(0.88, 0.66, 0.28)
 const LAMP = Color(1.0, 0.8, 0.4)
 const TEAL = Color(0.25, 0.85, 0.75)
@@ -67,13 +68,14 @@ func _draw():
 			draw_colored_polygon(PackedVector2Array([Vector2(3, 0), Vector2(7, -9), Vector2(8, 0)]), BLIGHT.darkened(0.35))
 			draw_line(Vector2(2, -20), Vector2(1, -4), Color(0.9, 0.8, 1.0, 0.7), 1.0)
 		Kind.FIRE: # hořící trosky (nálet na tábor) - jen dekorace, nezraňuje
-			var f := sin(t * 11.0) * 1.5
-			draw_circle(Vector2(0, -6), 12.0, Color(1.0, 0.45, 0.1, 0.12))
-			draw_colored_polygon(PackedVector2Array([Vector2(-7, 0), Vector2(-2 + f, -16), Vector2(2, -6), Vector2(5 - f, -13), Vector2(7, 0)]), Color(0.95, 0.35, 0.08))
-			draw_colored_polygon(PackedVector2Array([Vector2(-4, 0), Vector2(0 - f, -10), Vector2(4, 0)]), Color(1.0, 0.8, 0.3))
+			var glow := 13.0 + sin(t * 9.0) + sin(t * 5.3)
+			draw_circle(Vector2(0, -9), glow, Color(1.0, 0.45, 0.1, 0.12))
+			draw_circle(Vector2(0, -7), glow * 0.6, Color(1.0, 0.6, 0.2, 0.12))
+			var frame := (int(t * 11.0) + int(absf(global_position.x) / 16.0) * 3) % 8 # sousední ohně neblikají stejně
+			draw_texture_rect_region(FIRE, Rect2(-13, -33, 26, 34), Rect2(frame * 26.0, 0, 26, 34))
 			for k in 3: # jiskry
 				var y := -fposmod(t * 20.0 + k * 9.0, 28.0)
-				draw_rect(Rect2(Vector2(sin(t * 3.0 + k) * 5.0, y - 14.0), Vector2(1, 1)), Color(1.0, 0.7, 0.3, 0.8))
+				draw_rect(Rect2(Vector2(sin(t * 3.0 + k) * 6.0, y - 20.0), Vector2(1, 1)), Color(1.0, 0.7, 0.3, 0.8))
 		Kind.CORP_PYLON: # korporátní sonda / stožár s rudým okem
 			draw_rect(Rect2(-3, -30, 6, 30), Color(0.22, 0.2, 0.24))
 			draw_rect(Rect2(-5, -32, 10, 4), Color(0.3, 0.28, 0.32))

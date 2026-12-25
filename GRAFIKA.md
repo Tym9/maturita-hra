@@ -38,19 +38,19 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [KÓD] Gravitační krystal        1×1 = 16×16
 [KÓD] Éterický krystal          1×1 = 16×16
 [CHYBÍ] Hák ve hře: hlava háku + lano (tile 1×4 px opakovatelný)
-[KÓD]   Zaměřovač háku (kurzor myši)
+[MÁ]   Zaměřovač háku (kurzor myši)
 
 ==================================================
 3. SBĚRATELNÉ PŘEDMĚTY VE SVĚTĚ
 ==================================================
-[KÓD] Krystal NORMAL (levitace 4–6, třpyt)
-[KÓD] Krystal WINGED (s křídly, mávání 4, odlet)
-[KÓD] Krystal HIDDEN (schovaný / odhalený)
-[KÓD] Krystal GRAND (velký, srdce kapitoly)
-[KÓD] Krystal „duch“ (už sebraný, průhledný)
+[MÁ] Krystal NORMAL (levitace 4–6, třpyt)
+[MÁ] Krystal WINGED (s křídly, mávání 4, odlet)
+[MÁ] Krystal HIDDEN (schovaný / odhalený)
+[MÁ] Krystal GRAND (velký, srdce kapitoly)
+[MÁ] Krystal „duch“ (už sebraný, průhledný)
 [KÓD] Lékárnička ve světě
-[KÓD] Celeste klíč (levitace) + Klíčový blok (zamčený / otevírání)
-[KÓD] Truhla (zavřená / otevřená) + výzva „E“
+[MÁ] Celeste klíč (levitace) + Klíčový blok (zamčený / otevírání)
+[MÁ] Truhla (zavřená / otevřená) + výzva „E“
 [KÓD] Cíl úrovně (zlatý portál / brána)
 
 ==================================================
@@ -85,19 +85,19 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 6. PASTI A PŘEKÁŽKY (stavy v závorce)
 ==================================================
 [MÁ]  Bodáky 16×16 (hazards/spikes.png, 4 varianty) – nahoru / dolů / doleva / doprava
-[KÓD] Parní tryska (klid, syčení – varování, výtrysk páry 4 dlaždice vysoký)
+[MÁ] Parní tryska (klid, syčení – varování, výtrysk páry 4 dlaždice vysoký)
 [MÁ]  Drolící mříž / shnilé prkno 32×16 (hazards/crumble.png) (klid, třes, zřícení, návrat)
-[KÓD] Lis / píst (těleso 32×16, tyč, hlava; rudé varovné světlo, úder)
+[MÁ] Lis / píst (těleso 32×16, tyč, hlava; rudé varovné světlo, úder)
 [KÓD] Ozubená pila + kolejnice
 [KÓD] Teslova cívka ×2 + výboj mezi nimi (klid, rozzáření, výboj)
-[KÓD] Padající kámen (visí, prach + třes, pád, rozpad)
-[KÓD] Roztavená struska (hladina animovaná, bubliny, stoupání)
+[MÁ] Padající kámen (visí, prach + třes, pád, rozpad)
+[MÁ] Roztavená struska (hladina animovaná, bubliny, stoupání)
 [MÁ]  Nestabilní krystalové bodce (hazards/crystal_spikes.png, crystal_seeds.png) (prasklina, žhnoucí prasklina, vysunuté bodce)
-[KÓD] Pružina (klid, stlačená, šikmá varianta)
-[KÓD] Dash střep (plný, vypotřebovaný – tlumený, dorůstání)
-[KÓD] Dopravní pás (levý konec, střed, pravý konec; animované šipky)
+[MÁ] Pružina (klid, stlačená, šikmá varianta)
+[MÁ] Dash střep (plný, vypotřebovaný – tlumený, dorůstání)
+[MÁ] Dopravní pás (levý konec, střed, pravý konec; animované šipky)
 [KÓD] Důlní vozík + kolejnice (jízda, náraz)
-[KÓD] Kotva háku (pevná, pohyblivá, lámavá s prasklinami)
+[MÁ] Kotva háku (pevná, pohyblivá, lámavá s prasklinami)
 [KÓD] Vrtatelná skála (popraskaná dlaždice) + úlomky
 [KÓD] Měch (klid, nafukování) + proudnice větru
 [KÓD] Horský vítr (sněhové proudnice, varování = první vločky)
@@ -160,7 +160,7 @@ Uvnitř hory 2 vrstvy (stěna / konstrukce před ní), 480×352 px, navazují ob
 [KÓD] Suchý / větrem ohnutý strom
 [KÓD] Krystal nákazy (fialový)
 [KÓD] Korporátní stožár s reflektorem
-[KÓD] Oheň / kamna
+[MÁ] Oheň / kamna
 [KÓD] Korporátní prapor (rudý)
 
 ==================================================

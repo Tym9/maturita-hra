@@ -7,6 +7,8 @@ extends Area2D
 
 enum State { IDLE, WARN, BLAST }
 
+const TEXTURE := preload("res://assets/props/vent.png") # snímek = State
+const STEAM := preload("res://assets/props/steam.png") # obláček ve 4 velikostech
 const HITBOX_MARGIN := 3.0
 
 @export var idle_time: float = 2.0
@@ -54,39 +56,23 @@ func _hit_player(player: CharacterBody2D):
 	player.velocity += blast_direction * 260.0
 
 func _draw():
-	# 1. Kovová tryska v podlaze (šířka 16, výška 6)
-	var base_rect = Rect2(-8, -3, 16, 6)
-	draw_rect(base_rect, Color(0.2, 0.16, 0.12, 1.0))
-	draw_rect(Rect2(-7, -2, 14, 4), Color(0.65, 0.42, 0.22, 1.0))
-	draw_rect(base_rect, Color(0.1, 0.08, 0.06, 1.0), false, 1.0)
-
-	# Mřížka trysky
-	draw_line(Vector2(-4, -2), Vector2(-4, 2), Color(0.1, 0.08, 0.06, 1.0), 1.0)
-	draw_line(Vector2(0, -2), Vector2(0, 2), Color(0.1, 0.08, 0.06, 1.0), 1.0)
-	draw_line(Vector2(4, -2), Vector2(4, 2), Color(0.1, 0.08, 0.06, 1.0), 1.0)
-
+	draw_set_transform(Vector2.ZERO, Vector2.UP.angle_to(blast_direction))
 	match current_state:
-		State.IDLE:
-			# Drobné varovné unikání páry
-			var puff_y = -4.0 - fmod(anim_time * 8.0, 10.0)
-			var puff_alpha = 1.0 - (abs(puff_y) / 14.0)
-			draw_circle(Vector2(0, puff_y), 2.5, Color(0.9, 0.95, 1.0, puff_alpha * 0.35))
+		State.IDLE: # drobné unikání páry
+			var t := fmod(anim_time * 0.8, 1.0)
+			_puff(Vector2(0, -7.0 - 9.0 * t), 0, Color(1, 1, 1, 0.5 * (1.0 - t)))
+		State.WARN: # syčí a rozžhaví se
+			for i in 3:
+				var t := fmod(anim_time * 3.0 + i / 3.0, 1.0)
+				_puff(Vector2(randf_range(-2.0, 2.0) + (i - 1) * 3.0, -6.0 - 12.0 * t), 0, Color(1.0, 0.75, 0.5, 1.0 - t))
+		State.BLAST: # sloup páry: u trysky žhavě oranžový, nahoře bílý
+			draw_rect(Rect2(-6.0, -blast_length, 12.0, blast_length), Color(1.0, 0.95, 0.9, 0.35))
+			var count := ceili(blast_length / 4.0)
+			for i in count:
+				var up := fposmod(i * 4.0 + anim_time * 170.0, blast_length)
+				var heat := clampf(1.0 - up / 26.0, 0.0, 1.0)
+				_puff(Vector2(sin(i * 2.4) * 4.0, -4.0 - up), 2 if up < 14.0 else 3, Color.WHITE.lerp(Color(1.0, 0.5, 0.2), heat))
+	draw_texture_rect_region(TEXTURE, Rect2(-9, -6, 18, 7), Rect2(18.0 * current_state, 0, 18, 7))
 
-		State.WARN:
-			# Syčící varování (vibrace a tenké gejzíry)
-			var shake = sin(anim_time * 30.0) * 1.5
-			draw_line(Vector2(shake, -3), Vector2(shake * 1.5, -16), Color(1.0, 0.65, 0.3, 0.7), 1.5)
-			draw_circle(Vector2(0, -5), 4.0, Color(1.0, 0.7, 0.3, 0.35))
-
-		State.BLAST:
-			# Masivní sloup horké páry
-			var wave = sin(anim_time * 24.0) * 2.0
-			var end_pt = blast_direction * blast_length
-
-			# Vnitřní jádro horké páry
-			draw_line(Vector2.ZERO, end_pt, Color(0.95, 0.98, 1.0, 0.85), 10.0)
-			# Vnější chladnější plášť páry
-			draw_line(Vector2.ZERO, end_pt + Vector2(wave, 0), Color(0.8, 0.88, 1.0, 0.45), 16.0)
-			# Oblaka na vrcholu gejzíru
-			draw_circle(end_pt, 7.0 + wave, Color(0.9, 0.95, 1.0, 0.5))
-			draw_circle(end_pt * 0.6, 6.0 - wave, Color(0.9, 0.95, 1.0, 0.4))
+func _puff(at: Vector2, step: int, tint: Color):
+	draw_texture_rect_region(STEAM, Rect2(at - Vector2(6, 6), Vector2(12, 12)), Rect2(step * 12.0, 0, 12, 12), tint)

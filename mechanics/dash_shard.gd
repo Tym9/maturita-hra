@@ -6,6 +6,7 @@ extends Node2D
 ## Pak pohasne a za `regrow_time` doroste; posledních 0.4 s se rozsvěcuje (telegraf návratu).
 ## room_reset ho obnoví hned.
 
+const TEXTURE := preload("res://assets/props/dash_shard.png") # plný, pohaslý
 const WARN_TIME := 0.4
 
 @export var regrow_time: float = 2.5
@@ -47,16 +48,9 @@ func _physics_process(delta):
 
 func _draw():
 	var bob := sin(anim * 3.0) * 1.5
-	var col := Color(0.25, 0.95, 0.8)
-	if used:
-		# Pohaslý obrys; před návratem se rozsvěcuje
-		var a := 0.25 + (0.6 * (1.0 - timer / WARN_TIME) if timer < WARN_TIME else 0.0)
-		col = Color(col.r, col.g, col.b, a)
+	var alpha := 1.0
+	if used: # pohaslý obrys; před návratem se rozsvěcuje
+		alpha = 0.35 + (0.6 * (1.0 - timer / WARN_TIME) if timer < WARN_TIME else 0.0)
 	else:
 		draw_circle(Vector2(0, bob), 9.0, Color(0.25, 0.95, 0.8, 0.18))
-	var pts := PackedVector2Array([Vector2(0, -7 + bob), Vector2(5, bob), Vector2(0, 7 + bob), Vector2(-5, bob), Vector2(0, -7 + bob)])
-	if used:
-		draw_polyline(pts, col, 1.0)
-	else:
-		draw_colored_polygon(pts, col)
-		draw_line(Vector2(0, -5 + bob), Vector2(-2, bob), Color.WHITE, 1.0)
+	draw_texture_rect_region(TEXTURE, Rect2(-6.5, bob - 7.5, 13, 15), Rect2(13.0 if used else 0.0, 0, 13, 15), Color(1, 1, 1, alpha))

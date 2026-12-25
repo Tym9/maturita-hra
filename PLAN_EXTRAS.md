@@ -235,19 +235,20 @@ Bloky, pozadí, nepřátelé, minibossové, Správce, bodáky a drolící ploši
 
 | Pořadí | Co | Kde se to kreslí | Co Matěj řekl |
 |---|---|---|---|
-| 1 | Padající kámen | `mechanics/falling_rock.gd` | „vypadá otřesně“ |
-| 2 | Truhla | `mechanics/chest.gd`, `chest.tscn`, `chest_prompt.gd` | „ve starém stylu“ |
-| 3 | Krystaly jako měna | `mechanics/crystal.gd`, ikona v `ui/crystal_ui.gd`, velké krystaly, `dash_shard.gd` | rework |
-| 4 | Parní trysky | `mechanics/steam_vent.gd` | rework |
-| 5 | Pružiny | `mechanics/pressure_spring.gd` | rework |
-| 6 | Kotevní body pro hák | `mechanics/grapple_point.gd`, zaměřovač `hook_reticle.gd` | „určitě“ |
-| 7 | Lisy | `mechanics/piston_crusher.gd` | přidal po zkoušení |
-| 8 | Pás (dopravník) | `mechanics/conveyor_belt.gd` | přidal po zkoušení |
-| 9 | Zámek na klíč | `mechanics/key_block.gd` (klíč `celeste_key.gd` ve stejném stylu) | přidal po zkoušení |
+| 1 ✔ | Padající kámen | `mechanics/falling_rock.gd` | „vypadá otřesně“ |
+| 2 ✔ | Truhla | `mechanics/chest.gd`, `chest.tscn`, `chest_prompt.gd` | „ve starém stylu“ |
+| 3 ✔ | Krystaly jako měna | `mechanics/crystal.gd`, ikona v `ui/crystal_ui.gd`, velké krystaly, `dash_shard.gd` | rework |
+| 4 ✔ | Parní trysky | `mechanics/steam_vent.gd` | rework |
+| 5 ✔ | Pružiny | `mechanics/pressure_spring.gd` | rework |
+| 6 ✔ | Kotevní body pro hák | `mechanics/grapple_point.gd`, zaměřovač `hook_reticle.gd` | „určitě“ |
+| 7 ✔ | Lisy | `mechanics/piston_crusher.gd` | přidal po zkoušení |
+| 8 ✔ | Pás (dopravník) | `mechanics/conveyor_belt.gd` | přidal po zkoušení |
+| 9 ✔ | Zámek na klíč | `mechanics/key_block.gd` (klíč `celeste_key.gd` ve stejném stylu) | přidal po zkoušení |
 | 10 | Vzhled všech věcí do inventáře (11: hasák, hák, cívka, lékárnička, 3 pilulky, klíč, vrták, 2 krystaly) | `mechanics/item_data.gd` (`icon_symbol`), kreslí `ui/grid_inventory_view.gd`; stejný obrázek i v hotbaru, krámku a na zemi (`health_pack.gd`, `celeste_key.gd`) | „ať mají skin“ |
 | 11 | Ukazatel zdraví a celé HUD | `ui/hearts_ui.gd`, `equip_hotbar_view.gd`, `crystal_ui.gd`, `inventory_ui.gd`, `boss_bar.gd`, texty Smrti / Zabití | rework |
 | 12 | Animace vrtáku | `tools/create_player_anims.py`, funkce `drill()` | vrták má být širší, zabírat půlku postavy, teď je moc úzký |
 | 13 | Postavy (NPC, portréty) a ostatní animace hráče | `tools/create_player_anims.py`, `EXTRA_ANIMS` a `ANIMS` v `player.gd`, skripty NPC v `tools/` | upravit postavy, animace taky |
 
 Pozor u bodu 13: stání, chůzi, skok a lezení nakreslil Matěj sám v Aseprite a dokumentace to tak uvádí. Originály v `assets/aseprite/` nepřepisovat, nové snímky dát vedle a v dokumentaci (§4.17) upravit autorství.
+`HOTOVO 2026-12-25`: body 1–9 a navíc oheň (dekorace při náletu) a láva (`molten_slag.gd`), obojí přidal Matěj během práce.
 Projít přitom i zbytek, co kreslí kód a není v seznamu (ohně při náletu, sloup páry, pila, tesla, vozík, brána, lampy, korouhve), a ukázat Matějovi, co ještě vyčnívá.

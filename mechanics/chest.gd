@@ -6,6 +6,7 @@ extends Area2D
 
 const GridInventory = preload("res://mechanics/grid_inventory.gd")
 const ItemData = preload("res://mechanics/item_data.gd")
+const TEXTURE := preload("res://assets/props/chest.png") # zavřená, otevřená
 
 @export var initial_items: Array[String] = ["wrench", "grapple_hook", "gravity_coil", "health_pack", "mine_key"]
 
@@ -74,31 +75,4 @@ func _on_body_exited(body):
 			chest_window.close_window()
 
 func _draw():
-	# Kreslení truhly (šířka 24px, výška 18px)
-	var base_rect = Rect2(-12, -4, 24, 14)
-	# Tělo truhly - tmavé dřevo
-	draw_rect(base_rect, Color(0.22, 0.14, 0.08, 1.0))
-	draw_rect(Rect2(-10, -2, 20, 10), Color(0.38, 0.24, 0.14, 1.0))
-	
-	# Mosazné pásy a kování
-	var brass_col = Color(0.88, 0.7, 0.28, 1.0)
-	draw_line(Vector2(-12, 1), Vector2(12, 1), brass_col, 1.5)
-	draw_rect(Rect2(-12, -4, 3, 14), brass_col)
-	draw_rect(Rect2(9, -4, 3, 14), brass_col)
-	
-	if is_open:
-		# Otevřené víko vyklopené nahoru
-		var lid_rect = Rect2(-13, -12, 26, 8)
-		draw_rect(lid_rect, Color(0.3, 0.18, 0.1, 1.0))
-		draw_rect(lid_rect, brass_col, false, 1.0)
-		
-		# Zlatá záře ze vnitřku truhly
-		draw_rect(Rect2(-8, -4, 16, 4), Color(1.0, 0.88, 0.35, 0.75))
-		draw_circle(Vector2(0, -2), 6.0, Color(1.0, 0.9, 0.4, 0.3))
-	else:
-		# Zavřené víko
-		var lid_rect = Rect2(-12, -10, 24, 7)
-		draw_rect(lid_rect, Color(0.28, 0.18, 0.1, 1.0))
-		draw_rect(lid_rect, brass_col, false, 1.0)
-		# Zámeček
-		draw_rect(Rect2(-2, -5, 4, 4), Color(1.0, 0.85, 0.3, 1.0))
+	draw_texture_rect_region(TEXTURE, Rect2(-14, -14, 28, 24), Rect2(28.0 if is_open else 0.0, 0, 28, 24))

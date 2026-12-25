@@ -6,6 +6,10 @@ extends Node2D
 ## chvíli ji drží a pomalu zatáhne. 0.4 s předem se těleso třese a kontrolka bliká rudě.
 ## Zabíjí jen vysouvající se / vysunutý píst. Počátek = střed úchytu, `direction` = směr úderu.
 
+const BODY := preload("res://assets/props/crusher_body.png")
+const HEAD_TEXTURE := preload("res://assets/props/crusher_head.png")
+const ROD := preload("res://assets/props/crusher_rod.png")
+const LAMP := preload("res://assets/props/crusher_lamp.png") # klid, výstraha
 const TILE := 16.0
 const HOUSING := 16.0
 const HEAD := 12.0
@@ -32,6 +36,8 @@ const HITBOX_MARGIN := 3.0
 @export var hold_time: float = 0.35
 @export var retract_time: float = 0.6
 
+var body_box := PropArt.bar(BODY, 8)
+var head_box := PropArt.bar(HEAD_TEXTURE, 8)
 var extension: float = 0.0
 var warning: bool = false
 var dangerous: bool = false
@@ -121,12 +127,8 @@ func _draw():
 	# Telegraf: těleso se třese a kontrolka bliká rudě
 	var shake := Vector2(randf_range(-1.0, 1.0), 0.0) if warning else Vector2.ZERO
 	var head_top := _head_top()
-	draw_rect(Rect2(-3.0, HOUSING, 6.0, head_top - HOUSING), Color(0.45, 0.45, 0.5))
-	draw_rect(Rect2(-w / 2.0, head_top, w, HEAD), Color(0.9, 0.35, 0.15))
-	for x in range(int(-w / 2.0) + 2, int(w / 2.0) - 2, 6):
-		draw_rect(Rect2(x, head_top + HEAD - 3.0, 3.0, 3.0), Color(0.3, 0.08, 0.05))
-	draw_rect(Rect2(Vector2(-w / 2.0, 0.0) + shake, Vector2(w, HOUSING)), Color(0.2, 0.18, 0.2))
-	draw_rect(Rect2(Vector2(-w / 2.0, 0.0) + shake, Vector2(w, HOUSING)), Color(0.85, 0.65, 0.28), false, 1.0)
+	draw_texture_rect(ROD, Rect2(-4.0, HOUSING, 8.0, head_top - HOUSING), true)
+	draw_style_box(head_box, Rect2(-w / 2.0, head_top, w, HEAD))
+	draw_style_box(body_box, Rect2(Vector2(-w / 2.0, 0.0) + shake, Vector2(w, HOUSING)))
 	var blink := warning and fmod(BeatClock.time, 0.1) < 0.05 # v editoru je warning false
-	var lamp := Color(1.0, 0.15, 0.1) if blink or dangerous else Color(0.95, 0.55, 0.15)
-	draw_circle(Vector2(0.0, HOUSING / 2.0) + shake, 3.0, lamp)
+	draw_texture_rect_region(LAMP, Rect2(Vector2(-4.0, HOUSING / 2.0 - 4.0) + shake, Vector2(8, 8)), Rect2(8.0 if blink or dangerous else 0.0, 0, 8, 8))

@@ -7,6 +7,8 @@ extends Node2D
 # z háku přičte její rychlost. Křehká (`breakable`): `break_delay` s po zachycení praskne a hák pustí.
 # room_reset křehkou kotvu obnoví.
 
+const TEXTURE := preload("res://assets/props/anchor.png") # klid, zaměřená, křehká, praskající
+
 @export var rail_end: Vector2 = Vector2.ZERO:
 	set(val):
 		rail_end = val
@@ -68,31 +70,24 @@ func on_grappled(player: CharacterBody2D):
 
 func _restore():
 	crack_timer = -1.0
+	queue_redraw()
 	show()
 	if not is_in_group("grapple_points"):
 		add_to_group("grapple_points")
 
 func _draw():
-	if rail_end != Vector2.ZERO:
-		draw_line(home - position, home + rail_end - position, Color(0.55, 0.4, 0.2, 0.6), 1.0)
-	var bronze = Color(0.8, 0.55, 0.2)
-	var radius = 6.0
-	var shake := Vector2.ZERO
-	if crack_timer >= 0.0:
-		shake = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0))
-	if highlighted:
-		bronze = Color(1.0, 0.85, 0.4)
-		radius = 7.0 + sin(time * 8.0)
-		draw_arc(shake, radius + 4.0, 0.0, TAU, 24, Color(1.0, 0.9, 0.5, 0.6), 1.0)
-	draw_circle(shake, radius, Color(0.25, 0.15, 0.08))
-	draw_arc(shake, radius, 0.0, TAU, 24, bronze, 2.0)
-	# Ozubené "ozubené kolo" - čtyři zuby
-	for i in 4:
-		var angle = i * PI / 2.0 + time * 0.5
-		draw_line(shake + Vector2.RIGHT.rotated(angle) * radius, shake + Vector2.RIGHT.rotated(angle) * (radius + 2.5), bronze, 2.0)
-	if breakable:
-		# Křehká kotva: praskliny; po zachycení rudě žhnou (telegraf ulomení)
-		var crack := Color(1.0, 0.3, 0.2) if crack_timer >= 0.0 else Color(0.5, 0.35, 0.25)
-		draw_line(shake + Vector2(-4, -3), shake + Vector2(0, 1), crack, 1.0)
-		draw_line(shake + Vector2(0, 1), shake + Vector2(3, -2), crack, 1.0)
-		draw_line(shake + Vector2(0, 1), shake + Vector2(1, 5), crack, 1.0)
+	if rail_end != Vector2.ZERO: # kolejnice: tmavá tyč s mosaznými nýty
+		var from := home - position
+		draw_line(from, from + rail_end, Color(0.09, 0.07, 0.1), 3.0)
+		draw_line(from, from + rail_end, Color(0.48, 0.32, 0.15), 1.0)
+		for end in [from, from + rail_end]:
+			draw_rect(Rect2(end - Vector2(2, 2), Vector2(4, 4)), Color(0.73, 0.54, 0.24))
+	var cracking := crack_timer >= 0.0
+	var shake := Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) if cracking else Vector2.ZERO
+	var frame := (3 if cracking else 2) if breakable else (1 if highlighted else 0)
+	var tint := Color.WHITE
+	if highlighted: # zaměřená kotva pulzuje světlem
+		var glow := 1.15 + 0.15 * sin(time * 8.0)
+		tint = Color(glow, glow, glow)
+		draw_circle(shake, 12.0, Color(0.44, 0.94, 0.82, 0.2))
+	draw_texture_rect_region(TEXTURE, Rect2(shake - Vector2(9.5, 9.5), Vector2(19, 19)), Rect2(frame * 19.0, 0, 19, 19), tint)

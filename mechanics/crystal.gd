@@ -10,6 +10,9 @@ extends Area2D
 
 enum Variant { NORMAL, WINGED, HIDDEN, GRAND }
 
+const TEXTURE := preload("res://assets/props/crystal.png") # 4 snímky odlesku a obrys
+const GRAND_TEXTURE := preload("res://assets/props/crystal_grand.png")
+const WING := preload("res://assets/props/wing.png")
 const SAFE_GROUND_TIME: float = 0.15
 const GHOST_ALPHA: float = 0.4
 
@@ -251,50 +254,24 @@ static func scene_stats(tree: SceneTree) -> Dictionary:
 	return s
 
 func _draw():
-	var glow_pulse = 1.0 + sin(time * 5.0) * 0.12
-	var r = 6.0 * glow_pulse * (1.6 if variant == Variant.GRAND else 1.0)
+	var grand: bool = variant == Variant.GRAND
+	var sheet := GRAND_TEXTURE if grand else TEXTURE
+	var px := Vector2(sheet.get_width() / 5.0, sheet.get_height())
+	var glow := px.y * 0.5 + sin(time * 5.0)
 	var col := _color()
 	if vision and not is_collected:
-		draw_circle(Vector2.ZERO, r + 7.0, Color(0.8, 0.5, 1.0, 0.18))
-		draw_arc(Vector2.ZERO, r + 7.0, 0.0, TAU, 20, Color(0.85, 0.6, 1.0, 0.6), 1.0)
+		draw_circle(Vector2.ZERO, glow + 5.0, Color(0.8, 0.5, 1.0, 0.18))
+		draw_arc(Vector2.ZERO, glow + 5.0, 0.0, TAU, 20, Color(0.85, 0.6, 1.0, 0.6), 1.0)
 	if unrevealed:
-		var o := PackedVector2Array([Vector2(0.0, -r * 1.35), Vector2(-r, 0.0), Vector2(0.0, r * 1.35), Vector2(r, 0.0), Vector2(0.0, -r * 1.35)])
-		draw_polyline(o, Color(col, 0.8), 1.0)
+		draw_texture_rect_region(sheet, Rect2(-px / 2.0, px), Rect2(Vector2(px.x * 4.0, 0), px), Color(col, 0.8))
 		return
-
-	# 0. Křídla (WINGED): mosazné trojúhelníky, které mávají
-	if variant == Variant.WINGED:
-		var flap := sin(time * 12.0) * 3.0
-		var wing := Color(0.85, 0.65, 0.28)
-		draw_colored_polygon(PackedVector2Array([Vector2(-r, 0.0), Vector2(-r - 9.0, -5.0 + flap), Vector2(-r - 3.0, 3.0)]), wing)
-		draw_colored_polygon(PackedVector2Array([Vector2(r, 0.0), Vector2(r + 9.0, -5.0 + flap), Vector2(r + 3.0, 3.0)]), wing)
-
-	# 1. Vnější pulzující záře (aura)
-	draw_arc(Vector2.ZERO, r + 3.5, 0.0, TAU, 16, Color(col.r, col.g, col.b, 0.35), 1.5)
-	draw_circle(Vector2.ZERO, r * 0.6, Color(col.r, col.g, col.b, 0.2))
-
-	# 2. Vrcholy diamantu
-	var p_top = Vector2(0.0, -r * 1.35)
-	var p_bottom = Vector2(0.0, r * 1.35)
-	var p_left = Vector2(-r, 0.0)
-	var p_right = Vector2(r, 0.0)
-
-	# 3. Levá fazeta (stín)
-	draw_colored_polygon(PackedVector2Array([p_top, p_left, p_bottom]), col.darkened(0.3))
-	# 4. Pravá fazeta (světlo)
-	draw_colored_polygon(PackedVector2Array([p_top, p_right, p_bottom]), col)
-
-	# 5. Vnitřní bílý odlesk fazety
-	draw_colored_polygon(PackedVector2Array([p_top, Vector2(-r * 0.35, 0.0), Vector2(0.0, -r * 0.45)]), Color(1.0, 1.0, 1.0, 0.85))
-
-	# 6. Tmavý tenký obrys
-	draw_polyline(PackedVector2Array([p_top, p_left, p_bottom, p_right, p_top]), Color(0.06, 0.12, 0.22, 0.9), 1.0)
-
-	# 7. Obíhající třpytivá jiskra
-	var sparkle_angle = time * 2.8
-	var sparkle_pos = Vector2(cos(sparkle_angle), sin(sparkle_angle)) * (r + 4.0)
-	draw_rect(Rect2(sparkle_pos.x - 1.0, sparkle_pos.y - 1.0, 2.0, 2.0), Color.WHITE)
-
-	# Druhá menší jiskra
-	var sparkle2_pos = Vector2(cos(sparkle_angle + PI), sin(sparkle_angle + PI)) * (r + 3.0)
-	draw_rect(Rect2(sparkle2_pos.x - 0.5, sparkle2_pos.y - 0.5, 1.0, 1.0), Color(0.8, 1.0, 1.0, 0.8))
+	draw_circle(Vector2.ZERO, glow, Color(col, 0.13))
+	if variant == Variant.WINGED: # mosazná křídla, levé je zrcadlo pravého
+		var flap := Rect2(10.0 * (int(time * 7.0) % 2), 0, 10, 8)
+		for side in [1.0, -1.0]:
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2(side, 1.0))
+			draw_texture_rect_region(WING, Rect2(4, -6, 10, 8), flap)
+		draw_set_transform(Vector2.ZERO)
+	# Jednou za 1.7 s po hraně přeběhne odlesk (snímky 1-3)
+	var frame := maxi(0, int(time * 8.0) % 14 - 10)
+	draw_texture_rect_region(sheet, Rect2(-px / 2.0, px), Rect2(Vector2(px.x * frame, 0), px))

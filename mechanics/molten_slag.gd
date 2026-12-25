@@ -7,6 +7,8 @@ extends Node2D
 ## stoupat až o `max_rise` px; 0.4 s předem víc bublá a vlní se (telegraf). room_reset ji vrátí dolů.
 ## `direction` = směr stoupání (UP; LEFT/RIGHT pro žhavou stěnu, která se valí do strany).
 
+const TEXTURE := preload("res://assets/props/lava.png") # 8 snímků 32x44: hladina 12 px, pod ní navazující hloubka
+const BUBBLE := preload("res://assets/props/lava_bubble.png") # malá, velká, praská
 const HITBOX_MARGIN := 3.0
 
 @export var size: Vector2 = Vector2(64, 32):
@@ -76,17 +78,25 @@ func _draw():
 	var hw := size.x / 2.0
 	if Engine.is_editor_hint() and rise_speed > 0.0:
 		draw_rect(Rect2(-hw, -max_rise, size.x, max_rise), Color(1.0, 0.45, 0.1, 0.15))
-	var wobble := 1.5 if warning else 0.5
 	var surface := -risen
-	draw_rect(Rect2(-hw, surface - 6.0, size.x, 6.0), Color(1.0, 0.45, 0.1, 0.18)) # žár nad hladinou
-	draw_rect(Rect2(-hw, surface, size.x, size.y + risen), Color(0.7, 0.16, 0.05))
-	var wave := PackedVector2Array()
-	for x in range(0, int(size.x) + 1, 4):
-		wave.append(Vector2(-hw + x, surface + sin(anim * 4.0 + x * 0.4) * wobble))
-	draw_polyline(wave, Color(1.0, 0.7, 0.2), 2.0)
-	# Bubliny; při telegrafu víc a větší
-	var bubbles := int(size.x / 12.0) * (2 if warning else 1)
-	for i in bubbles:
-		var cycle := fmod(anim * (1.5 if warning else 0.8) + i * 0.37, 1.0)
-		var bx := -hw + fmod(i * 23.0, maxf(size.x - 4.0, 1.0)) + 2.0
-		draw_circle(Vector2(bx, surface + 6.0 - cycle * 6.0), 1.0 + cycle * (2.5 if warning else 1.5), Color(1.0, 0.6, 0.15, 1.0 - cycle))
+	var depth := size.y + risen
+	draw_rect(Rect2(-hw, surface - 10.0, size.x, 10.0), Color(1.0, 0.45, 0.1, 0.10)) # žár nad hladinou
+	draw_rect(Rect2(-hw, surface - 5.0, size.x, 5.0), Color(1.0, 0.5, 0.15, 0.14))
+	var frame := int(anim * (16.0 if warning else 6.0)) % 8
+	for x in range(0, ceili(size.x), 32):
+		var w := minf(32.0, size.x - x)
+		var strip := 6.0 + minf(6.0, depth) # nad hladinu sahají vlny, pod ní jen kam je hluboko
+		draw_texture_rect_region(TEXTURE, Rect2(-hw + x, surface - 6.0, w, strip), Rect2(frame * 32.0, 0, w, strip))
+		for y in range(6, ceili(depth), 32):
+			var h := minf(32.0, depth - y)
+			draw_texture_rect_region(TEXTURE, Rect2(-hw + x, surface + y, w, h), Rect2(frame * 32.0, 12, w, h))
+	# Bubliny rostou a praskají; při telegrafu víc a rychleji
+	for i in int(size.x / (12.0 if warning else 26.0)):
+		var cycle := fmod(anim * (1.6 if warning else 0.7) + i * 0.37, 1.0)
+		var step := 0 if cycle < 0.4 else 1 if cycle < 0.8 else 2
+		if cycle < 0.92:
+			draw_texture_rect_region(BUBBLE, Rect2(-hw + 1.0 + fmod(i * 23.0 + 5.0, maxf(size.x - 8.0, 1.0)), surface - 5.0, 7, 7), Rect2(step * 7.0, 0, 7, 7))
+	# Jiskry stoupají z hladiny
+	for i in int(size.x / 24.0):
+		var up := fposmod(anim * 0.6 + i * 0.41, 1.0)
+		draw_rect(Rect2(-hw + fmod(i * 37.0 + 9.0, size.x) + sin(anim * 2.0 + i) * 2.0, surface - 3.0 - up * 20.0, 1, 1), Color(1.0, 0.75, 0.35, 1.0 - up))

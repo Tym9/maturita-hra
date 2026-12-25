@@ -9,9 +9,13 @@ extends StaticBody2D
 
 signal unlocked
 
+const PLATE := preload("res://assets/props/lock_plate.png")
+const LOCK := preload("res://assets/props/lock.png") # klid, záře dírky
+
 @export var block_width: float = 16.0
 @export var block_height: float = 32.0
 
+var plate_box := PropArt.bar(PLATE, 4, 4)
 var is_unlocked: bool = false
 var is_unlocking: bool = false
 var glow_time: float = 0.0
@@ -86,41 +90,9 @@ func _play_unlock_fx():
 func _draw():
 	if is_unlocked:
 		return
-		
-	var half_w = block_width * 0.5
-	var half_h = block_height * 0.5
-	var rect = Rect2(-half_w, -half_h, block_width, block_height)
-	
-	# 1. Tělo ocelového bloku
-	draw_rect(rect, Color(0.16, 0.14, 0.22, 1.0))
-	draw_rect(Rect2(-half_w + 1, -half_h + 1, block_width - 2, block_height - 2), Color(0.24, 0.21, 0.32, 1.0))
-	
-	# 2. Mosazné kování a nýty
-	var brass_col = Color(0.85, 0.65, 0.25, 1.0)
-	var dark_edge = Color(0.1, 0.08, 0.14, 1.0)
-	draw_rect(rect, dark_edge, false, 1.0)
-	draw_rect(Rect2(-half_w + 2, -half_h + 2, block_width - 4, block_height - 4), brass_col, false, 1.0)
-	
-	# 3. Mosazná destička zámku uprostřed
-	var lock_rect = Rect2(-5, -6, 10, 12)
-	draw_rect(lock_rect, Color(0.12, 0.1, 0.16, 1.0))
-	draw_rect(lock_rect, brass_col, false, 1.0)
-	
-	# 4. Klíčová dírka (Keyhole)
-	var hole_glow = (sin(glow_time * 4.0) + 1.0) * 0.5
-	if is_unlocking:
-		# Silná záře při odemykání
-		draw_circle(Vector2(0, -2), 6.0, Color(1.0, 0.9, 0.4, 0.6))
-	else:
-		draw_circle(Vector2(0, -2), 3.0, Color(1.0, 0.85, 0.3, 0.2 + hole_glow * 0.2))
-		
-	# Tmavá štěrbina dírky
-	draw_circle(Vector2(0, -2), 2.0, Color(0.04, 0.03, 0.06, 1.0))
-	# Dolní výřez dírky
-	var tri_points = PackedVector2Array([
-		Vector2(-1.5, -1.0),
-		Vector2(1.5, -1.0),
-		Vector2(2.0, 3.5),
-		Vector2(-2.0, 3.5)
-	])
-	draw_colored_polygon(tri_points, Color(0.04, 0.03, 0.06, 1.0))
+	var px := Vector2(block_width, block_height)
+	draw_style_box(plate_box, Rect2(-px / 2.0, px))
+	draw_texture_rect_region(LOCK, Rect2(-7, -7, 14, 14), Rect2(0, 0, 14, 14))
+	# Dírka jemně pulzuje, při odemykání svítí naplno
+	var glow := 1.0 if is_unlocking else 0.25 + 0.25 * sin(glow_time * 4.0)
+	draw_texture_rect_region(LOCK, Rect2(-7, -7, 14, 14), Rect2(14, 0, 14, 14), Color(1, 1, 1, glow))

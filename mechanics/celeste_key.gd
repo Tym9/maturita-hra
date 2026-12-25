@@ -8,6 +8,8 @@ extends Area2D
 signal collected(player)
 signal returned_to_spawn
 
+const TEXTURE := preload("res://assets/props/key.png")
+
 enum State { IDLE, FOLLOWING, UNLOCKING }
 
 var state: State = State.IDLE
@@ -126,27 +128,6 @@ func _play_return_fx():
 	tw.tween_property(self, "scale", Vector2(1.0, 1.0), 0.15)
 
 func _draw():
-	# 1. Zlatá záře na pozadí
-	var pulse = (sin(hover_time * 5.0) + 1.0) * 0.5
-	var aura_col = Color(1.0, 0.85, 0.3, 0.2 + pulse * 0.15)
-	draw_circle(Vector2.ZERO, 8.0 + pulse * 2.0, aura_col)
-	
-	# 2. Tělo klíče (mosazný pixel-art)
-	var brass_main = Color(1.0, 0.85, 0.28, 1.0)
-	var brass_dark = Color(0.65, 0.45, 0.12, 1.0)
-	var brass_light = Color(1.0, 0.96, 0.65, 1.0)
-	
-	# Kruhová hlava klíče (ozubená)
-	draw_arc(Vector2(-4, 0), 4.5, 0.0, TAU, 16, brass_dark, 2.5)
-	draw_arc(Vector2(-4, 0), 4.0, 0.0, TAU, 16, brass_main, 1.5)
-	draw_circle(Vector2(-4, 0), 1.5, Color(0.12, 0.1, 0.16, 0.9))
-	
-	# Dřík klíče
-	draw_line(Vector2(0, 0), Vector2(7, 0), brass_main, 2.0)
-	draw_line(Vector2(0, -0.5), Vector2(7, -0.5), brass_light, 1.0)
-	
-	# Zoubky klíče
-	draw_line(Vector2(4, 0), Vector2(4, 3.5), brass_main, 1.5)
-	draw_line(Vector2(6, 0), Vector2(6, 4.5), brass_main, 1.5)
-	draw_line(Vector2(4, 3), Vector2(4, 3.5), brass_light, 1.0)
-	draw_line(Vector2(6, 4), Vector2(6, 4.5), brass_light, 1.0)
+	var pulse := (sin(hover_time * 5.0) + 1.0) * 0.5
+	draw_circle(Vector2.ZERO, 9.0 + pulse * 2.0, Color(1.0, 0.85, 0.3, 0.12 + pulse * 0.1))
+	draw_texture(TEXTURE, Vector2(-9, -4.5))
