@@ -9,6 +9,7 @@ signal item_double_clicked(item_entry) ## první klik předmět zvedl, druhý ho
 
 const GridInventory = preload("res://mechanics/grid_inventory.gd")
 const ItemData = preload("res://mechanics/item_data.gd")
+const CELL := preload("res://assets/hud/cell.png")
 
 @export var cell_size: float = 16.0
 @export var title: String = "Batoh"
@@ -127,11 +128,7 @@ func _draw():
 	
 	for y in range(inventory.rows):
 		for x in range(inventory.cols):
-			var rx = x * cell_size
-			var ry = y * cell_size
-			var slot_rect = Rect2(rx + 1, ry + 1, cell_size - 2, cell_size - 2)
-			draw_rect(slot_rect, Color(0.14, 0.12, 0.18, 0.8))
-			draw_rect(Rect2(rx, ry, cell_size, cell_size), Color(0.05, 0.04, 0.07, 0.9), false, 1.0)
+			draw_texture_rect(CELL, Rect2(x * cell_size, y * cell_size, cell_size, cell_size), false)
 	
 	# 2. Vykreslení položených předmětů
 	for item in inventory.items:
@@ -142,19 +139,9 @@ func _draw():
 		var ih = float(data.height) * cell_size
 		
 		var item_rect = Rect2(ix + 1.0, iy + 1.0, iw - 2.0, ih - 2.0)
-		draw_rect(item_rect, data.color_main)
-		
-		# Horní a levý lesk
-		draw_line(Vector2(ix + 1.0, iy + 1.0), Vector2(ix + iw - 2.0, iy + 1.0), data.color_accent, 1.0)
-		draw_line(Vector2(ix + 1.0, iy + 1.0), Vector2(ix + 1.0, iy + ih - 2.0), data.color_accent, 1.0)
-		# Tmavý okraj
-		draw_rect(item_rect, Color(0.08, 0.06, 0.12, 0.95), false, 1.0)
-		
-		# Ikona a název uprostřed
-		var font = ThemeDB.get_fallback_font()
-		if font:
-			var center_y = iy + ih * 0.5 + 3.0
-			draw_string(font, Vector2(ix + 2.0, center_y), data.icon_symbol, HORIZONTAL_ALIGNMENT_CENTER, int(iw - 4.0), 9, Color.WHITE)
+		draw_rect(item_rect, Color(data.color_main.darkened(0.55), 0.6))
+		draw_rect(item_rect, data.color_main.darkened(0.25), false, 1.0)
+		_draw_art(data, Vector2(ix, iy), 1.0)
 	
 	# 3. Zvýraznění při přetahování (Ghost preview)
 	if held_item_data and hovered_cell.x != -1 and hovered_cell.y != -1:
@@ -168,3 +155,15 @@ func _draw():
 		var preview_rect = Rect2(hx + 1.0, hy + 1.0, hw - 2.0, hh - 2.0)
 		draw_rect(preview_rect, preview_col)
 		draw_rect(preview_rect, preview_col.lightened(0.3), false, 1.5)
+		_draw_art(held_item_data, Vector2(hx, hy), 0.8)
+
+## Obrázek předmětu od levého horního rohu `at`; předmět otočený klávesou R se kreslí otočený.
+func _draw_art(data: ItemData, at: Vector2, alpha: float):
+	if data.art == null:
+		return
+	var px := data.art.get_size() * cell_size / 16.0
+	if not is_equal_approx(px.x, data.width * cell_size):
+		draw_set_transform(at + Vector2(data.width * cell_size, 0), PI / 2.0)
+		at = Vector2.ZERO
+	draw_texture_rect(data.art, Rect2(at, px), false, Color(1, 1, 1, alpha))
+	draw_set_transform(Vector2.ZERO)

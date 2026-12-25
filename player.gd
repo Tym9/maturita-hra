@@ -196,7 +196,7 @@ const EXTRA_ANIMS := {
 	&"crouch": ["skrceni", [0, 1], 14.0, false],
 	&"wall": ["zed", [0], 1.0, false],
 	&"attack": ["hasak", [0, 1, 2], 12.0, false],
-	&"drill": ["vrtak", [0, 1], 16.0, true],
+	&"drill": ["vrtak", [0, 1, 2], 18.0, true],
 	&"hook_fire": ["hak", [0], 1.0, false],
 	&"hook_pull": ["hak", [1], 1.0, false],
 	&"dash": ["dash", [0], 1.0, false],
@@ -863,9 +863,9 @@ func _physics_process(delta):
 		move_and_collide(wind * delta) # vítr hráče posune, rychlost ani ovládání nemění
 	
 	if death_label:
-		death_label.text = "Smrti: " + str(Global.death_count)
+		death_label.text = str(Global.death_count)
 	if kill_label:
-		kill_label.text = "Zabití: " + str(Global.kill_count)
+		kill_label.text = str(Global.kill_count)
 	
 	# Checkpoint = vchod do místnosti (Celeste); bez markeru první bezpečné přistání po vstupu
 	var on_safe_floor := is_on_safe_floor()

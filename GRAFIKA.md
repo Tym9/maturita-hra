@@ -17,7 +17,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [KÓD]   přikrčení (2)                   – skrceni.png (plazení zatím ne)
 [KÓD]   dash (1) + fialové stíny v kódu – dash.png (snímek chůze nakloněný dopředu)
 [KÓD]   útok hasákem (3)                – hasak.png
-[KÓD]   vrták (2, hrot se točí)         – vrtak.png
+[KÓD]   vrták (3, závit se točí)        – vrtak.png
 [KÓD]   hák: výstřel (1), přitahování (1) – hak.png
 [KÓD]   zásah / zranění (1)             – zasah.png
 [CHYBÍ] smrt (4–6) + objevení po respawnu (3–4)
@@ -29,14 +29,14 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 ==================================================
 2. ZBRANĚ A VYBAVENÍ (ikony do batohu, 1 buňka = 16 px)
 ==================================================
-[KÓD] Hasák (wrench)            1×2 buňky = 16×32
-[KÓD] Přitahovací hák           2×1 = 32×16
-[KÓD] Gravitační cívka (dash)   2×2 = 32×32
-[KÓD] Důlní vrták               2×1 = 32×16
-[KÓD] Klíč                      1×2 = 16×32
-[KÓD] Lékárnička                1×1 = 16×16
-[KÓD] Gravitační krystal        1×1 = 16×16
-[KÓD] Éterický krystal          1×1 = 16×16
+[MÁ] Hasák (wrench)            1×2 buňky = 16×32
+[MÁ] Přitahovací hák           2×1 = 32×16
+[MÁ] Gravitační cívka (dash)   2×2 = 32×32
+[MÁ] Důlní vrták               2×1 = 32×16
+[MÁ] Klíč                      1×2 = 16×32
+[MÁ] Lékárnička                1×1 = 16×16
+[MÁ] Gravitační krystal        1×1 = 16×16
+[MÁ] Éterický krystal          1×1 = 16×16
 [CHYBÍ] Hák ve hře: hlava háku + lano (tile 1×4 px opakovatelný)
 [MÁ]   Zaměřovač háku (kurzor myši)
 
@@ -48,7 +48,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [MÁ] Krystal HIDDEN (schovaný / odhalený)
 [MÁ] Krystal GRAND (velký, srdce kapitoly)
 [MÁ] Krystal „duch“ (už sebraný, průhledný)
-[KÓD] Lékárnička ve světě
+[MÁ] Lékárnička ve světě
 [MÁ] Celeste klíč (levitace) + Klíčový blok (zamčený / otevírání)
 [MÁ] Truhla (zavřená / otevřená) + výzva „E“
 [KÓD] Cíl úrovně (zlatý portál / brána)
@@ -167,9 +167,9 @@ Uvnitř hory 2 vrstvy (stěna / konstrukce před ní), 480×352 px, navazují ob
 10. UI
 ==================================================
 [KÓD] Hlavní menu: pozadí, logo hry, tlačítka (normál / najetí / stisk)
-[KÓD] HUD: srdíčka (plné, prázdné, animace ztráty), počítadlo krystalů s ikonou
-[KÓD] Hotbar vybavení (sloty)
-[KÓD] Batoh: okno + buňka mřížky 16×16 (prázdná / obsazená / zvýrazněná)
+[MÁ] HUD: srdíčka (plné, prázdné, animace ztráty), počítadlo krystalů s ikonou
+[MÁ] Hotbar vybavení (sloty)
+[MÁ] Batoh: okno + buňka mřížky 16×16 (prázdná / obsazená / zvýrazněná)
 [KÓD] Okno truhly
 [KÓD] Dialogové okno: rámeček, jmenovka, rámeček portrétu, šipka „pokračovat“
 [KÓD] Pauza menu

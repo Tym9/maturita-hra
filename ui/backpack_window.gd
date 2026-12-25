@@ -41,8 +41,8 @@ func open_backpack():
 			equip_view.setup(player_inventory)
 	if info_label:
 		var crystal: ItemData = ItemData.create("gravity_crystal")
-		info_label.text = "%s %s: %d   Velké: %d
-%s" % [crystal.icon_symbol, crystal.name, SaveManager.progress.crystals.size(), SaveManager.progress.grand.size(), Pad.text("2× [LMB] použije lékárničku nebo pilulku.")]
+		info_label.text = "%s: %d   Velké: %d
+%s" % [crystal.name, SaveManager.progress.crystals.size(), SaveManager.progress.grand.size(), Pad.text("2× [LMB] použije lékárničku nebo pilulku.")]
 
 func close_backpack():
 	if grid_view:

@@ -189,24 +189,56 @@ ANIMS["hasak"] = [
 ]
 
 # --- Vrták: obě ruce drží vrták před sebou, hrot se točí (dva snímky + jiskry) ---
-def drill(bit, sparks):
+MOTOR = [  # mosazný motor s okem krystalu, před tělem; rukáv a ruka drží madlo
+    "....BBBB",
+    "...BKPPQ",
+    "...BPPPQ",
+    "...BPPPQ",
+    "BBBBPPPQ",
+    "HHHKKPPQ",
+    "HHHKKPQQ",
+    "BBBBPPPQ",
+    "...BPPPQ",
+    "...BPPPQ",
+    "...BPPQQ",
+    "....BBBB",
+]
+
+
+def drill(turn, sparks):
+    """Vrták přes půl postavy (14 px): motor u těla, kužel až k okraji snímku; `turn` posouvá závit (0-2)."""
     rows = HEAD + [
         ".......BAAAAAAACCBB",
-        ".......BAAAAAAABBCBBBBBBB" + sparks[0],
-        ".......BAAAAAAHHHKPPPPQBBBB" + sparks[1],
-        ".......BAAAAAAHHHKPPPPQ" + bit + "BB" + sparks[2],
-        "......BAAAAAAAHHHKPPPPQBBBB" + sparks[3],
-        "......BAAAAAABCCCCBBBBBBB" + sparks[4],
+        ".......BAAAAAAABBCB",
+        ".......BAAAAAAACCCB",
+        ".......BAAAAAAACCCB",
+        "......BAAAAAAAACCCB",
+        "......BAAAAAABCCCCB",
         "......BAAAAAABCCCCCB",
         "......BAAAAABBCCCCCB",
         "......BAAAAABBCCCCBB",
         "......BAAAABBCBBCFB",
     ] + LUNGE
-    return frame(5, rows)
+    grid = [list(r) for r in frame(5, rows)]
+    for x in range(20, 32):  # kužel: osa y = 18.5, u motoru 7 px na každou stranu
+        half = 7.0 * (1.0 - (x - 20) / 12.0) ** 0.85
+        for y in range(11, 27):
+            off = abs(y - 18.5)
+            if off <= half:
+                grid[y][x] = "OMNNL"[min(4, (x * 2 + y + turn * 2) % 6)] if off < half - 1.0 or x > 29 else "B"
+    for i, r in enumerate(MOTOR):
+        for k, c in enumerate(r):
+            if c != ".":
+                grid[13 + i][13 + k] = c
+    for x, y in sparks:
+        grid[y][x] = "J" if (x + y) % 2 else "D"
+    return ["".join(r) for r in grid]
+
 
 ANIMS["vrtak"] = [
-    drill("MNMN", ["", "", ".J", "", ""]),
-    drill("NMNM", ["", "...D", "", "...J", ""]),
+    drill(0, [(30, 14), (28, 24)]),
+    drill(1, [(31, 12), (30, 22), (27, 11)]),
+    drill(2, [(29, 26), (31, 24), (30, 11)]),
 ]
 
 # --- Hák: výstřel (ruka s vystřelovačem vpřed), přitahování (ruka nahoru, nohy za tělem) ---

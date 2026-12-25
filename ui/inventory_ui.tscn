@@ -22,23 +22,21 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 6.0
+offset_top = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 4
 alignment = 1
 
 [node name="Slot1" type="Button" parent="HBoxContainer"]
-custom_minimum_size = Vector2(78, 18)
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
-text = "[1] 🔧 Hasák"
 
 [node name="Slot2" type="Button" parent="HBoxContainer"]
-custom_minimum_size = Vector2(78, 18)
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
-text = "[2] ⚓ Hák"
 
 [node name="Slot3" type="Button" parent="HBoxContainer"]
 custom_minimum_size = Vector2(36, 18)
@@ -48,16 +46,15 @@ disabled = true
 text = "[3] --"
 
 [node name="HintLabel" type="Label" parent="."]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -130.0
-offset_top = -10.0
-offset_right = 130.0
-offset_bottom = 3.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 0.8)
-theme_override_font_sizes/font_size = 8
-text = "[Kolečko / 1-2]: Výběr | LMB: Použít | RMB: Hák"
-horizontal_alignment = 1
+layout_mode = 0
+offset_left = -39.0
+offset_top = 6.0
+offset_right = 82.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.85, 0.85, 0.85, 0.85)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.1, 0.9)
+theme_override_constants/line_spacing = 0
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 6
+vertical_alignment = 2
+autowrap_mode = 2

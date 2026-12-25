@@ -3,6 +3,8 @@ extends Area2D
 # Lékárnička / steampunková souprava první pomoci
 # Obnovuje hráči Player.HEALTH_PACK_HEAL životů, jemně se vznáší a po sebrání zmizí se zábleskem.
 
+const TEXTURE := preload("res://assets/items/health_pack.png")
+
 var hover_time: float = 0.0
 var base_y: float = 0.0
 var is_collected: bool = false
@@ -22,26 +24,8 @@ func _process(delta):
 func _draw():
 	if is_collected:
 		return
-	# Vykreslení stylové steampunk lékárničky
-	# Bronzová brašna
-	var bag_rect = Rect2(-6, -5, 12, 10)
-	draw_rect(bag_rect, Color(0.2, 0.12, 0.08, 0.95))
-	draw_rect(Rect2(-5, -4, 10, 8), Color(0.65, 0.42, 0.22, 1.0))
-	
-	# Zlaté rohy brašny
-	draw_rect(Rect2(-6, -5, 2, 2), Color(0.9, 0.75, 0.3, 1.0))
-	draw_rect(Rect2(4, -5, 2, 2), Color(0.9, 0.75, 0.3, 1.0))
-	draw_rect(Rect2(-6, 3, 2, 2), Color(0.9, 0.75, 0.3, 1.0))
-	draw_rect(Rect2(4, 3, 2, 2), Color(0.9, 0.75, 0.3, 1.0))
-	
-	# Červený kříž první pomoci
-	var col_cross = Color(0.95, 0.2, 0.22, 1.0)
-	draw_rect(Rect2(-1, -3, 2, 6), col_cross)
-	draw_rect(Rect2(-3, -1, 6, 2), col_cross)
-	
-	# Jemná zelenkavá léčivá aura
-	var aura_pulse = (sin(hover_time * 4.0) + 1.0) * 0.5
-	draw_arc(Vector2.ZERO, 9.0 + aura_pulse * 1.5, 0.0, TAU, 16, Color(0.3, 0.95, 0.6, 0.25 + aura_pulse * 0.2), 1.0)
+	draw_circle(Vector2.ZERO, 10.0 + sin(hover_time * 4.0), Color(0.3, 0.95, 0.6, 0.16)) # léčivá záře
+	draw_texture(TEXTURE, Vector2(-8, -8))
 
 func _on_body_entered(body):
 	if is_collected:

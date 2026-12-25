@@ -19,6 +19,12 @@ func _ready():
 	if title:
 		title.text = "VÝSTROJ [1-2], jen dva nástroje:"
 	for i in slot_btns.size():
+		for state in ["normal", "hover", "pressed"]: # stejný rámeček jako sloty v HUD
+			var box := PropArt.bar(preload("res://assets/hud/slot.png"), 3, 3)
+			box.region_rect = Rect2(0 if state == "normal" else 24, 0, 24, 24)
+			box.set_content_margin_all(2)
+			slot_btns[i].add_theme_stylebox_override(state, box)
+		slot_btns[i].icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		slot_btns[i].pressed.connect(_on_slot_pressed.bind(i))
 		slot_btns[i].mouse_entered.connect(_on_slot_hovered.bind(i))
 
@@ -35,8 +41,9 @@ func update_slots():
 	for i in slot_btns.size():
 		var btn: Button = slot_btns[i]
 		var item: ItemData = inventory.get_equipped(i)
+		btn.icon = item.icon if item != null else null
 		if item != null:
-			btn.text = "[%d] %s" % [i + 1, item.name]
+			btn.text = "[%d]" % [i + 1] # jméno a popis ukáže okno po najetí
 			btn.add_theme_color_override("font_color", Color(1.0, 0.9, 0.4, 1.0))
 			btn.modulate = Color(1.15, 1.1, 0.95, 1.0)
 		else:

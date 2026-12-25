@@ -115,7 +115,8 @@ func _build():
 	for id in stock:
 		var item = ItemData.create(id)
 		var b := Button.new()
-		b.text = "%s  %s   %d ◆" % [item.icon_symbol, item.name, PRICES.get(id, 0)]
+		b.icon = item.icon
+		b.text = "%s   %d ◆" % [item.name, PRICES.get(id, 0)]
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.pressed.connect(buy.bind(id))
 		b.focus_entered.connect(_say.bind(item.description, DIM))
@@ -154,12 +155,13 @@ func _theme() -> Theme:
 		t.set_color(state, "Button", BRASS_LIGHT)
 	return t
 
+## Řádek zboží je vysoký přesně jako ikona (16 px), jinak se pět věcí nevejde na obrazovku.
 func _box(bg: Color, border: Color, margin: int) -> StyleBoxFlat:
 	var b := StyleBoxFlat.new()
 	b.bg_color = bg
 	b.border_color = border
 	b.set_border_width_all(1)
 	b.set_content_margin_all(margin)
-	b.content_margin_top = 2 if margin < 6 else margin
-	b.content_margin_bottom = 2 if margin < 6 else margin
+	b.content_margin_top = 0 if margin < 6 else margin
+	b.content_margin_bottom = 0 if margin < 6 else margin
 	return b

@@ -437,7 +437,8 @@ Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app
 - **Barvy nepřátel a pastí:** stroje korporace mají tmavou ocel, mosaz a rudé oko, smrtící věci jsou rudé a oranžové. Bodáky, krystalové bodce, drolící plošiny (dřevo, nebo rezavý rošt podle kapitoly) a hodinové bloky mají textury ze skriptu `tools/create_enemy_assets.py`.
 - **Minibossové a Správce:** pixel art po dílech (tělo, nohy, hlaveň, štít, oko) ze skriptu `tools/create_boss_assets.py` v `assets/bosses/`; díly skládá podle stavu souboje třída `BossArt`. Před útokem se kolem celého těla rozsvítí oranžový obrys, tyrkysová barva ukazuje odkryté slabé místo. Stín a anomální ozvěny přehrávají zaznamenané snímky animace hráče.
 - **Herní prvky:** padající kámen, truhla, krystaly, trysky a pára, pružiny, kotvy a mířidla háku, lisy, pásy, zámek s klíčem, oheň a láva mají textury v `assets/props/` ze skriptu `tools/create_prop_assets.py`. Animaci (výběr snímku, posun, třes) řídí skript prvku; lis, pás a zámek se roztahují na libovolnou velikost přes `PropArt`.
-- **Ostatní pasti, dekorace a většina UI:** kreslí kód.
+- **Předměty a HUD:** každý předmět má obrázek ve velikosti svých políček (`assets/items/<id>.png`) a ikonu 16×16 do lišt. Načítá je `ItemData`, takže batoh, truhla, krámek i sloty ukazují totéž. HUD (`assets/hud/`) má srdce a prosklený ukazatel zdraví, stejný rámeček má i boss; smrti a zabití mají ikonu, sloty výstroje a léčiva v batohu se kreslí jako obrázky s klávesou a počtem.
+- **Ostatní pasti, dekorace a okna menu:** kreslí kód.
 - **Test:** `test/test_look.gd` (každá dlaždice má texturu, materiály mají všechny verze okrajů, pozadí pokryje záběr a navazuje).
 
 ### 4.18 Spuštění a sestavení ze zdrojů
@@ -476,7 +477,7 @@ Pravidla, která platí pro všechno níže:
 - **Test:** `test/test_shop.gd` (peněženka, Kvido v každé kapitole, dialog → krám, nákup, nedostatek krystalů, limit 3 lékárniček, plný batoh, Esc).
 
 ### 5.3 Pilulky a toxicita
-- **Předměty (`mechanics/item_data.gd`, 1 × 1):** ▲ **Parní stimulant** `[R]`, ◉ **Krystalový prach** `[V]` (psychedelikum) a ▼ **Tlumič** `[T]`. Stačí je mít v batohu, jako lékárničku; použít je jde i dvojklikem v okně batohu. Získají se v krámku a po jednom kusu v první truhle c5 (stimulant) a c6 (prach). Žádná místnost pilulku nevyžaduje.
+- **Předměty (`mechanics/item_data.gd`, 1 × 1):** **Parní stimulant** `[R]`, **Krystalový prach** `[V]` (psychedelikum) a **Tlumič** `[T]`. Stačí je mít v batohu, jako lékárničku; použít je jde i dvojklikem v okně batohu. Získají se v krámku a po jednom kusu v první truhle c5 (stimulant) a c6 (prach). Žádná místnost pilulku nevyžaduje.
 - **Stimulant:** 10 s běh ×1,4, s gravitační cívkou navíc druhý dash ve vzduchu. Pak 10 s **dojezd**: běh ×0,7 a jen polovina staminy na lezení. Nový stimulant dojezd přeruší.
 - **Krystalový prach:** 8 s falešné zdi zprůhlední (`FakeWall.set_vision`), krystaly se kreslí nad zdmi se září a neodhalené skryté krystaly jako obrys (`CollectibleCrystal.set_vision`); kolem hráče obíhá fialová šipka k nejbližšímu nesebranému krystalu v kapitole (`ui/crystal_compass.gd`).
 - **Tlumič:** 8 s bereš poloviční zásahy (25 → 12, silný útok bosse 35 → 17), ale běžíš pomaleji (×0,75; se stimulantem se násobí). Stamina beze změny, bez dojezdu. Okamžité smrti (bodce, struska, propast, oblouky) ani poškození z toxicity nezmírní. Zásah s tlumičem blikne tyrkysově. Kvido ho prodává od c3 za 4 krystaly.
