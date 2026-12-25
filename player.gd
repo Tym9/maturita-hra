@@ -190,7 +190,7 @@ const GridInventory = preload("res://mechanics/grid_inventory.gd")
 const ItemData = preload("res://mechanics/item_data.gd")
 var grid_inventory = GridInventory.new(6, 4, true)
 
-## Animace navíc ke snímkům v player.tscn (stání, chůze, skok, lezení): list v assets/aseprite (snímky 128×128
+## Animace navíc ke snímkům v player.tscn (stání, chůze, skok, lezení): list v assets/player (snímky 128×128
 ## vedle sebe, generuje tools/create_player_anims.py) → [soubor, snímky, snímků za sekundu, dokola].
 const EXTRA_ANIMS := {
 	&"crouch": ["skrceni", [0, 1], 14.0, false],
@@ -617,7 +617,7 @@ func _add_animations():
 		if frames.has_animation(anim):
 			continue
 		var d: Array = EXTRA_ANIMS[anim]
-		var sheet: Texture2D = load("res://assets/aseprite/%s.png" % d[0])
+		var sheet: Texture2D = load("res://assets/player/%s.png" % d[0])
 		frames.add_animation(anim)
 		frames.set_animation_speed(anim, d[2])
 		frames.set_animation_loop(anim, d[3])

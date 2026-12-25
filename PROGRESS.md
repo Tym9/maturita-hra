@@ -243,4 +243,7 @@
 - what to test: dialogue with and without a portrait, finish a chapter, main menu with mouse and gamepad. CONTINUE FROM: PLAN_EXTRAS §8 point 13 (characters; ask the user first).
 - 2026-12-25 changed (user request): all 10 NPCs redrawn, portraits and sprites (Otis, Mira, Brann, Vesper, Elda, Tobi, Hron, Kvido, Rusty, Nela); two breathing frames replace the floating bob, feet stay on the ground.
 - files touched: tools/create_npc_assets.py (rewritten, replaces the removed create_story_npcs.py), assets/npc, npc/npc_base.gd/.tscn, ui/epilogue.gd, docs
-- what to test: talk to every NPC, Kvido's shop, epilogue. CONTINUE FROM: PLAN_EXTRAS §8 point 13, hero sprite only if the user wants it.
+- what to test: talk to every NPC, Kvido's shop, epilogue.
+- 2026-12-25 changed (user request): hero shaded in all 37 frames (hair strands, folds, eyes, belt, tinted outline); poses, silhouette, hitbox and timing unchanged, originals in assets/aseprite untouched. NPC sprites redrawn at 32×32 and scaled 0.75, so they share the hero's pixel size.
+- files touched: tools/create_player_art.py (new), tools/create_npc_assets.py, assets/player (new), assets/npc/*_sprite.png, player.tscn, player.gd, npc/npc_base.tscn, docs
+- what to test: walk, jump, climb, wrench, drill, hook, dash, hurt; stand next to NPCs; menu campfire; epilogue. CONTINUE FROM: remaining old-style decorations in PLAN_EXTRAS §8, only if the user wants them.

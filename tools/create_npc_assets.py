@@ -1,4 +1,4 @@
-"""Postavy do assets/npc: portrét 32x32 do dialogu a sprite 48x24 (2 snímky dýchání po 24x24, chodidla na řádku 22).
+"""Postavy do assets/npc: portrét 32x32 do dialogu a sprite 64x32 (2 snímky dýchání po 32x32).
 Světlo jde zleva shora, obrys je tmavý odstín výplně. Spuštění: python tools/create_npc_assets.py [náhled.png]"""
 import math
 
@@ -28,6 +28,7 @@ ORANGE = ramp("#ffb060", "#ee7a30", "#b8501e", "#7e3218", "#38140e")
 PURPLE = ramp("#b894dc", "#8a62b4", "#64448a", "#463064", "#1e142e")
 BLUE = ramp("#7ea6dc", "#4c78b4", "#365688", "#263c62", "#101a30")
 GREEN = ramp("#a4be78", "#6e9050", "#4c6a3c", "#344a30", "#141e18")
+BELT = ramp("#d8a860", "#9a6a38", "#724a28", "#4e2e1e", "#24140e")
 COAL = ramp("#7c8290", "#585e6c", "#40444f", "#2c2f38", "#121318")
 GLASS = {"g": rgb("#1f7f8c"), "G": rgb("#4fe0e8"), "h": rgb("#e4ffff")}
 
@@ -292,168 +293,208 @@ def nela():
     return px
 
 
-# --- Sprity: hlava 10 px, tělo 7 px, boty; dívají se doprava (hra je překlápí) ------------------
+# --- Sprity 32x32 ve stejné jemnosti jako hráč (hra je zmenšuje na 0,75); dívají se doprava, chodidla na řádku 30 ---
 
-def body(coat, legs, skin=SKIN, wide=4.6, top=13, skirt=False):
-    px = blank(24, 24)
-    if skirt: part(px, coat, poly((8, 14), (15, 14), (17, 21.5), (6, 21.5)), None, 0.3)
-    else:
-        for x in (9, 14): part(px, legs, ell(x, 19.5, 1.6, 2.5, 5))
-    for x in (9, 14): part(px, BROWN, ell(x + 0.3, 21.6, 1.8, 1.0, 4))
-    part(px, coat, ell(11.5, top + 3, wide, 4.2, 3))
-    for x in (11.5 - wide, 11.5 + wide):
-        part(px, coat, ell(x, top + 2.8, 1.4, 2.7, 3))
-        dots(px, skin[1], (round(x), top + 6)), dots(px, skin[2], (round(x) + 1, top + 6))
+LIP, BLUSH, EYE = rgb("#a04c44"), rgb("#f09a7c"), rgb("#2a1820")
+
+
+def body(coat, legs, skin=SKIN, wide=6.0, skirt=False, boots=BROWN):
+    px = blank(32, 32)
+    if not skirt:
+        for x in (12, 19): part(px, legs, ell(x, 25.5, 2.4, 3.6, 5))
+    for x in (12, 19): part(px, boots, ell(x + 0.4, 28.4, 2.7, 1.5, 4))
+    if skirt: part(px, coat, poly((11, 19), (20.5, 19), (23, 27.4), (8, 27.4)), None, 0.35)
+    part(px, coat, ell(15.5, 21, wide, 4.6, 3))
+    for x in (15.5 - wide, 15.5 + wide):
+        part(px, skin, ell(x, 24.4, 1.5, 1.5))
+        part(px, coat, ell(x, 20.6, 1.9, 3.1, 3))
     return px
 
 
-def face(px, skin=SKIN, cy=8.0, low=0):
+def face(px, skin=SKIN, cy=11.0, low=0, lashes=False):
     """low posune oči níž, pod štítek čepice."""
-    part(px, skin, ell(11.5, cy, 4.7, 4.8, 2.5))
-    for x in (11, 14): dots(px, rgb("#2a1820"), (x, int(cy) + low), (x, int(cy) + low + 1))
-    dots(px, skin[2], (13, int(cy) + 2 + low // 2), (12, int(cy) + 3), (13, int(cy) + 3))
+    c = int(cy)
+    part(px, skin, ell(9.4, cy + 1, 1.2, 1.8))
+    part(px, skin, ell(15.5, cy, 6.4, 6.0, 2.6))
+    for x in (14, 19):
+        dots(px, EYE, (x, c + low), (x, c + low + 1))
+        dots(px, skin[0], (x - 1, c + low + 1))
+        if lashes: dots(px, EYE, (x + 1, c + low))
+    dots(px, skin[2], (17, c + 2 + low // 2), (17, c + 3))
+    dots(px, BLUSH, (12, c + 3), (20, c + 3))
+    dots(px, LIP, (15, c + 4), (16, c + 4))
 
 
-def tool_hammer(px):
-    part(px, LEATHER, ell(20, 15, 0.7, 5, 6))
-    part(px, STEEL, ell(20, 10, 2.4, 1.6, 6))
+def hammer(px):
+    part(px, LEATHER, ell(26, 22, 0.9, 7, 6))
+    part(px, STEEL, ell(26, 14.5, 3.2, 2.2, 6))
+    dots(px, STEEL[0], (24, 13), (25, 13))
+    part(px, SKIN, ell(25.4, 22.4, 1.3, 1.3))
 
 
 def s_otis():
     px = body(CLOTH, BROWN)
-    part(px, LEATHER, ell(11.5, 17, 3, 3.6, 5))
-    part(px, GREY, ell(11, 8.5, 6, 4), lambda x, y: y < 6, 0.5)
+    part(px, LEATHER, ell(15.5, 23, 4.2, 4.6, 5))
+    for x in (12, 19): part(px, LEATHER, ell(x, 18, 0.7, 2, 5), None, 0, False)
+    dots(px, PAL["Y"], (12, 20), (19, 20))
+    part(px, GREY, ell(15, 11.5, 8.2, 4.6), lambda x, y: y < 7, 0.5)
     face(px)
-    part(px, WHITE, ell(12, 12.2, 4.8, 3.6), lambda x, y: y < 10, 0.4)
-    part(px, LEATHER, ell(11.5, 5, 4.8, 0.9, 5))
-    stamp(px, "KKKKKK\nKhGKhG\nKKKKKK", 10, 4)
-    dots(px, PAL["Y"], (10, 4), (12, 4), (15, 4))
-    stamp(px, "KK.KK\nKWKLK\nKWLLK\n.KLK.\n.KLK.\n.KBK.\n.KBK.\n.KKK.", 17, 11)
+    dots(px, WHITE[1], (13, 9), (14, 9), (15, 10), (18, 10), (19, 9), (20, 9))
+    part(px, WHITE, ell(16, 16.6, 5.8, 4.6, 2.3), lambda x, y: y < 13.5 + (abs(x - 16.5) < 1.6) - (abs(x - 16) > 4) * 2, 0.45)
+    dots(px, LIP, (16, 16), (17, 16))
+    part(px, LEATHER, ell(15.5, 6.6, 6.8, 1.1, 4))
+    for x in (12, 17): stamp(px, ".KKKK.\nKYYBbK\nKYhGbK\nKBGgbK\n.KKKK.", x - 1, 4)
+    stamp(px, "KK..KK\nKLKKLK\nKWLLsK\n.KWsK.\n.KLsK.\n.KLsK.\n.KLsK.\n.KBbK.\n.KBbK.\n..KK..", 22, 14)
+    part(px, SKIN, ell(24.4, 23, 1.4, 1.3))
     return px
 
 
 def s_mira():
     px = body(TEAL, COAL)
-    part(px, TEAL, poly((7, 17), (16, 17), (17, 20), (6, 20)))  # dlouhý kabát
-    dots(px, PAL["Y"], (12, 16), (12, 18), (7, 14), (16, 14))
-    part(px, WHITE, ell(11, 7.5, 5.6, 5.6), None, 0.3)
-    face(px)
-    part(px, WHITE, ell(10.5, 4.6, 5.4, 3), lambda x, y: y > 4.5 + (x - 8) * 0.25 and x > 7, 0.4)
-    stamp(px, "YY\nYB", 14, 8, K=PAL["K"])
-    dots(px, PAL["K"], (14, 8))
-    part(px, RED, ell(11.5, 13, 4.6, 1.2, 3), None, 0.3)
-    part(px, RED, poly((6, 13), (9, 13), (7.5, 19), (4.5, 18)), None, 0.3)
+    part(px, TEAL, poly((9, 22), (22, 22), (24, 27.5), (7, 27.5)), lambda x, y: x == 16 and y > 24)  # dlouhý kabát
+    dots(px, TEAL[4], (16, 22), (16, 23), (16, 24))
+    dots(px, PAL["Y"], (14, 21), (14, 24), (18, 21), (18, 24), (9, 18), (22, 18))
+    part(px, BELT, ell(15.5, 22.5, 6, 0.7, 6), None, 0, False)
+    part(px, WHITE, ell(14.5, 10, 7.8, 7.4), lambda x, y: y > 15, 0.35)
+    face(px, lashes=True)
+    part(px, WHITE, ell(14.4, 6.6, 7.4, 4.4), lambda x, y: y > 6.5 + (x - 9) * 0.3 and x > 9, 0.4)
+    stamp(px, ".YY.\nY..B\nY..b\n.Bb.", 18, 10)
+    dots(px, PAL["B"], (21, 14), (22, 15))
+    dots(px, SKIN[3], (12, 11), (12, 12), (13, 14))
+    part(px, RED, ell(15.5, 17.2, 6, 1.9, 3), None, 0.35)
+    part(px, RED, poly((7, 17), (11.5, 17), (9.5, 25), (5.5, 24)), None, 0.35)
     return px
 
 
 def s_smith(coat, apron, skin, beard, low=0):
-    px = body(coat, COAL, skin, 5.6)
-    part(px, apron, ell(11.5, 17, 3.6, 4, 5))
-    face(px, skin, 7.6, low)
-    part(px, beard, ell(12, 11.8, 5, 3.8), lambda x, y: y < 9.6 + (abs(x - 12) < 2), 0.5)
-    tool_hammer(px)
+    px = body(coat, COAL, skin, 7.0)
+    part(px, apron, ell(15.5, 23, 4.8, 4.8, 5))
+    dots(px, apron[3], *((x, 22) for x in range(12, 20)))
+    face(px, skin, 10.6, low)
+    part(px, beard, ell(16, 16.2, 6.4, 5.2, 2.3), lambda x, y: y < 13.4 + (abs(x - 16.5) < 1.6) - (abs(x - 16) > 4.4) * 3, 0.5)
+    dots(px, LIP, (16, 15), (17, 15))
+    if not low: dots(px, beard[3], *((x, 9) for x in (13, 14, 15, 18, 19, 20)))
+    hammer(px)
     return px
 
 
 def s_brann():
     px = s_smith(RED, LEATHER, TAN, BROWN)
-    dots(px, TAN[0], (9, 4), (10, 4))
-    dots(px, BROWN[3], (10, 6), (11, 6), (14, 6), (15, 6))
-    dots(px, PAL["Y"], (12, 14), (13, 14))
+    dots(px, TAN[0], (12, 6), (13, 6), (12, 7))
+    for y in (18, 20): dots(px, PAL["Y"], (15, y), (16, y)), dots(px, PAL["b"], (17, y))
     return px
 
 
 def s_hron():
-    px = s_smith(COAL, STEEL, SKIN, GREY, 1)
-    part(px, COAL, ell(11.5, 5, 5.4, 3.2), lambda x, y: y > 5)
-    part(px, LEATHER, ell(12, 5.6, 5.8, 0.9, 4))
-    dots(px, PAL["Y"], (13, 3))
+    px = s_smith(COAL, STEEL, SKIN, GREY, 2)
+    part(px, COAL, ell(15.5, 7.4, 7.4, 4.8, 2.5), lambda x, y: y > 7)
+    part(px, LEATHER, ell(16, 8, 7.8, 1.1, 4))
+    stamp(px, ".K.\nKYK\nKbK\n.K.", 16, 3)
+    dots(px, SKIN[3], (12, 13), (21, 12))
     return px
 
 
 def s_vesper():
     px = body(NIGHT, COAL)
-    part(px, ORANGE, ell(11.5, 16, 2.2, 3.6, 4))
-    part(px, NIGHT, ell(11, 8, 5.8, 6), None, 0.3)
+    part(px, ORANGE, poly((12, 17), (19, 17), (18, 25), (13, 25)))
+    dots(px, PAL["Y"], (15, 21), (15, 23))
+    part(px, BELT, ell(15.5, 24.4, 5.8, 0.7, 6), None, 0, False)
+    part(px, NIGHT, ell(14.5, 11, 8, 8.4, 2.6), None, 0.35)
     face(px)
-    part(px, NIGHT, ell(11, 4.8, 5.4, 3), lambda x, y: y > 5.5 and x > 7, 0.3)
-    dots(px, PAL["O"], (13, 3), (14, 4))
-    stamp(px, "KKKKKKK\nKGhKGhK\nKgGKgGK\nKKKKKKK", 10, 6)
-    part(px, ORANGE, ell(11.5, 13, 4, 1, 3), None, 0.3)
-    stamp(px, ".KKK\nKhGK\nKGgK\nKKKK\n.Kb.", 17, 14)  # přístroj v ruce
+    part(px, NIGHT, ell(14.6, 7, 7.6, 4.6), lambda x, y: y > 7.6 and x > 9, 0.35)
+    part(px, NIGHT, ell(9, 13, 1.7, 5), None, 0.3)
+    dots(px, PAL["O"], (17, 4), (18, 5), (19, 6), (18, 4), (19, 5))
+    stamp(px, "KKKKKKKKKK\nKLsssKLssK\nKhGGgKhGgK\nKGGggKGggK\n.KKKK.KKK.", 12, 9)
+    part(px, ORANGE, ell(15.5, 17.4, 5.2, 1.3, 3), None, 0.35)
+    stamp(px, ".KKKK.\nKYYBbK\nKhGGgK\nKGGggK\nKBBbbK\n.KKKK.", 21, 20)  # měřák v ruce
+    part(px, SKIN, ell(21.6, 24.6, 1.2, 1.2))
     return px
 
 
 def s_elda():
     px = body(PURPLE, COAL, skirt=True)
-    part(px, WHITE, ell(9, 2.6, 2.6, 2), None, 0.4)
-    part(px, WHITE, ell(11, 7.5, 5.4, 5.2), None, 0.3)
-    face(px, SKIN, 8.4)
-    part(px, WHITE, ell(11, 5, 5, 2.6), lambda x, y: y > 5.5 and x > 8, 0.4)
-    dots(px, SKIN[1], (11, 8), (14, 8))  # přivřené oči
-    part(px, CLOTH, poly((6, 13), (17, 13), (13, 18), (10, 18)), None, 0.4)
-    dots(px, PAL["T"], (12, 15)), dots(px, PAL["K"], (12, 16))
-    part(px, LEATHER, ell(19, 17, 0.6, 5.4, 6))
-    dots(px, LEATHER[1], (18, 12), (18, 11), (19, 11))
+    part(px, WHITE, ell(12.5, 3.8, 3.6, 2.8), None, 0.5)
+    part(px, WHITE, ell(14.8, 10, 7.6, 7), lambda x, y: y > 15, 0.35)
+    face(px, SKIN, 11.4)
+    for x in (13, 18): dots(px, SKIN[1], (x + 1, 11)), dots(px, SKIN[1], (x, 12)), dots(px, EYE, (x, 12), (x + 1, 12), (x + 2, 12))  # smějící se oči
+    part(px, WHITE, ell(14.8, 7, 7.2, 3.8), lambda x, y: y > 6.4 + abs(x - 16) * 0.4 and x > 9, 0.4)
+    for x in (12, 17): stamp(px, ".BB.\nB..b\nB..b\n.bb.", x, 10)
+    part(px, CLOTH, poly((7.5, 18), (23.5, 18), (18, 25), (13, 25)), None, 0.4)
+    stamp(px, ".K.\nKaK\nKtK\n.K.", 14, 19)
+    part(px, LEATHER, ell(25, 22.5, 0.9, 7, 6))
+    stamp(px, ".KKK.\nKYBbK\nKBKBK\n.K.K.", 22, 13)
+    part(px, SKIN, ell(24.4, 21.6, 1.3, 1.3))
     return px
 
 
 def s_tobi():
-    px = body(CLOTH, BLUE, SKIN, 3.8, 14)
-    part(px, BLUE, ell(11.5, 18, 2.8, 2.8, 5))
-    dots(px, PAL["Y"], (10, 16), (13, 16))
-    part(px, BROWN, ell(11, 9.5, 5.4, 4), None, 0.6)
-    face(px, SKIN, 10, 1)
-    dots(px, SKIN[2], (10, 12), (15, 12))
-    part(px, BROWN, ell(11, 7.4, 4.6, 1.8), None, 0.6)
-    part(px, LEATHER, ell(11, 5.8, 5, 2.6), lambda x, y: y > 6)
-    part(px, LEATHER, ell(14, 7, 3.6, 0.8, 4))
+    px = blank(32, 32)
+    blit(px, body(CLOTH, BLUE, SKIN, 4.8), 0, 0)
+    part(px, BLUE, ell(15.5, 23, 3.8, 3.4, 5))
+    for x in (12, 19): part(px, BLUE, ell(x, 19, 0.7, 2, 5), None, 0, False)
+    dots(px, PAL["Y"], (12, 20), (19, 20))
+    part(px, BROWN, ell(14.6, 13, 7.6, 5.6), lambda x, y: y > 17, 0.6)
+    face(px, SKIN, 13)
+    dots(px, SKIN[2], (11, 15), (13, 16), (21, 15), (19, 16))
+    dots(px, rgb("#fff6ea"), (16, 17))
+    part(px, BROWN, ell(14.6, 10, 6.6, 2.4), lambda x, y: y > 10.4 + (x * 7 % 4) * 0.5, 0.6)
+    part(px, LEATHER, ell(14.6, 7.6, 7, 3.8, 2.4), lambda x, y: y > 8.4, 0.2)
+    part(px, LEATHER, ell(19, 9, 5, 1.0, 4))
+    dots(px, LEATHER[0], (14, 4), (15, 4))
     return px
 
 
 def s_kvido():
-    px = blank(24, 24)
-    part(px, LEATHER, ell(4.5, 14, 2.8, 5, 5))  # krosna
-    dots(px, PAL["Y"], (3, 12), (4, 12), (5, 12), (3, 16), (4, 16), (5, 16))
-    stamp(px, "KKK\nKYK\nKBK\nKbK", 3, 5)
+    px = blank(32, 32)
+    part(px, LEATHER, ell(5.6, 19, 3.8, 7, 5))  # krosna s konvicí a trubkou
+    for y in (15, 20): dots(px, PAL["Y"], *((x, y) for x in range(3, 6))), dots(px, PAL["B"], *((x, y) for x in range(6, 9)))
+    stamp(px, ".KKK.\nKYBbK\n.KBK.\n.KBK.\n.KBK.\n.KbK.", 3, 6)
     blit(px, body(GREEN, BROWN), 0, 0)
-    part(px, CLOTH, ell(12, 15.5, 1.4, 2.6))
-    dots(px, PAL["R"], (11, 13), (13, 13)), dots(px, PAL["r"], (12, 13))
-    part(px, BROWN, ell(11, 8.5, 5.4, 4), None, 0.5)
-    face(px, SKIN, 8.6, 1)
-    dots(px, BROWN[3], (10, 11), (11, 11), (12, 11), (13, 11), (14, 11), (15, 11), (16, 10), (9, 10))
-    part(px, NIGHT, ell(11.5, 2.4, 3.8, 2.6, 6))
-    part(px, BRASS, ell(11.5, 4, 3.8, 0.6, 8), None, 0, False)
-    part(px, NIGHT, ell(11.5, 5.6, 6.4, 0.7, 4))
+    part(px, CLOTH, poly((13, 17), (18, 17), (17.5, 24), (14, 24)))
+    dots(px, PAL["Y"], (16, 21), (16, 23))
+    part(px, BROWN, ell(14.6, 11.5, 7.4, 5), lambda x, y: y > 15, 0.5)
+    face(px, SKIN, 11.6, 0)
+    stamp(px, "v....v\nvvvvvv\n.v..v.", 14, 14, v=BROWN[3])
+    stamp(px, "KK.KK\nKRKrK\nKK.KK", 13, 17)
+    part(px, NIGHT, ell(15.5, 3.6, 5.2, 3.8, 6), None, 0.1)
+    part(px, BRASS, ell(15.5, 6, 5.2, 0.8, 8), None, 0, False)
+    part(px, NIGHT, ell(15.5, 7.8, 8.6, 1.0, 4))
     return px
 
 
 def s_rusty():
-    px = blank(24, 24)
-    stamp(px, "KKKK\nKYBK\nKYbK\nKYbK\nKYbK\nKYbK\nKYbK\nKKKK", 3, 9)  # parní láhev
-    blit(px, body(BLUE, COAL, TAN, 5), 0, 0)
-    dots(px, PAL["B"], *((x, 17) for x in range(8, 16)))
-    face(px, TAN, 8.4)
-    part(px, BRASS, ell(12.5, 11.6, 3.4, 1.8, 3))
-    dots(px, PAL["K"], *((x, 12) for x in range(11, 15)))
-    part(px, STEEL, ell(11.5, 5.4, 5.6, 4), lambda x, y: y > 6)
-    part(px, STEEL, ell(12, 6.4, 6.4, 0.8, 4))
-    stamp(px, ".KK.\nKwyK\nKyOK\n.KK.", 12, 2, y=rgb("#ffe070"))
+    px = blank(32, 32)
+    part(px, BRASS, ell(5.8, 19, 2.4, 5.4, 4))  # parní láhev
+    stamp(px, "KKK\nKRK\nKKK", 5, 11)
+    blit(px, body(BLUE, COAL, TAN, 6.4), 0, 0)
+    for x in (9, 22): part(px, STEEL, ell(x, 18.8, 2.6, 2.2))
+    part(px, BELT, ell(15.5, 24, 6, 0.8, 6), None, 0, False)
+    dots(px, PAL["Y"], (15, 24), (16, 24))
+    face(px, TAN, 11.4)
+    part(px, BRASS, ell(16.6, 16.4, 4.2, 2.2, 2.6))
+    for y in (16, 18): dots(px, PAL["K"], *((x, y) for x in range(15, 19)))
+    part(px, STEEL, ell(11.4, 16.6, 1.7, 1.7)), dots(px, PAL["K"], (11, 17))
+    part(px, STEEL, ell(15.4, 7.6, 7.6, 5.4, 2.4), lambda x, y: y > 8)
+    part(px, STEEL, ell(16, 8.6, 8.6, 1.0, 4))
+    stamp(px, ".KKKK.\nKYwwBK\nKwwyBK\nKByybK\n.KKKK.", 15, 3, y=rgb("#ffd050"))
     return px
 
 
 def s_nela():
-    px = blank(24, 24)
-    part(px, AUBURN, ell(10.5, 11, 5.8, 6.5, 2.6), None, 0.5)
+    px = blank(32, 32)
+    part(px, AUBURN, ell(13.6, 15, 7.6, 9, 2.6), None, 0.5)
     blit(px, body(ORANGE, BLUE), 0, 0)
-    dots(px, PAL["T"], (12, 15)), dots(px, PAL["a"], (12, 14))
-    dots(px, PAL["B"], *((x, 18) for x in range(8, 16)))
-    part(px, AUBURN, ell(10.5, 9, 5.6, 5), None, 0.5)
-    face(px, SKIN, 8.4, 1)
-    part(px, AUBURN, ell(7, 11.5, 1.5, 4), None, 0.5)
-    part(px, BRASS, ell(11.5, 5, 5.4, 3.6), lambda x, y: y > 5)
-    part(px, BRASS, ell(12, 5.8, 6.2, 0.8, 4))
-    stamp(px, ".KK.\nKhaK\nKaTK\n.KK.", 12, 1)
+    part(px, CLOTH, poly((13, 17), (18, 17), (15.5, 21)))
+    part(px, BELT, ell(15.5, 24.4, 5.8, 0.7, 6), None, 0, False)
+    dots(px, PAL["Y"], (15, 24), (16, 24))
+    part(px, AUBURN, ell(14, 12, 7.8, 6.4), None, 0.5)
+    face(px, SKIN, 11.4)
+    part(px, AUBURN, ell(9, 16.4, 2, 6), None, 0.5)
+    part(px, AUBURN, ell(14, 9, 6, 2.2), lambda x, y: y > 8.4 + (x > 14) * 0.8, 0.5)
+    stamp(px, ".K.\nKaK\nKtK\n.K.", 15, 18)
+    part(px, BRASS, ell(15.4, 6.8, 7.2, 4.8, 2.4), lambda x, y: y > 7)
+    part(px, BRASS, ell(16, 7.8, 8.2, 0.9, 4))
+    stamp(px, ".KKK.\nKhaTK\nKaTtK\nKTttK\n.KKK.", 15, 2)
     return px
 
 
@@ -462,5 +503,5 @@ for make in (otis, mira, brann, vesper, elda, tobi, hron, kvido, rusty, nela):
     save("npc/%s_portrait.png" % make.__name__, make())
 for make in (s_otis, s_mira, s_brann, s_vesper, s_elda, s_tobi, s_hron, s_kvido, s_rusty, s_nela):
     px = make()
-    save("npc/%s_sprite.png" % make.__name__[2:], beside(px, [[CLEAR] * 24] + px[:18] + px[19:]))  # nádech: horní půlka o 1 px níž
+    save("npc/%s_sprite.png" % make.__name__[2:], beside(px, [[CLEAR] * 32] + px[:22] + px[23:]))  # nádech: horní půlka o 1 px níž
 finish()
