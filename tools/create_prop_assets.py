@@ -899,4 +899,81 @@ KNOB = "..KKK..\n.KhhhK.\nKhBBBbK\nKhBKBbK\nKhBKBbK\nKhBKBbK\nKhBBBbK\n.KbbbK.\n
 save("hud/knob.png", art(KNOB, {"h": PAL["Y"]}))
 save("hud/knob_lit.png", art(KNOB, {"h": PAL["w"], "B": PAL["Y"], "b": PAL["B"], "K": PAL["t"]}))
 
+# --- Koncové obrazovky a hlavní menu: stopky 11x11, krystalky 7x9 (sebraný, chybí), ozubené kolo 28x28 (12 snímků po 6°) ---
+save("hud/time.png", art("""
+...KKKKK...
+...KYYbK...
+..KKKKKKK..
+.KYBBBBBbK.
+KYBwwRwwBbK
+KBwwwRwwwbK
+KBwwwRRRwbK
+KBwwwwwwwbK
+KbBwwwwwBbK
+.KbbBBBbbK.
+..KKKKKKK..
+"""))
+PIP = "...K...\n..KaK..\n.KaaTK.\nKaaTTtK\nKaTTttK\nKTTtttK\n.KTttK.\n..KtK..\n...K..."
+save("hud/pip.png", beside(art(PIP, {"a": rgb("#d8ffff"), "T": rgb("#59f2ff"), "t": rgb("#2a9fd0")}), art(PIP, dict.fromkeys("aTt", rgb("#24424e")))))
+frames = []
+for f in range(12):  # 10 zubů a 5 loukotí, po 72° se kolo opakuje
+    px, turn = blank(28, 28), math.radians(6 * f)
+    for y in range(28):
+        for x in range(28):
+            dx, dy = x - 13.5, y - 13.5
+            r, a = math.hypot(dx, dy), math.atan2(dy, dx) - turn
+            tooth, spoke = math.cos(a * 10) > -0.1, abs(math.sin(a * 2.5)) * r < 3.2
+            light = (dx + dy) / max(r, 1)
+            if r < 1.6: px[y][x] = PAL["w"]
+            elif r < 3: px[y][x] = PAL["K"]
+            elif r < 4.6 or 7.2 <= r < (12.6 if tooth else 9.8):
+                px[y][x] = PAL["Y"] if light < -0.7 and (r > 8.8 or r < 4.6) else PAL["b"] if light > 0.7 and r > 8.8 else PAL["B"]
+            elif 4.6 <= r < 7.2: px[y][x] = PAL["b"] if spoke else rgb("#2a1c16")
+    outline(px)
+    frames.append(px)
+save("hud/cog.png", beside(*frames))
+
+# --- Hlavní menu: zasněžená římsa 128x48 (rovina na řádku 12, ohniště u x = 74) a ohýnek 14x18, 6 snímků ---
+ROCK_DARK, ROCK_MID, ROCK_LIT = (rgb(c) for c in ("#10142a", "#1a2140", "#2b3658"))
+px = blank(128, 48)
+for x in range(128):
+    top = 12 + round(1.6 * math.sin(x * 0.21) + math.sin(x * 0.53)) if x > 96 else 12
+    if x < 26: top = 12 + round((26 - x) ** 1.35 * 0.35)
+    left = lambda y: 2 + (y - 12) * 0.5 + 4 * math.sin(y * 0.45)  # převislý levý okraj
+    warm = max(0.0, 1 - abs(x - 74) / 34)
+    for y in range(max(0, top), 48):
+        if x < left(y): continue
+        deep = y - top
+        if deep < 3 + (noise(x // 3, 0, 5) > 0.5) + 2 * (noise(x // 5, 1, 9) > 0.6):  # sníh, u ohně teplý
+            lit = noise(x, y, 23) < warm * 1.3
+            px[y][x] = rgb(("#ffd9a0" if deep == 0 else "#c98f6a") if lit else ("#e8edf8" if deep == 0 else "#aab8da" if deep < 3 else "#7c8bb4"))
+        else:
+            crack = (x + 2 * (y // 9) * 7 + int(3 * math.sin(y * 0.7))) % 23 == 0 or (y + x // 11) % 9 == 0
+            px[y][x] = ROCK_DARK if crack else ROCK_LIT if noise(x // 2, y // 2, 31) > 0.86 or x < left(y) + 2 else ROCK_MID
+save("hud/menu_ledge.png", px)
+frames = []
+for f in range(6):
+    px, turn = blank(14, 18), 2 * math.pi * f / 6
+    for k in range(13):
+        for x in range(14):
+            heat = 0.0
+            for axis, tall, wide, phase in ((7.0, 11, 3.4, 0.0), (4.4, 6.5, 2.0, 2.1), (9.6, 7.5, 2.2, 4.0)):
+                tall *= 1 + 0.14 * math.sin(turn * 2 + phase)
+                if k < tall:
+                    up = k / tall
+                    half = wide * (1 - up) ** 0.7
+                    heat = max(heat, (1 - abs(x + 0.5 - axis - 1.5 * up * math.sin(turn + phase - k * 0.5)) / max(half, 0.6)) * (1.15 - 0.75 * up) + 0.12)
+            if heat > 0.12:
+                px[14 - k][x] = HEAT[min(4, int(heat * 4.6))]
+    blit(px, art(".KK........KK.\nKeeKKKKKKKKeeK\nKKCeeCCCCeeCKK\n.KKKKKKKKKKKK."), 0, 14)
+    frames.append(px)
+save("hud/campfire.png", beside(*frames))
+px = blank(64, 48)  # záře: tečkovaný přechod jako stínování pozadí
+for y in range(48):
+    for x in range(64):
+        near = 1 - math.hypot((x - 31.5) / 32, (y - 23.5) / 24)
+        step = int(max(0, near) * 7 + ((x + y) % 2) * 0.5)
+        if step: px[y][x] = rgb("#ff9a4a", step * 14)
+save("hud/campfire_glow.png", px)
+
 finish()

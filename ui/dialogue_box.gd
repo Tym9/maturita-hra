@@ -1,15 +1,15 @@
 extends Control
 
-## UI Dialogové okno v retro steampunk / pixel-art stylu.
+## Dialogové okno ve společném vzhledu oken (GameTheme).
 ## Podporuje psací stroj (typewriter effect), portrét mluvčího, jméno a plynulé přepínání stránek.
 
 signal dialogue_finished
 
-@onready var panel_bg = $Panel
 @onready var name_label = $NameBadge/NameLabel
+@onready var portrait_frame = $PortraitFrame
 @onready var portrait_rect = $PortraitFrame/Portrait
 @onready var text_label = $TextLabel
-@onready var prompt_label = $PromptLabel
+@onready var prompt_label = $Prompt/PromptLabel
 
 var current_pages: Array = []
 var current_page_idx: int = 0
@@ -21,6 +21,7 @@ const CHARS_PER_SECOND: float = 40.0
 var prompt_blink: float = 0.0
 
 func _ready():
+	theme = GameTheme.make()
 	Pad.track.call_deferred(prompt_label) # Pad se načítá až po DialogueManageru
 	visible = false
 
@@ -33,11 +34,10 @@ func start_dialogue(speaker_name: String, speaker_title: String, pages: Array, p
 	else:
 		name_label.text = "%s  •  %s" % [speaker_name, speaker_title]
 		
-	if portrait_tex:
-		portrait_rect.texture = portrait_tex
-		portrait_rect.visible = true
-	else:
-		portrait_rect.visible = false
+	# Bez portrétu (cedule, deníky) začíná text u levého okraje
+	portrait_rect.texture = portrait_tex
+	portrait_frame.visible = portrait_tex != null
+	text_label.offset_left = 50.0 if portrait_tex else 11.0
 	
 	visible = true
 	_show_page(0)
@@ -61,7 +61,7 @@ func _process(delta):
 		
 	prompt_blink += delta * 4.0
 	if prompt_label.visible:
-		prompt_label.modulate.a = 0.5 + 0.5 * sin(prompt_blink)
+		prompt_label.modulate.v = 0.85 + 0.15 * sin(prompt_blink)
 		
 	if is_typing:
 		visible_chars_count += CHARS_PER_SECOND * delta
@@ -94,17 +94,3 @@ func _finish_dialogue():
 	current_pages = []
 	current_page_idx = 0
 	dialogue_finished.emit()
-
-func _draw():
-	if not visible:
-		return
-	# Vykreslení mosazných nýtů a vnějšího rámu kolem panelu
-	var rect = Rect2(0, 0, size.x, size.y)
-	var bronze = Color(0.85, 0.65, 0.28, 1.0)
-	var bronze_d = Color(0.4, 0.28, 0.12, 1.0)
-	
-	# Rohové nýty
-	draw_rect(Rect2(3, 3, 2, 2), bronze)
-	draw_rect(Rect2(size.x - 5, 3, 2, 2), bronze)
-	draw_rect(Rect2(3, size.y - 5, 2, 2), bronze)
-	draw_rect(Rect2(size.x - 5, size.y - 5, 2, 2), bronze)

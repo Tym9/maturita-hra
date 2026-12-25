@@ -1,6 +1,6 @@
 extends Control
 
-## Hlavní menu. Vlevo nabídka nad pozadím hry (RoomDecor, Severní stěna) s padajícím sněhem.
+## Hlavní menu. Vlevo nabídka nad pozadím hry (RoomDecor, Severní stěna) s padajícím sněhem, vpravo se hrdina ohřívá u ohně.
 ## Výběr kapitoly: seznam vlevo (kolečko myši, šipky, posuvník) + karta vybrané kapitoly vpravo;
 ## pozadí se prolne do stylu vybrané kapitoly. Nastavení: hlasitost hudby a efektů (posuvníky), lezení, celá obrazovka.
 ## Celé UI se staví v kódu z tabulky CHAPTERS.
@@ -13,6 +13,12 @@ const DIM := Color(0.66, 0.61, 0.54)
 const CRYSTAL := Color(0.35, 0.95, 1.0)
 const INK := Color(0.03, 0.025, 0.04)
 const ROW_H := 14.0
+const COG := preload("res://assets/hud/cog.png") # 12 snímků
+const PIP := preload("res://assets/hud/pip.png") # sebraný krystal, chybějící
+const LEDGE := preload("res://assets/hud/menu_ledge.png")
+const CAMPFIRE := preload("res://assets/hud/campfire.png") # 6 snímků
+const CAMPFIRE_GLOW := preload("res://assets/hud/campfire_glow.png")
+const LEDGE_AT := Vector2(192, 138)
 
 ## Kapitoly v pořadí kampaně. Nová kapitola = nový řádek (prefix = začátek id krystalů, total = počet krystalů).
 const CHAPTERS := [
@@ -72,6 +78,7 @@ var _caps: Font
 var _main_page: Control
 var _chapter_page: Control
 var _settings_page: Control
+var _camp: Control
 var _fx: Control
 var _info: Label
 var _card: PanelContainer
@@ -96,6 +103,7 @@ var _particles: Array[Dictionary] = []
 func _ready():
 	theme = _build_theme()
 	_build_backdrop()
+	_build_camp()
 	_fx = Control.new()
 	_fx.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -176,19 +184,10 @@ func _build_theme() -> Theme:
 	t.set_stylebox("grabber_pressed", "VScrollBar", grab_hi)
 	t.set_stylebox("panel", "ScrollContainer", StyleBoxEmpty.new())
 
-	var card := StyleBoxFlat.new()
-	card.bg_color = Color(0.06, 0.05, 0.07, 0.88)
-	card.border_width_left = 1
-	card.border_width_top = 1
-	card.border_width_right = 1
-	card.border_width_bottom = 1
-	card.border_color = Color(BRASS, 0.9)
-	card.shadow_color = Color(0, 0, 0, 0.45)
-	card.shadow_size = 3
-	card.shadow_offset = Vector2(2, 2)
-	card.content_margin_left = 9
-	card.content_margin_right = 9
-	card.content_margin_top = 7
+	var card := PropArt.bar(GameTheme.WINDOW, 12, 12) # stejný rám jako okna ve hře
+	card.content_margin_left = 10
+	card.content_margin_right = 8
+	card.content_margin_top = 8
 	card.content_margin_bottom = 7
 	t.set_stylebox("panel", "PanelContainer", card)
 	return t
@@ -233,6 +232,25 @@ func _build_backdrop():
 		_layers.append(layer)
 		_decors.append(d)
 	_front = 1
+
+## Hrdina u ohně na římse; patří k horskému pozadí, u výběru kapitoly se schová.
+func _build_camp():
+	_camp = Control.new()
+	_camp.position = LEDGE_AT
+	_camp.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_camp.draw.connect(func():
+		_camp.draw_texture(CAMPFIRE_GLOW, Vector2(42, -19), Color(1, 1, 1, 0.85 + 0.1 * sin(_time * 9.0) + 0.05 * sin(_time * 5.3)))
+		_camp.draw_texture(LEDGE, Vector2.ZERO)
+		_camp.draw_texture_rect_region(CAMPFIRE, Rect2(67, -5, 14, 18), Rect2(int(_time * 9.0) % 6 * 14.0, 0, 14, 18)))
+	add_child(_camp)
+	var player := (load("res://player.tscn") as PackedScene).instantiate()
+	var robin := AnimatedSprite2D.new()
+	robin.sprite_frames = player.get_node("Sprite2D").sprite_frames
+	robin.scale = player.get_node("Sprite2D").scale
+	player.free()
+	robin.position = Vector2(50, 1)
+	_camp.add_child(robin)
+	robin.play(&"idle")
 
 func _build_main_page():
 	_main_page = Control.new()
@@ -363,7 +381,9 @@ func _build_settings_page():
 		var pct := _label("%d %%" % roundi(slider.value * 100), 7, DIM)
 		pct.custom_minimum_size.x = 24
 		pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		for c in [title, slider, pct]:
+		var indent := Control.new() # zarovnání s texty tlačítek pod posuvníky
+		indent.custom_minimum_size.x = 3
+		for c in [indent, title, slider, pct]:
 			c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 			row.add_child(c)
 		slider.value_changed.connect(func(v: float): pct.text = "%d %%" % roundi(v * 100))
@@ -441,6 +461,7 @@ func _show_main(first := false, focus: Button = null):
 	_chapter_page.visible = false
 	_settings_page.visible = false
 	_main_page.visible = true
+	_camp.visible = true
 	_set_backdrop(RoomDecor.STYLE_MOUNTAIN, false, first)
 	if first:
 		(btn_new_game if btn_continue.disabled else btn_continue).grab_focus()
@@ -455,6 +476,7 @@ func _show_settings():
 
 func _show_chapters():
 	_main_page.visible = false
+	_camp.visible = false
 	_chapter_page.visible = true
 	var save_scene := str(SaveManager.load_game_data().get("current_scene", ""))
 	var idx := 0
@@ -590,6 +612,7 @@ func _process(delta: float):
 		if p.life <= 0.0 or p.pos.y < -4.0 or p.pos.y > SCREEN.y + 4.0 or p.pos.x < -4.0 or p.pos.x > SCREEN.x + 4.0:
 			_particles[i] = _new_particle(false)
 	_fx.queue_redraw()
+	_camp.queue_redraw()
 
 ## Částice podle stylu pozadí: sníh na hoře, jiskry ve slévárně a při náletu, fialové jiskry v komplexu,
 ## krystalový prach v dolech, popel nad vesnicí a městem.
@@ -648,16 +671,13 @@ func _draw_fx():
 		var flick := 0.75 + 0.25 * sin(_time * 6.0 + p.phase)
 		_fx.draw_rect(Rect2(p.pos.floor(), Vector2(p.size, p.size)), Color(p.color, p.color.a * flick))
 	if _main_page.visible:
-		_draw_cog(Vector2(30, 29), 10.0, 10, _time * 0.35)
-		_fx.draw_rect(Rect2(48, 52, 150, 1), Color(BRASS, 0.45))
-		_fx.draw_rect(Rect2(197, 51, 3, 3), Color(BRASS, 0.7))
+		_fx.draw_texture_rect_region(COG, Rect2(16, 15, 28, 28), Rect2(int(_time * 5.0) % 12 * 28.0, 0, 28, 28))
+		_fx.draw_rect(Rect2(48, 52, 175, 1), Color(BRASS, 0.45))
+		_fx.draw_rect(Rect2(222, 51, 3, 3), Color(BRASS, 0.7))
 	elif _settings_page.visible:
 		_fx.draw_rect(Rect2(14, 27, 186, 1), Color(BRASS, 0.45)) # čára pod nadpisem jako u výběru kapitoly
 	else:
 		_fx.draw_rect(Rect2(14, 27, 292, 1), Color(BRASS, 0.45))
-		var r := _card.get_rect()
-		for c in [r.position + Vector2(3, 3), Vector2(r.end.x - 4, r.position.y + 3), Vector2(r.position.x + 3, r.end.y - 4), r.end - Vector2(4, 4)]:
-			_fx.draw_rect(Rect2(c, Vector2(1, 1)), BRASS_LIGHT) # nýty v rozích karty
 	if chapters and chapter_scroll.get_v_scroll_bar().visible: # šipky naznačí, že seznam pokračuje
 		var bar := chapter_scroll.get_v_scroll_bar()
 		if bar.value > 0.5:
@@ -665,31 +685,8 @@ func _draw_fx():
 		if bar.value < bar.max_value - bar.page - 0.5:
 			_fx.draw_colored_polygon(PackedVector2Array([Vector2(78, 161), Vector2(82, 161), Vector2(80, 163)]), BRASS_LIGHT)
 
-func _draw_cog(c: Vector2, r: float, teeth: int, ang: float):
-	var outer := PackedVector2Array()
-	var inner := PackedVector2Array()
-	for i in teeth * 4:
-		var a := ang + TAU * float(i) / float(teeth * 4)
-		var tip := 3.0 if i % 4 == 1 or i % 4 == 2 else 0.0
-		outer.append(c + Vector2.from_angle(a) * (r + tip + 1.0))
-		inner.append(c + Vector2.from_angle(a) * (r + tip))
-	_fx.draw_colored_polygon(outer, INK)
-	_fx.draw_colored_polygon(inner, BRASS)
-	_fx.draw_circle(c, r * 0.72, BRASS.darkened(0.25))
-	for k in 4: # loukotě
-		var a := ang + TAU * k / 4.0
-		_fx.draw_line(c, c + Vector2.from_angle(a) * r * 0.7, BRASS, 2.0)
-	_fx.draw_circle(c, r * 0.28, INK)
-	_fx.draw_circle(c, r * 0.14, BRASS_LIGHT)
-
 func _draw_pips():
 	var ch: Dictionary = CHAPTERS[_selected]
 	var got := _crystals_got(ch)
 	for i in ch.total:
-		var c := Vector2(3.0 + i * 7.0, 4.5)
-		var pts := PackedVector2Array([c + Vector2(0, -3.5), c + Vector2(2.5, 0), c + Vector2(0, 3.5), c + Vector2(-2.5, 0)])
-		if i < got:
-			_pips.draw_colored_polygon(pts, CRYSTAL)
-		else:
-			pts.append(pts[0])
-			_pips.draw_polyline(pts, Color(CRYSTAL, 0.4), 1.0)
+		_pips.draw_texture_rect_region(PIP, Rect2(i * 7.0, 0, 7, 9), Rect2(0.0 if i < got else 7.0, 0, 7, 9))

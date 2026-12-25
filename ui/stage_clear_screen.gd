@@ -18,6 +18,8 @@ extends Control
 @onready var btn_continue = $CenterContainer/Panel/Margin/VBox/BtnContinue
 
 func _ready():
+	theme = GameTheme.make()
+	GameTheme.sink($CenterContainer/Panel/Margin/VBox/StatsGrid)
 	_display_stats()
 	Audio.play("stage_clear")
 	if btn_continue:
@@ -39,6 +41,10 @@ func _display_stats():
 			"next_scene": "res://level2.tscn"
 		}
 	
+	# Kapitoly v menu jsou v pořadí stage_index (0 = prolog)
+	var chapters: Array = load("res://main_menu.gd").CHAPTERS
+	GameTheme.backdrop(self, chapters[clampi(res.get("stage_index", 0), 0, chapters.size() - 1)].style)
+
 	if subtitle_label:
 		subtitle_label.text = res.get("title", "DOKONČENÁ ETAPA")
 		
@@ -51,12 +57,8 @@ func _display_stats():
 		crystals_value.text = "%d / %d" % [c_got, c_max]
 		
 	if crystal_badge:
-		if c_got >= c_max and c_max > 0:
-			crystal_badge.text = "★ VŠECHNY KRYSTALY SEBRÁNY! ★"
-			crystal_badge.visible = true
-		else:
-			crystal_badge.visible = false
-			
+		crystal_badge.visible = c_got >= c_max and c_max > 0
+
 	if deaths_value:
 		deaths_value.text = str(res.get("deaths", 0))
 		

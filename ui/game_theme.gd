@@ -1,7 +1,7 @@
 class_name GameTheme
 extends RefCounted
 
-## Společný vzhled oken (batoh, truhla, krámek, pauza): mosazný rám, tlačítka a tři druhy popisků
+## Společný vzhled oken (batoh, truhla, krámek, pauza, dialog, konec kapitoly): mosazný rám, tlačítka a tři druhy popisků
 ## (theme_type_variation): "Title" = štítek s nadpisem, "Info" = text v prohlubni, "Hint" = nápověda ovládání.
 
 const WINDOW := preload("res://assets/hud/window.png")
@@ -46,6 +46,19 @@ static func make() -> Theme:
 ## Prohlubeň: pod textem a kolem mřížky předmětů.
 static func inset() -> StyleBoxTexture:
 	return PropArt.bar(INSET, 3, 3)
+
+## Prohlubeň kreslená za obsahem prvku, který sám pozadí nemá (tabulky statistik).
+static func sink(c: Control):
+	var box := inset()
+	c.draw.connect(func(): c.draw_style_box(box, Rect2(Vector2(-5, -2), c.size + Vector2(10, 4))))
+
+## Pozadí celoobrazovkového okna: ztmavená krajina ve stylu kapitoly.
+static func backdrop(screen: Control, style: int):
+	var decor := RoomDecor.new()
+	decor.style = style
+	decor.modulate = Color(0.45, 0.42, 0.5)
+	screen.add_child(decor)
+	screen.move_child(decor, 0)
 
 static func _label(t: Theme, type: String, color: Color, font_size: int, box: StyleBox, margin: Vector2):
 	t.set_type_variation(type, "Label")

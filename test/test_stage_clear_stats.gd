@@ -102,8 +102,8 @@ func test_grand_summary_screen_instantiation():
 	var btn_menu = screen.get_node("CenterContainer/Panel/Margin/VBox/BtnMainMenu")
 	
 	assert_true(time_val != null, "Celkový čas nalezen")
-	assert_true(cryst_val.text == "4 / 5 💎", "Celkové krystaly: 4 / 5 💎 (maximum = součet dohraných etap)")
-	assert_true(deaths_val.text == "2 💀", "Celková úmrtí: 2 💀")
+	assert_true(cryst_val.text == "4 / 5", "Celkové krystaly: 4 / 5 (maximum = součet dohraných etap)")
+	assert_true(deaths_val.text == "2", "Celková úmrtí: 2")
 	assert_true(btn_menu != null, "Tlačítko Hlavní menu přítomno")
 	
 	screen.queue_free()

@@ -487,8 +487,9 @@ def mountain():
             peak(L, i * W // count + r.randrange(-16, 16), -6, r.randrange(lo, hi), r.randrange(56, 84) * (1 if name == "far" else 1.1), rgb(dark), rgb(light), rgb(snow), r)
         ridge(L, 0, ((5, 3, seed), (3, 8, 1)), rgb(dark))
         if name == "mid":
+            for x, up, w, h in ((145, -6, 32, 32), (148, 26, 14, 14), (155, 36, 13, 13), (163, 24, 11, 12), (160, 49, 2, 6)): L.box(x, up, w, h, rgb("#141a30"))
             for x, up in ((150, 26), (158, 31), (153, 36), (166, 24), (171, 30), (163, 38)): L.rect(x, up, 2, 3, LAMP)  # sídlo korporace ve skále
-            L.rect(161, 46, 2, 2, RED)
+            L.rect(160, 55, 2, 2, RED)
             for i in range(2):  # lanovka
                 x0, x1 = i * 320, i * 320 + 320
                 for a in (0, 1): L.line(x0 + 20 - 6 + a * 12, 2, x0 + 20, 50, rgb("#141a30"), 2)

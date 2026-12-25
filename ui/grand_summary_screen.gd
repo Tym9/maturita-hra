@@ -18,6 +18,9 @@ extends Control
 @onready var btn_main_menu = $CenterContainer/Panel/Margin/VBox/BtnMainMenu
 
 func _ready():
+	theme = GameTheme.make()
+	GameTheme.backdrop(self, RoomDecor.STYLE_MOUNTAIN)
+	GameTheme.sink(stage_rows_container)
 	_populate_grand_summary()
 	if btn_main_menu:
 		btn_main_menu.pressed.connect(_on_main_menu_pressed)
@@ -32,13 +35,13 @@ func _populate_grand_summary():
 		for st in Global.completed_stages:
 			got += int(st.get("crystals", 0))
 			total += int(st.get("max_crystals", 0))
-		total_crystals_val.text = "%d / %d 💎" % [got, total]
+		total_crystals_val.text = "%d / %d" % [got, total]
 		if not SaveManager.progress.grand.is_empty():
-			total_crystals_val.text += "  + velké %d / %d" % [SaveManager.progress.grand.size(), SaveManager.GRAND_TOTAL]
+			total_crystals_val.text += " + velké %d / %d" % [SaveManager.progress.grand.size(), SaveManager.GRAND_TOTAL]
 	if total_deaths_val:
-		total_deaths_val.text = "%d 💀" % Global.death_count
+		total_deaths_val.text = str(Global.death_count)
 	if total_kills_val:
-		total_kills_val.text = "%d ⚔️" % Global.kill_count
+		total_kills_val.text = str(Global.kill_count)
 		
 	# Vyplnění řádků pro jednotlivé etapy
 	if stage_rows_container:
@@ -50,26 +53,23 @@ func _populate_grand_summary():
 			var row = HBoxContainer.new()
 			row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			
-			var lbl_name = Label.new()
-			lbl_name.text = st.get("title", "Etapa")
-			lbl_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			lbl_name.set("theme_override_font_sizes/font_size", 7)
-			row.add_child(lbl_name)
-			
-			var lbl_cryst = Label.new()
-			lbl_cryst.text = "%d/%d 💎" % [st.get("crystals", 0), st.get("max_crystals", 0)]
-			lbl_cryst.visible = int(st.get("max_crystals", 0)) > 0 # sál bosse krystaly nemá
-			lbl_cryst.set("theme_override_font_sizes/font_size", 7)
-			lbl_cryst.set("theme_override_colors/font_color", Color(0.3, 0.9, 1.0))
-			row.add_child(lbl_cryst)
-			
-			var lbl_time = Label.new()
-			lbl_time.text = Global.format_time(st.get("time", 0.0))
-			lbl_time.set("theme_override_font_sizes/font_size", 7)
-			lbl_time.set("theme_override_colors/font_color", Color(0.95, 0.85, 0.4))
-			row.add_child(lbl_time)
+			row.add_child(_cell(st.get("title", "Etapa"), GameTheme.CREAM))
+			row.get_child(0).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			if int(st.get("max_crystals", 0)) > 0: # sál bosse krystaly nemá
+				row.add_child(_cell("%d/%d" % [st.get("crystals", 0), st.max_crystals], Color(0.35, 0.95, 1.0)))
+			var time := _cell(Global.format_time(st.get("time", 0.0)), GameTheme.GOLD)
+			time.custom_minimum_size.x = 34
+			time.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			row.add_child(time)
 			
 			stage_rows_container.add_child(row)
+
+func _cell(text: String, color: Color) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", 6)
+	l.add_theme_color_override("font_color", color)
+	return l
 
 func _on_main_menu_pressed():
 	Global.reset_all_stats()
