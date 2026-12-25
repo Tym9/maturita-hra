@@ -6,10 +6,13 @@ extends Area2D
 
 const GRAVITY := 420.0
 const RADIUS := 4.0
+const SHEET := preload("res://assets/bosses/blob.png")
+const SLAG := Rect2(0, 0, 9, 9)
+const ROCK := Rect2(10, 0, 9, 8)
 
 var velocity := Vector2.ZERO
 var life: float = 4.0
-var rock: bool = false # kámen (lanovková hlídka) místo strusky: jen jiná barva
+var rock: bool = false # kámen (lanovková hlídka) místo strusky: jen jiný obrázek
 
 ## Rychlost, se kterou hrouda z `from` dopadne na `to` za `time` s.
 static func aim(from: Vector2, to: Vector2, time: float) -> Vector2:
@@ -39,10 +42,8 @@ func _on_body_entered(body):
 	queue_free()
 
 func _draw():
-	if rock:
-		draw_circle(Vector2.ZERO, RADIUS + 1.0, Color(0.25, 0.22, 0.22))
-		draw_circle(Vector2(-1, -1), RADIUS * 0.6, Color(0.55, 0.52, 0.5))
-		return
-	draw_circle(Vector2.ZERO, RADIUS + 1.5, Color(1.0, 0.35, 0.05, 0.35))
-	draw_circle(Vector2.ZERO, RADIUS, Color(1.0, 0.45, 0.1))
-	draw_circle(Vector2(-1, -1), RADIUS * 0.45, Color(1.0, 0.9, 0.4))
+	draw_set_transform(Vector2.ZERO, snappedf(life * 9.0, PI / 2.0)) # válí se po čtvrtotáčkách
+	var r := ROCK if rock else SLAG
+	if not rock:
+		draw_circle(Vector2.ZERO, RADIUS + 2.5, Color(1.0, 0.35, 0.05, 0.25))
+	draw_texture_rect_region(SHEET, Rect2(-r.size / 2.0, r.size), r)

@@ -18,10 +18,12 @@ const BULLET_SPEED := 160.0
 const RELOAD_TIME := 2.2
 const RELOAD_DAMAGE := 6
 
-const COL_BRASS := Color(0.85, 0.65, 0.28)
-const COL_IRON := Color(0.3, 0.3, 0.36)
-const COL_WARN := Color(1.0, 0.45, 0.1)
-const COL_OPEN := Color(0.3, 0.95, 0.9)
+const SHEET := preload("res://assets/bosses/gunner.png")
+const CLOSED := Rect2(0, 0, 32, 27)
+const OPEN := Rect2(33, 0, 32, 27) # kotel při přebíjení: tyrkysový = slabé místo
+const BARREL := Rect2(66, 0, 18, 8)
+const BARREL_HOT := Rect2(85, 0, 18, 8)
+const RAIL := Rect2(104, 0, 16, 4)
 
 var state: State = State.TRACK
 var timer: float = 0.0
@@ -110,26 +112,25 @@ func take_hit(amount: int = 1, _from_dir: Vector2 = Vector2.ZERO):
 		timer = minf(timer, 0.3)
 
 func _draw():
-	var open := state == State.RELOAD
 	if fighting and arena_x.x > -INF: # kolejnice pod stropem
-		draw_line(Vector2(arena_x.x - position.x, -10), Vector2(arena_x.y - position.x, -10), COL_IRON.darkened(0.3), 2.0)
-	draw_circle(Vector2(-7, -9), 2.5, COL_IRON) # kolečka vozíku
-	draw_circle(Vector2(7, -9), 2.5, COL_IRON)
-	var body := COL_BRASS.lerp(Color.WHITE, 0.6) if flash > 0.0 else COL_BRASS
-	if state == State.AIM:
+		var x := arena_x.x - position.x
+		while x < arena_x.y - position.x:
+			var w := minf(16.0, arena_x.y - position.x - x)
+			draw_texture_rect_region(SHEET, Rect2(x, -13, w, 4), Rect2(RAIL.position, Vector2(w, 4)))
+			x += 16.0
+	if state == State.AIM: # telegraf: paprsek a oranžový obrys
 		var a := 0.45 + 0.4 * sin(clock * 30.0)
-		draw_line(aim * 18.0, aim * 140.0, Color(COL_WARN, a * 0.6), 1.0)
-		draw_rect(Rect2(-15, -9, 30, 20), Color(COL_WARN, a), false, 2.0)
-	# hlaveň míří na hráče
-	var tip := aim * 16.0
-	draw_line(Vector2.ZERO, tip, COL_IRON, 5.0)
-	draw_circle(tip, 3.0, COL_WARN if state in [State.AIM, State.FIRE] else COL_IRON.darkened(0.2))
-	# kotel: při přebíjení otevřený a tyrkysový (slabé místo)
-	draw_rect(Rect2(-12, -7, 24, 14), body)
-	draw_rect(Rect2(-12, -7, 24, 14), COL_IRON.darkened(0.4), false, 1.0)
-	draw_rect(Rect2(-5, -3, 10, 7), COL_OPEN if open else COL_IRON)
-	if open: # pára z kotle
-		for i in 3:
-			var y := -10.0 - fmod(clock * 14.0 + i * 5.0, 15.0)
-			draw_circle(Vector2(-6 + i * 6, y), 2.0, Color(1, 1, 1, 0.4))
-	_draw_msg(-16)
+		draw_line(aim * 18.0, aim * 140.0, Color(1.0, 0.45, 0.1, a * 0.6), 1.0)
+		art.rim(_draw_body, a + 0.15)
+	if flash > 0.0:
+		art.tint = BossArt.FLASH
+	_draw_body()
+	art.tint = Color.WHITE
+	if state == State.RELOAD: # pára z otevřeného kotle
+		art.steam(Vector2(0, -8), clock, 8.0, Color(0.6, 1.0, 0.95, 0.8))
+	_draw_msg(30) # pod dělem: nahoře je ukazatel životů
+
+func _draw_body():
+	# hlaveň míří na hráče, před výstřelem se rozžhaví
+	art.part(SHEET, BARREL_HOT if state in [State.AIM, State.FIRE] else BARREL, aim * 2.0, Vector2(2, 4), aim.angle())
+	art.part(SHEET, OPEN if state == State.RELOAD else CLOSED, Vector2.ZERO, Vector2(16, 15))

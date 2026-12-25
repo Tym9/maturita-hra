@@ -19,6 +19,9 @@ var state: State = State.WAITING
 var armed: bool = false
 var path: Array[Vector2] = []
 var flips: Array[Vector2] = [] # (gravitace, otočení) hráče v daném snímku - kvůli kresbě stínu
+var looks: Array[Texture2D] = [] # snímek jeho animace
+var shadow_look: Texture2D = null
+var art := BossArt.new(self)
 var shadow_pos: Vector2 = Vector2.ZERO
 var shadow_flip: Vector2 = Vector2.ONE
 var alpha: float = 0.0
@@ -56,6 +59,7 @@ func _physics_process(delta):
 				state = State.RECORDING
 				_record(player)
 				shadow_pos = path[0]
+				shadow_look = looks[0]
 		State.RECORDING, State.CHASING:
 			_record(player)
 			var own_room := Room.of(self)
@@ -66,6 +70,7 @@ func _physics_process(delta):
 				state = State.CHASING
 				shadow_pos = path.pop_front()
 				shadow_flip = flips.pop_front()
+				shadow_look = looks.pop_front()
 				alpha = 1.0
 				kill_area.global_position = shadow_pos
 				HazardKill.check(kill_area)
@@ -81,6 +86,7 @@ func _physics_process(delta):
 func _record(player: Node2D):
 	path.append(player.global_position)
 	flips.append(Vector2(player.gravity_dir, -1.0 if player.sprite and player.sprite.flip_h else 1.0))
+	looks.append(BossArt.look(player))
 
 ## Útoky stínem projdou.
 func take_hit(_damage: int = 1, _direction: Vector2 = Vector2.ZERO):
@@ -97,8 +103,5 @@ func _draw():
 		draw_line(Vector2(start_size.x, y), Vector2(start_size.x, y + 3), c, 1.0)
 	if alpha <= 0.0:
 		return
-	# Stín hráče (temně fialová silueta se žhnoucím okem), otočený podle zaznamenané gravitace
-	var o := to_local(shadow_pos)
-	draw_rect(Rect2(o + Vector2(-7, -9), Vector2(14, 18)), Color(0.25, 0.08, 0.35, 0.8 * alpha))
-	draw_rect(Rect2(o + Vector2(-7, -9), Vector2(14, 18)), Color(0.85, 0.3, 0.9, alpha), false, 1.0)
-	draw_circle(o + Vector2(3.0 * shadow_flip.y, -4.0 * shadow_flip.x), 1.5, Color(1.0, 0.3, 0.3, alpha))
+	# Stín hráče otočený podle zaznamenané gravitace
+	art.echo(shadow_look, to_local(shadow_pos), Vector2(shadow_flip.y, shadow_flip.x), alpha * 0.9)

@@ -62,9 +62,10 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [MÁ]    Dron (drone_0..2): hlídka; [CHYBÍ] zaměření (rudé oko), nálet, omráčení (hvězdičky), smrt
 [MÁ]    Tlaková mina (mine.png 32×32): klid, nafukování (3), rozžhavená; [KÓD] výbuch
 [MÁ]    Jeskynní plazivec (crawler.png 16×10): lezení (2); [CHYBÍ] smrt
-[KÓD]   Anomální ozvěna (fialový stín hráče – může být shader/tint hráčových snímků)
-[CHYBÍ] BOSS Reactor Warden (korporátní mech): klid, salva střel, úder pístem, odhalené jádro,
-        fáze 2 (gravitace, teslovy výboje), fáze 3 (přetížení), zničení; aréna 2×1 obrazovky
+[MÁ]    Anomální ozvěna a Stín (c7): zaznamenané snímky hráče, fialové se svítícím obrysem
+[MÁ]    Minibossové a Správce reaktoru (assets/bosses, tools/create_boss_assets.py): archy dílů, které
+        kód skládá podle stavu – Kapitán, Matka dronů, Kanonýr, Lanovková hlídka, Golem, Červ, Správce
+        (fáze 1 mosaz, fáze 2 fialová), hrouda strusky a kámen, pára a jiskry
 
 ==================================================
 5. POSTAVY (NPC) – sprite (idle 2–4) + portrét do dialogu (32×32 nebo větší)

@@ -21,10 +21,13 @@ const DOCK_TIME := 2.5
 const DOCK_DAMAGE := 8
 const DOCK_DROP := 14.0 # o kolik u sloupu klesne (střecha je pak ve výšce sloupu)
 
-const COL_BODY := Color(0.55, 0.12, 0.1)
-const COL_BRASS := Color(0.85, 0.65, 0.28)
-const COL_WARN := Color(1.0, 0.45, 0.1)
-const COL_OPEN := Color(0.3, 0.95, 0.9)
+const SHEET := preload("res://assets/bosses/cable_patrol.png")
+const RIDE := Rect2(0, 0, 34, 19)
+const DOCK := Rect2(35, 0, 34, 19)
+const GUN := Rect2(70, 0, 12, 6)
+const PULLEY := Rect2(83, 0, 9, 9)
+const HATCH := Rect2(93, 0, 10, 3)
+const HATCH_OPEN := Rect2(104, 0, 10, 3)
 
 ## Kde jízda končí (x v místnosti): vlevo a u sloupu vpravo, kde gondola kotví
 @export var ride_from: float = 72.0
@@ -161,24 +164,28 @@ func _defeat():
 
 func _draw():
 	var cable_y := home.y - 18.0 - position.y
-	if arena_x.x > -INF:
-		draw_line(Vector2(arena_x.x - position.x, cable_y), Vector2(arena_x.y - position.x, cable_y), Color(0.15, 0.13, 0.12), 1.0)
-	draw_line(Vector2(0, cable_y), Vector2(0, -10), Color(0.2, 0.18, 0.16), 2.0) # závěs
-	draw_circle(Vector2(0, cable_y), 2.5, COL_BRASS)
-	var body := COL_BODY.lerp(Color.WHITE, 0.6) if flash > 0.0 else COL_BODY
-	if state == State.AIM or (state == State.RIDE and drop_timer < DROP_WARN):
-		draw_rect(Rect2(-17, -12, 34, 24), Color(COL_WARN, 0.4 + 0.4 * sin(clock * 30.0)), false, 2.0)
-	draw_rect(Rect2(-15, -10, 30, 20), body)
-	draw_rect(Rect2(-15, -10, 30, 3), COL_BRASS) # střecha
-	draw_rect(Rect2(-11, -5, 8, 6), Color(0.15, 0.2, 0.25)) # okna
-	draw_rect(Rect2(3, -5, 8, 6), Color(0.15, 0.2, 0.25))
-	var hatch := COL_WARN if state == State.RIDE and drop_timer < DROP_WARN else COL_BRASS.darkened(0.4)
-	draw_rect(Rect2(-4, 8, 8, 2), hatch)
+	if arena_x.x > -INF: # lano: tmavé s jedním světlým pramenem
+		draw_rect(Rect2(arena_x.x - position.x, cable_y - 1, arena_x.y - arena_x.x, 2), Color("16111a"))
+		draw_rect(Rect2(arena_x.x - position.x, cable_y - 1, arena_x.y - arena_x.x, 1), Color("54525f"))
+	draw_rect(Rect2(-2, cable_y, 4, -10.0 - cable_y), Color("16111a")) # závěs
+	draw_rect(Rect2(-1, cable_y, 1, -10.0 - cable_y), Color("8b8894"))
+	art.part(SHEET, PULLEY, Vector2(0, cable_y), Vector2(4.5, 4.5), snappedf(position.x / 4.5, PI / 4.0))
+	if state == State.AIM or _dropping():
+		art.rim(_draw_body, 0.55 + 0.45 * sin(clock * 30.0))
+	if flash > 0.0:
+		art.tint = BossArt.FLASH
+	_draw_body()
+	art.tint = Color.WHITE
+	if state == State.DOCK: # tyrkysová pára = slabé místo
+		art.steam(Vector2(0, -11), clock, 10.0, Color(0.4, 1.0, 0.9, 0.9))
+	_draw_msg(30) # pod gondolou: nahoře je ukazatel životů
+
+func _dropping() -> bool:
+	return state == State.RIDE and fighting and drop_timer < DROP_WARN
+
+func _draw_body():
 	if is_instance_valid(player): # dělo pod kabinou míří na hráče
 		var aim: Vector2 = (get_parent().to_local(player.global_position) - position).normalized()
-		draw_line(Vector2(0, 6), Vector2(0, 6) + aim * 10.0, Color(0.25, 0.25, 0.3), 3.0)
-	if state == State.DOCK: # tyrkysová pára = slabé místo
-		for i in 3:
-			var y := -12.0 - fmod(clock * 14.0 + i * 5.0, 15.0)
-			draw_circle(Vector2(-8 + i * 8, y), 2.0, Color(COL_OPEN, 0.6))
-	_draw_msg(-24)
+		art.part(SHEET, GUN, Vector2(0, 7), Vector2(2.5, 3), aim.angle())
+	art.part(SHEET, DOCK if state == State.DOCK else RIDE, Vector2(0, 1), Vector2(17, 12))
+	art.part(SHEET, HATCH_OPEN if _dropping() else HATCH, Vector2(0, 5), Vector2(5, 0))

@@ -23,10 +23,11 @@ const RECOVER_TIME := 0.8
 const WAVE_SPEED := 150.0
 const LUNGE_RANGE := 64.0 # hráč dál = výpad, blíž = rána štítem (a každý třetí útok je rána štítem)
 
-const COL_IRON := Color(0.34, 0.35, 0.42)
-const COL_DARK := Color(0.12, 0.11, 0.15)
-const COL_BRASS := Color(0.85, 0.65, 0.28)
-const COL_WARN := Color(1.0, 0.45, 0.1)
+const SHEET := preload("res://assets/bosses/captain.png")
+const BODY := Rect2(0, 0, 21, 28)
+const LEG := Rect2(22, 0, 7, 6)
+const KEY := Rect2(30, 0, 12, 11)
+const SHIELD := Rect2(43, 0, 9, 28)
 
 var state: State = State.WALK
 var timer: float = 0.0
@@ -145,41 +146,35 @@ func _shockwave():
 		get_parent().add_child(b)
 
 func _draw():
-	var body := COL_IRON.lerp(Color.WHITE, 0.7) if flash > 0.0 else COL_IRON
-	var warn := state in [State.LUNGE_WINDUP, State.SLAM_WINDUP]
 	var f := float(facing)
-	var step := sin(clock * 9.0) * 2.0 if state == State.WALK and fighting else 0.0
 	if state == State.LUNGE: # čáry pohybu za ním
 		for i in 3:
-			draw_line(Vector2(-f * (16 + i * 6), -8 + i * 8), Vector2(-f * (24 + i * 6), -8 + i * 8), Color(1, 1, 1, 0.5), 1.0)
-	if warn: # telegraf: oranžová záře kolem těla
-		var a := 0.35 + 0.35 * sin(clock * 30.0)
-		draw_rect(Rect2(-13, -19, 26, 36), Color(COL_WARN, a), false, 2.0)
-	# nohy, tělo, přilba s rudým hledím
-	draw_rect(Rect2(-8, 10 + step, 6, 6 - step), COL_DARK)
-	draw_rect(Rect2(2, 10 - step, 6, 6 + step), COL_DARK)
-	draw_rect(Rect2(-10, -10, 20, 21), body)
-	draw_rect(Rect2(-10, -10, 20, 3), COL_BRASS)
-	draw_rect(Rect2(-7, -17, 14, 8), body.darkened(0.15))
-	draw_rect(Rect2(-7, -17, 14, 2), COL_BRASS)
-	var eye := Color(1.0, 0.25, 0.15) if state != State.STUN else Color(0.4, 0.3, 0.3)
-	draw_rect(Rect2(f * 1.0 - 1.0 + (f * 2.0), -14, 5, 2), eye)
-	# natahovací klíček na zádech: při výpadu se točí rychle, omráčený visí
-	var key := Vector2(-f * 12.0, -2.0)
-	var spin := clock * (40.0 if state == State.LUNGE_WINDUP else 6.0)
-	var arm := Vector2(0, 5) if state == State.STUN else Vector2.RIGHT.rotated(spin) * 5.0
-	draw_line(key - arm, key + arm, COL_WARN if state == State.LUNGE_WINDUP else COL_BRASS, 2.0)
-	draw_circle(key, 1.5, COL_DARK)
-	# štít: vepředu, při ráně zvednutý nad hlavu, omráčený ho upustí k zemi
-	var shield := Rect2(f * 10.0 - (6.0 if f < 0 else 0.0), -14, 6, 26)
+			draw_rect(Rect2(-f * (22 + i * 5) - 5.0, -9 + i * 8, 10, 1), Color(1, 1, 1, 0.5))
+	if state in [State.LUNGE_WINDUP, State.SLAM_WINDUP]: # telegraf: oranžový obrys
+		art.rim(_draw_body, 0.55 + 0.45 * sin(clock * 30.0))
+	if flash > 0.0:
+		art.tint = BossArt.FLASH
+	_draw_body()
+	art.tint = Color.WHITE
+	if state == State.STUN:
+		art.sparks(Vector2(0, -21), clock, Vector2(10, 3))
+	_draw_msg(-32)
+
+func _draw_body():
+	var f := float(facing)
+	var flip := Vector2(f, 1)
+	var walking := (state == State.WALK and fighting and absf(velocity.x) > 1.0) or state == State.LUNGE
+	var step := roundf(sin(clock * (22.0 if state == State.LUNGE else 9.0)) * 2.0) if walking else 0.0
+	# natahovací klíček na zádech: otáčí se kolem hřídele (z boku se zužuje), při nátahu výpadu rychle, omráčený stojí
+	var turn := 1.0 if state == State.STUN else cos(clock * (40.0 if state == State.LUNGE_WINDUP else 6.0))
+	art.part(SHEET, KEY, Vector2(-f * 9.0, -3), Vector2(11, 5), 0.0, Vector2(f, turn))
+	art.part(SHEET, LEG, Vector2(f * (-5.0 + step), 11.0 - maxf(step, 0.0)), Vector2(3, 0), 0.0, flip)
+	art.part(SHEET, LEG, Vector2(f * (5.0 - step), 11.0 + minf(step, 0.0)), Vector2(3, 0), 0.0, flip)
+	art.part(SHEET, BODY, Vector2(0, 2.0 if state == State.STUN else -absf(step) * 0.5), Vector2(10, 17), 0.0, flip)
+	# štít: vepředu, při ráně zvednutý naležato nad hlavou, omráčený ho upustí k zemi
 	if state == State.SLAM_WINDUP:
-		shield = Rect2(-12, -27, 24, 6)
+		art.part(SHEET, SHIELD, Vector2(0, -24), Vector2(4.5, 14), -f * PI / 2.0, flip)
 	elif state == State.STUN:
-		shield = Rect2(f * 6.0 - (14.0 if f < 0 else 0.0) + f * 4.0, 12, 14, 4)
-	draw_rect(shield, COL_BRASS.lerp(COL_WARN, 0.6) if state == State.SLAM_WINDUP and timer < 0.25 else COL_BRASS)
-	draw_rect(shield, COL_DARK, false, 1.0)
-	if state == State.STUN: # hvězdičky kolem hlavy
-		for i in 3:
-			var p := Vector2(cos(clock * 5.0 + i * TAU / 3.0) * 9.0, -21 + sin(clock * 5.0 + i * TAU / 3.0) * 2.0)
-			draw_rect(Rect2(p - Vector2(1, 1), Vector2(2, 2)), Color(1, 0.95, 0.5))
-	_draw_msg(-26)
+		art.part(SHEET, SHIELD, Vector2(f * 14.0, 11.5), Vector2(4.5, 14), f * PI / 2.0, flip)
+	else:
+		art.part(SHEET, SHIELD, Vector2(f * 13.0, -1), Vector2(4.5, 14), 0.0, flip)

@@ -433,7 +433,8 @@ Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app
 - **Výběr animace:** jediné místo, `Player.pick_animation()`, podle priority od zásahu po stání.
 - **NPC, nepřátelé a dlaždice:** pixel art generovaný skripty v Pythonu (`tools/create_*.py`, `tools/make_room_tiles.py`).
 - **Barvy nepřátel a pastí:** stroje korporace mají tmavou ocel, mosaz a rudé oko, smrtící věci jsou rudé a oranžové. Bodáky, krystalové bodce, drolící plošiny (dřevo, nebo rezavý rošt podle kapitoly) a hodinové bloky mají textury ze skriptu `tools/create_enemy_assets.py`.
-- **Pozadí, ostatní pasti, bossové a většina UI:** kreslí kód. Každá kapitola má vlastní styl pozadí (`RoomDecor`).
+- **Minibossové a Správce:** pixel art po dílech (tělo, nohy, hlaveň, štít, oko) ze skriptu `tools/create_boss_assets.py` v `assets/bosses/`; díly skládá podle stavu souboje třída `BossArt`. Před útokem se kolem celého těla rozsvítí oranžový obrys, tyrkysová barva ukazuje odkryté slabé místo. Stín a anomální ozvěny přehrávají zaznamenané snímky animace hráče.
+- **Pozadí, ostatní pasti a většina UI:** kreslí kód. Každá kapitola má vlastní styl pozadí (`RoomDecor`).
 
 ### 4.18 Spuštění a sestavení ze zdrojů
 

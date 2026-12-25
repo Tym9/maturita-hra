@@ -23,10 +23,14 @@ const MAX_DRONES := 2
 const MAX_CHARGE := 420.0
 const R := 12.0
 
-const COL_BODY := Color(0.3, 0.32, 0.4)
-const COL_BRASS := Color(0.85, 0.65, 0.28)
-const COL_WARN := Color(1.0, 0.45, 0.1)
-const COL_EYE := Color(1.0, 0.2, 0.15)
+const SHEET := preload("res://assets/bosses/drone_mother.png")
+const BODY := Rect2(0, 0, 48, 40)
+const BLADES := [Rect2(49, 0, 17, 3), Rect2(67, 0, 17, 3), Rect2(85, 0, 17, 3)]
+const EYE := Rect2(103, 0, 9, 9)
+const EYE_HOT := Rect2(113, 0, 9, 9)
+const EYE_OFF := Rect2(123, 0, 9, 9)
+const HATCH := Rect2(133, 0, 12, 4)
+const HATCH_OPEN := Rect2(146, 0, 12, 5)
 
 var state: State = State.HOVER
 var timer: float = 0.0
@@ -165,33 +169,29 @@ func _defeat():
 	super()
 
 func _draw():
-	var body := COL_BODY.lerp(Color.WHITE, 0.7) if flash > 0.0 else COL_BODY
-	var stunned := state == State.STUN
-	var eye_dir := Vector2.ZERO
-	if is_instance_valid(player) and not stunned:
-		eye_dir = (player.global_position - global_position).normalized() * 3.0
-	# rotory (stojí, když je omráčená)
-	var spin := 0.0 if stunned else clock * 30.0
-	for side in [-1.0, 1.0]:
-		var hub := Vector2(side * (R + 4.0), -R + 2.0)
-		draw_line(Vector2(side * R * 0.6, -R * 0.4), hub, COL_BRASS, 2.0)
-		var blade := Vector2(cos(spin), 0.0) * 7.0
-		draw_line(hub - blade, hub + blade, Color(0.8, 0.8, 0.85, 0.8), 1.5)
-	if state == State.LOCK: # telegraf: rudý paprsek k cíli a blikající oko
-		var a := 0.45 + 0.4 * sin(clock * 30.0)
-		draw_line(eye_dir, to_local(target), Color(COL_EYE, a), 1.0)
+	if state == State.LOCK: # telegraf: rudý paprsek k cíli
+		draw_line(_eye_dir(), to_local(target), Color(1.0, 0.2, 0.15, 0.45 + 0.4 * sin(clock * 30.0)), 1.0)
 	if state in [State.SPAWN, State.LOCK]:
-		draw_arc(Vector2.ZERO, R + 3.0, 0.0, TAU, 20, Color(COL_WARN, 0.5 + 0.4 * sin(clock * 30.0)), 2.0)
-	draw_circle(Vector2.ZERO, R, body)
-	draw_arc(Vector2.ZERO, R, 0.0, TAU, 20, COL_BRASS, 2.0)
-	# poklop dole: při vypouštění se otevře a svítí
-	var hatch := Color(COL_WARN, 0.9) if state == State.SPAWN else COL_BRASS.darkened(0.4)
-	draw_rect(Rect2(-5, R - 4.0, 10, 4), hatch)
-	# oko
-	draw_circle(eye_dir, 4.5, Color(0.08, 0.06, 0.1))
-	draw_circle(eye_dir, 3.0, Color(0.35, 0.3, 0.3) if stunned or _waking() else COL_EYE)
-	if stunned: # jiskry
-		for i in 3:
-			var p := Vector2(cos(clock * 6.0 + i * TAU / 3.0), sin(clock * 6.0 + i * TAU / 3.0)) * (R + 5.0)
-			draw_rect(Rect2(p - Vector2(1, 1), Vector2(2, 2)), Color(1, 0.95, 0.5))
+		art.rim(_draw_body, 0.55 + 0.45 * sin(clock * 30.0))
+	if flash > 0.0:
+		art.tint = BossArt.FLASH
+	_draw_body()
+	art.tint = Color.WHITE
+	if state == State.STUN:
+		art.sparks(Vector2.ZERO, clock, Vector2(R + 5.0, R + 3.0))
 	_draw_msg(-R - 12.0)
+
+func _eye_dir() -> Vector2:
+	if state == State.STUN or not is_instance_valid(player):
+		return Vector2.ZERO
+	return ((player.global_position - global_position).normalized() * 2.5).round()
+
+func _draw_body():
+	var stunned := state == State.STUN
+	art.part(SHEET, BODY, Vector2.ZERO, Vector2(24, 20))
+	for side in [-1.0, 1.0]: # vrtule (stojí, když je omráčená)
+		var blade: Rect2 = BLADES[0 if stunned else int(clock * 24.0) % 3]
+		art.part(SHEET, blade, Vector2(side * 16.0, -14), Vector2(8.5, 1.5))
+	art.part(SHEET, HATCH_OPEN if state == State.SPAWN else HATCH, Vector2(0, 8), Vector2(6, 0))
+	var eye := EYE_OFF if stunned or _waking() else EYE_HOT if state == State.LOCK and sin(clock * 30.0) > 0.0 else EYE
+	art.part(SHEET, eye, _eye_dir(), Vector2(4.5, 4.5))

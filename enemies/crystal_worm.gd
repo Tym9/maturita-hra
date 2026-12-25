@@ -22,8 +22,12 @@ const SPIKE_TIME := 1.5
 const HEAD_R := 9.0
 const TRAIL := 26
 
-const COL_BODY := Color(0.36, 0.3, 0.42)
-const COL_PLATE := Color(0.35, 0.9, 1.0)
+const SHEET := preload("res://assets/bosses/worm.png")
+const HEAD := Rect2(0, 0, 29, 17)
+const HEAD_STUCK := Rect2(30, 0, 29, 17) # prasklý pancíř, svítí tyrkysově = zranitelná
+const SEGMENTS := [Rect2(60, 0, 17, 22), Rect2(78, 0, 17, 22), Rect2(96, 0, 17, 22)]
+const SPIKE := [Rect2(114, 0, 16, 16), Rect2(131, 0, 16, 16)]
+const MOUND := Rect2(148, 0, 27, 5)
 const COL_WARN := Color(1.0, 0.45, 0.1)
 
 ## Šířka podlahy arény od levé brány doprava, kde rostou bodce a odkud červ vyráží (px)
@@ -150,40 +154,47 @@ func _draw():
 	var floor_y := home.y - position.y
 	if state == State.WARN: # praskliny a drobky v místě výpadu
 		var a := 0.5 + 0.5 * sin(clock * 30.0)
-		for i in 4:
-			var dx := -12.0 + i * 8.0
-			draw_line(Vector2(dx, floor_y), Vector2(dx + 3.0, floor_y - 5.0 - i % 2 * 3.0), Color(COL_WARN, a), 1.0)
-		draw_rect(Rect2(-14, floor_y - 2, 28, 2), Color(COL_WARN, a * 0.6))
+		art.part(SHEET, MOUND, Vector2(0, floor_y + 1.0), Vector2(13.5, 5))
+		draw_rect(Rect2(-14, floor_y - 2, 28, 2), Color(COL_WARN, a))
+		for i in 4: # odletující hlína
+			var k := fposmod(clock * 2.5 + i * 0.27, 1.0)
+			draw_rect(Rect2(Vector2(-10.0 + i * 6.0, floor_y - 4.0 - 14.0 * k * (1.4 - k)).round(), Vector2(2, 2)), Color("74484a"))
 	if state in [State.SPIKE_WARN, State.SPIKES]:
-		var x := 0.0
-		while x < floor_width:
-			var base := Vector2(lo + x + 8.0, floor_y)
+		var rise := 16.0
+		if state == State.SPIKES: # rychle vyrazí, na konci zajedou
+			rise = roundf(16.0 * clampf(minf((SPIKE_TIME - timer) / 0.06, timer / 0.12), 0.0, 1.0))
+		for i in int(floor_width / 16.0):
+			var at := Vector2(lo + i * 16.0, floor_y)
 			if state == State.SPIKE_WARN:
-				draw_rect(Rect2(base.x - 6.0, floor_y - 2.0, 12, 2), Color(COL_WARN, 0.5 + 0.4 * sin(clock * 30.0)))
+				draw_rect(Rect2(at + Vector2(2, -2), Vector2(12, 2)), Color(COL_WARN, 0.5 + 0.4 * sin(clock * 30.0)))
 			else:
-				draw_colored_polygon(PackedVector2Array([base + Vector2(-6, 0), base + Vector2(0, -14), base + Vector2(6, 0)]), COL_PLATE)
-				draw_polyline(PackedVector2Array([base + Vector2(-6, 0), base + Vector2(0, -14), base + Vector2(6, 0)]), Color(0.1, 0.2, 0.3), 1.0)
-			x += 16.0
+				var r: Rect2 = SPIKE[i % 2]
+				draw_texture_rect_region(SHEET, Rect2(at - Vector2(0, rise), Vector2(16, rise)), Rect2(r.position, Vector2(16, rise)))
 	if state in [State.HIDDEN, State.WARN, State.SPIKE_WARN, State.SPIKES]:
 		_draw_msg(floor_y - 30.0)
 		return
-	# tělo: kruhy po stopě hlavy, jen nad podlahou; na hřbetě krystalové pláty
-	for i in range(trail.size() - 1, 0, -2):
+	# tělo: články po stopě hlavy, jen nad podlahou; krystaly míří ven z oblouku
+	for i in range(trail.size() - 1, 0, -4):
 		var p := trail[i] - position
-		if p.y > floor_y:
-			continue
-		var r := HEAD_R * (1.0 - float(i) / TRAIL * 0.5)
-		draw_circle(p, r, COL_BODY.darkened(float(i) / TRAIL * 0.4))
-		draw_colored_polygon(PackedVector2Array([p + Vector2(-3, -r + 1), p + Vector2(0, -r - 5), p + Vector2(3, -r + 1)]), COL_PLATE)
-	var body := COL_BODY.lerp(Color.WHITE, 0.7) if flash > 0.0 else COL_BODY
-	draw_circle(Vector2.ZERO, HEAD_R, body)
-	var stuck := state == State.STUCK
-	draw_line(Vector2(-6, 4), Vector2(-9, 9), Color(0.85, 0.65, 0.28), 2.0) # kusadla
-	draw_line(Vector2(6, 4), Vector2(9, 9), Color(0.85, 0.65, 0.28), 2.0)
-	var eye := Color(0.4, 0.4, 0.45) if stuck else Color(1.0, 0.3, 0.2)
-	draw_circle(Vector2(-3.5, -2), 1.8, eye)
-	draw_circle(Vector2(3.5, -2), 1.8, eye)
-	if stuck: # prasklý pancíř: zranitelná
-		draw_line(Vector2(-4, -8), Vector2(2, -3), Color(1, 1, 1, 0.8), 1.0)
-		draw_rect(Rect2(-HEAD_R - 2.0, floor_y - 1.0, HEAD_R * 2.0 + 4.0, 2), Color(0.25, 0.2, 0.2)) # hromádka hlíny
+		if p.y <= floor_y and p.length() > 6.0:
+			var dir := trail[i - 1] - trail[i]
+			art.part(SHEET, SEGMENTS[clampi(i / 9, 0, 2)], p, Vector2(8.5, 13.5), _heading(dir), Vector2(1, _side(dir)))
+	if flash > 0.0:
+		art.tint = BossArt.FLASH
+	var stuck := state in [State.STUCK, State.SINK]
+	var ahead := Vector2(signf(x1 - x0), 1.6) if stuck or trail.size() < 2 else trail[0] - trail[1]
+	art.part(SHEET, HEAD_STUCK if state == State.STUCK else HEAD, Vector2.ZERO, Vector2(13, 9), _heading(ahead), Vector2(1, _side(ahead)))
+	art.tint = Color.WHITE
+	if stuck: # hlava zarytá kusadly v zemi: hromádka hlíny a jiskry
+		art.part(SHEET, MOUND, Vector2(signf(x1 - x0) * 4.0, floor_y + 1.0), Vector2(13.5, 5))
+		if state == State.STUCK:
+			art.sparks(Vector2(0, -10), clock, Vector2(10, 3))
 	_draw_msg(-HEAD_R - 14.0)
+
+## Úhel letu po osminách kruhu / 2, ať se pixely při otáčení nevlní.
+func _heading(dir: Vector2) -> float:
+	return snappedf(dir.angle(), PI / 8.0)
+
+## Při letu doleva se díl převrátí, aby krystaly zůstaly nahoře.
+func _side(dir: Vector2) -> float:
+	return -1.0 if dir.x < 0.0 else 1.0

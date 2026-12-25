@@ -13,6 +13,14 @@ enum State { INTRO, HOVER, VOLLEY, SLAM_AIM, SLAM_DROP, EXPOSED, RISE, FLIP, DEA
 
 const MAX_HP := 16
 const PHASE2_HP := 8
+const SHEET := preload("res://assets/bosses/warden.png")
+const PHASE1 := Rect2(0, 0, 50, 27)
+const PHASE2 := Rect2(51, 0, 50, 27)
+const CORE := Rect2(102, 0, 17, 17)
+const CORE_OPEN := [Rect2(120, 0, 17, 17), Rect2(138, 0, 17, 17)]
+const EYE := Rect2(156, 0, 8, 4)
+const ROD := Rect2(165, 0, 5, 14)
+const PISTON := Rect2(171, 0, 11, 5)
 const WINDOW_DAMAGE := 4
 const FOOT := 16.0 # od jádra k patě pístů
 const BULLET := preload("res://enemies/steam_bullet.tscn")
@@ -38,6 +46,7 @@ var clock := 0.0
 var start_pos := Vector2.ZERO
 var player: Node2D = null
 var bar: BossBar = null
+var art := BossArt.new(self)
 
 @onready var hurt_area: Area2D = $HurtArea
 
@@ -237,14 +246,13 @@ func _spawn_valve():
 	get_parent().add_child(valve)
 
 func _draw():
-	var brass := Color(0.72, 0.55, 0.25) if phase == 1 else Color(0.62, 0.42, 0.7)
-	var iron := Color(0.28, 0.28, 0.34)
 	var warn := Color(1.0, 0.25, 0.2, 0.35 + 0.3 * sin(clock * 20.0))
 	# Varování před útokem
 	if state == State.SLAM_AIM or state == State.SLAM_DROP:
 		var foot := landing_y - position.y + FOOT * grav
 		draw_rect(Rect2(-18, minf(0.0, foot), 36, absf(foot)), Color(1.0, 0.25, 0.2, 0.12))
 		draw_line(Vector2(-22, foot), Vector2(22, foot), warn, 2.0)
+		art.rim(_draw_body, 0.5 + 0.4 * sin(clock * 20.0))
 	elif state == State.VOLLEY and is_instance_valid(player):
 		draw_line(Vector2.ZERO, to_local(player.global_position), warn, 1.0)
 	elif state == State.FLIP:
@@ -254,27 +262,25 @@ func _draw():
 			var p := Vector2(a.position.x + a.size.x * (i + 0.5) / 5.0, a.get_center().y)
 			draw_line(p + Vector2(-6, 4 * grav), p + Vector2(0, -6 * grav), Color(0.8, 0.6, 1.0, 0.8), 2.0)
 			draw_line(p + Vector2(6, 4 * grav), p + Vector2(0, -6 * grav), Color(0.8, 0.6, 1.0, 0.8), 2.0)
-	# Tělo (písty míří po směru gravitace sálu)
-	draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, grav))
-	var leg := FOOT - 8.0 if state in [State.SLAM_DROP, State.EXPOSED] else 4.0
-	for x in [-14.0, 9.0]:
-		draw_rect(Rect2(x, 8, 5, leg), iron)
-		draw_rect(Rect2(x - 1, 8 + leg - 2, 7, 2), brass)
-	draw_rect(Rect2(-18, -12, 36, 22), brass)
-	draw_rect(Rect2(-18, -12, 36, 22), iron, false, 1.0)
-	draw_rect(Rect2(-23, -8, 5, 12), iron)
-	draw_rect(Rect2(18, -8, 5, 12), iron)
-	draw_rect(Rect2(-10, -9, 20, 4), Color(0.08, 0.06, 0.1))
-	var eye_x := clampf(to_local(player.global_position).x * 0.1, -7.0, 7.0) if is_instance_valid(player) else 0.0
-	draw_rect(Rect2(eye_x - 2, -8, 4, 2), Color(1.0, 0.3, 0.2))
-	if state == State.EXPOSED:
-		draw_circle(Vector2(0, 3), 6.0 + sin(clock * 14.0), Color(0.3, 0.95, 0.85))
-		draw_circle(Vector2(0, 3), 2.5, Color.WHITE)
-	else:
-		draw_circle(Vector2(0, 3), 6.0, iron)
-		draw_line(Vector2(-5, 3), Vector2(5, 3), Color(0.3, 0.95, 0.85, 0.6), 1.0)
 	if flash > 0.0:
-		draw_rect(Rect2(-18, -12, 36, 22), Color(1, 1, 1, 0.7))
-	draw_set_transform(Vector2.ZERO)
+		art.tint = BossArt.FLASH
+	_draw_body()
+	art.tint = Color.WHITE
+	if state == State.EXPOSED: # tyrkysová pára z odkrytého jádra
+		art.steam(Vector2(0, -14.0 * grav), clock, 9.0, Color(0.4, 1.0, 0.9, 0.7))
 	if msg_timer > 0.0:
 		draw_string(ThemeDB.fallback_font, Vector2(-50, -20 if grav > 0.0 else 30), msg, HORIZONTAL_ALIGNMENT_CENTER, 100, 8, Color(1, 0.9, 0.5))
+
+## Tělo z dílů; při obrácené gravitaci sálu hlavou dolů (písty míří po směru gravitace).
+func _draw_body():
+	var flip := Vector2(1.0, grav)
+	var leg := FOOT - 8.0 if state in [State.SLAM_DROP, State.EXPOSED] else 4.0
+	for x in [-11.0, 11.0]:
+		art.part(SHEET, ROD, Vector2(x, (8.0 + leg - 4.0) * grav), Vector2(2.5, 14), 0.0, flip)
+		art.part(SHEET, PISTON, Vector2(x, (8.0 + leg) * grav), Vector2(5.5, 5), 0.0, flip)
+	art.part(SHEET, PHASE1 if phase == 1 else PHASE2, Vector2.ZERO, Vector2(25, 16), 0.0, flip)
+	var eye_x := clampf(to_local(player.global_position).x * 0.1, -5.0, 5.0) if is_instance_valid(player) else 0.0
+	if state != State.DEAD:
+		art.part(SHEET, EYE, Vector2(roundf(eye_x), -8.5 * grav), Vector2(4, 2), 0.0, flip)
+	var core: Rect2 = CORE_OPEN[int(clock * 6.0) % 2] if state == State.EXPOSED else CORE
+	art.part(SHEET, core, Vector2(0, 3.0 * grav), Vector2(8.5, 8.5), 0.0, flip)

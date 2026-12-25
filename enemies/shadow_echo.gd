@@ -11,11 +11,11 @@ const DELAY := 1.2
 const DELAY_LAST := 0.9
 const ZAP_COOLDOWN := 1.5
 const TELEGRAPH := 0.5
-const COL := Color(0.45, 0.2, 0.75)
+const SMEAR := 5 # snímků mezi obrazy rozmazané stopy
 
 var path: Array[Vector2] = []
-var flips: Array[bool] = []
-var shadow_flip: bool = false
+var flips: Array[Vector2] = [] # otočení hráče (vodorovně, svisle)
+var looks: Array[Texture2D] = [] # snímek jeho animace
 var clock: float = 0.0
 var hurt_area: Area2D = null
 
@@ -40,20 +40,23 @@ func _on_fight_started():
 	say("JSEM TVŮJ STÍN.", 1.6)
 	path.clear()
 	flips.clear()
+	looks.clear()
 
 func _fight(delta: float):
 	clock += delta
 	path.append(player.global_position)
-	flips.append(player.sprite.flip_h if player.sprite else false)
+	var s: AnimatedSprite2D = player.sprite
+	flips.append(Vector2(-1.0 if s and s.flip_h else 1.0, -1.0 if s and s.flip_v else 1.0))
+	looks.append(BossArt.look(player))
 	var i := path.size() - 1 - _delay_frames()
 	if i < 0:
 		global_position = path[0] # zhmotňuje se na začátku cesty
 		return
 	global_position = path[i]
-	shadow_flip = flips[i]
 	if path.size() > _delay_frames() * 4: # starou historii zahodit
 		path = path.slice(path.size() - _delay_frames() * 2)
 		flips = flips.slice(flips.size() - _delay_frames() * 2)
+		looks = looks.slice(looks.size() - _delay_frames() * 2)
 	# Dotyk zraní (normála dolů = na stín se nedá dupnout)
 	EnemyContact.resolve(self, hurt_area, Vector2.DOWN, true)
 	if hit_cooldown <= 0.0 and _in_arc():
@@ -83,19 +86,17 @@ func take_hit(_amount: int = 1, _from_dir: Vector2 = Vector2.ZERO):
 		say("PROJDE TO SKRZ!", 0.5)
 
 func _draw():
-	if not fighting and not dead:
+	if path.is_empty():
 		return
-	var a := 0.75
+	var i := maxi(path.size() - 1 - _delay_frames(), 0)
+	var a := 0.85
 	if fighting and path.size() <= _delay_frames(): # telegraf: zhmotňuje se
 		a = clampf(float(path.size()) / _delay_frames(), 0.0, 1.0) * 0.6
 	if hit_cooldown > 0.0:
 		a *= 0.5 + 0.5 * sin(clock * 40.0)
-	var body := Color(COL, a)
-	if flash > 0.0:
-		body = Color(1, 1, 1, a)
-	draw_rect(Rect2(-7, -9, 14, 18), Color(COL.darkened(0.5), a * 0.4)) # rozmazaný obrys
-	draw_rect(Rect2(-6, -8, 12, 16), body)
-	var f := -1.0 if shadow_flip else 1.0
-	draw_rect(Rect2(f * 1.0 - 1.0 + f * 1.5, -5, 2, 2), Color(1.0, 0.85, 1.0, a))
-	draw_rect(Rect2(f * 1.0 + 2.0 + f * 1.5, -5, 2, 2), Color(1.0, 0.85, 1.0, a))
+	for k in [3, 2, 1]: # rozmazaná stopa: kde byl před chvílí
+		var j: int = i - k * SMEAR
+		if j >= 0 and path[j].distance_to(path[i]) > 3.0:
+			art.echo(looks[j], to_local(path[j]), flips[j], a * 0.12 * (4 - k))
+	art.echo(looks[i], Vector2.ZERO, flips[i], a, flash > 0.0)
 	_draw_msg(-16)

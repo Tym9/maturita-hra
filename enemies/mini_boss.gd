@@ -30,6 +30,7 @@ var hovering: bool = false # létající boss: před soubojem visí ve vzduchu, 
 var window_damage: int = 0 # poškození v aktuálním okně zranitelnosti (omráčení apod.)
 var msg: String = ""
 var msg_timer: float = 0.0
+var art := BossArt.new(self)
 
 func flag() -> String:
 	return "boss_" + boss_id

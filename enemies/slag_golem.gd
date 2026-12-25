@@ -23,9 +23,9 @@ const COOL_DAMAGE := 8
 const FOOT := 20.0
 const WALL_GAP := 16.0 # px: o tolik se zastaví před zdí nebo bokem římsy
 
-const COL_ROCK := Color(0.22, 0.17, 0.16)
-const COL_COOL := Color(0.45, 0.45, 0.48)
-const COL_HOT := Color(1.0, 0.45, 0.1)
+const SHEET := preload("res://assets/bosses/golem.png")
+const HOT := {"body": Rect2(0, 0, 28, 27), "arm": Rect2(29, 0, 9, 16), "leg": Rect2(39, 0, 9, 13)}
+const COOL := {"body": Rect2(49, 0, 28, 27), "arm": Rect2(78, 0, 9, 16), "leg": Rect2(88, 0, 9, 13)}
 
 ## Šířka záplavy od levé brány arény doprava (px)
 @export var flood_width: float = 288.0
@@ -62,6 +62,7 @@ func _ready():
 	flood.top_level = true
 	flood.size = Vector2(flood_width, 0.0)
 	flood.max_rise = FLOOD_RISE
+	flood.visible = false
 	add_child(flood)
 	var left := arena_x.x if arena_x.x > -INF else position.x - flood_width / 2.0
 	flood.global_position = get_parent().to_global(Vector2(left + flood_width / 2.0, position.y + FOOT))
@@ -122,6 +123,7 @@ func _fight(delta: float):
 		if (position.x <= lo and velocity.x < 0.0) or (position.x >= hi and velocity.x > 0.0):
 			velocity.x = 0.0
 	move_and_slide()
+	flood.visible = state in [State.SLAM_WINDUP, State.FLOOD] # opadlá struska je neškodná, tak není vidět
 	var cool := state == State.COOL
 	EnemyContact.resolve(self, hurt_area, Vector2.UP, not cool)
 
@@ -150,39 +152,34 @@ func _defeat():
 	super()
 
 func _draw():
-	var cool := state == State.COOL
-	var reheat := cool and timer < 0.4
-	var body := COL_COOL if cool and not reheat else COL_ROCK
+	if state in [State.LOB, State.SLAM_WINDUP]:
+		art.rim(_draw_body, 0.55 + 0.45 * sin(clock * 30.0))
 	if flash > 0.0:
-		body = body.lerp(Color.WHITE, 0.7)
-	var glow := COL_HOT if not cool else COL_HOT.darkened(0.8)
-	var warn := state in [State.LOB, State.SLAM_WINDUP]
+		art.tint = BossArt.FLASH
+	_draw_body()
+	art.tint = Color.WHITE
+	if _is_cool(): # pára z hlavy
+		art.steam(Vector2(0, -20), clock, 7.0, Color(1, 1, 1, 0.6))
+	_draw_msg(-32)
+
+## Vychladlý; posledních 0,4 s před rozžhavením bliká.
+func _is_cool() -> bool:
+	return state == State.COOL and (timer >= 0.4 or fmod(timer, 0.16) < 0.08)
+
+func _draw_body():
 	var f := float(facing)
-	if warn:
-		draw_rect(Rect2(-16, -23, 32, 44), Color(COL_HOT, 0.35 + 0.35 * sin(clock * 30.0)), false, 2.0)
-	# nohy, tělo, hlava
-	draw_rect(Rect2(-11, 12, 8, 8), body.darkened(0.2))
-	draw_rect(Rect2(3, 12, 8, 8), body.darkened(0.2))
-	draw_rect(Rect2(-12, -10, 24, 23), body)
-	draw_rect(Rect2(-8, -19, 16, 10), body)
-	# žhnoucí praskliny
-	draw_line(Vector2(-6, -6), Vector2(-2, 2), glow, 1.0)
-	draw_line(Vector2(-2, 2), Vector2(-5, 9), glow, 1.0)
-	draw_line(Vector2(5, -8), Vector2(2, 0), glow, 1.0)
-	draw_line(Vector2(2, 0), Vector2(7, 6), glow, 1.0)
-	# oči
-	var eye := Color(1.0, 0.9, 0.3) if not cool else Color(0.3, 0.3, 0.3)
-	draw_rect(Rect2(f * 2.0 - 4.0, -16, 3, 2), eye)
-	draw_rect(Rect2(f * 2.0 + 1.0, -16, 3, 2), eye)
-	# ruce: při ráně obě nahoře, při hodu jedna nahoře s hroudou
+	var flip := Vector2(f, 1)
+	var kind := COOL if _is_cool() else HOT
+	var step := roundf(sin(clock * 6.0) * 2.0) if absf(velocity.x) > 1.0 else 0.0
+	for side in [-1.0, 1.0]:
+		var lift := maxf(step * side, 0.0)
+		art.part(SHEET, kind.leg, Vector2(side * 6.0, 7.0 - lift), Vector2(4.5, 0), 0.0, flip)
+	art.part(SHEET, kind.body, Vector2(0, -absf(step) * 0.5), Vector2(14, 20), 0.0, flip)
+	# ruce: při ráně obě nahoře, při hodu jedna nahoře s hroudou strusky
 	for side in [-1.0, 1.0]:
 		var up: bool = state == State.SLAM_WINDUP or (state == State.LOB and side == f)
-		var arm := Rect2(side * 12.0 - (6.0 if side < 0 else 0.0), -24.0 if up else -8.0, 6, 16)
-		draw_rect(arm, body.darkened(0.1))
 		if up:
-			draw_circle(Vector2(arm.get_center().x, arm.position.y), 4.0, COL_HOT)
-	if cool and not reheat: # pára
-		for i in 3:
-			var y := -22.0 - fmod(clock * 12.0 + i * 6.0, 18.0)
-			draw_circle(Vector2(-6 + i * 6, y), 2.0, Color(1, 1, 1, 0.35))
-	_draw_msg(-30)
+			art.part(SHEET, kind.arm, Vector2(side * 14.0, -6), Vector2(4.5, 0), 0.0, Vector2(side, -1))
+			art.part(SlagBlob.SHEET, SlagBlob.SLAG, Vector2(side * 14.0, -24), Vector2(4.5, 4.5))
+		else:
+			art.part(SHEET, kind.arm, Vector2(side * 14.0, -6.0 + step * side * 0.5), Vector2(4.5, 0), 0.0, Vector2(side, 1))
