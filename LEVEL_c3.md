@@ -4,6 +4,7 @@ High above Smallville the mountain trail ends at the lowest wall of Steam City, 
 
 - **Kit:** run, jump, double jump (DJ), wall climb/jump (8 s stamina), wrench. No dash, no hook.
 - **New here:** **piston press** (`P`, a05). Develops: conveyor belts (`~`), steam vents, springs (pneumatic lifts), grates, guards, turrets, drones (introduced in Smallville), crystal spikes (refinery spills).
+- **Precision pass (2026-12-26, after the playtest):** 14 rooms tightened (lines "Tightened" below, rules in LEVEL_DESIGN "Precision"); shapes, exits, crossroads, dialogue and crystals unchanged.
 - **Signature:** **climbing a machine city.** Travel is ↑ and →. Presses slam in rhythm over the landings you climb through, belts and lifts carry you, steam from every pipe joint.
 - **Look:** `&` brick (factories, walls, towers), `B` brass (pipes, machinery, catwalks), `#` stone (city walls, plaza, citadel), `Z` scrap (slums, crates), `W` planks (scaffolds, crates), `R` roofs; back walls `q` brick, `o` lit windows (many — the city is awake), `b` boarded, `d` doors, `z` scrap, `k` dark rock/shadow. Decor `l` gas lamps (plenty), `g` corp banners, `p` corp pylons/searchlights, `x` blight spills, `a` antennas and `t` tarps in the slums, `f` resistance banner only at Vesper's hideout. Leave air `.` where the smog sky should show. Every room shows the corp or the blight.
 - **Rules:** LEVEL_DESIGN §1–2, §5, ASCII format §6. Crystals: 12, route types never repeat back to back.
@@ -96,33 +97,33 @@ Fixed section boundaries: **a07 → b01**, **b07 → c01** and **c06 → d01** a
 | id | size | from → to | challenge | elements | diff | crystal | CP |
 |---|---|---|---|---|---|---|---|
 | c3_a01 | 2×1 | start (L, h1) → a02 (top, right screen) | The mountain trail ends under the lowest city wall: banners, a searchlight pylon, a rubble ramp and scaffold up to a drain opening high in the wall. | scaffold, `!` | 1 | — | ✔ |
-| c3_a02 | 1×2 | a01 (floor hole) → a03 (R, top screen) | Drainage culvert climbing up inside the wall: steam pipes vent upward (time the climb), a turret on the top ledge — approach behind a pipe block (cover). | vents, turret, climb | 2 | — | — |
+| c3_a02 | 1×2 | a01 (floor hole) → a03 (R, top screen) | Drainage culvert climbing up inside the wall: steam pipes vent upward (time the climb), a turret on the top ledge — approach behind a pipe block (cover). | vents, turret, climb | 3 | — | — |
 | c3_a03 | 2×1 | a02 (L) → a04 (top, right screen) | Freight yard terrace: belts carry ore crates; climb crate stacks; a guard on a container roof; the gantry crane. | belts, guard, crates | 2 | **Skill detour**: crystal on top of the crane, a harder wall-jump line up its legs. | — |
 | c3_a04 | 1×2 | a03 (floor hole) → a05 (R, top screen) | Pipe wall: wall jumps between giant vertical pipes, grates on brackets, vents out of pipe joints. | wall jumps, grates, vents | 3 | **Secret passage**: hidden pocket in the wall (`F` + `c`). | — |
 | c3_a05 | 1×1 | a04 (L) → a06 (R) | **Press** intro in the gate's cargo tunnel: from the entry you watch a demo press slam a crate on a dead-end shelf; then one press over the path (period 2.4, 3+ safe tiles both sides); then two as a wave. | **presses**, belt | 2 | — | — |
-| c3_a06 | 1×2 | a05 (L bottom) → a07 (top) | Slum stacks: scrap shacks clinging to the inner wall, stacked up; DIY spring lifts (`S`), grates, tarps. Left wall of the top screen closed. | springs, grates, climb | 2 | **Key/backtrack**: key on a shack roof off the path, caged crystal by the top exit. | — |
+| c3_a06 | 1×2 | a05 (L bottom) → a07 (top) | Slum stacks: scrap shacks clinging to the inner wall, stacked up; DIY spring lifts (`S`), grates, tarps. Left wall of the top screen closed. | springs, grates, climb | 3 | **Key/backtrack**: key on a shack roof off the path, caged crystal by the top exit. | — |
 | c3_a07 | 1×1 | a06 (floor hole) → b01 (R, h1 fixed) | Breather: Vesper's hideout in a shack under the pipes. | Vesper `7` | 1 | — | — |
 | c3_b01 | 2×1 | a07 (L, h1 fixed) → b02 (R) | Factory gate: loudspeaker pylon (`!` Hlas Korporace), banners, a belt line, a guard on the loading dock. | belt, guard, `!` | 2 | — | ✔ |
-| c3_b02 | 1×2 | b01 (L bottom) → b03 (top) | Press stairs: a stair of belts and landings climbing up through a column of presses (each press over a belt, stop on the brass plates between them). | presses, belts | 3 | **Mechanic trick**: stand on a press housing (solid) to reach a crystal on a pipe ledge. | — |
+| c3_b02 | 1×2 | b01 (L bottom) → b03 (top) | Press stairs: a stair of belts and landings climbing up through a column of presses (each press over a belt, stop on the brass plates between them). | presses, belts | 4 | **Mechanic trick**: stand on a press housing (solid) to reach a crystal on a pipe ledge. | — |
 | c3_b03 | 1×1 | b02 (floor hole) → b04 (R) | Boiler hall: a drone patrols between boilers, vents on the boiler tops; bait it into a boiler, stomp it or slip past. | drone, vents | 3 | — | — |
 | c3_b04 | 1×1 | b03 (L) → b05 (top) | Breather: workers' canteen, Hron; beams up through a hatch. | Hron `8` | 1 | — | — |
-| c3_b05 | 2×1 | b04 (floor hole, left screen) → b06 (R); branch up to b05b | Refinery: blight spills burst from the floor (`I`), belts with ore, one press over a belt, a turret on a catwalk; a ceiling hole in the right screen leads up to b05b. | crystal spikes, belt, press, turret | 3 | — | — |
+| c3_b05 | 2×1 | b04 (floor hole, left screen) → b06 (R); branch up to b05b | Refinery: blight spills burst from the floor (`I`), belts with ore, one press over a belt, a turret on a catwalk; a ceiling hole in the right screen leads up to b05b. | crystal spikes, belt, press, turret | 4 | — | — |
 | c3_b05b | 1×1 | b05 (floor hole) ↔ b05 | Side gauntlet, the stamping room: presses over grates, wall jumps, crystal at the end; drop back down the hole. Left, right and top walls closed. | presses, grates, wall jumps | 4 | **Side gauntlet** | — |
 | c3_b06 | 1×2 | b05 (L bottom) → b07 (top) | Freight lift shaft: springs (pneumatic lifts), grates, vents. Left wall of the top screen closed (b05b is there). | springs, grates, vents | 3 | **Secret passage**: hidden maintenance niche (`F` + `c`). | — |
 | c3_b07 | 1×1 | b06 (floor hole) → c01 (R, h1 fixed) | Refinery roof: belts on the roof, a guard, grates; step down to the street. | belts, guard, grates | 2 | — | — |
 | c3_c01 | 2×1 | b07 (L, h1 fixed) → c02 (top, right screen) | Corporate Plaza under alarm (`!`): the CEO statue, plaza steps with 2 guards, a drone over the fountain; climb the grand stair to a balcony hole. | guards ×2, drone, `!` | 2 | — | ✔ |
-| c3_c02 | 1×1 | c01 (floor hole) → c03 (R) | Barricade street: a turret standing on a crate behind the barricade, burst pipes venting, crates as cover. | turret, vents | 3 | — | — |
-| c3_c03 | 1×3 | c02 (L bottom) → c04 (top) | Clock Tower: climb the inside; the clock's hammer presses strike the beams you climb (time each step), brass gear platforms, grates; a rest floor every screen. Left walls of the two upper screens closed. | presses, grates, wall jumps | 3 | **Skill detour**: crystal off the climb near the clock face. | — |
+| c3_c02 | 1×1 | c01 (floor hole) → c03 (R) | Barricade street: a turret standing on a crate behind the barricade, burst pipes venting, crates as cover. | turret, vents | 4 | — | — |
+| c3_c03 | 1×3 | c02 (L bottom) → c04 (top) | Clock Tower: climb the inside; the clock's hammer presses strike the beams you climb (time each step), brass gear platforms, grates; a rest floor every screen. Left walls of the two upper screens closed. | presses, grates, wall jumps | 4 | **Skill detour**: crystal off the climb near the clock face. | — |
 | c3_c04 | 1×1 | c03 (floor hole) → c05 (R) | Breather on the tower gallery: Vesper on the radio (`!`), the citadel above. | `!` | 1 | — | — |
-| c3_c05 | 1×1 | c04 (L) → c06 (top) | Cable gantry over the abyss: belts on narrow gantries, crumbling grates, pits into the void (nothing below). | belts, grates, pits | 3 | **Key/backtrack** | — |
+| c3_c05 | 1×1 | c04 (L) → c06 (top) | Cable gantry over the abyss: belts on narrow gantries, crumbling grates, pits into the void (nothing below). | belts, grates, pits | 4 | **Key/backtrack** | — |
 | c3_c06 | 1×1 | c05 (floor hole) → d01 (R, h1 fixed) | Top of the inner wall: a guard on the wall walk, a searchlight pylon; short. | guard | 2 | — | — |
 | c3_d01 | 2×1 | c06 (L, h1 fixed) → d02 (R) | Citadel gate under sirens: blast-door presses in the gateway, Kvido; then the **miniboss Věžní kanonýr** (`(`) on a ceiling rail over the inner court, springs, vents; arena gates `|`. | presses, Kvido, miniboss, springs, vents | 3 | — | ✔ |
-| c3_d02 | 2×2 | d01 (L, bottom-left screen) → d03 (top, top-right screen) | Security court: climb a two-screen courtyard of pillars and balconies; two drones, a guard, cover pillars to bait the drones into. | drones ×2, guard | 3 | **Secret passage**: hidden pocket behind a balcony wall (`F` + `c`). | — |
-| c3_d03 | 1×2 | d02 (floor hole) → d04 (R, top screen) | Press shaft: climb a narrow shaft past presses that slam over every ledge; faster rhythm (period 1.6–1.8), wave offsets. | presses, wall jumps | 3 | **Skill detour** | — |
+| c3_d02 | 2×2 | d01 (L, bottom-left screen) → d03 (top, top-right screen) | Security court: climb a two-screen courtyard of pillars and balconies; two drones, a guard, cover pillars to bait the drones into. | drones ×2, guard | 4 | **Secret passage**: hidden pocket behind a balcony wall (`F` + `c`). | — |
+| c3_d03 | 1×2 | d02 (floor hole) → d04 (R, top screen) | Press shaft: climb a narrow shaft past presses that slam over every ledge; faster rhythm (period 1.6–1.8), wave offsets. | presses, wall jumps | 4 | **Skill detour** | — |
 | c3_d04 | 1×1 | d03 (L) → d05 (top) | Breather: an abandoned control room, the drill log terminal (`!` Deník vrtu). | `!` | 1 | — | — |
-| c3_d05 | 1×2 | d04 (floor hole) → d06 (R, top screen) | Steam elevator: springs and vents up the citadel tower, a turret on a balcony. | springs, vents, turret | 3 | **Mechanic trick**: an angled spring or a press housing launches you to a high crystal (must also be reachable by the checker). | — |
+| c3_d05 | 1×2 | d04 (floor hole) → d06 (R, top screen) | Steam elevator: springs and vents up the citadel tower, a turret on a balcony. | springs, vents, turret | 4 | **Mechanic trick**: an angled spring or a press housing launches you to a high crystal (must also be reachable by the checker). | — |
 | c3_d06 | 1×1 | d05 (L) → d07 (R) | Terrace above the city: the city below, the bare north face and the HQ lights above (`!` Nad městem); short and safe; open air under a solid top row. | `!` | 1 | — | — |
-| c3_d07 | 2×1 | d06 (L) → E (R) | The citadel's back workshops: last presses and belts, a guard; `E` at the back gate on the right (→ c4). | presses, belts, guard | 3 | **Key/backtrack** | — |
+| c3_d07 | 2×1 | d06 (L) → E (R) | The citadel's back workshops: last presses and belts, a guard; `E` at the back gate on the right (→ c4). | presses, belts, guard | 4 | **Key/backtrack** | — |
 
 Crystal route order: skill (a03) → secret (a04) → key (a06) → trick (b02) → gauntlet (b05b) → secret (b06) → skill (c03) → key (c05) → secret (d02) → skill (d03) → trick (d05) → key (d07).
 Enemies: guards a03, b01, b07, c01 ×2, c06, d02, d07 = 8; turrets a02, b05, c02, d01, d05 = 5; drones b03, c01, d02 ×2 = 4 → 17.
@@ -166,13 +167,13 @@ room checkpoint = true
 14 &qqqoqqqqqqqqqqqqqq.
 13 &qqqqqqqqqqqqBBoqqq.
 12 &qqqqqbqqqqlqBBqqTq.
-11 &qqqqqqqqqqBBBBBBBB&
+11 &qqqqqqqqq<BBBBBBBB&
 10 &qqqqoqqqqqqqqqqqqq&
- 9 &qlqqqqqqVqq.qoq.qq&
- 8 &BBBBBBBqBq...q...q&
+ 9 &qlq^qqqqVqq.qoq.qq&
+ 8 &BBBBBBB>Bq...q...q&
  7 &qqqqqqqqqq...q...q&
- 6 &qqqo.qqqVq...q..lq&
- 5 &qqq...qqBqBBBBBBBB&
+ 6 &qqqo.qqqVq...^..lq&
+ 5 &qqq...qqB<BBBBBBBB&
  4 &qqq...qqqqqqqqqqqq&
  3 &qlq...qqVqqqqqqqqqq
  2 &BBBBBBBqBqqqqqqqqqq
@@ -186,6 +187,7 @@ V3 offset = 2.0
 ```
 - Entry: floor hole cols 15-17 (a01 cols 35-37), ledge cols 3-14 h1 (`@` col 11). Slabs h3 (cols 1-7), h6 (cols 11-18), h9 (cols 1-7), h12 (cols 11-18): rises 2/3/3/3 across 3-wide gaps (cols 8-10) that each hold a pipe stub with a vent (idle 2.0 / warn 0.5 / blast 1.0 s, offsets 0 / 1.0 / 2.0): jump in the quiet window; a hit is 1 HP + knockback, never death.
 - Top slab h12: 2-high pipe block (cols 13-14) is the cover from the turret (col 17); hop it, then jump or stomp the turret to the exit R at h12-h15 (a03 h1-h4). A fall always lands on a lower slab or the entry floor.
+- **Tightened:** slabs h6, h9 and h12 have barbed lips, two single spikes on the slabs break a blind run.
 
 ### c3_a02b — overflow chamber
 ```
@@ -236,12 +238,12 @@ V2 offset = 1.0
 16 .......qqqqqBBB...q&
 15 &&&..qqqqqoqBBBqqqq.
 14 &qqqVqqqqqqqBBBqqqq.
-13 &&&BBBBBBqqqBBBqqqq.
+13 &&&BBBBBB>qqBBBqqqq.
 12 &&&BFFFFFqqqBBBlqVq.
 11 &&&BFcFFFqqqBBBBBBB&
 10 &&&BBBBBBqqBBBBBBBB&
- 9 &&&BBBBBBqqqBBBBBBB&
- 8 &&&BBBBBBqqqBBBBBBB&
+ 9 &&&BBBBBBqq<BBBBBBB&
+ 8 &&&BBBBBBqq<BBBBBBB&
  7 &&&BBBBBBq==BBBBBBB&
  6 &&&BBBBBBqqqBBBBBBB&
  5 &&&BBBBBBqqqBBBBBBB&
@@ -258,6 +260,7 @@ V3 offset = 1.6
 ```
 - Entry: floor hole cols 9-11 (a03 cols 29-31), ledges cols 1-8 and 12-18 h1 (`@` col 5), pipes hang 4 above them. Chimney cols 9-11 between two giant pipes (wall jumps / climbing, grate bracket h8 cols 10-11), rest on the left pipe top h14 (cols 3-8, vent col 4), then climb the tall right pipe face to its top h17 (cols 12-14, vent col 13) and step off onto the exit ledge h12 (cols 15-18, vent col 17) to exit R (rows 12-15). Vents idle 1.6 s, offsets 0 / 0.8 / 1.6.
 - Secret: the brass stub on the right face (col 11, standing h11) points into the left pipe; the whole pocket (cols 4-8, h11-h12, crystal col 5) is `F`, solid pipe cols 1-3 between it and the room edge.
+- **Tightened:** the right pipe is spiked h8-h9 behind the bracket, the left pipe has a barbed top: change walls in time, land on top.
 
 ### c3_a05 — cargo tunnel presses
 ```
@@ -292,19 +295,19 @@ P4 offset = 1.2
 19 ........zzzzzzzzzWW&
 18 .........zzzzzzzzLz&
 17 .........zzzzzlzzLC&
-16 ......zzzzzzzRRRRRR&
-15 .......tzzzzzWWWWWW&
+16 ......zzzzzz<RRRRRR&
+15 .......tzzzz<WWWWWW&
 14 ....zzzzzzzzzWWoWWW&
 13 .....zzzzz==zWWWWoW&
 12 ..zzzzzzzzzzzWWWWWW&
 11 ZzzSzzlzzzzzzzzzzzz&
-10 ZRRRRRRRzzzzzzzzzzz&
+10 ZRRRRRRR>zzzzzzzzzz&
  9 ZWWWWWWWz....z....z&
  8 ZWWWoWWWz....z....z&
  7 ZWWWWWWbz....z....z&
  6 ZWWWWWWWzzzzSzlzzzz&
- 5 ZzzzzzzzzzRRRRRRzzz&
- 4 .....tzzzzWoWWWWzKz&
+ 5 Zzzzzzzzzz<RRRRRzzz&
+ 4 .....tzzzzzoWWWWzKz&
  3 ....zzzzzzWWWWWWRRR&
  2 .zzzzzzzzzWWWbWWWWW&
  1 .lz@zgzzSzWWWWWWWWW&
@@ -312,6 +315,7 @@ P4 offset = 1.2
 ```
 - Entry L at h1 (rows 1-4), ledge cols 1-7 (`@` col 3). Spring 1 (col 8) lifts onto shack roof h6 (cols 10-15); spring 2 (col 12) onto the left shack roof h11 (cols 1-7); then spring 3 (col 3) or the grate step h14 (cols 10-11) up to the top shack roof h17 (cols 13-18) under the exit hole cols 14-16 (a07 floor hole cols 14-16). Left wall of the top screen closed.
 - Key/backtrack: key `K` on the low side-shack roof (h4, cols 16-18, a 2-drop from the first roof); the caged crystal sits at col 18 on the top roof behind key block `L` (col 17) under a plank slab, next to the exit hole.
+- **Tightened:** every shack roof a spring throws you at has a barbed eave.
 
 ### c3_a07 — Vesper's hideout
 ```
@@ -394,7 +398,7 @@ room checkpoint = true
  8 &WWWWWW...q...qqqq<&
  7 &WWWWWWqlqqqqqlqqq<&
  6 &BBBBBBBB~~~~~Bqqqq&
- 5 &qqqqqqPPqqqqqqqqpq&
+ 5 &qqPPqqPPqqqqqqqqpq&
  4 .qqq.qqqqqq.qqqqWWW&
  3 .qo...qqqq...qqqWWW&
  2 .qq...qqqq...WWqWWW&
@@ -405,11 +409,13 @@ room checkpoint = true
 P1 offset = 1.2
 P2 reach = 3
 P2 offset = 0.6
+P3 offset = 0.5
 ~2 speed = -60
 ```
 - Press stairs, three switchbacks (right, left, right), each 7-8 tiles above the last: tier 1 floor h1, tier 2 floor h7, tier 3 floor h16. Every tier = brass plate, belt under ONE press (housing 2 wide), brass plate, then a crate stack under the next ceiling gap that you jump up through (gap cols 15-18, cols 1-4, exit hole cols 13-16). Belts run with you (right / left / right).
-- Timing (period 2.0 s: 0.4 s red shake, slam + hold to 0.85 s, then retract; safe 0.85-2.0 s): P3 housing cols 7-8 (reach 4), P2 cols 10-11 (reach 3, offset 0.6), P1 cols 8-9 (reach 4, offset 1.2). Each head has >=3 free tiles before and after (belt tiles count, the head only covers its 2 columns): stop on the plate, watch the head fall, run on retract. You never have to stand under a head.
+- Timing (period 2.0 s: 0.4 s red shake, slam + hold to 0.85 s, then retract; safe 0.85-2.0 s): P4 housing cols 7-8 (reach 4), P2 cols 10-11 (reach 3, offset 0.6), P1 cols 8-9 (reach 4, offset 1.2). Each head has >=3 free tiles before and after (belt tiles count, the head only covers its 2 columns): stop on the plate, watch the head fall, run on retract. You never have to stand under a head.
 - Trick crystal (col 15, h14, hanging beside a pipe over the shaft): too high from the floor (h7 + DJ) and too far from the steps, spikes on the shaft wall (col 18) stop wall-climbing, so run to the belt, jump onto the press housing (cols 10-11, top h11, solid, 4 free tiles above it) and leap from it across the shaft. Standing on the housing is safe.
+- **Tightened:** a second press on tier 1 (P3, cols 3-4) two belt tiles before the old one (P4), which falls half a second later: run both in one go, the belt pushes you out of the gap.
 
 ### c3_b03 — boiler hall
 ```
@@ -418,8 +424,8 @@ P2 offset = 0.6
  9 &......qqqqqq.......
  8 &.....qqoqqDqo....q.
  7 BBB...qqVqqqqqqqqqV.
- 6 BBBqqqBBBBBBBqqqqBBB
- 5 BBBqqqqqq.qqq.qqqBBB
+ 6 BBBqqqBBBBBBBqqq<BBB
+ 5 BBBqqqqqq.qqq.qq<BBB
  4 BBBqqoqq...q...oqBBB
  3 BBBlqqqq...q...qqBBB
  2 BBBWWWqq...q...qqBBB
@@ -432,6 +438,7 @@ D patrol_distance = 24.0
 ```
 - Arrive through the floor hole (cols 13-16) onto the ledge cols 6-12 (`@`). Climb: crate stack (cols 3-5, h3), jump up through the gap in the catwalk (cols 3-5), cross the catwalk (cols 6-12, h7), running jump over the hole (4 tiles) onto boiler 2 (cols 17-19, top h7) and out through the right wall (rows 7-9, h7). A miss drops you back into b02.
 - Drone hovers above the catwalk (col 11, sees 7.5 tiles): when it locks onto you on the crates or the gap it charges into boiler 1 / the catwalk (stun, stomp it) - or slip across the catwalk while it recovers. Vents on the catwalk (col 8) and boiler 2 (col 18): 1 HP, not death; second one offset 1.0 s.
+- **Tightened:** boiler 2 has a barbed lip, the running jump over the hole has to land on top.
 
 ### c3_b04 — workers' canteen
 ```
@@ -467,7 +474,7 @@ D patrol_distance = 24.0
  4 .qqqq...qqqqq...qqqqqqq...qBBqqqqqqqqqq.
  3 &qqqo...qoqqq...qqqqqWW...qqqqqqqqqqqqq.
  2 &qqqq...qqqqq...qqqqqWWqqqqqqZqqqqqqqqq.
- 1 &qgqqpqlqqq@qlqqqqqqlWWxIIIxqZqlqqqqqqq.
+ 1 &qgqqpqlqqq@qlqqqqqqlWW^^^BB^Zqlqqqqqqq.
  0 &BBBBBBBBBBBBBB....BBBBBBBBBBB~~~~~~~~B&
 ```
 ```props
@@ -475,6 +482,7 @@ P reach = 4
 ```
 - Arrive through the floor hole (cols 15-18) onto the ledge cols 5-14 (`@`), cross it (4 tiles), plate cols 19-20, then the crate stack (cols 21-22, h4) - cover from the turret - and the blight spills (`I`, cols 24-26) in their 2 s cycle; belt cols 30-37 (runs right) with ONE press (housing cols 33-34, reach 4, period 2.0, slam 0.4-0.85 s): 3 free tiles before (30-32), 3 after (35-37). Exit h1 at col 39. Cover stub col 29 (h3) hides you from the turret on the shelf (cols 37-38, h6, turret at the left end of the perch so it sees the floor); the pipe above the press blocks its line to the catwalk.
 - Branch (optional): crate stack h4 -> bracket h5 (cols 27-28) -> catwalk h8 (cols 29-37, lamps frame the hole), then jump + DJ through the ceiling hole (cols 34-37) up to b05b.
+- **Tightened:** the blight spills are gone: spikes with one two-tile brass pad between the crates and the cover stub.
 
 ### c3_b05b — stamping floor
 ```
@@ -506,7 +514,7 @@ P reach = 3
 18 &q...qqqqqqqoq......
 17 &q...qqqqqqqqqq.....
 16 &q...qqqqSqgqVqqg...
-15 &q...qqBBBBBBBBqq...
+15 &q...q<BBBBBBBBqq...
 14 &qqqqqqqqqqqqqqqq&&&
 13 &qqoqqqqqqqqqqoqq&&&
 12 &qqqqqqqq.qqq.qoq&&&
@@ -516,11 +524,11 @@ P reach = 3
  8 &qqoqqqqqqqqqBBBB&&&
  7 &qqqqqoqqqqqqqqqq&&&
  6 &qqqqqqqlSqVqqqqq&&&
- 5 &qqq.qqqBBBBBBB.qqq&
+ 5 &qqq.qq<BBBBBBB.qqq&
  4 .qq...qqqqqqqq...qq&
  3 .qq...qqqqoqqq...qq&
  2 .qq...qqqqqqqq...qq&
- 1 .@qlqSqgqqqqlqqqxqq&
+ 1 .@qlqSqg^^^^^^^^^^^&
  0 &BBBBBBBBBBBBBBBBBB&
 ```
 ```props
@@ -528,6 +536,7 @@ V2 offset = 1.0
 ```
 - Enter left h1 (rows 1-4 open), `@` on the entry ledge. Pneumatic lifts: spring 1 (col 5) -> platform A (h6, cols 8-14, vent col 11) -> spring 2 (col 9) -> grate ledge (h11, cols 1-6) -> spring 3 (col 3) -> platform C (h16, cols 7-14, vent col 13) -> spring 4 (col 9) straight up through the exit hole (cols 7-10), DJ off the spring to land on b07. Rest ledge on each platform; a miss drops you to the one below.
 - Secret (2x2 `F` pocket, crystal `c` at col 18 row 9): in the thick right wall past the dead-end shelf (cols 13-16, h9, a lone lamp) - jump from platform A to the shelf and walk into the wall; col 19 stays solid next to the edge. Nothing else marks it.
+- **Tightened:** platforms A and C have barbed lips, spikes on the floor under the lifts.
 
 ### c3_b07 — refinery roof
 ```
@@ -581,9 +590,9 @@ D patrol_distance = 24.0
  6 .........bqqoqq...q#
  5 .......qqqqqqqq...q#
  4 .....qqqqqqqqqqqqqq.
- 3 ...oqqqqqoqqbqqWWqq.
+ 3 ...oqqqqqoqqVq<WWqq.
  2 #qqqqqqqqqqWWqqWWqT.
- 1 #gqqqqqql@qWWqVWWqW.
+ 1 #gqqqqqql@qWW^^WWqW.
  0 &&&.....&&&&&&&&&&&&
 ```
 ```props
@@ -592,6 +601,7 @@ T detection_range = 160.0
 ```
 - Arrive through the floor hole (cols 3-7); safe ledge cols 8-10 with `@` col 9 and a lamp. Cover 1 (cols 11-12, h2) hides you from the turret; the gap cols 13-14 has a burst pipe (`V` col 14: idle 2.0 / warn 0.5 / blast 1.0, 1 HP, not death); cover 2 (cols 15-16, h3) shields the last stretch.
 - Turret on a 1-wide crate at col 18 (floor, line of sight along the street, range 10 tiles so the ledge is out of reach). Exit right at h1 (rows 1-4 open): hop the crate stack past the turret or stomp it (c3_c03 bottom screen, same height).
+- **Tightened:** the vent sits on cover 1, spikes between the covers, cover 2 has a barbed lip.
 
 ### c3_c03 — Clock Tower
 ```
@@ -607,27 +617,27 @@ T detection_range = 160.0
 24 #&&&&&&&&&PP&&qqqqq#
 23 .q.qqqqqqqqqoqqqqqq#
 22 ....qqqqqqqqqqqBBBq#
-21 ....qqqqlqqqqgqBBBq#
+21 ....qqqqlqqqqq^BBBq#
 20 #qqqqq&&&&&&&&&&&&&#
 19 #qqqqq&&&PP&&&&&&&&#
 18 #qqqoqqq.qqqqqqqq.q.
 17 #====qq...qqqoqq....
-16 #qqqqqq...qqlqqqg...
+16 #qqqqq^...qqlqqqg...
 15 #&&&&&&&&&&&&&qqqqq#
 14 #&&&&&&&&&PP&&qqqqq#
 13 .q.oqlqqqq.qqqqqqqq#
 12 ....qqqqq...oqqBBBq#
-11 #...qqqgq...qqqBBBq#
+11 #...qqq^q...qqqBBBq#
 10 #qqqqq&&&&&&&&&&&&&#
  9 #qqqqq&&&PP&&&&&&&&#
  8 #qqqqqqqqq.qq.qoqqq#
  7 #qBBBqqqq......qqqq#
- 6 #qBBBqqqq...l..qgqq#
+ 6 #qBBBq^qq...l..qgqq#
  5 #&&&&&&&&&&&&&qqqqq#
  4 .&&&&&&PP&&&&&qqqqq#
  3 .qqqq.qqqqqqqqqqqqq#
  2 .qqq...qqqoqqqqBBBqF
- 1 .q@ql..qqqgqlqqBBBqF
+ 1 .q@ql..qqqg^lqqBBBqF
  0 &&&&&&&&&&&&&&&&&&&&
 ```
 ```props
@@ -643,6 +653,7 @@ P4 offset = 0.5
 - Hammers (`P`, solid housing in the slab, head fills the 3 air tiles, reach 3). Reading order: P1 = floor 20 corridor (cols 10-11), P2 = floor 15 (cols 9-10), P3 = floor 10 (cols 10-11), P4 = floor 5 (cols 9-10), P5 = floor 0 (cols 7-8). Periods 1.8 s (P1, P2) / 2.0 s (P3-P5), offsets P2 0.9, P3 1.0, P4 0.5: 0.4 s shake (safe), slam + hold 0.45 s (deadly), then retract: ~1.4 s safe. Wait on the 3-4 safe tiles before each head, watch the shake, run under on retract; never stand under a head. Safe tiles before/after: floor 0 cols 1-6 / 9-13; floor 5 cols 11-13 / 5-8; floor 10 cols 6-9 / 12-18; floor 15 cols 11-13 / 6-8; floor 20 cols 6-9 / 12-18.
 - Skill crystal (4/5) at the clock face: from the gear platform (row 29, cols 8-12) jump the gap and two spikes (cols 15-16) to the ledge cols 15-18, crystal at col 18. Exit through the top hole (cols 7-11) from the gear platform; c3_c04 floor hole cols 7-11.
 - Big crystal: the gap behind the gear step on floor 0 (col 18) is a dead end; the wall behind it (col 19, h1-h2) is fake. It leads to `c3_c03h`.
+- **Tightened:** each floor has its own hop: a single spike before or behind the hammer in a 3-tall corridor, always two safe tiles between them.
 
 ### c3_c03h — the clock drive (big crystal)
 ```
@@ -908,12 +919,12 @@ V2 offset = 1.7
 10 ######.....#########
  9 #qqqLqqqqqqqqq......
  8 #qCqLqqqqqqqlqq.....
- 7 #BBBB~~~~~~~~~qq....
+ 7 #BBBB~~~~~~~~~>q....
  6 #qqqq.....qqqqq..l..
- 5 #qKqqq....qqqqqqBBB.
- 4 .BBBqqqqqqqq====q...
+ 5 #qKqqq....qqqqq<BBB.
+ 4 .BBBqqqqqqqqq==qq...
  3 ....................
- 2 ......~~~~~.........
+ 2 ......<~~~~.........
  1 ..@.l...............
  0 &&&&&kkkkkkkkkkkkkk#
 ```
@@ -922,6 +933,7 @@ V2 offset = 1.7
 ```
 - Enter h1 (ledge cols 0-4, `@` col 2) over the abyss: everything below row 1 is a deadly pit (dark `k` void). Gantries rise by 2: belt h2 (cols 6-10, ->), crumbling grates h4 (cols 12-15), brass h5 (cols 16-18), then the return belt h7 (cols 5-13, <- toward the exit) and up through the top hole (cols 6-10; c3_c06 floor hole). Belts only add speed.
 - Key/backtrack: the key `K` lies on a shelf above the start ledge (cols 1-3, h4, jump from col 4); the cage `L` (col 4, rows 8-9) seals the nook at the end of the return belt (cols 1-3, crystal col 2). Take the key first, walk the gantries, touch the block when the belt delivers you: it frees the crystal.
+- **Tightened:** grate only 2 tiles, belt h2 shorter, barbed lips on both belts and the brass landing.
 
 ### c3_c06 — Inner wall walk
 ```
@@ -977,20 +989,20 @@ $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"]
 17 ####qqoqqqqqgqqqqqqqq###q.qqqqq.qqqqqqq#
 16 #FFFqqqqqqqqBBBBqqqqq###...qqq...qqqqqq#
 15 #FcFqqqqlqqqqqqqqqqqq###...qqq...qqqqqq#
-14 #BBBBBBBBBBqqqqqqqqqqqqq...qDq...qqq....
+14 #BBBBBBBBB>qqqqqqqqqqqqq...qDq...qqq....
 13 #qqqqqqqqqqqqqpqqqqqqqqq...qqq..........
-12 #qqqq.qqqqqqBBBBqqqqqqqqqqoqqqqqqqq.....
+12 #qqqq.qqqqqqBBBB>qqqqqqqqqoqqqqqqqq.....
 11 #qqq...qqqqq...qqqqqGqqqqqqqqqqqqq......
-10 #qqq...qqqqq...qqBBBBBBBqqqqqqqqqqqq....
+10 #qqq...qqqqq...qqBBBBBBqqqqqqqqqqqqq....
  9 #qqq...qqqqq...qqqqqqqqqqqlqqqqqqqq.....
  8 #qqq...qqqoq...qqqqqDqqqBBBBBBqqqqqqq...
  7 #qqqqqqqqqqqqqqqqqqqqqpqqqqqq.qqqqqqqqq#
- 6 #qqqqqqqqqqqqqqqqqBBBBBqqqqq...qqqqoqqq#
+ 6 #qqqqqqqqqqqqqqqq<BBBBBqqqqq...qqqqoqqq#
  5 #qqqqoqqqqqqqql.qqqqq.qqqqqq...qqqq.qqq#
- 4 .qqqqqqqqqqqBBBBBqqq...qqqqq...qqq...qq#
+ 4 .qqqqqqqqqq<BBBBBqqq...qqqqq...qqq...qq#
  3 .qqqqqqqlqqqqq...qqq...qqqqq...qqq...qq#
  2 .qqqqqBBBBBqqq...qqq...qqqqqqqqqqq...qq#
- 1 .q@qgqqqqqqqqq...qqq...qqqqqqqxqqqx..qq#
+ 1 .q@qgqqqqqq^^^^^^^^^^^^^^^^^^^^^^^^^^^^#
  0 ########################################
 ```
 ```props
@@ -999,6 +1011,7 @@ D patrol_distance = 24.0
 - Entry h1 (floor cols 0-5, `@` col 2, rows 1-4 open at col 0), rows of the lower-left screen. Brass balconies climb in a zigzag, every hop rises 2: S1-S4 up to the right (h2/4/6/8), then back left over S5 (wide, a guard patrols it), S6, S7 (dead-end shelf into the wall), and right again over S8 to the terrace S9 (h18, cols 17-34) under the 4-wide hole (cols 28-31, top row of the top-right screen). Jump + double jump from S9 through the hole into d03.
 - Drones: D1 hovers in the notch between S3 and S5, D2 in the open middle of the top-right screen; bait them into the balconies, the hanging bracket (cols 21-23) or the right wall and stomp. The floor is open everywhere, so a fall only costs the climb.
 - Secret: S7 ends in a 3x2 stub of wall (cols 1-3, h15-16) = whole pocket `F` with the crystal `c` inside; col 0 stays solid. Hint only by the dead-end shelf running into the wall.
+- **Tightened:** spikes on the court floor (a miss restarts the room instead of a long walk back), barbed lips on S2, S3, S6 and S7.
 
 ### c3_d03 — press shaft
 ```
@@ -1012,15 +1025,15 @@ D patrol_distance = 24.0
 15 ####Cqqqqqqqqq.qo...
 14 ###qqqqqqqqqq...q...
 13 ###qqqqqgqqqq...l...
-12 ###qqqBBBPPBBBBBB###
+12 ###qq<BBBPPBBBBBB###
 11 ###qoq.qqq.qqqqoq###
 10 ###qq...q...qqqqq###
  9 ###qg...q...lqqqq###
- 8 ###BBBBBBPPBBBqqq###
+ 8 ###BBBBBBPPBBB>qq###
  7 ###oqqqqqqqqqqqqq###
  6 ###qqqqqqqqqqqqqo###
- 5 ###qqxlqqqqqqqxqq###
- 4 ###qqqBBBBBBBBBBB###
+ 5 ###qqqlqqqqqqqxqq###
+ 4 ###qq<BBBBBBBBBBB###
  3 ###qqq...qqq...qq###
  2 ###qqq...qqq...qq###
  1 ###q@q...qqq..glq###
@@ -1038,6 +1051,7 @@ P3 offset = 1.2
 ```
 - Arrive through the floor hole (cols 8-11, from d02): ledges cols 3-7 (`@` col 4) and 12-16. Three brass slabs (A h4 cols 6-16, B h8 cols 3-13, C h12 cols 6-19) zigzag up the shaft, each rising 4 through a 3-wide gap by the wall (double jump / wall jump off the shaft wall). Each walkway has one press (period 1.8, 2-wide, reach 3) in the slab above: P1 cols 9-10 over A, P2 cols 9-10 over B (offset 0.6), P3 cols 10-11 over C (offset 1.2), a wave one step behind you. Heads are down 0.4-0.85 s of every 1.8 s; safe tiles: 3 before and 3 after P1/P2 (6-8 / 11-13), 4 before and 5 after P3.
 - Exit R on the top screen at h12 (rows 5-8 open at col 19, floor row 9) into d04. Skill detour: the crystal at the top of the left gap (col 4, h15) is a wall-jump up the left shaft wall from slab B; drop onto C afterwards. Left wall of both screens, right wall of the bottom screen closed.
+- **Tightened:** all three slabs have a barbed lip at the gap you climb through.
 
 ### c3_d04 — drill log control room
 ```
@@ -1070,17 +1084,17 @@ P3 offset = 1.2
 18 ##q...qBBBqqqqqqqq..
 17 ##qoqqqqqqqqZZqqqq..
 16 ##qqqpqqqlqqZZqglq..
-15 ##qqqBBBBBBBBBBBBBBB
+15 ##qq<BBBBBBBBBBBBBBB
 14 ##qq.qqqqqqq.qqqqq##
 13 ##q...qqqqo...qqqq##
 12 ##q...qqqqq...qqqq##
 11 ##qS..Vqqxq...qqqq##
-10 ##BBBBBBBBqqq.qqqq.#
+10 ##BBBBBBBB>qq.qqqq.#
  9 ##qq.qqqqqqq...qqq.#
  8 ##q...qqqqqq...oqqC#
  7 ##q...qqqqqq...qqq##
  6 ##qqqqqqVqqSqSqqqq##
- 5 ##qqqBBBBBBBBBqqqq##
+ 5 ##qq<BBBBBBBBBqqqq##
  4 ##qqq.qqqqqqqqq.qq##
  3 ##qq...oqqqqqq...q##
  2 ##qq...qqqqqqq...q##
@@ -1093,6 +1107,7 @@ V2 offset = 1.0
 ```
 - Arrive through the floor hole (cols 14-17), ledge cols 2-13 with `@` (col 10). Steam elevator in 3 beats: spring S4 (col 3) -> brass deck E1 (h5, cols 5-13) with a vent (col 8, 2 s idle / 0.5 warn / 1 s blast) -> spring S2 (col 11) -> deck E2 (h10, cols 2-9) with a vent (col 6, offset 1.0) -> spring S1 (col 3) -> the top deck E3 (h15, cols 5-19) = d06's floor. Safe tiles: 3 before each vent. Springs are numbered in reading order (S1 top, S4 bottom).
 - Turret on the balcony (cols 7-9, h18, floor under it): the balcony blinds it for the left half of E3, the 2x2 crate stack (cols 12-13) covers the run to the exit. Exit R at h15 (rows 16-19 open at cols 18-19). Trick crystal (col 18, h8, visible from E1): the angled spring S3 (`Vector2(1, -1)`, col 13) flings you across the shaft into the wall niche; the checker reaches it with the spring sim.
+- **Tightened:** the three decks have barbed lips on the side the spring throws you at.
 
 ### c3_d06 — terrace above the city
 ```
@@ -1125,7 +1140,7 @@ V2 offset = 1.0
  6 #BBBBBB...qqqqqqqqqqqqqqqqqqqqqq..Kqqqq#
  5 .qqqqqqqqqqqqo.qqqoqq.qqqoq.qqoqqBBBBqq#
  4 .qqoqqqqq##qq...qqqq...qqq...qqqqqqqqqq#
- 3 .g@qqlqqq##ql...qqqg...qqql..qGqxqplqEl#
+ 3 .g@qqlqqq##ql...qqq^...qqq^..qGqxqplqEl#
  2 ###########################~~~~~~#######
  1 ########################################
  0 ########################################
@@ -1141,3 +1156,4 @@ E max_stage_crystals = 12
 ```
 - Entry h2 (hall floor cols 0-10, `@` col 2). The back workshops: workshop corridor (cols 11-31, 4 high) with the last two presses (cols 15-16 and 22-23, reach 4, period 2.0, P2 offset 0.6; safe: 4 tiles before P1, 5 between, 8 after), a belt along the travel direction (cols 27-32), a guard patrolling from the belt to the shaft mouth. `E` at col 37 (lamps frame it), right wall closed.
 - Key/backtrack: the key `K` sits on a shelf at col 34 (h5, a double jump from the floor, visible from the corridor). The caged crystal is in the hall: mezzanine (cols 1-6, h6) reached by the steps (cols 9-10, then up-left), the single block `L` (col 4) in front of it. Take the key, run back through the presses to the hall (the block touched first frees the crystal), then return to `E`.
+- **Tightened:** two single spikes in the press corridor.
