@@ -253,13 +253,49 @@ Pozor u bodu 13: stání, chůzi, skok a lezení nakreslil Matěj sám v Aseprit
 `HOTOVO 2026-12-25`: body 1–13 a navíc oheň (dekorace při náletu) a láva (`molten_slag.gd`), obojí přidal Matěj během práce. Bod 13: NPC, portréty i hlavní postava (styl Celeste, `tools/create_player_art.py` → `assets/player/`, originály beze změny); dekorace, cedule, lampy, vozík, světlo u cíle a sloty v HUD jsou hotové taky (`tools/create_decor_assets.py`); postaru vypadá pila, tesla, brána s pákou, měchy a gravitační a tlumicí pole.
 Projít přitom i zbytek, co kreslí kód a není v seznamu (ohně při náletu, sloup páry, pila, tesla, vozík, brána, lampy, korouhve), a ukázat Matějovi, co ještě vyčnívá.
 
-## 9. Vyšší obtížnost (Matěj 2026-12-26, příště)
+## 9. Vyšší obtížnost a přesné skoky (Matěj 2026-12-26)
 
-Matějovi přijde hra pořád lehká, chce víc náročného skákání a hádanek. Sám ji ale zná nazpaměť, takže o síle úprav rozhodnou testeři.
-Odhady v tabulkách LEVEL_c2–c7: žádná místnost nemá obtížnost 5, čtyřek je 1–4 na kapitolu a poměr se od c3 do c7 skoro nemění.
+**Zadání:** kamarádi hráli c1–c3 a přišly jim jednotvárné. Celá hra má být těžší, hlavně přesnými skoky jako v Celeste, s postupným stupňováním podle zkušenosti hráče. Nové vybavení (dash, hák, vrták, gravitace, pilulky) musí mít skutečné použití, ne být na okrasu.
 
-1. **Hlavní cesta**: ztížit hlavně c5–c7, kde hráč umí všechno a místnosti po něm chtějí málo věcí najednou. Podle výsledků testerů.
-2. **Nepovinné těžké místnosti** (obtížnost 5) v každé kapitole, něco jako B-strany v Celeste. Hlavní cestu nemění, dají se začít i bez testerů.
-3. **Hádanky** z toho, co už ve hře je a používá se málo: dvě vrstvy místnosti, páky ve větvích, rytmické bloky, gravitační pole.
+**Co ukázalo měření** (`tools/level_difficulty.py`): v c1 až c4 měl opatrný hráč ve všech místnostech stoprocentní šanci a zabíjelo 0–16 % skoků. Obtížnost vůbec nerostla. Pravidla pro přesné skoky jsou v LEVEL_DESIGN „Precision“.
 
-Navrženo, Matěj zatím neodpověděl: před testováním přidat záznam smrtí a času po místnostech do souboru, který tester pošle (dnes se počítá jen za celou kapitolu), a udělat nový build pro testery.
+| Kapitola | Co má hráč umět | Smrtících skoků na hlavní cestě | Stav |
+|---|---|---|---|
+| c1 | trefit dvoudlaždicový dopad | 7–25 % | `DONE (2026-12-26)` |
+| c2 | ostnaté hrany, komín s bodáky, dopad na strážného | 11–35 % | `DONE (2026-12-26)` |
+| c3 | totéž v rytmu lisů a pásů | 6–22 % + načasování lisů | `DONE (2026-12-26)` |
+| c4 | řetězy skoků bez odpočinku ve větru, drolící se rošty | 20–40 % | další na řadě |
+| c5 | dash na přesný dopad, dash mezi dvěma bodáky | 25–40 % | čeká |
+| c6 | hák ze švihu na malý dopad, vrták jako jediná cesta | 25–45 % | čeká |
+| c7 | gravitace + všechno dohromady | 30–50 % | čeká |
+
+- Měřič nevidí lisy, páru ani nepřátele. Skoky v c3 jsou proto podle čísel o něco mírnější než v c2; jestli to rytmus lisů vyrovná, ukážou testeři.
+- c4 jde měřit hned. Pro c5–c7 se musí měřič naučit dash, hák, vrták a gravitaci (kontrola průchodnosti je už umí).
+- U každé místnosti c5–c7 se zeptat: „Projde se to i bez nového vybavení?“ Když ano, vybavení je tam na okrasu a místnost se překreslí.
+- **Nepovinné těžké místnosti** (obtížnost 5) v každé kapitole, něco jako B-strany v Celeste.
+- **Hádanky** z toho, co se používá málo: dvě vrstvy místnosti, páky ve větvích, rytmické bloky, gravitační pole.
+
+Navrženo, Matěj zatím neodpověděl: před dalším testováním přidat záznam smrtí a času po místnostech do souboru, který tester pošle (dnes se počítá jen za celou kapitolu), a udělat nový build pro testery.
+
+## 10. Pilulky jako proměnné hry (NÁVRH 2026-12-26, nerozhodnuto)
+
+**Proč:** oponenta loni nadchla hra, kde výsledek ovlivňovalo hodně proměnných. Pilulky dnes fungují každá zvlášť a toxicita je jen trest, takže se jim hráč může celou hru vyhnout a nic se nezmění.
+
+**Myšlenka:** tělo hráče je stroj s několika ukazateli, které na sebe působí, a hra na ně reaguje. Pravidlo z §2 platí dál: hlavní cesta nesmí pilulku vyžadovat.
+
+1. **Kombinace** (doporučuju začít tady, časovače už existují): dvě pilulky najednou dají nový účinek.
+   - stimulant + prach: čas světa (lisy, bloky, pára) běží na 70 %, hráč normálně
+   - prach + tlumič: „duch“, hlídky a věže hráče nevidí
+   - stimulant + tlumič: zásah neodhodí a skok na nepřítele vynese výš
+2. **Toxicita jako stupně, ne jen trest:**
+   - 0–25 čistý: beze změny
+   - 25–50 rozjetý: delší výdrž na zdi, ale kratší varování na obrazovce
+   - 50–75 otrávený: ubývají životy jako dnes, zato jsou vidět a pevné „přeludy“ (plošiny z krystalového prachu) na zkratkách ke krystalům
+   - 75–100 na hraně: nejrychlejší pohyb, každou chvíli hrozí smrt
+3. **Místa, kde se to vyplatí:** jedna nepovinná trasa na kapitolu od c4: rychlá brána na čas (stimulant), pára, kterou jde projít (tlumič), přeludy (prach). U každé i těžší cesta bez pilulky.
+4. **Následky v příběhu:** hra počítá spolknuté pilulky, smrti, zabité hlídky a krystaly. Podle nich se mění Kvidovy ceny a řeči, věty horníků a jedna až dvě scény v epilogu. V závěrečném souhrnu je vidět, co rozhodlo.
+5. **Až nakonec, možná vůbec:** tolerance (každá další stejná pilulka působí kratší dobu). Hráč ji těžko pozná, proto bych ji nedělal první.
+
+**Pořadí:** 1 → 2 → 3 spolu s překreslením c4–c7 → 4. Každý krok je hratelný sám.
+
+**Čeká na Matěje:** zda ten směr sedí, zda mají být kombinace vysvětlené (Kvido, nápověda v batohu), nebo je má hráč objevit, a zda smí pilulky měnit konec.
