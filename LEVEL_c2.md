@@ -418,7 +418,7 @@ room checkpoint = true
  4 ..wwwwwww..........G....wwwwwwwwwjjjjjjj
  3 j.wwwwwww......RRRRRRRR.wwowwbwwwjjjjjjj
  2 j.wwwwwww.......wwwwww..wwwwwwwwjjjjjjjj
- 1 jj.pwd@w.l......wwbwww..jjjjjjjjjjjjjjjj
+ 1 jjwpwd@wwl......wwbwww..jjjjjjjjjjjjjjjj
  0 jjjjjjjjjjjj....jjjjjjjjjjjjjjjjjjjjjjjj
 ```
 - Hole cols 12-15. Stall roof h4 (guard), market hall roof h6 (guard, lanterns frame the ceiling hole cols 27-30 up to b05b), over the chimney under a loose rock, exit R at h5.
