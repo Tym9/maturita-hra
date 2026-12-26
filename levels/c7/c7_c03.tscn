@@ -5,76 +5,89 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_ymjsp"]
 [ext_resource type="PackedScene" path="res://mechanics/gravity_anomaly.tscn" id="4_ct4er"]
 [ext_resource type="PackedScene" path="res://mechanics/tesla_arc.tscn" id="5_52tth"]
-[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="6_al6sn"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="7_hgvfj"]
-[ext_resource type="PackedScene" path="res://enemies/drone.tscn" id="8_52gdp"]
-[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="9_dd5rt"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="6_al6sn"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_hgvfj"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="8_52gdp"]
+[ext_resource type="PackedScene" path="res://enemies/drone.tscn" id="9_dd5rt"]
 
-[node name="c7_c03" type="Node2D" unique_id=1370708935]
+[node name="c7_c03" type="Node2D" unique_id=1996624602]
 script = ExtResource("1_4n00x")
 room_id = "c7_c03"
 screens = Vector2i(2, 1)
 
-[node name="Background" type="ColorRect" parent="." unique_id=1393495435]
+[node name="Background" type="ColorRect" parent="." unique_id=955591474]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=319159348]
+[node name="Decor" type="Node2D" parent="." unique_id=1742024863]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
 script = ExtResource("2_pcjbs")
 style = 6
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1600581904]
+[node name="Back" type="TileMapLayer" parent="." unique_id=1777310993]
 z_index = -2
 tile_set = ExtResource("3_ymjsp")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=330425271]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=676760580]
 tile_map_data = PackedByteArray("AAAEAAAAAAADAAAAAAAFAAAAAAADAAAAAAAGAAAAAAADAAAAAAAHAAAAAAADAAAAAAAIAAAAAAADAAAAAAAJAAAAAAADAAAAAAAKAAAAAAADAAAAAAALAAAAAAADAAAAAAAMAAAAAAADAAAAAAANAAAAAAADAAAAAAAOAAAAAAADAAAAAAAPAAAAAAADAAAAAAAQAAAAAAADAAAAAAARAAAAAAADAAAAAAASAAAAAAADAAAAAAATAAAAAAADAAAAAAAUAAAAAAADAAAAAAAVAAAAAAADAAAAAAAWAAAAAAADAAAAAAAXAAAAAAADAAAAAAAYAAAAAAADAAAAAAAZAAAAAAADAAAAAAAaAAAAAAADAAAAAAAbAAAAAAADAAAAAAAcAAAAAAADAAAAAAAdAAAAAAADAAAAAAAeAAAAAAADAAAAAAAfAAAAAAADAAAAAAAgAAAAAAADAAAAAAAhAAAAAAADAAAAAAAEAAEAAAADAAAAAAAFAAEAAAADAAAAAAAGAAEAAAADAAAAAAAHAAEAAAADAAAAAAAIAAEAAAADAAAAAAAJAAEAAAADAAAAAAAKAAEAAAADAAAAAAALAAEAAAADAAAAAAAMAAEAAAADAAAAAAANAAEAAAADAAAAAAAOAAEAAAADAAAAAAAPAAEAAAADAAAAAAAQAAEAAAADAAAAAAARAAEAAAADAAAAAAASAAEAAAADAAAAAAATAAEAAAADAAAAAAAUAAEAAAADAAAAAAAVAAEAAAADAAAAAAAWAAEAAAADAAAAAAAXAAEAAAADAAAAAAAYAAEAAAADAAAAAAAZAAEAAAADAAAAAAAaAAEAAAADAAAAAAAbAAEAAAADAAAAAAAcAAEAAAADAAAAAAAdAAEAAAADAAAAAAAeAAEAAAADAAAAAAAfAAEAAAADAAAAAAAgAAEAAAADAAAAAAAhAAEAAAADAAAAAAAAAAQAAAADAAAAAAABAAQAAAADAAAAAAACAAQAAAADAAAAAAADAAQAAAADAAAAAAAEAAQAAAADAAAAAAAFAAQAAAADAAAAAAAAAAUAAAADAAAAAAABAAUAAAADAAAAAAACAAUAAAADAAAAAAADAAUAAAADAAAAAAAEAAUAAAADAAAAAAAFAAUAAAADAAAAAAAAAAYAAAADAAAAAAABAAYAAAADAAAAAAACAAYAAAADAAAAAAADAAYAAAADAAAAAAAEAAYAAAADAAAAAAAFAAYAAAADAAAAAAAAAAcAAAADAAAAAAABAAcAAAADAAAAAAACAAcAAAADAAAAAAADAAcAAAADAAAAAAAEAAcAAAADAAAAAAAFAAcAAAADAAAAAAAAAAgAAAADAAAAAAABAAgAAAADAAAAAAACAAgAAAADAAAAAAADAAgAAAADAAAAAAAEAAgAAAADAAAAAAAFAAgAAAADAAAAAAAAAAkAAAADAAAAAAABAAkAAAADAAAAAAACAAkAAAADAAAAAAADAAkAAAADAAAAAAAEAAkAAAADAAAAAAAFAAkAAAADAAAAAAAGAAkAAAACAAIAAAAHAAkAAAACAAIAAAAIAAkAAAACAAIAAAAJAAkAAAACAAIAAAAKAAkAAAACAAIAAAALAAkAAAACAAIAAAAMAAkAAAACAAIAAAANAAkAAAACAAIAAAAOAAkAAAACAAIAAAAPAAkAAAACAAIAAAAQAAkAAAACAAIAAAARAAkAAAACAAIAAAASAAkAAAACAAIAAAATAAkAAAACAAIAAAAUAAkAAAACAAIAAAAVAAkAAAACAAIAAAAWAAkAAAACAAIAAAAXAAkAAAACAAIAAAAYAAkAAAACAAIAAAAZAAkAAAACAAIAAAAaAAkAAAACAAIAAAAbAAkAAAACAAIAAAAcAAkAAAACAAIAAAAdAAkAAAACAAIAAAAeAAkAAAACAAIAAAAfAAkAAAADAAAAAAAgAAkAAAADAAAAAAAhAAkAAAADAAAAAAAiAAkAAAADAAAAAAAmAAkAAAADAAAAAAAnAAkAAAADAAAAAAAAAAoAAAADAAAAAAABAAoAAAADAAAAAAACAAoAAAADAAAAAAADAAoAAAADAAAAAAAEAAoAAAADAAAAAAAFAAoAAAADAAAAAAAGAAoAAAACAAIAAAAHAAoAAAACAAIAAAAIAAoAAAACAAIAAAAJAAoAAAACAAIAAAAKAAoAAAACAAIAAAALAAoAAAACAAIAAAAMAAoAAAACAAIAAAANAAoAAAACAAIAAAAOAAoAAAACAAIAAAAPAAoAAAACAAIAAAAQAAoAAAACAAIAAAARAAoAAAACAAIAAAASAAoAAAACAAIAAAATAAoAAAACAAIAAAAUAAoAAAACAAIAAAAVAAoAAAACAAIAAAAWAAoAAAACAAIAAAAXAAoAAAACAAIAAAAYAAoAAAACAAIAAAAZAAoAAAACAAIAAAAaAAoAAAACAAIAAAAbAAoAAAACAAIAAAAcAAoAAAACAAIAAAAdAAoAAAACAAIAAAAeAAoAAAACAAIAAAAfAAoAAAADAAAAAAAgAAoAAAADAAAAAAAhAAoAAAADAAAAAAAiAAoAAAADAAAAAAAmAAoAAAADAAAAAAAnAAoAAAADAAAAAAA=")
 tile_set = ExtResource("3_ymjsp")
 
-[node name="GravityField" parent="." unique_id=1251922727 instance=ExtResource("4_ct4er")]
+[node name="GravityField" parent="." unique_id=589010663 instance=ExtResource("4_ct4er")]
 position = Vector2(96, 32)
 size = Vector2(400, 96)
 
-[node name="Tesla" parent="." unique_id=1953962818 instance=ExtResource("5_52tth")]
+[node name="Tesla" parent="." unique_id=224509659 instance=ExtResource("5_52tth")]
 position = Vector2(216, 40)
 length = 3
 direction = Vector2(0, 1)
 
-[node name="Tesla2" parent="." unique_id=1611081887 instance=ExtResource("5_52tth")]
+[node name="Spikes" type="Area2D" parent="." unique_id=16631706]
+position = Vector2(256, 32)
+script = ExtResource("6_al6sn")
+orientation = 1
+
+[node name="Tesla2" parent="." unique_id=1524097974 instance=ExtResource("5_52tth")]
 position = Vector2(328, 40)
 length = 3
 direction = Vector2(0, 1)
 offset = 1.0
 
-[node name="Tesla3" parent="." unique_id=468468664 instance=ExtResource("5_52tth")]
+[node name="Spikes2" type="Area2D" parent="." unique_id=185022664]
+position = Vector2(352, 32)
+script = ExtResource("6_al6sn")
+orientation = 1
+
+[node name="Tesla3" parent="." unique_id=1566403153 instance=ExtResource("5_52tth")]
 position = Vector2(440, 40)
 length = 3
 direction = Vector2(0, 1)
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1929802721]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=304657145]
 position = Vector2(40, 55)
-script = ExtResource("6_al6sn")
-
-[node name="Lantern" type="Node2D" parent="." unique_id=244228319]
-position = Vector2(72, 64)
 script = ExtResource("7_hgvfj")
 
-[node name="Drone" parent="." unique_id=1166582188 instance=ExtResource("8_52gdp")]
+[node name="Lantern" type="Node2D" parent="." unique_id=1342319509]
+position = Vector2(72, 64)
+script = ExtResource("8_52gdp")
+
+[node name="Drone" parent="." unique_id=387197028 instance=ExtResource("9_dd5rt")]
 position = Vector2(296, 104)
 
-[node name="Spikes" type="Area2D" parent="." unique_id=1943377460]
+[node name="Spikes3" type="Area2D" parent="." unique_id=1466835716]
 position = Vector2(128, 144)
-script = ExtResource("9_dd5rt")
+script = ExtResource("6_al6sn")
 count = 22
 
-[node name="Lantern2" type="Node2D" parent="." unique_id=422875857]
+[node name="Lantern2" type="Node2D" parent="." unique_id=398619891]
 position = Vector2(536, 144)
-script = ExtResource("7_hgvfj")
+script = ExtResource("8_52gdp")
 
-[node name="Lantern3" type="Node2D" parent="." unique_id=1851645360]
+[node name="Lantern3" type="Node2D" parent="." unique_id=1559236450]
 position = Vector2(616, 144)
-script = ExtResource("7_hgvfj")
+script = ExtResource("8_52gdp")

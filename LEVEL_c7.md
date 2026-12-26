@@ -4,6 +4,7 @@ Behind the blast door at the bottom of the crystal mines (end of c6) lies the co
 
 - **Kit:** everything: run, jump, double jump (DJ), wall climb/jump (8 s stamina), wrench, dash, hook (anchors `+` only where drawn), drill. The player has **two tool slots** and carries hook + coil here (the drill is a slot tool too): a room may need at most two of hook / coil / drill, never the wrench.
 - **New here:** **gravity fields** `:` (a01–a03), **tesla arcs** `i` (a04), **anomaly walls** `n` (b02), **rhythm blocks** `[` `]` (b06), **dampener fields** `-` (c01), the **anomaly echo** `?` (c05–c06). Develops: spikes, belts, guards, turrets, drones, crawlers (on ceilings), dash shards, a few anchors and rock plugs.
+- **Precision pass (2026-12-26):** 16 rooms. Ceiling spikes `v` inside the fields make the upside-down walk a row of exact hops (a jump goes down there), ways round a field are closed with a ceiling, and the drill is needed once (b02). Tesla arcs, the echo and the rhythm blocks are not in the meter's number. Two `v` in a field only 4 tiles high over spikes cannot be passed (tried in d06).
 - **Signature:** **falling upward.** Travel is ↓ and →. Ceiling walks over pits, field "lifts", flipping to stomp what crawls on the ceiling, dashing through walls that are not quite there.
 - **Look:** a corp machine complex, not a cave. `B` brass (machinery, the reactor), `Z` iron (catwalks, braces, gantries), `&` brick (docks, gates, halls), `U` basalt (the raw shaft rock the complex is built into), `#` stone (rare); back walls `z` iron, `q` brick, `o` lit windows, `d` doors, `k` dark rock (sparingly). Decor `l` lanterns, `p` corp pylons, `g` corp banners, `a` antenna, `x` blight crystals (growing through the floors where the anomalies leak). Mostly air `.`: the backdrop (the great shaft's far wall) must show in every room.
 - **Rules:** LEVEL_DESIGN §1–2, §5, ASCII format §6. Crystals: 12, route types never repeat back to back.
@@ -110,23 +111,23 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 |---|---|---|---|---|---|---|---|
 | c7_a01 | 2×1 | start (L) → a02 (R, floor h4) | The security docks: the blast door from the mines in a brick-and-iron wall on the left (`d`, `q`), the warning board `!`. Past it the dock floor is gone: the **first gravity field** under a hanging iron gantry spans a **safe pit** (floor ~4 tiles below, steps back up on the near side, far wall overhanging), gap ≥ 20 tiles: walk across on the gantry's underside. | **gravity field**, `!` | 1 | — | ✔ |
 | c7_a02 | 1×1 | a01 (L, floor h4) → a03 (bottom, columns 15–17) | The same with stakes: a ceiling walk in a field over a spike bed; a hanging machine block splits the ceiling, so you hop (downward) from one stretch of ceiling to the next. | field, spikes | 2 | **Skill detour**: crystal low over the spikes under the field's far edge: drop out of the field, grab it, dash back up into the field. | — |
-| c7_a03 | 1×2 | a02 (top, columns 15–17) → a04 (R, bottom screen, floor h5) | The cargo lift shaft, open air: **field lifts**. Landings zig-zag down; twice the way on is a ledge above you, reached by stepping into a field column and walking off its side. A guard on one landing. | field lifts, guard | 2 | — | — |
-| c7_a04 | 2×1 | a03 (L, floor h5) → a05 (bottom, right screen, columns 31–33) | The coil gallery: **tesla arcs** intro. First arc across the corridor over a safe floor (watch, wait, pass), then one over a gap, then a vertical one beside a field lift. A turret at the far end behind cover. | **tesla arcs**, field, turret | 2 | **Secret passage**: hidden pocket (`F` + `c`) in the machine block above the exit, hinted by a dead-end shelf a small field lifts you to. | — |
+| c7_a03 | 1×2 | a02 (top, columns 15–17) → a04 (R, bottom screen, floor h5) | The cargo lift shaft, open air: **field lifts**. Landings zig-zag down; twice the way on is a ledge above you, reached by stepping into a field column and walking off its side. A guard on one landing. | field lifts, guard | 3 | — | — |
+| c7_a04 | 2×1 | a03 (L, floor h5) → a05 (bottom, right screen, columns 31–33) | The coil gallery: **tesla arcs** intro. First arc across the corridor over a safe floor (watch, wait, pass), then one over a gap, then a vertical one beside a field lift. A turret at the far end behind cover. | **tesla arcs**, field, turret | 3 | **Secret passage**: hidden pocket (`F` + `c`) in the machine block above the exit, hinted by a dead-end shelf a small field lifts you to. | — |
 | c7_a05 | 1×2 | a04 (top, columns 11–13) → a06 (R, bottom screen, floor h3) | The loading crevice: shelves with fields over them and **ceiling spikes** in the fields: ride up beside the teeth, slip sideways along the clean ceiling, drop to the next shelf. A drone in the open part. | fields, ceiling spikes, drone | 3 | — | — |
-| c7_a06 | 1×1 | a05 (L, floor h3) → a07 (bottom, columns 15–17) | A field over a spike pit under a low machine ceiling. A **winged** crystal on a high ledge: reach it by riding a field, without dashing. | field, spikes, winged crystal | 2 | **Winged**: reachable from the entrance with `--nodash`. | — |
+| c7_a06 | 1×1 | a05 (L, floor h3) → a07 (bottom, columns 15–17) | A field over a spike pit under a low machine ceiling. A **winged** crystal on a high ledge: reach it by riding a field, without dashing. | field, spikes, winged crystal | 3 | **Winged**: reachable from the entrance with `--nodash`. | — |
 | c7_a07 | 1×1 | a06 (top, columns 15–17) → b01 (R, h2 fixed) | Breather: a guard post (an iron booth with air around it), `!` Deník strážného. | `!` | 1 | — | — |
-| c7_b01 | 2×1 | a07 (L, h2 fixed) → b02 (bottom, right screen) | The processing plant: loudspeaker `!`, conveyor belts carrying crystal ore, a guard on the belt line, a turret on a gantry; a field under the gantry lets you pass above the guard, in the turret's sight. | belts, guard, turret, field, `!` | 2 | — | ✔ |
-| c7_b02 | 1×2 | b01 (top) → b03 (R, bottom screen) | **Anomaly walls** intro: `!` Poznámka technika, then a turquoise plug closing a corridor over a safe floor (dash through), then a floor of it you dash **down** through to the lower level. | **anomaly walls**, `!` | 2 | **Key/backtrack**: key on a ledge behind a second wall off the path, caged crystal (`L`) near the exit. | — |
-| c7_b03 | 2×1 | b02 (L) → b04 (bottom, right screen) | Floating anomaly blocks over a long spike channel: dash block to block, each exit gives the dash back. | anomaly walls, spikes | 3 | **Mechanic trick**: dash diagonally up through a block to a crystal above the channel. | — |
+| c7_b01 | 2×1 | a07 (L, h2 fixed) → b02 (bottom, right screen) | The processing plant: loudspeaker `!`, conveyor belts carrying crystal ore, a guard on the belt line, a turret on a gantry; a field under the gantry lets you pass above the guard, in the turret's sight. | belts, guard, turret, field, `!` | 3 | — | ✔ |
+| c7_b02 | 1×2 | b01 (top) → b03 (R, bottom screen) | **Anomaly walls** intro: `!` Poznámka technika, then a turquoise plug closing a corridor over a safe floor (dash through), then a floor of it you dash **down** through to the lower level. | **anomaly walls**, `!` | 3 | **Key/backtrack**: key on a ledge behind a second wall off the path, caged crystal (`L`) near the exit. | — |
+| c7_b03 | 2×1 | b02 (L) → b04 (bottom, right screen) | Floating anomaly blocks over a long spike channel: dash block to block, each exit gives the dash back. | anomaly walls, spikes | 4 | **Mechanic trick**: dash diagonally up through a block to a crystal above the channel. | — |
 | c7_b04 | 1×1 | b03 (top) → b05 (R) | Breather: a technician's booth (iron lean-to with air around it), `!` Deník technika. | `!` | 1 | — | — |
 | c7_b05 | 1×2 | b04 (L, top screen) → b06 (bottom); branch R (top screen) ↔ b05b | The sorting hall: hanging machine blocks with **crawlers** circling them, fields beside them so you can walk the ceiling and stomp them upside down; a drone in the drop. | fields, crawlers, drone, spikes | 3 | **Secret passage**: hidden niche in a block's base (`F` + `c`). | — |
 | c7_b05b | 1×1 | b05 (its R edge, top screen) ↔ b05 | Side gauntlet: a chain of anomaly blocks over a spike bed with a ceiling-walk field in the middle (ceiling spikes), crystal at the far right; return the same way. Right and top edges have no room, bottom edge = spikes. | anomaly walls, field, spikes | 4 | **Side gauntlet** | — |
-| c7_b06 | 2×1 | b05 (top, left screen) → c01 (R, h2 fixed) | The pump hall: **rhythm blocks** intro. First three over a safe floor (a raised path to a ledge), then a line of them over a spike channel; a turret behind cover at the far end. | **rhythm blocks**, spikes, turret | 3 | — | — |
+| c7_b06 | 2×1 | b05 (top, left screen) → c01 (R, h2 fixed) | The pump hall: **rhythm blocks** intro. First three over a safe floor (a raised path to a ledge), then a line of them over a spike channel; a turret behind cover at the far end. | **rhythm blocks**, spikes, turret | 4 | — | — |
 | c7_c01 | 2×1 | b06 (L, h2 fixed) → c02 (bottom, right screen) | The reactor approach: loudspeaker `!`, then the first **dampener field** over a gap that a dash would clear: inside it you only have your jumps (stepping blocks in the gap). Then a second dampener beside a gravity field: the ceiling walk replaces the dash. | **dampener**, field, `!` | 2 | — | ✔ |
 | c7_c02 | 1×2 | c01 (top) → c03 (R, bottom screen) | The pump shaft: rhythm blocks as steps between ledges, a field lift, a guard-free descent. | rhythm blocks, field, spikes | 3 | **Key/backtrack**: key in a niche behind an anomaly plug, caged crystal near the exit. | — |
-| c7_c03 | 2×1 | c02 (L) → c04 (bottom, right screen) | The arc hall: a long ceiling walk in a field with tesla arcs across it (wait upside down), a drone below. | field, tesla arcs, drone, spikes | 3 | — | — |
+| c7_c03 | 2×1 | c02 (L) → c04 (bottom, right screen) | The arc hall: a long ceiling walk in a field with tesla arcs across it (wait upside down), a drone below. | field, tesla arcs, drone, spikes | 4 | — | — |
 | c7_c04 | 1×1 | c03 (top) → c05 (R) | Breather: a maintenance niche, Vesper in person (`7`). | `7` | 1 | — | — |
-| c7_c05 | 2×1 | c04 (L) → c06 (bottom, right screen) | **Echo chase 1**: `?` at the entrance. A flowing run: floor, a field ceiling walk over spikes, an anomaly plug, a drop to the exit. Nothing to wait for. | **echo**, field, anomaly wall, spikes | 3 | **Skill detour**: crystal on a higher line through the room (taken on the run, rejoining the path forward, never back). | — |
+| c7_c05 | 2×1 | c04 (L) → c06 (bottom, right screen) | **Echo chase 1**: `?` at the entrance. A flowing run: floor, a field ceiling walk over spikes, an anomaly plug, a drop to the exit. Nothing to wait for. | **echo**, field, anomaly wall, spikes | 4 | **Skill detour**: crystal on a higher line through the room (taken on the run, rejoining the path forward, never back). | — |
 | c7_c06 | 1×2 | c05 (top) → c07 (R, bottom screen) | **Echo chase 2**: `?` at the landing. A zig-zag descent that never doubles back on itself: ledges, a field toss, a dash through an anomaly floor, a shard. | echo, field, anomaly wall, shard | 4 | — | — |
 | c7_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | Gantry over the reactor shaft: a drone over the gantry, a field under its roof, an anomaly block in the roof. | drone, field, anomaly wall | 3 | **Mechanic trick**: ride the field up under the gantry roof and dash up through the anomaly block to the crystal on top. | — |
 | c7_d01 | 2×1 | c07 (L, h2 fixed) → d02 (bottom, right screen) | The core gate gallery: alarm `!`, Kvido, a guard; then the **miniboss Stín** (`{`): your echo chases you through two tesla arcs, lure it into them 3×; arena gates `|`. | `!`, Kvido, guard, miniboss, tesla arcs | 3 | — | ✔ |
@@ -220,7 +221,7 @@ room checkpoint = true
 18 .....l..G..B....@...
 17 Z...ZZZZZZZZZZZZZZZZ
 16 Z...ZZZZZZZZZZZZZZZZ
-15 .....::::::::::.....
+15 .....::::vv::::.....
 14 .....::::::::::l....
 13 .....:::::::<BBBB...
 12 .....:::::::<BBBB...
@@ -239,6 +240,7 @@ room checkpoint = true
 ```
 ```props
 ```
+- **Tightened:** ceiling spikes in the lift's field: ride up left of them, hop over, walk off the side.
 
 ### c7_a04 — the coil gallery
 ```
@@ -249,15 +251,16 @@ room checkpoint = true
  7 ........i......iii....i...........::....
  6 ........i.............i...Z.......::..T.
  5 ..@.....i..l.......l..i...Z..l....::ZZZZ
- 4 BBBBBBBBBBBBBB.....BBBBBBBBBBBB...BBBBBB
- 3 BBBBBBBBBBBBBB.....BBBBBBBBBBBB...BBBBBB
- 2 BBBBBBBBBBBBBB.....BBBBBBBBBBBB...BBBBBB
- 1 BBBBBBBBBBBBBB.....BBBBBBBBBBBB...BBBBBB
- 0 BBBBBBBBBBBBBB.....BBBBBBBBBBBB...BBBBBB
+ 4 BBBBBBBBBBBBBB....<BBBBBBBBBBBB...BBBBBB
+ 3 BBBBBBBBBBBBBB....<BBBBBBBBBBBB...BBBBBB
+ 2 BBBBBBBBBBBBBB....<BBBBBBBBBBBB...BBBBBB
+ 1 BBBBBBBBBBBBBB....<BBBBBBBBBBBB...BBBBBB
+ 0 BBBBBBBBBBBBBB....<BBBBBBBBBBBB...BBBBBB
 ```
 ```props
 
 ```
+- **Tightened:** barbed edge behind the gap under the lying arc.
 
 ### c7_a04b — two membranes
 ```
@@ -295,8 +298,8 @@ room checkpoint = true
 19 ....................
 18 ....................
 17 ............@..l....
-16 ....ZZZZZZZZZZZZZZ..
-15 ....ZZZZZZZZZZZZZZ..
+16 ....ZZZZZZZZZZZZZZZZ
+15 ....ZZZZZZZZZZZZZZZZ
 14 .....vvvvv::::::::..
 13 .....:::::::::::::..
 12 .....::::::::<BBB:..
@@ -316,13 +319,14 @@ room checkpoint = true
 ```props
 D patrol_distance = 24.0
 ```
+- **Tightened:** the right side is closed (was: drop straight past everything): ride the field in the two clean tiles beside the ceiling spikes.
 
 ### c7_a06 — the spike pit
 ```
    01234567890123456789
 10 ....ZZZZZZZZZ.......
  9 ....ZZZZZZZZZ.......
- 8 ......::::::........
+ 8 ......::vv::........
  7 ....C.::::::........
  6 ...BBB::::::........
  5 ...BBB::::::........
@@ -335,6 +339,7 @@ D patrol_distance = 24.0
 ```props
 C variant = 1
 ```
+- **Tightened:** ceiling spikes in the middle of the field over the pit.
 
 ### c7_a07 — the guard post
 ```
@@ -362,14 +367,14 @@ C variant = 1
 10 .BBBBB.........Z......................ZZ
  9 .BBBBB....ZZZZZZZZZZZ.................ZZ
  8 .BBBBB....ZZZZZZZZZZZ.................ZZ
- 7 ...Z......::::::::::..................FF
+ 7 ...Z......:::vv:::::..................FF
  6 ..........::::::::::..............lT..FF
  5 ........l.::::::::::..............BBBBBB
  4 ..........::::::::::.........l....BBBBBB
  3 .........................ZZ.......BBBBBB
- 2 ..@...!..................ZZ.......BBBBBB
- 1 &&&&&&&&&&....G.....&&&~~~~~~&....BBBBBB
- 0 &&&&&&&&&&~~~~~~~~~~&&&&&&&&&&....BBBBBB
+ 2 ..@...!..............G...ZZ.......BBBBBB
+ 1 &&&&&&&&&&^^^^^^^^^^&&&~~~~~~&....BBBBBB
+ 0 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&....BBBBBB
 ```
 ```props
 room checkpoint = true
@@ -377,6 +382,7 @@ room checkpoint = true
 ! dialogue_pages = Array[String](["Úpravna krystalů. Anomální stěny jsou majetkem Korporace.", "Průchod skrz ně je zakázán. A samozřejmě nemožný."])
 ```
 - Big crystal: the nook behind the turret (cols 36-37, h6) ends in a fake wall (cols 38-39, h6-h7). It leads to `c7_b01h`.
+- **Tightened:** a spike bed instead of the first belts: cross on the ceiling with one hop, drop onto the guard's three tiles.
 
 ### c7_b01h — the silent hall (big crystal)
 ```
@@ -419,9 +425,9 @@ C message = Array[String](["Robin, jestli tohle slyšíš, jsi blízko. Krystaly
  7 nnnnnnnnnnZZZZZZZZZZ
  6 ..........ZZZZZZZZZZ
  5 ..........ZZZZZCZZZZ
- 4 ...............L..l.
- 3 ....................
- 2 ....................
+ 4 ...............L.rl.
+ 3 .................r..
+ 2 ........^^..^^...r..
  1 &&&&&&&&&&&&&&&&&&&&
  0 &&&&&&&&&&&&&&&&&&&&
 ```
@@ -429,24 +435,27 @@ C message = Array[String](["Robin, jestli tohle slyšíš, jsi blízko. Krystaly
 ! speaker_name = "Poznámka technika"
 ! dialogue_pages = Array[String](["Ta tyrkysová stěna není tak docela tady. Když do ní vletíš cívkou, proletíš rovně skrz.", "Venku se ti cívka nabije znovu. Jen ať je na druhé straně volno, jinak v ní zůstaneš."])
 ```
+- **Tightened:** two low hops in the lower corridor, then a rock plug: the drill's one job in this chapter.
 
 ### c7_b03 — the floating blocks
 ```
    0123456789012345678901234567890123456789
-10 ZZZZZZZZZZ..............ZZZZZZZZZZZ.....
- 9 ZZZ............C........ZZZZZZZZZZZ.....
- 8 ZZZ..........................Z..........
- 7 ZZZ.........nnn.........................
- 6 ZZZ.........nnn.........................
- 5 ZZZ............nnn.........nnn..........
- 4 ....l....nnn...nnn...nnn...nnn...l......
- 3 .........nnn.........nnn................
- 2 ..@.....................................
+10 ZZZZZZZZZZZ......ZZ.....ZZZZZZZZZZZ.....
+ 9 ZZZ......ZZ....C.ZZ.....ZZZZZZZZZZZ.....
+ 8 ZZZ......ZZ......ZZ.....ZZ...Z..........
+ 7 ZZZ......ZZ......ZZ.....ZZ..............
+ 6 ZZZ......nn...ŘŘ.nn.....nn..............
+ 5 ZZZ......nn......nn.....nn..............
+ 4 ....l....nn......nn.....nn.......l......
+ 3 .........nn......nn.....nn..............
+ 2 ..@..........ŘŘŘ........................
  1 &&&&&&^^^^^^^^^^^^^^^^^^^^^^^^^&&&&....&
  0 &&&&&&UUUUUUUUUUUUUUUUUUUUUUUUU&&&&....&
 ```
 ```props
 ```
+- **Tightened:** three anomaly walls hang from the machines down to the spikes: they have to be dashed through one after another (was: walk over the tops). The crystal is between the first two.
+- **Mirage `Ř`:** platforms that only a poisoned player (toxicity over 50) can stand on, a shorter way to the crystal. The room must work without them.
 
 ### c7_b03b — the metronome
 ```
@@ -506,7 +515,7 @@ C message = Array[String](["Robin, jestli tohle slyšíš, jsi blízko. Krystaly
 10 ....Z..........ZZ&&&
  9 ....BBBBBBBB........
  8 ....BBBBBBBB........
- 7 .....:::::::........
+ 7 .....:::v:::........
  6 .....:::::::........
  5 .....:e:::e:&&&&&&&&
  4 .....:BB:BB:&&&&&&&&
@@ -518,6 +527,7 @@ C message = Array[String](["Robin, jestli tohle slyšíš, jsi blízko. Krystaly
 ```props
 D patrol_distance = 24.0
 ```
+- **Tightened:** a ceiling spike between the two crawler blocks.
 
 ### c7_b05b — the anomaly gauntlet
 ```
@@ -542,18 +552,19 @@ D patrol_distance = 24.0
    0123456789012345678901234567890123456789
 10 ........ZZZZZZZZZZZZZZZZZZZZZZZZZ.......
  9 ............BB..........BB..............
- 8 ............BB..........BB..............
+ 8 ........................BB..............
  7 .................ZZZZ...................
- 6 ....l.........[[.ZZZZ.]]]...............
- 5 .@.........]]....ZZZZ.....[[[...........
- 4 &&&&&&.[[[.......ZZZZ.........]].l.ZZ...
- 3 &&&&&&...........ZZZZ..............ZZ...
- 2 &&&&&&...........ZZZZ..............ZZ.T.
- 1 &&&&&&&&&&&&&&&&&&&&&&^^^^^^^^^^&&&&&&&&
+ 6 ....l.........[[<ZZZZ.]]]...............
+ 5 .@.........]]...<ZZZZ.....[[[...........
+ 4 &&&&&&.[[[......<ZZZZ.........]]..<ZZ...
+ 3 &&&&&&..........<ZZZZ.............<ZZ...
+ 2 &&&&&&..........<ZZZZ.............<ZZ.T.
+ 1 &&&&&&&&&&&&&&&&&&&&&&^^^^^^^^^^^^^&&&&&
  0 &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 ```
 ```props
 ```
+- **Tightened:** the wall cannot be climbed any more, the blocks are the way up; the spikes go on to the turret's cover, so the second row has to be crossed whole. The machine over the first row is one tile higher for headroom.
 
 ### c7_c01 — the reactor approach
 ```
@@ -590,28 +601,29 @@ room checkpoint = true
 13 ....................
 12 ....................
 11 ZZZZZZZ.............
-10 Z....ZZ....ZZZZZZ...
+10 Z....ZZ....ZZZZZZZZZ
  9 Z....ZZ....ZZZZZZ...
- 8 Z.K..ZZ.[[[.:::.....
+ 8 Z.K..ZZ.[[[.v::.....
  7 ZnnnZZZ.....:::..l..
  6 ZnnnZZZ.....:::ZZZLZ
  5 ZnnnZZZ.....:::ZZZCZ
  4 ............:::ZZZZZ
  3 ............:::ZZZZZ
- 2 ....^^^.....:::ZZZZZ
+ 2 ....^^^^^^^.:::ZZZZZ
  1 ZZZZZZZZZZZZZZZZZZZZ
  0 ZZZZZZZZZZZZZZZZZZZZ
 ```
 ```props
 
 ```
+- **Tightened:** the pump ledge reaches the wall, so the way out is the field lift (was: drop past it); spikes on the shaft floor and one on the field's ceiling.
 
 ### c7_c03 — the arc hall
 ```
    0123456789012345678901234567890123456789
 10 ....ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ......
  9 ....ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ......
- 8 ......:::::::i::::::i::::::i:::.........
+ 8 ......:::::::i::v:::i:v::::i:::.........
  7 ..@.l.:::::::i::::::i::::::i:::.........
  6 ZZZZZZ:::::::i::::::i::::::i:::.........
  5 ZZZZZZ:::::::i::::::i::::::i:::.........
@@ -624,6 +636,7 @@ room checkpoint = true
 ```props
 i2 offset = 1.0
 ```
+- **Tightened:** a ceiling spike halfway between the arcs, two safe tiles on each side.
 
 ### c7_c04 — the maintenance niche
 ```
@@ -650,7 +663,7 @@ i2 offset = 1.0
    0123456789012345678901234567890123456789
 10 .....ZZZZZZZZZZZZZZZZZZZZZZBBBBBBBBBBBBB
  9 .?...ZZZZZZZZZZZZZZZZZZZZZZBBBBBBBBBBBBB
- 8 ......::::::::::::::::::::.BBBBBBBBBBBBB
+ 8 ......::::vv:::::::vv:::::.BBBBBBBBBBBBB
  7 ......::::::::::::::::::::.BBBBBBBBBBBBB
  6 ......::::::::::::::::::::.BBBBBBBBBBBBB
  5 ......:::::::::C::::::::::.....nnn......
@@ -663,6 +676,7 @@ i2 offset = 1.0
 ```props
 
 ```
+- **Tightened:** two hops on the ceiling with the echo behind you.
 
 ### c7_c06 — echo chase II
 ```
@@ -679,20 +693,21 @@ i2 offset = 1.0
 12 ....................
 11 ......*.............
 10 ................BBBB
- 9 ................BBBB
+ 9 ^^^......^^^....BBBB
  8 ZZZnnnnnnZZZZZZZZZZZ
  7 ZZZnnnnnnZZZZZZZZZZZ
  6 ZZZnnnnnnZZZZZZZZZZZ
  5 ............:::::...
  4 ............:::::.l.
  3 ............:::::ZZZ
- 2 ............^^^^^ZZZ
+ 2 .........^^.^^^^^ZZZ
  1 ZZZZZZZZZZZZUUUUUZZZ
  0 ZZZZZZZZZZZZUUUUUZZZ
 ```
 ```props
 
 ```
+- **Tightened:** spikes around the anomaly floor: land on it, dash down, hop over two spikes, into the field.
 
 ### c7_c07 — gantry over the shaft
 ```
@@ -706,14 +721,15 @@ i2 offset = 1.0
  4 .!@........ZZnnnZZ..
  3 ZZZZZ.......:::::...
  2 ZZZZZ.......:::::.l.
- 1 ZZZZZBBBB...BBBBBBBB
- 0 ZZZZZBBBB...BBBBBBBB
+ 1 ZZZZZBB....<BBBBBBBB
+ 0 ZZZZZBB....<BBBBBBBB
 ```
 ```props
 ! speaker_name = "Účetní kniha"
 ! dialogue_pages = Array[String](["Na bedně leží kniha v kožené vazbě. Na deskách stojí: KVIDO, OBCHOD.", "Odboj: lékárničky, 12 krystalů. Korporace: poloha tábora, 40 krystalů.", "Pod čarou: Oba zákazníci spokojeni."])
 
 ```
+- **Tightened:** wider gap with a barbed edge, the drone above it.
 
 ### c7_d01 — the core gate gallery
 ```
@@ -777,7 +793,7 @@ $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"]
    0123456789012345678901234567890123456789
 10 UUUU...ZZZZZZZZZZZZZ........e.....BBBBBB
  9 UUUU...ZZZZZZZZZZZZZ.......ZZZ....BBBBBB
- 8 UUUU....::::::::::.........ZZZ..........
+ 8 UUUU....::::vv::::.........ZZZ..........
  7 ........::::::::::........-------..C....
  6 ........::::::::::....nnn.-------.ZZZZ..
  5 ........::::::::::....nnn.-------.......
@@ -790,6 +806,7 @@ $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"]
 ```props
 C variant = 1
 ```
+- **Tightened:** ceiling spikes in the first field.
 
 ### c7_d04 — the reactor control booth
 ```
@@ -847,7 +864,7 @@ C variant = 1
 22 ....:::^^^:::.......
 21 ZZZZZZZZZZZ.........
 20 ZZZZZZZZZZZ.........
-19 UUU....ZZZ.....l....
+19 UUU....ZZZ...^^l....
 18 UUU.....i....BBBBBBB
 17 UUU.....i....BBBBBBB
 16 UUU.....i....BBBBBBB
@@ -871,6 +888,7 @@ C variant = 1
 ```props
 
 ```
+- **Tightened:** spikes where the first field throws you: glide over them, hop back to the shaft.
 
 ### c7_d07 — the reactor antechamber
 ```
