@@ -4,6 +4,7 @@ Steam City ends at its citadel; above it the mountain is bare rock, snow and win
 
 - **Kit:** run, jump, double jump (DJ), wall climb/jump (8 s stamina), wrench. No dash, no hook.
 - **New here:** **mountain wind** (`}`, gusts across the whole room, a03). Develops: falling rocks (`O`), crumbling grates (`=`, rotten boardwalks and snow cornices), springs (pneumatic maintenance lifts), vents (de-icers on the pylons), belts (stations), crystal spikes (`I`, blight bursting from the rock), guards, turrets, drones, presses (the HQ gate only, d05/d07).
+- **Precision pass (2026-12-26):** 18 rooms ask for exact jumps in the wind (lines "Tightened" below, rules in LEVEL_DESIGN "Precision"); breathers, exits, dialogue and crystals unchanged. No spikes where a second way (a02b, b02b, d02b) or a hole throws the player up.
 - **Signature:** **open mountain faces in the wind.** Travel is ↑ and →. Gusts push you back or off; wait out a gust in shelter, move in the lull.
 - **Look:** `J` mountain rock (the builder puts a snow cap on every top that has air above it — just draw `J`), `#` carved stone (HQ fortifications, cable-car foundations), `B` brass (pylon girders, machinery, the HQ gate), `Z` scrap (braces, sheds), `W` planks (boardwalks, the refuge hut), `&` brick (only at the citadel back gate in a01); back walls `k` dark rock (caves, crevices — sparingly), `w` planks (hut), `q` brick, `o` lit windows (stations, HQ), `d` doors. Decor `y` wind-bent dead pines, `x` blight crystals, `p` corp pylons/searchlights, `l` lamps (stations, hut, HQ), `g` corp banners (stations, HQ), `h` stove fire (hut), `a` antennas. Mostly air `.`: the backdrop (peaks, sea of clouds over the city, the cable-car line, the HQ lights) must show in every outdoor room.
 - **Rules:** LEVEL_DESIGN §1–2, §5, ASCII format §6. Crystals: 12, route types never repeat back to back.
@@ -101,33 +102,33 @@ Fixed section boundaries: **a07 → b01**, **b06 → c01** and **c07 → d01** a
 | id | size | from → to | challenge | elements | diff | crystal | CP |
 |---|---|---|---|---|---|---|---|
 | c4_a01 | 2×1 | start (L) → a02 (R, h4) | The citadel's back gate (brick alcove) opens onto the bare mountain: the supply road with a guard and a searchlight, rock steps and two short bottomless pits, open sky over the city's smog. | guard, pits, `!` | 1 | — | ✔ |
-| c4_a02 | 1×2 | a01 (L, bottom screen, h4) → a03 (top) | Scree field: climb big boulders and ledges up two screens; falling rocks hang under two overhangs. No wind. | falling rocks, climb | 2 | — | — |
+| c4_a02 | 1×2 | a01 (L, bottom screen, h4) → a03 (top) | Scree field: climb big boulders and ledges up two screens; falling rocks hang under two overhangs. No wind. | falling rocks, climb | 3 | — | — |
 | c4_a03 | 1×1 | a02 (floor) → a04 (R) | **Wind** intro: a wide snowy shelf, gust ← pushes you back along it toward a rock at its left end (no pit downwind); then a short climb to the exit in a calm. | **wind** | 1 | — | — |
-| c4_a04 | 2×1 | a03 (L) → a05 (R, right screen) | Old miners' trail: rotten boardwalks (`=`) bolted to the cliff over a bottomless drop, gust ←, boulders to shelter behind between the runs. | wind, grates, pits | 3 | **Skill detour**: crystal on a pinnacle out over the drop, a harder wall-jump line. | — |
-| c4_a05 | 1×2 | a04 (L, bottom screen) → a06 (top) | Chimney: a narrow crack in the face climbed by wall jumps (sheltered, no wind), falling rocks inside, a rest ledge each screen; the crack opens to the sky at the top. | wall jumps, falling rocks | 3 | **Secret passage**: hidden pocket in the chimney wall (`F` + `c`). | — |
-| c4_a06 | 1×1 | a05 (floor) → a07 (R) | Overhang: climb out from under a big overhang onto the open face; gust → pins you to the face while climbing, but throws you when you jump off it. | wind, overhang | 3 | **Key/backtrack**: key on a ledge under the overhang, caged crystal near the exit. | — |
+| c4_a04 | 2×1 | a03 (L) → a05 (R, right screen) | Old miners' trail: rotten boardwalks (`=`) bolted to the cliff over a bottomless drop, gust ←, boulders to shelter behind between the runs. | wind, grates, pits | 4 | **Skill detour**: crystal on a pinnacle out over the drop, a harder wall-jump line. | — |
+| c4_a05 | 1×2 | a04 (L, bottom screen) → a06 (top) | Chimney: a narrow crack in the face climbed by wall jumps (sheltered, no wind), falling rocks inside, a rest ledge each screen; the crack opens to the sky at the top. | wall jumps, falling rocks | 4 | **Secret passage**: hidden pocket in the chimney wall (`F` + `c`). | — |
+| c4_a06 | 1×1 | a05 (floor) → a07 (R) | Overhang: climb out from under a big overhang onto the open face; gust → pins you to the face while climbing, but throws you when you jump off it. | wind, overhang | 4 | **Key/backtrack**: key on a ledge under the overhang, caged crystal near the exit. | — |
 | c4_a07 | 1×1 | a06 (L) → b01 (R, h2 fixed) | Breather: the abandoned miners' refuge hut on a ledge (planks, stove fire `h`), `!` Deník horníka; sky all around. | `!` | 1 | — | — |
 | c4_b01 | 2×1 | a07 (L, h2 fixed) → b02 (top, right screen) | Lower cable-car station: a platform on the cliff, belts carry crystal crates to the gondola dock, a guard on the platform, a turret on the station roof (cover on the approach), `!` Hlas Korporace loudspeaker. | belts, guard, turret, `!` | 2 | — | ✔ |
-| c4_b02 | 1×2 | b01 (floor) → b03 (R, top screen) | First pylon: a steel lattice tower (`B` girders, `Z` braces) climbed by wall jumps and maintenance springs; gusts ← (the climbing faces take the wind). | springs, wall jumps, wind | 3 | **Mechanic trick**: an angled maintenance spring flings you to a cable bracket off the path (checker-reachable via the spring sim). | — |
-| c4_b03 | 2×1 | b02 (L) → b04 (R) | Under the cable: maintenance catwalks hung from the cable (planks, grates) over a bottomless drop; a drone patrols between them; gusts ←. | drone, grates, wind, pits | 3 | — | — |
+| c4_b02 | 1×2 | b01 (floor) → b03 (R, top screen) | First pylon: a steel lattice tower (`B` girders, `Z` braces) climbed by wall jumps and maintenance springs; gusts ← (the climbing faces take the wind). | springs, wall jumps, wind | 4 | **Mechanic trick**: an angled maintenance spring flings you to a cable bracket off the path (checker-reachable via the spring sim). | — |
+| c4_b03 | 2×1 | b02 (L) → b04 (R) | Under the cable: maintenance catwalks hung from the cable (planks, grates) over a bottomless drop; a drone patrols between them; gusts ←. | drone, grates, wind, pits | 4 | — | — |
 | c4_b04 | 1×1 | b03 (L) → b05 (top) | Breather: maintenance shed on a pylon foundation, `!` Údržbářský deník. | `!` | 1 | — | — |
-| c4_b05 | 1×2 | b04 (floor) → b06 (top); branch L (top screen) ↔ b05b | Second, taller pylon: steam de-icer vents on the girders, grates, a turret on a platform with cover. | vents, grates, turret | 3 | **Secret passage**: hidden niche in the pylon's foundation block (`F` + `c`). | — |
+| c4_b05 | 1×2 | b04 (floor) → b06 (top); branch L (top screen) ↔ b05b | Second, taller pylon: steam de-icer vents on the girders, grates, a turret on a platform with cover. | vents, grates, turret | 4 | **Secret passage**: hidden niche in the pylon's foundation block (`F` + `c`). | — |
 | c4_b05b | 1×1 | b05 (its R edge) ↔ b05 | Side gauntlet, the frozen pulley: gusts + grates + a spring over bottomless gaps; crystal at the far (left) end; return the same way. Open sky, but its left and top edges have no room (invisible walls). | wind, grates, spring | 4 | **Side gauntlet** | — |
 | c4_b06 | 2×1 | b05 (floor, left screen) → c01 (R, h2 fixed) | Upper station: loading belts, a guard on the dock and a drone in the gondola bay; the bay opens to the sky and the ridge beyond. | belts, guard, drone | 3 | — | — |
-| c4_c01 | 2×1 | b06 (L, h2 fixed) → c02 (R) | Onto the knife-edge ridge: open sky everywhere, a strong **tailwind** gust → (`} direction = Vector2(1, 0)`, `} strength = 100.0`) throws you along the crest; jump the notches (pits) with or without it. `!` Hřeben. | wind →, pits, `!` | 2 | — | ✔ |
+| c4_c01 | 2×1 | b06 (L, h2 fixed) → c02 (R) | Onto the knife-edge ridge: open sky everywhere, a strong **tailwind** gust → (`} direction = Vector2(1, 0)`, `} strength = 100.0`) throws you along the crest; jump the notches (pits) with or without it. `!` Hřeben. | wind →, pits, `!` | 4 | — | ✔ |
 | c4_c02 | 1×1 | c01 (L) → c03 (top) | Avalanche couloirs: rocks hanging under a rock lip, crumbling snow cornices (`=`) over notches, gust ←. | falling rocks, grates, wind | 3 | — | — |
 | c4_c03 | 1×2 | c02 (floor) → c04 (R, top screen) | Ice wall: a big face climb with rest ledges, blight spikes (`I`) bursting from two ledges; gust → into the face (pins you; jump away only in a calm). | wall climb, crystal spikes, wind → | 4 | **Skill detour**: crystal on a pillar standing off the face. | — |
 | c4_c04 | 1×1 | c03 (L) → c05 (R) | Breather: a cave through the ridge, out of the storm (rock above, mouths open on both sides), Vesper on the radio (`!`). | `!` | 1 | — | — |
-| c4_c05 | 2×1 | c04 (L) → c06 (top, right screen) | Blighted ridge: blight crystals burst out of the crest (`I`), a drone hunting over it with boulders to bait it into, gusts ←. | crystal spikes, drone, wind | 3 | **Secret passage**: pocket inside a boulder (`F` + `c`, drawn as rock). | — |
+| c4_c05 | 2×1 | c04 (L) → c06 (top, right screen) | Blighted ridge: blight crystals burst out of the crest (`I`), a drone hunting over it with boulders to bait it into, gusts ←. | crystal spikes, drone, wind | 4 | **Secret passage**: pocket inside a boulder (`F` + `c`, drawn as rock). | — |
 | c4_c06 | 1×2 | c05 (floor) → c07 (R, top screen) | Summit buttress: climb the last pillar to the cornice; crumbling cornice grates at the top; gusts ←. | wall climb, grates, wind | 4 | **Mechanic trick**: an angled spring on a side ledge launches you to a crystal on a cornice tip (checker-reachable). | — |
 | c4_c07 | 1×1 | c06 (L) → d01 (R, h2 fixed) | The saddle: the HQ in the cliff across (`!` Hlavní sídlo), then the **miniboss Lanovková hlídka** (`)`): a gondola on a cable, rocks, salvos, flipping wind; stomp it when it docks by the pylon. | `!`, miniboss, wind | 1 | — | — |
 | c4_d01 | 2×1 | c07 (L, h2 fixed) → d02 (top, right screen) | Outer fortifications on the cliff: carved stone ramparts and brass, searchlight pylons, two guards on the ramparts, a turret on a bastion (cover), `!` alarm. | guards ×2, turret, `!` | 3 | — | ✔ |
 | c4_d02 | 1×2 | d01 (floor) → d03 (R, top screen) | Lift shaft cut into the cliff: pneumatic springs and vents up the shaft, windows open to the sky on the outer side, a turret on a landing with cover. | springs, vents, turret | 3 | **Skill detour**: crystal in a window niche off the climb. | — |
-| c4_d03 | 1×1 | d02 (L) → d04 (R) | Searchlight walkway: an outer walkway on the cliff, two drones, pillars to bait them into. | drones ×2 | 3 | — | — |
+| c4_d03 | 1×1 | d02 (L) → d04 (R) | Searchlight walkway: an outer walkway on the cliff, two drones, pillars to bait them into. | drones ×2 | 4 | — | — |
 | c4_d04 | 1×1 | d03 (L) → d05 (top) | Breather: an abandoned guardroom on a ledge (a structure with sky around), `!` Rozkaz velení. | `!` | 1 | — | — |
-| c4_d05 | 1×2 | d04 (floor) → d06 (R, top screen) | Blast doors: a stair carved up the cliff, presses slam over its landings, a belt; no wind. | presses, belt | 3 | — | — |
-| c4_d06 | 2×1 | d05 (L) → d07 (top of the right screen; d07's left screen sits above it) | Cliff gallery: a long gallery on the face, gusts ←, a guard, grates over gaps. | wind, guard, grates | 3 | **Key/backtrack** | — |
-| c4_d07 | 2×1 | d06 (floor, left screen) → `E` (right end) | The main gate: the great brass gate cut into the mountain, two presses in the gateway, searchlights; `E` at the gate on the right. | presses | 3 | **Secret passage**: pocket in the gate's stonework (`F` + `c`). | — |
+| c4_d05 | 1×2 | d04 (floor) → d06 (R, top screen) | Blast doors: a stair carved up the cliff, presses slam over its landings, a belt; no wind. | presses, belt | 4 | — | — |
+| c4_d06 | 2×1 | d05 (L) → d07 (top of the right screen; d07's left screen sits above it) | Cliff gallery: a long gallery on the face, gusts ←, a guard, grates over gaps. | wind, guard, grates | 4 | **Key/backtrack** | — |
+| c4_d07 | 2×1 | d06 (floor, left screen) → `E` (right end) | The main gate: the great brass gate cut into the mountain, two presses in the gateway, searchlights; `E` at the gate on the right. | presses | 4 | **Secret passage**: pocket in the gate's stonework (`F` + `c`). | — |
 
 Crystal route order: skill (a04) → secret (a05) → key (a06) → trick (b02) → secret (b05) → gauntlet (b05b) → skill (c03) → secret (c05) → trick (c06) → skill (d02) → key (d06) → secret (d07).
 Enemies: guards a01, b01, b06, d01 ×2, d06 = 6; turrets b01, b05, d01, d02 = 4; drones b03, b06, c05, d03 ×2 = 5 → 15.
@@ -163,14 +164,14 @@ room checkpoint = true
    01234567890123456789
 21 ....................
 20 ....................
-19 JJ...JJJJJJJJJJJJ...
+19 JJ..<JJJJJJJJJJJJ...
 18 JJ...JJJJJJJJJJJJ...
 17 JJ.......O...O......
 16 JJJ.................
 15 JJJ.................
 14 JJJJJJ..............
-13 JJJJJJ..............
-12 JJJJJJJJJJJJJJJJ....
+13 JJJJJJ...^..........
+12 JJJJJJJJJJJJJJJJ>...
 11 ......JJJJJJJJJJ....
 10 ......JJJJJJJJJJ....
  9 ......JJJJJJJJJJ.JJJ
@@ -178,14 +179,15 @@ room checkpoint = true
  7 .................JJJ
  6 ...............JJJJJ
  5 ...............JJJJJ
- 4 ..@........JJJJJJJJJ
- 3 JJJJJJ.....JJJJJJJJJ
- 2 JJJJJJ.JJJJJJJJJJJJJ
+ 4 ..@.......<JJJJJJJJJ
+ 3 JJJJJJ.^^^^JJJJJJJJJ
+ 2 JJJJJJ^JJJJJJJJJJJJJ
  1 JJJJJJJJJJJJJJJJJJJJ
  0 JJJJJJJJJJJJJJJJJJJJ
 ```
 - Enter L (bottom screen) at h4 (rows 0-3 solid at col 0). `@` col 2. Boulders and ledges climb right: h4, h3, h5, h7, h10, then the overhang mass (top h13, cols 6-15); falling rocks `O` hang under it (cols 8, 12) over the h5 step, each drops once as you pass (4-tile clearance, run on). Climb left up the stair (h15, h17, h20) and cross the big slab (top h20, cols 5-16): two more rocks under it (cols 9, 13) over the h13 mass. No wind.
 - Exit T: open air above the slab, leave anywhere on cols 5-16 (a03's hole at cols 13-14 is the way up). Falling back down is safe.
+- **Tightened:** spikes level with the first ledge, barbed lips on the h5 step and on the overhang slab, one spike on the slab under the rocks.
 
 ### c4_a02b — ice hollow
 ```
@@ -227,10 +229,10 @@ room checkpoint = true
    0123456789012345678901234567890123456789
 10 .}......................................
  9 ........................................
- 8 ................JJ......................
+ 8 ...............^JJ......................
  7 ...............JJJ......................
- 6 .....@.........JJJ......................
- 5 JJJJJJJJJ..==JJJJJJJJJ====JJJ...====JJJJ
+ 6 .....@.........JJJ...^......^........^..
+ 5 JJJJJJJJJ.==<JJJJJJJJJ.==<JJJ...==.<JJJJ
  4 JJJJJJJJJ....JJJJJJJJJ....JJJ.......JJJJ
  3 JJJJJJJJJ....JJJJJJJJJ....JJJ.......JJJJ
  2 JJJJJJJJJ....JJJJJJJJJ....JJJ.......JJJJ
@@ -240,6 +242,7 @@ room checkpoint = true
 - Enter L at h6 (rows 0-5 solid at col 0, rows 6+ open). `@` col 5; 4+ tiles of floor, then a03's h6 floor downwind. Gust blows left (default). Crossing 1: two grate pieces (cols 9-12, bottomless drop), land on the landing (cols 13-14), hop the boulder (top h9, cols 15-17) and rest behind it in the pocket (cols 18-21): the boulder shelters you from the gust. Crossing 2: grates cols 22-25 to the island (cols 26-28), then a 3-wide jump to the grates cols 32-35 (a short chain, solid cliff from col 36). Move in the lull, 1.5 s per leg.
 - Skill crystal `C` (col 33, h2) on the pier under the last grates, out over the drop: from the island's right edge jump out (2-wide gap) and land on the pier, take the crystal, then wall-jump back up the island's right face (col 28, 5 tiles) while the gust tries to peel you off. Falling in the gap kills. 3-4/5.
 - Exit R at h6 (rows 0-5 solid at col 39, rows 6+ open).
+- **Tightened:** every grate is two tiles in the middle of its gap, barbed lips on the landings, spikes behind the boulder's top and on the island: land short, leave early.
 
 ### c4_a05 — the chimney
 ```
@@ -251,12 +254,12 @@ room checkpoint = true
 17 JJJJJJJJ..JJJJJJJJJJ
 16 JJJJJJJJ..OO...JJJJJ
 15 JJJJJJJJ.......JJJJJ
-14 JJJJJJJJ.......JJJJJ
+14 JJJJJJJJ>......JJJJJ
 13 JJJJJJJJ....JJJJJJJJ
 12 JJJJJJJJ....JJJJJJJJ
 11 ....O.......JJJJJJJJ
-10 ............JJJJJJJJ
- 9 ............JJJJJJJJ
+10 ...........<JJJJJJJJ
+ 9 ...........<JJJJJJJJ
  8 ............JJJJJJJJ
  7 ..............FFFFJJ
  6 ..@...........FcFFJJ
@@ -270,6 +273,7 @@ room checkpoint = true
 - Enter L (bottom screen) at h6 (rows 0-5 solid at col 0, rows 6+ open); a low tunnel under the left rock mass, `@` col 2. A falling rock `O` hangs under the mass (col 4): it drops as you walk in. The chimney is the 4-wide crack (cols 8-11) between the left mass and the right wall: wall-jump up it (rise ~6 to the alcove). Rest ledge 1: the alcove in the right wall (h14, cols 12-14). Two more rocks `O` hang under the right wall's lip (cols 10-11, h17): they drop as you climb past. Rest ledge 2: the left mass top (h18, cols 0-7). Longest climb ~3 s. No wind.
 - Secret: the dead-end shelf in the right wall at the foot of the chimney (cols 12-13, h6-h7) looks like a nook; the pocket behind it (cols 14-17, rows 6-7, crystal col 15) is `F`; solid rock cols 18-19 between it and the room edge.
 - Exit T: from the left mass top (h18) jump out of the open air above (cols 0-9 reach a06's hole at cols 4-7).
+- **Tightened:** spiked patches on alternating faces of the chimney (right h9-h10, left h14): change walls in time.
 
 ### c4_a06 — under the overhang
 ```
@@ -277,10 +281,10 @@ room checkpoint = true
 10 .}..................
  9 JJJJJJJJJJJ.........
  8 JJJJJJJJJJJ....JLJ..
- 7 JJJJJJJJJJJ....JCJ..
+ 7 JJJJJJJJJJJ>..<JCJ..
  6 ...............JJJ..
  5 ...............JJJ..
- 4 .K...........JJJJJJJ
+ 4 .K..........<JJJJJJJ
  3 JJJ..........JJJJJJJ
  2 JJJ.......@..JJJJJJJ
  1 JJJJ....JJJJJJJJJJJJ
@@ -292,6 +296,7 @@ room checkpoint = true
 - Arrive from below through the hole (cols 4-7, a05's shelf) onto the ledge (h2, cols 8-12; `@` col 10) or the left ledge (cols 0-3). Tailwind `} direction = Vector2(1, 0)` blows right: the ledge is sheltered by the face on its right (cols 13+, rock on the downwind side).
 - Key `K` on the shelf at the back of the overhang (h4, cols 0-2, under the big overhang slab h7+). Climb out: from the ledge hop to the step (h5, cols 13-14), then wall-jump the face (cols 15-17, up to h9): the gust pins you to it; jumping off in a gust throws you right. Short, 2 s.
 - Caged crystal `C` in the pocket at the top (col 16, h8) under the `L` block (the only `L`); touch it with the key, then drop in and out. Exit R at h5 (rows 0-4 solid at col 19, rows 5+ open): drop from the top onto the exit shelf (cols 18-19).
+- **Tightened:** barbed lip on the step, one patch on the face and one on the overhang's end.
 
 ### c4_a07 — miners' refuge
 ```
@@ -347,7 +352,7 @@ $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"]
 19 .....B.B............
 18 .....B.B............
 17 .....BZB............
-16 .....B.B....BBBBBBBB
+16 .....B.B...<BBBBBBBB
 15 .....B.B...........Z
 14 .....B.B.........C.Z
 13 .....BZB...........Z
@@ -357,8 +362,8 @@ $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"]
  9 .....BZB..BBBBB.....
  8 .....B.B............
  7 .....B.B............
- 6 JJJJ.B.B............
- 5 JJJJ.BZB............
+ 6 JJJJ.B.B>...........
+ 5 JJJJ.BZB>...........
  4 JJJJ.B.B............
  3 JJJJ.B.B............
  2 JJJJ.B.B..@.........
@@ -370,6 +375,7 @@ S2 direction = Vector2(1, -1)
 ```
 - Arrive through the hole cols 12-14 (b01 cols 32-34) onto the ledge cols 8-11 h2 (`@` col 10; the lattice leg col 7 shelters it from the wind). Climb the right face of the leg (col 8: the wind pins you into it) ~8 tiles to the arm h10 (cols 10-14, rest). Spring S (col 10) + double jump onto the top slab h17 (cols 12-19) ; exit R at col 19, rows 17-21 open above the solid rows 11-16 (b03 floor h6).
 - Trick crystal: the angled spring S2 (col 14, direction (1,-1)) flings you onto the cable bracket h13 (cols 16-18, under the slab), crystal col 17 row 14; step off the bracket's left end to fall back to the arm. Wind `}` left (cycle default): wait in the lee of the leg between wall climbs; the arm is the rest.
+- **Tightened:** the leg is spiked at h5-h6: jump off the wall and catch it again above; barbed lip on the top slab.
 
 ### c4_b02b — the gorge under the cable
 ```
@@ -393,10 +399,10 @@ S2 direction = Vector2(1, -1)
    0123456789012345678901234567890123456789
 10 }.......................................
  9 .................D......B...............
- 8 ........................B...............
- 7 ..........B...........WWWWWW............
- 6 ...@......B.....====.........JJJ........
- 5 JJJJJJ..WWWWWW...............JJJ........
+ 8 ........................B..^............
+ 7 ..........B..........<WWWWWW............
+ 6 ...@......B..^...==.........<JJJ........
+ 5 JJJJJJ.<WWWWWW...............JJJ........
  4 JJJJJJ.......................JJJ..WWW...
  3 JJJJJJ.......................JJJ........
  2 JJJJJJ.......................JJJ.....JJJ
@@ -408,6 +414,7 @@ D patrol_distance = 24.0
 ```
 - Enter L on the cliff stub h6 (cols 0-5, `@` col 3; 11+ tiles of floor downwind incl. b02's slab). Catwalks over a bottomless drop: planks h6 (cols 8-13, 2-tall post col 10 = lee), grates h7 (cols 16-19, one piece pair: run), planks h8 (cols 22-27, post col 24), rock pinnacle h7 (cols 29-31), plank h5 (cols 34-36), exit R at h3 (cols 37-39, rows 0-2 solid).
 - Wind left (against travel): cross each 2-3 tile gap from the lee behind a post in the calm; the gust at worst undershoots into the next gap = death, so jump at the end of the gust. Drone col 17 row 9 (patrol 24 px): bait it into the post cols 24 / the pinnacle, or stomp it.
+- **Tightened:** barbed lips on every catwalk, the grate is two tiles, spikes on the ends of the planks: jump early.
 
 ### c4_b04 — pylon foundation shed
 ```
@@ -435,19 +442,19 @@ D patrol_distance = 24.0
    01234567890123456789
 21 ....................
 20 ..............Z...T.
-19 ............BBBBBBB.
+19 ...........<BBBBBBB.
 18 ....................
-17 ....................
-16 .....BBBBB==........
+17 .......^^...........
+16 .....BBBBB==>.......
 15 ....................
 14 ....................
-13 BBBBB..........BBBB.
+13 BBBBB.........<BBBB.
 12 BBBBB...............
 11 BBBBB.......V.......
-10 BBBBBBBB==..BB......
+10 BBBBBBBB==.<BB......
  9 ....................
- 8 ...........V........
- 7 ..........BBB.BBBBB.
+ 8 ...........V......^.
+ 7 .........<BBB.BBBBB.
  6 ....................
  5 ##########..........
  4 ####FFF..........WWW
@@ -462,6 +469,7 @@ V2 offset = 1.0
 - Arrive through the hole cols 10-12 onto the ledge cols 13-16 h2 (`@` col 14; crates cols 17-19). Girders (no wind): arm h8 (cols 14-18), pad h8 (cols 10-12) with vent V2 (col 11, offset 1.0), arm h11 with grates (cols 5-9; left part is a block cols 0-4 up to h14 = the b05b branch ledge, rows 11-13 solid at col 0), pad h11 (cols 12-13) with vent V (col 12), arm h14 (cols 15-18), arm h17 with grates (cols 5-11), top arm h20 (cols 12-18). Jump the vents in their idle window (2.0 s idle, 0.5 s warn, 1.0 s blast); a hit is 1 HP.
 - Turret col 18 on the top arm, cover = the crate col 14 (crouch); exit: jump up through the top over cols 11-13 (b06 hole cols 11-13). Branch: jump left from the h11 arm to the h14 block and walk out of the left edge at rows 11-13 into b05b (floor h3).
 - Secret: the dead-end tunnel in the foundation (cols 7-9, h3, right face) ends in a fake wall; crystal inside (cols 4-6, rows 3-4).
+- **Tightened:** barbed lips on five girders, spikes on three of them.
 
 ### c4_b05b — frozen pulley
 ```
@@ -490,10 +498,10 @@ V2 offset = 1.0
  7 .....................qqqqqqqq......B....
  6 .....................qqqoqoqq....D.B....
  5 .....................Glqqqqqq...........
- 4 ....................##~~~~~~##..........
- 3 ...JJJJJJJJ.......WW##########..ZZZ.....
+ 4 ....................##~~~~~~##>.........
+ 3 ...JJJJJJJJ.......WW##########.<ZZ>.....
  2 ...JJJJJJJJ.....@.WW##########..........
- 1 JJJJJJJJJJJ...JJJJJJ##########.......JJJ
+ 1 JJJJJJJJJJJ...JJJJJJ##########......<JJJ
  0 JJJJJJJJJJJ...JJJJJJ##########.......JJJ
 ```
 ```props
@@ -501,6 +509,7 @@ D patrol_distance = 24.0
 ```
 - Arrive through the hole cols 11-13 (b05 top) onto the ledge cols 14-19 h2 (`@` col 16) or the rocks left of it; crates cols 18-19 up to the loading dock h5 (cols 20-29, belts cols 22-27 along the travel) under an open-front canopy (roof h9, back wall q, lamp). Guard on the dock (col 21): hop or stomp it.
 - Gondola bay: dock end col 29, gap, gondola platform h4 (cols 32-34), gap, rock h2 (cols 37-39). The drone hovers over the gondola (col 33 row 6): bait it into the hoist post (col 35) or stomp. Sky and the ridge beyond; right screen bottom is bottomless. Exit R at h2 fixed (rows 0-1 solid at col 39, rows 2-6 open).
+- **Tightened:** the gondola is two tiles wide with barbs on both ends.
 
 ### c4_c01 — The ridge
 ```
@@ -511,8 +520,8 @@ D patrol_distance = 24.0
  7 ........................................
  6 ..................JJ....................
  5 ..................JJ.y.....JJ...........
- 4 .......!.......JJJJJJJ.....JJ...........
- 3 .....JJJJJJJ...JJJJJJJ.....JJ.....JJJJJJ
+ 4 .......!..^^..<JJJJJJJ.....JJ...........
+ 3 .....JJJJJJJ...JJJJJJJ...^^JJ^^..<JJJJJJ
  2 ..@..JJJJJJJ...JJJJJJJ...JJJJJJ...JJJJJJ
  1 JJJJJJJJJJJJ...JJJJJJJ...JJJJJJ...JJJJJJ
  0 JJJJJJJJJJJJ...JJJJJJJ...JJJJJJ...JJJJJJ
@@ -527,17 +536,18 @@ room checkpoint = true
 - Enter LEFT at h2 (rows 0-1 solid at col 0, rows 2-6 open); `@` col 2 on the 5-tile ledge (cols 0-4), sheltered: the rock at col 5 is downwind of the tailwind. Exit RIGHT at col 39: floor h4 (rows 0-3 solid, rows 4-8 open) into c02.
 - Crest: A cols 5-11 (h4), notch 12-14, B cols 15-21 (h5, spire at 18-19), notch 22-24, C cols 25-30 (h3, spire 27-28), notch 31-33, D cols 34-39 (h4). Notches are 3 wide: jumpable in a calm, the tailwind only helps. Every crest piece is 6-7 tiles, so a gust never carries a standing player into a notch within ~1.5 s of exposure; no waiting needed (run in the gust, or wait on the ledge).
 - `!` Hřeben on crest A (col 7). No ceiling, no outer wall: sky everywhere, bottom edge over nothing kills.
+- **Tightened:** the spires are the landings: spikes around the C spire, spikes at the end of crest A, barbed lips on B and D; the tailwind carries you too far.
 
 ### c4_c02 — Avalanche couloirs
 ```
    01234567890123456789
 10 JJJJJJ}.......JJJJJJ
  9 JJJJJJ........JJJJJJ
- 8 .O.O.........JJJJJJJ
+ 8 .O.O........<JJJJJJJ
  7 .............JJJJJJJ
  6 ...........JJJJJJJJJ
  5 .JJ........JJJJJJJJJ
- 4 .JJ..@...JJJJJJJJJJJ
+ 4 .JJ^.@..<JJJJJJJJJJJ
  3 JJJJJJ.==JJJJJJJJJJJ
  2 JJJJJJ...JJJJJJJJJJJ
  1 JJJJJJ...JJJJJJJJJJJ
@@ -549,6 +559,7 @@ room checkpoint = true
 - Enter LEFT at h4 (rows 0-3 solid at col 0, rows 4-8 open). Boulder cols 1-2 (hop over); `@` col 5 on the cols 3-5 ledge, sheltered from the leftward gust by the boulder. Falling rocks `O` hang under the corner overhang (cols 1 and 3): they drop when you land past the boulder, keep running.
 - Notch cols 6-8 with a snow cornice `==` (cols 7-8) flush with the floor; then the cliff's shoulder: steps E (cols 9-10, h5), F (11-12, h7), G (col 13, h9). The gust (←) pushes you back toward the notch: move in the lull.
 - Exit TOP over cols 7-13 (row 10 open) onto c03's ledge at cols 14-19 (c03 row 0 = this room's cliff top). Reach: from G jump up and right.
+- **Tightened:** barbed lips on the first and the last step, a spike behind the boulder.
 
 ### c4_c03 — Ice wall
 ```
@@ -562,15 +573,15 @@ room checkpoint = true
 15 ....................
 14 ...C................
 13 ..................y.
-12 ..JJJ............JJJ
-11 ..JJJ.......I....JJJ
-10 ..JJJ....JJJJJJJ.JJJ
- 9 ..JJJ....JJJJJJJ.JJJ
+12 ..JJJ...........<JJJ
+11 ..JJJ............JJJ
+10 ..JJJ......<JJJ..JJJ
+ 9 ..JJJ.......JJJ..JJJ
  8 ..JJJ............JJJ
  7 JJJJJJ...........JJJ
- 6 JJJJJJ......I....JJJ
- 5 JJJJJJ...JJJJJJJ.JJJ
- 4 JJJJJJ...JJJJJJJ.JJJ
+ 6 JJJJJJ...........JJJ
+ 5 JJJJJJ...JJJJ>...JJJ
+ 4 JJJJJJ...JJJJ....JJJ
  3 JJJJJJ...........JJJ
  2 JJJJJJ...........JJJ
  1 JJJJJJ.........@.JJJ
@@ -583,6 +594,7 @@ room checkpoint = true
 - Rest ledges R1 (cols 9-15, h6) and R2 (cols 9-15, h11) hang off the slot; a crystal spike `I` sits on each (col 12): 3 safe tiles on both sides (cols 9-11 and 13-15). Wall climbs: S1 to R1 ~5 rows, R1 to R2 ~5, R2 to the top 2 (each well under 4 s).
 - Skill crystal `C` on the spire (cols 2-4, top row 12) standing off the face: leap left from R2's left end (col 9) across 4 tiles, against the tailwind, double jump; 4/5.
 - Exit RIGHT: col 19 solid up to row 12 (= c04 rows 0-1 solid), open from row 13 (= c04 row 2+) into c04.
+- **Tightened:** two narrow ledges on opposite sides instead of two wide ones, barbs on the inner ends and under the top. No crystal spikes here any more.
 
 ### c4_c04 — Cave through the ridge
 ```
@@ -612,11 +624,11 @@ room checkpoint = true
    0123456789012345678901234567890123456789
 10 ....................................JJJJ
  9 .}..................................JJJJ
- 8 .........................JJJJJJJ....JJJJ
- 7 ..............D..........JJJJJFF....JJJJ
- 6 ......................JJJJJJJJcF....JJJJ
- 5 ......................JJJJJJJJJJJJJJJJJJ
- 4 ........JJ...II...JJJJJJJJJJJJJJJJJJJJJJ
+ 8 ........................<JJJJJJJ....JJJJ
+ 7 ..............D.........^JJJJJFF....JJJJ
+ 6 .....................<JJJJJJJJcF....JJJJ
+ 5 ....................^<JJJJJJJJJJJJJJJJJJ
+ 4 ........JJ^..II.^^JJJJJJJJJJJJJJJJJJJJJJ
  3 ........JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
  2 ...@..JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
  1 JJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJJ
@@ -629,6 +641,7 @@ D patrol_distance = 24.0
 - Boulder B1 (cols 8-9, h5) shelters the way and baits the drone; crest cols 10-17 (h4) with two crystal spikes `I` (cols 13-14): safe tiles 10-12 and 15-17. Drone `D` (col 14, row 7) hunts over the crest: lure it into B1 or the plateau wall and stomp it.
 - Secret: drop off the plateau's right end into the trough (cols 32-35, h6); its left wall (the plateau face) holds the pocket (cols 30-31, rows 6-7, `F` + `c`), invisible, flush with the trough floor. Hint: the trough is a dead-end shelf under the plateau; wind (←) pins you into that wall. Climb back by wall jumps (4 tiles).
 - Exit TOP over cols 20-35: plateau G (cols 28-31, h9), jump up and left onto c06's ledge (c06 cols 5-9). The cliff (cols 36-39) is the base of c06's right wall.
+- **Tightened:** spike beds on the crest and on both plateau steps leave two-tile landings, barbed lips above them.
 
 ### c4_c06 — Summit buttress
 ```
@@ -642,15 +655,15 @@ D patrol_distance = 24.0
 15 JJJJJ...............
 14 JJJJJ.......C.....JJ
 13 JJJJJ.............JJ
-12 JJJJJ...........JJJJ
+12 JJJJJ..........<JJJJ
 11 JJJJJ...........JJJJ
-10 JJJJJ.......====JJJJ
+10 JJJJJ.......==..JJJJ
  9 JJJJJ...........JJJJ
  8 JJJJJS..........JJJJ
- 7 JJJJJJJJJ.......JJJJ
+ 7 JJJJJJJJJ>......JJJJ
  6 JJJJJJJJJ.......FFFF
  5 JJJJJ...........FFFF
- 4 JJJJJ.......JJJJJJJJ
+ 4 JJJJJ......<JJJJJJJJ
  3 JJJJJ.......JJJJJJJJ
  2 JJJJJ..@........JJJJ
  1 JJJJJJJJJJ......JJJJ
@@ -663,6 +676,7 @@ S direction = Vector2(1, -1)
 - Falling from any shelf drops into c05 (no death). Exit RIGHT: col 19 solid up to row 14 (= c07 rows 0-3), open from row 15 (= c07 row 4+).
 - Trick crystal `C`: the angled spring `S` (↗) on L2's far-left end (col 5) flings you up and right to the cornice tip crystal.
 - Big crystal: R1 (cols 12-15) is a shelf you only pass; the rock at its right end (cols 16-19, h5-h6) is fake. It leads to `c4_c06h`.
+- **Tightened:** every shelf of the zigzag is barbed, the cornice is a single two-tile grate.
 
 ### c4_c06h — the wind cave (big crystal)
 ```
@@ -750,11 +764,11 @@ room checkpoint = true
 10 JJJJJkkkBBBBBBBkk.BB
  9 JJJJJCkkkkkkkkkkk...
  8 JJJJJkVkkkkkkVkSk...
- 7 JJJJJJJJkkkBBBBBk...
+ 7 JJJJJJJJkk<BBBBBk...
  6 JJJJJJJJkkkBBBBBk...
  5 JJJJJJJJkkkkkkkkk...
  4 JJJJJJJJkkkkkkkkk.BB
- 3 JJJJJJJJkSkkkkgk@pBB
+ 3 JJJJJJJJ^Skkkkgk@pBB
  2 JJJJJJJJBBB...BBBBBB
  1 JJJJJJJJBBB...BBBBBB
  0 ....................
@@ -765,6 +779,7 @@ V2 offset = 1.0
 - Arrive from below through the gap cols 11-13 (d01 exit cols 32-35 is d02 cols 12-15); the deck cols 14-17 (h3) with `@` col 16 is sheltered by the outer wall. Springs S: col 9 (floor cols 8-10) -> landing L1 cols 11-15 (h8, vent V col 13: cross in its 2 s idle) -> S col 15 -> landing L2 cols 8-14 (h12) -> S col 14 -> outer deck cols 15-19 (h15). Exit RIGHT at h15 (col 19 rows 15-17 open, rows 11-14 solid = d03 h4).
 - Turret T col 8 on L2 is covered by the block cols 10-11 (rows 12-13): stay right of it, the only exposure is the moment you spring up. Windows (cols 18-19, rows 5-9) open the shaft to the sky.
 - Crystal (skill detour): niche cut in the cliff cols 5-7, rows 8-10, floor h8. Spring col 9 and steer left onto col 7; the vent col 6 guards the way to the crystal col 5 (jump it in the idle).
+- **Tightened:** barbed lip on L1 above the first spring, a spike left of it.
 
 ### c4_d02b — chimney under the walkway
 ```
@@ -789,10 +804,10 @@ V2 offset = 1.0
 10 ....................
  9 ....................
  8 ...........p...D....
- 7 .........D.JJ.......
+ 7 .........D<JJ.......
  6 ...........JJ....JJ.
  5 ...........JJ..p.JJ.
- 4 .g@.....WWWJJ..JJJJJ
+ 4 .g@....<WWWJJ..JJJJJ
  3 JJJJJ......JJ..JJJJJ
  2 JJJJJ......JJ..JJJJJ
  1 JJJJJ......JJ..JJJJJ
@@ -800,6 +815,7 @@ V2 offset = 1.0
 ```
 - Enter LEFT at h4 (`@` col 2, ledge cols 0-4). Bottomless pits: cols 5-7 and 13-14 (no room below). Catwalk planks cols 8-10 (h5), rock spire cols 11-12 (h8, bait: stand behind it and the drone D1 (col 9) crashes into it), then the walkway cols 15-19 (h5) with the low rock cols 17-18 (h7) as bait for D2 (col 15).
 - Exit RIGHT at h5 (col 19 rows 0-4 solid, rows 5-7 open).
+- **Tightened:** barbs on the catwalk and on the spire's face under the first drone.
 
 ### c4_d04 — abandoned guardroom
 ```
@@ -830,7 +846,7 @@ V2 offset = 1.0
 20 ........PP...PP.....
 19 ....................
 18 ....................
-17 ....................
+17 .....^..............
 16 ....JJJJJJJJJJJJ~~~J
 15 ....JJJJJJJJJJJJJJJJ
 14 ##....BBBBBBBB....JJ
@@ -843,8 +859,8 @@ V2 offset = 1.0
  7 JJJJJJJJJJJJJJJJ....
  6 ..................##
  5 ..................##
- 4 ................####
- 3 ...........g@...###p
+ 4 ...............<####
+ 3 ...........g@.^.###p
  2 JJJJJ.....JJJJJJJJJJ
  1 JJJJJ.....JJJJJJJJJJ
  0 ....................
@@ -858,6 +874,7 @@ P4 offset = 0.6
 - Arrive from below through the hole cols 5-9 (d04 roof exit); land on the floor cols 10-19 (h3, `@` col 12). No wind. Stair carved in the cliff: # steps cols 16-19 (h5), 18-19 (h7), then the lower corridor (floor h9, cols 0-15) running LEFT.
 - Lower corridor, 4 tall (reach 4), period 2.0: P1 housing cols 12-13, P2 cols 7-8 (offset 0.6, wave). Safe tiles: cols 14-15 + the gap before P1, cols 9-11 between, cols 4-6 after. Wait on the safe tiles, never under a head; run on the retract. Stair up the left: # steps cols 4-5 (h11), 2-3 (h13), 0-1 (h15).
 - Upper corridor, floor h17 running RIGHT, 3 tall (reach 3): P3 cols 8-9, P4 cols 13-14 (offset 0.6). Safe: cols 4-7 before, cols 10-12 between, cols 15-19 after; belt cols 16-18 carries you on to the exit. Exit RIGHT at h17 (col 19 rows 11-16 solid, rows 17-19 open).
+- **Tightened:** barbed lip on the first step, a spike before it and one before the upper presses (two safe tiles between it and the press).
 
 ### c4_d06 — cliff gallery
 ```
@@ -865,9 +882,9 @@ P4 offset = 0.6
 10 .}............K.....................JJJJ
  9 .............RRR......................JJ
  8 ............wwwwww.............y.p..LCJJ
- 7 ...........BwwwwwwB.....B.....JJJJJJJJJJ
- 6 ...@.......BwwGwlwB.....B.....JJJJJJJJJJ
- 5 JJJJJJJ====WWWWWWWWW====WWWWWWJJJJJJJJJJ
+ 7 ..........<BwwwwwwB....<B....<JJJJJJJJJJ
+ 6 ...@......<BwwGwlwB^...<B...^^JJJJJJJJJJ
+ 5 JJJJJJJ.==.WWWWWWWWW.==.WWWWWWJJJJJJJJJJ
  4 JJJJJJJ....JJJJJJJJJ....JJJJJJJJJJJJJJJJ
  3 JJJJJJJ....JJJJJJJJJ....JJJJJJJJJJJJJJJJ
  2 JJJJJJJ....JJJJJJJJJ....JJJJJJJJJJJJJJJJ
@@ -877,6 +894,7 @@ P4 offset = 0.6
 - Enter LEFT at h6 (rows 0-5 solid at col 0, rows 6-8 open, `@` col 3). Wind `}` blows left (default 80 px/s, cycle 3.2 s): the entry floor cols 0-6 has d05 behind it, so a gust only pushes you back. Cross the grates cols 7-10 in a calm (about 0.6 s), land on the pillar col 11 (h8): it shelters the gallery floor cols 12-17 (h6) where guard G (col 14) patrols between pillars cols 11 and 18.
 - Grates cols 20-23 (two pieces) over the bottomless gap, land on the pillar col 24 (h8) and drop behind it onto cols 25-29 (sheltered: the gust pins you to the pillar). Step up to the ledge cols 30-35 (h8) and leave through the TOP above cols 30-35 (d07 cols 10-15).
 - Key/backtrack: key K floats on the gallery roof fragment (cols 13-15, h10) reached from the pillar col 11 or col 18. The only key block L (col 36) cages the crystal C (col 37) in a 2-tall chamber of the rock at the exit ledge (the open cell above L is only 1 tile tall, so you cannot squeeze past): fetch the key, come back and touch L.
+- **Tightened:** both grates are two tiles, both pillars are spiked on the side you come from: up and over, not onto the wall.
 
 ### c4_d07 — the main gate
 ```
@@ -887,10 +905,10 @@ P4 offset = 0.6
  7 ........................p.FcFJJJJJJJJJJJ
  6 ......................JJJJBBBBPPBBBPPBBB
  5 ......................JJJJ..............
- 4 ................@.y.....................
+ 4 ................@.y^....................
  3 JJJJ..........JJJJJJ....................
- 2 JJJJ..........JJJJJJ....g............lEl
- 1 JJJJ..........JJJJJJ..JJJJJJJJJJJJJJJJJJ
+ 2 JJJJ..........JJJJJJ....g..^.........lEl
+ 1 JJJJ..........JJJJJJ.<JJJJJJJJJJJJJJJJJJ
  0 JJJJ..................JJJJJJJJJJJJJJJJJJ
 ```
 ```props
@@ -903,3 +921,4 @@ E max_stage_crystals = 12
 ```
 - Arrive from below into the left screen through the gap cols 10-13 (d06 exit cols 30-35 is d07 cols 10-15); `@` col 16 on the ledge cols 14-19 (h4). 2-wide bottomless pit cols 20-21 to the forecourt cols 22-25 (h2), then the gateway tunnel (floor h2, 4 tall) in the mountain: presses P1 cols 30-31 and P2 cols 35-36 (reach 4, period 2.0, P2 offset 0.6). Safe tiles: cols 26-29 before, 32-34 between, 37-39 after. `E` at col 38 with lamps beside it. Searchlights on the crest.
 - Secret: from the ledge jump (3 up, 2-tile gap) to the dead-end shelf cols 22-25 (h7, lone searchlight and pine hint); walk right into the gate stonework: invisible pocket F cols 26-28, rows 7-8, crystal at col 27.
+- **Tightened:** barbed forecourt, spikes on the ledge's end and one before the presses.

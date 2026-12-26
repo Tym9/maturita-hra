@@ -264,8 +264,8 @@ Projít přitom i zbytek, co kreslí kód a není v seznamu (ohně při náletu,
 | c1 | trefit dvoudlaždicový dopad | 7–25 % | `DONE (2026-12-26)` |
 | c2 | ostnaté hrany, komín s bodáky, dopad na strážného | 11–35 % | `DONE (2026-12-26)` |
 | c3 | totéž v rytmu lisů a pásů | 6–22 % + načasování lisů | `DONE (2026-12-26)` |
-| c4 | řetězy skoků bez odpočinku ve větru, drolící se rošty | 20–40 % | další na řadě |
-| c5 | dash na přesný dopad, dash mezi dvěma bodáky | 25–40 % | čeká |
+| c4 | řetězy skoků bez odpočinku ve větru, drolící se rošty | 9–38 % | `DONE (2026-12-26)` |
+| c5 | dash na přesný dopad, dash mezi dvěma bodáky | 25–40 % | další na řadě |
 | c6 | hák ze švihu na malý dopad, vrták jako jediná cesta | 25–45 % | čeká |
 | c7 | gravitace + všechno dohromady | 30–50 % | čeká |
 

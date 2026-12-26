@@ -1,58 +1,72 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://mechanics/room.gd" id="1_c3eol"]
-[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_dbdcw"]
-[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_1pa1d"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_kiknr"]
-[ext_resource type="PackedScene" path="res://enemies/drone.tscn" id="5_y82qy"]
-[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="6_j0ev1"]
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_dbdcw"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_1pa1d"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_kiknr"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_y82qy"]
+[ext_resource type="PackedScene" path="res://enemies/drone.tscn" id="5_j0ev1"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="6_fab7i"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_wd2jd"]
 
-[node name="c4_d03" type="Node2D" unique_id=60047311]
-script = ExtResource("1_c3eol")
+[node name="c4_d03" type="Node2D" unique_id=603143922]
+script = ExtResource("1_dbdcw")
 room_id = "c4_d03"
 
-[node name="Background" type="ColorRect" parent="." unique_id=1435577022]
+[node name="Background" type="ColorRect" parent="." unique_id=1217174621]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=1072194221]
-script = ExtResource("2_dbdcw")
+[node name="Decor" type="Node2D" parent="." unique_id=1835982160]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
+script = ExtResource("2_1pa1d")
 style = 3
 altitude = true
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=602332071]
+[node name="Back" type="TileMapLayer" parent="." unique_id=999964020]
 z_index = -2
-tile_set = ExtResource("3_1pa1d")
+tile_set = ExtResource("3_kiknr")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=691351210]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1188760898]
 tile_map_data = PackedByteArray("AAALAAMAAAABAAIAAAAMAAMAAAABAAIAAAALAAQAAAAAAAIAAAAMAAQAAAAAAAIAAAARAAQAAAABAAIAAAASAAQAAAABAAIAAAALAAUAAAAAAAIAAAAMAAUAAAAAAAIAAAARAAUAAAAAAAIAAAASAAUAAAAAAAIAAAAIAAYAAAACAAAAAAAJAAYAAAACAAAAAAAKAAYAAAACAAAAAAALAAYAAAAAAAIAAAAMAAYAAAAAAAIAAAAPAAYAAAABAAIAAAAQAAYAAAABAAIAAAARAAYAAAAAAAIAAAASAAYAAAAAAAIAAAATAAYAAAABAAIAAAAAAAcAAAABAAIAAAABAAcAAAABAAIAAAACAAcAAAABAAIAAAADAAcAAAABAAIAAAAEAAcAAAABAAIAAAALAAcAAAAAAAIAAAAMAAcAAAAAAAIAAAAPAAcAAAAAAAIAAAAQAAcAAAAAAAIAAAARAAcAAAAAAAIAAAASAAcAAAAAAAIAAAATAAcAAAAAAAIAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAIAAAACAAgAAAAAAAIAAAADAAgAAAAAAAIAAAAEAAgAAAAAAAIAAAALAAgAAAAAAAIAAAAMAAgAAAAAAAIAAAAPAAgAAAAAAAIAAAAQAAgAAAAAAAIAAAARAAgAAAAAAAIAAAASAAgAAAAAAAIAAAATAAgAAAAAAAIAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAACAAkAAAAAAAIAAAADAAkAAAAAAAIAAAAEAAkAAAAAAAIAAAALAAkAAAAAAAIAAAAMAAkAAAAAAAIAAAAPAAkAAAAAAAIAAAAQAAkAAAAAAAIAAAARAAkAAAAAAAIAAAASAAkAAAAAAAIAAAATAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAADAAoAAAAAAAIAAAAEAAoAAAAAAAIAAAALAAoAAAAAAAIAAAAMAAoAAAAAAAIAAAAPAAoAAAAAAAIAAAAQAAoAAAAAAAIAAAARAAoAAAAAAAIAAAASAAoAAAAAAAIAAAATAAoAAAAAAAIAAAA=")
-tile_set = ExtResource("3_1pa1d")
+tile_set = ExtResource("3_kiknr")
 
-[node name="Pylon" type="Node2D" parent="." unique_id=1591555544]
+[node name="Pylon" type="Node2D" parent="." unique_id=220633693]
 position = Vector2(184, 48)
-script = ExtResource("4_kiknr")
+script = ExtResource("4_y82qy")
 kind = 5
 
-[node name="Drone" parent="." unique_id=151121674 instance=ExtResource("5_y82qy")]
+[node name="Drone" parent="." unique_id=1884566195 instance=ExtResource("5_j0ev1")]
 position = Vector2(248, 40)
 
-[node name="Drone2" parent="." unique_id=1663144026 instance=ExtResource("5_y82qy")]
+[node name="Drone2" parent="." unique_id=958097381 instance=ExtResource("5_j0ev1")]
 position = Vector2(152, 56)
 
-[node name="Pylon2" type="Node2D" parent="." unique_id=908359009]
+[node name="Spikes" type="Area2D" parent="." unique_id=1918334653]
+position = Vector2(176, 48)
+script = ExtResource("6_fab7i")
+orientation = 2
+
+[node name="Pylon2" type="Node2D" parent="." unique_id=1943181589]
 position = Vector2(248, 96)
-script = ExtResource("4_kiknr")
+script = ExtResource("4_y82qy")
 kind = 5
 
-[node name="CorpBanner" type="Node2D" parent="." unique_id=291394628]
+[node name="CorpBanner" type="Node2D" parent="." unique_id=23831942]
 position = Vector2(24, 112)
-script = ExtResource("4_kiknr")
+script = ExtResource("4_y82qy")
 kind = 7
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1121395793]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1054327241]
 position = Vector2(40, 103)
-script = ExtResource("6_j0ev1")
+script = ExtResource("7_wd2jd")
+
+[node name="Spikes2" type="Area2D" parent="." unique_id=302774860]
+position = Vector2(128, 96)
+script = ExtResource("6_fab7i")
+orientation = 2

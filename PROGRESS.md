@@ -266,4 +266,7 @@
 - 2026-12-26 changed (user request, after the first playtest: c1-c3 repetitive and too easy): precision pass on 37 rooms (9 in c1, 14 in c2, 14 in c3): level pads in spikes, barbed lips, spiked chimneys, guards on two-tile landings, extra press in c3_b02; ids, story and crystals unchanged. New meter `tools/level_difficulty.py`; `tools/level_check.py` about 3x faster, same results.
 - files touched: LEVEL_c1-c3.md + levels/c1-c3, LEVEL_DESIGN.md ("Precision"), tools/{level_check,level_difficulty}.py, PLAN_EXTRAS.md §9-10, docs
 - what to test: the same friends again on c1-c3; c1_b03 gate, c2_b01, c2_c04, c2_d01 (hardest jumps), c3_b02 two presses in a row, c3_c03 hammers with a hop, c3_d02 court.
-- 2026-12-26 CONTINUE FROM: `PLAN_EXTRAS.md` §9 (c4 next, then c5-c7: the meter must learn dash, hook, drill and gravity first) and §10 (pills as interacting variables: proposal, waiting for the user). Ask again about the per-room death/time log + new tester build.
+- 2026-12-26 changed (user approved PLAN_EXTRAS §9-10): precision pass on 18 rooms of c4; playtest log per room (`mechanics/room_log.gd` -> `prubeh_hry.csv`, test build only); the meter knows dash, hook, drill, gravity and `--kit` (is the equipment really needed?).
+- files touched: LEVEL_c4.md + levels/c4, mechanics/{room_log,chapter}.gd, test/test_room_log.gd, tools/level_difficulty.py, docs
+- what to test: c4_c03 ice wall (redrawn), c4_a05 chimney, c4_b03 and c4_c01 in the wind, c4_d03 spire.
+- 2026-12-26 CONTINUE FROM: `PLAN_EXTRAS.md` §9: c5 next (rooms where `--kit` says the dash is not needed first), then c6, c7; then §10 pill combinations; then a new tester build.
