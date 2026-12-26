@@ -365,7 +365,7 @@ Hlavní postavou je **Robin**. Hledá sestru Nelu, hornici ze směny 3, kterou k
 
 1. Místnost se nakreslí znaky do `LEVEL_cN.md`; jeden znak je jedna dlaždice.
 2. `tools/level_check.py` simuluje pohyb hráče podle hodnot z `player.gd` a hledá cestu k východům i ke všem krystalům. Zohledňuje výbavu, kterou hráč v dané části má.
-3. `tools/level_difficulty.py` změří obtížnost. Každý skok zkusí i s lidskou nepřesností (postoj o pár pixelů vedle, stisk až o 67 ms jinak) a spočítá šanci na průchod a podíl skoků, které zabijí.
+3. `tools/level_difficulty.py` změří obtížnost. Každý skok zkusí i s lidskou nepřesností (postoj o pár pixelů vedle, stisk až o 67 ms jinak) a spočítá šanci na průchod a podíl skoků, které zabijí. Umí také zjistit, zda místnost jde projít bez dashe, háku nebo vrtáku, tedy jestli v ní vybavení má skutečné použití.
 4. `tools/room_lint.py` najde chyby, které simulace nepozná, například předměty visící ve vzduchu.
 5. `tools/ascii_room_builder.gd` vytvoří z plánu scény Godotu.
 6. `tools/exit_test_cli.gd` ověří východy přímo v enginu.
@@ -508,7 +508,7 @@ Pravidla, která platí pro všechno níže:
 
 ### 6.1 Automatické testy
 
-Složka `test/` obsahuje 41 testovacích skriptů, které se spouštějí bez okna hry:
+Složka `test/` obsahuje 42 testovacích skriptů, které se spouštějí bez okna hry:
 
 ```
 godot --headless --path . res://test/<název>.tscn
@@ -522,7 +522,7 @@ První tvar platí pro testy, které mají vlastní scénu, druhý pro ostatní.
 | Pohyb a lezení | `test_wall_grab`, `test_elements`, `test_player_anims` |
 | Souboj a nepřátelé | `test_combat_hp`, `test_hook_damage`, `test_enemies`, `test_boss`, `test_mini_bosses`, `test_mini_bosses_fight` |
 | Pasti a klíče | `test_hazards`, `test_celeste_key_hazards` |
-| Místnosti a průchod kampaní | `test_chapter_rooms`, `test_room_seams`, `test_story_chapters`, `test_e2e_progression`, `test_tutorial`, `test_loops` |
+| Místnosti a průchod kampaní | `test_chapter_rooms`, `test_room_seams`, `test_story_chapters`, `test_e2e_progression`, `test_tutorial`, `test_loops`, `test_room_log` |
 | Krystaly, inventář, krám, pilulky | `test_crystals_secrets`, `test_inventory_chest`, `test_shop`, `test_pills` |
 | Důlní vozíky v kapitole 6 (bot je projede vstupy hráče) | `test_c6_carts` |
 | Konec hry: ventil, epilog, titulky, souhrn | `test_ending` |
@@ -550,6 +550,8 @@ První tvar platí pro testy, které mají vlastní scénu, druhý pro ostatní.
 ### 6.3 Testování s hráči
 
 **DOPLNIT.** Zadání vyžaduje nejméně 3 testery. Každý projde stejný seznam a zapíše výsledek.
+
+Testovací verze hry k tomu sama zapisuje průchod do souboru `prubeh_hry.csv` vedle hry (`mechanics/room_log.gd`): za každý pobyt v místnosti čas, počet sekund, počet smrtí a dlaždice, na kterých hráč zemřel. Osobní údaje v něm nejsou. Je z něj vidět, kde se hráči zasekli.
 
 | | Tester 1 | Tester 2 | Tester 3 |
 |---|---|---|---|

@@ -13,6 +13,7 @@ const TOP_OVERSHOOT: float = 24.0
 ## Testovací verze: vpravo nahoře číslo místnosti v kapitole (od 1) a její id. Před odevzdáním vypnout.
 const SHOW_ROOM_NUMBER := true
 const ChestScene = preload("res://mechanics/chest.tscn")
+const RoomLog = preload("res://mechanics/room_log.gd")
 
 ## Předměty pro hráče, který je ještě nemá (výběr kapitoly z menu): leží v truhle u startu první místnosti,
 ## do batohu se nic nepřidává samo
@@ -27,6 +28,7 @@ var camera: Camera2D = null
 var transitioning: bool = false
 var debug_overlay := Node2D.new()
 var room_label := Label.new()
+var room_log: RoomLog = null # jen v testovací verzi
 
 func _ready():
 	for c in get_children():
@@ -47,6 +49,10 @@ func _ready():
 		var spawn := rooms[0].nearest_respawn(player.global_position)
 		chest.global_position = spawn.global_position if spawn else player.global_position
 	_add_room_label()
+	if SHOW_ROOM_NUMBER:
+		room_log = RoomLog.new()
+		add_child(room_log)
+		player.player_died.connect(func(): room_log.on_death(player.global_position))
 	camera.chapter = self
 	camera.process_mode = Node.PROCESS_MODE_ALWAYS # kamera klouže i během zmrazení přechodu
 	var start := _room_at(player.global_position)
@@ -155,6 +161,8 @@ func _set_current(room: Room):
 	if current:
 		Global.room_exited.emit(current.room_id)
 	current = room
+	if room_log:
+		room_log.enter(room)
 	camera.room_rect = room.bounds()
 	room_label.text = "%d · %s" % [rooms.find(room) + 1, room.room_id]
 	# Zpracovává se jen aktuální místnost a její sousedé (dotýkají se hranou nebo rohem)

@@ -270,14 +270,14 @@ Projít přitom i zbytek, co kreslí kód a není v seznamu (ohně při náletu,
 | c7 | gravitace + všechno dohromady | 30–50 % | čeká |
 
 - Měřič nevidí lisy, páru ani nepřátele. Skoky v c3 jsou proto podle čísel o něco mírnější než v c2; jestli to rytmus lisů vyrovná, ukážou testeři.
-- c4 jde měřit hned. Pro c5–c7 se musí měřič naučit dash, hák, vrták a gravitaci (kontrola průchodnosti je už umí).
-- U každé místnosti c5–c7 se zeptat: „Projde se to i bez nového vybavení?“ Když ano, vybavení je tam na okrasu a místnost se překreslí.
+- c4 jde měřit hned. Měřič už umí i dash, hák, vrták a gravitaci (2026-12-26).
+- U každé místnosti c5–c7 se zeptat: „Projde se to i bez nového vybavení?“ Odpoví `level_difficulty.py --kit`. Když ano, vybavení je tam na okrasu a místnost se překreslí.
 - **Nepovinné těžké místnosti** (obtížnost 5) v každé kapitole, něco jako B-strany v Celeste.
 - **Hádanky** z toho, co se používá málo: dvě vrstvy místnosti, páky ve větvích, rytmické bloky, gravitační pole.
 
-Navrženo, Matěj zatím neodpověděl: před dalším testováním přidat záznam smrtí a času po místnostech do souboru, který tester pošle (dnes se počítá jen za celou kapitolu), a udělat nový build pro testery.
+Záznam smrtí a času po místnostech `DONE (2026-12-26)`: `mechanics/room_log.gd`, soubor `prubeh_hry.csv` vedle hry. Nový build pro testery udělat, až bude hotová obtížnost c5–c7.
 
-## 10. Pilulky jako proměnné hry (NÁVRH 2026-12-26, nerozhodnuto)
+## 10. Pilulky jako proměnné hry (Matěj schválil 2026-12-26)
 
 **Proč:** oponenta loni nadchla hra, kde výsledek ovlivňovalo hodně proměnných. Pilulky dnes fungují každá zvlášť a toxicita je jen trest, takže se jim hráč může celou hru vyhnout a nic se nezmění.
 
@@ -298,4 +298,4 @@ Navrženo, Matěj zatím neodpověděl: před dalším testováním přidat záz
 
 **Pořadí:** 1 → 2 → 3 spolu s překreslením c4–c7 → 4. Každý krok je hratelný sám.
 
-**Čeká na Matěje:** zda ten směr sedí, zda mají být kombinace vysvětlené (Kvido, nápověda v batohu), nebo je má hráč objevit, a zda smí pilulky měnit konec.
+**Rozhodnuto (Matěj 2026-12-26):** směr platí. Kvido naznačí jednu kombinaci, ostatní hráč objeví sám. Pilulky smí ovlivnit konec hry.
