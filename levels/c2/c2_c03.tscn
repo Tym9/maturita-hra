@@ -1,52 +1,55 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://mechanics/room.gd" id="1_vckyg"]
-[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_0pbcr"]
-[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_ql0oj"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_or5cc"]
-[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_kpmvk"]
-[ext_resource type="PackedScene" path="res://npc/elda.tscn" id="7_wph7a"]
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_cbggi"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_vckyg"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_0pbcr"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_ql0oj"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_or5cc"]
+[ext_resource type="PackedScene" path="res://npc/elda.tscn" id="6_kpmvk"]
 
-[node name="c2_c03" type="Node2D" unique_id=1814782701]
-script = ExtResource("1_vckyg")
+[node name="c2_c03" type="Node2D" unique_id=1016138396]
+script = ExtResource("1_cbggi")
 room_id = "c2_c03"
 
-[node name="Background" type="ColorRect" parent="." unique_id=1081845459]
+[node name="Background" type="ColorRect" parent="." unique_id=1569888215]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=781180098]
-script = ExtResource("2_0pbcr")
+[node name="Decor" type="Node2D" parent="." unique_id=158240711]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
+script = ExtResource("2_vckyg")
 style = 1
 altitude = true
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1495522956]
+[node name="Back" type="TileMapLayer" parent="." unique_id=1307971094]
 z_index = -2
 tile_map_data = PackedByteArray("AAACAAcAAAAGAAEAAAADAAcAAAAGAAEAAAAEAAcAAAAGAAEAAAAFAAcAAAAGAAEAAAAGAAcAAAAGAAEAAAAHAAcAAAAGAAEAAAAIAAcAAAAGAAEAAAANAAcAAAAGAAEAAAAOAAcAAAAGAAEAAAAPAAcAAAAGAAEAAAAQAAcAAAAGAAEAAAARAAcAAAAGAAEAAAACAAgAAAAGAAEAAAADAAgAAAAGAAEAAAAEAAgAAAAGAAEAAAAFAAgAAAADAAEAAAAGAAgAAAAGAAEAAAAHAAgAAAAGAAEAAAAIAAgAAAAGAAEAAAANAAgAAAAGAAEAAAAOAAgAAAADAAEAAAAPAAgAAAAGAAEAAAAQAAgAAAAGAAEAAAARAAgAAAAGAAEAAAACAAkAAAAGAAEAAAADAAkAAAAGAAEAAAAEAAkAAAAGAAEAAAAFAAkAAAAGAAEAAAAGAAkAAAAGAAEAAAAHAAkAAAAGAAEAAAAIAAkAAAAGAAEAAAANAAkAAAAGAAEAAAAOAAkAAAAGAAEAAAAPAAkAAAAGAAEAAAAQAAkAAAAGAAEAAAARAAkAAAAGAAEAAAA=")
-tile_set = ExtResource("3_ql0oj")
+tile_set = ExtResource("3_0pbcr")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1937169893]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=715581220]
 tile_map_data = PackedByteArray("AAAAAAAAAAAEAAAAAAABAAAAAAAEAAAAAAACAAAAAAAEAAAAAAADAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAEAAAAAAAGAAAAAAAEAAAAAAAHAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAJAAAAAAAEAAAAAAAKAAAAAAAEAAAAAAALAAAAAAAEAAAAAAAMAAAAAAAEAAAAAAANAAAAAAAEAAAAAAAOAAAAAAAEAAAAAAAPAAAAAAAEAAAAAAAQAAAAAAAEAAAAAAARAAAAAAAEAAAAAAASAAAAAAAEAAAAAAATAAAAAAAEAAAAAAAAAAEAAAAHAAAAAAABAAEAAAAHAAAAAAAEAAEAAAAEAAAAAAAFAAEAAAAEAAAAAAAIAAEAAAAEAAAAAAAJAAEAAAAEAAAAAAAMAAEAAAAEAAAAAAANAAEAAAAEAAAAAAAQAAEAAAAEAAAAAAARAAEAAAAEAAAAAAASAAEAAAAHAAAAAAATAAEAAAAHAAAAAAAAAAIAAAAHAAAAAAAPAAIAAAABAAAAAAAQAAIAAAABAAAAAAATAAIAAAAHAAAAAAAOAAMAAAABAAAAAAAPAAMAAAABAAAAAAAQAAMAAAABAAAAAAARAAMAAAABAAAAAAAOAAQAAAABAAAAAAAPAAQAAAABAAAAAAAQAAQAAAABAAAAAAARAAQAAAABAAAAAAAAAAcAAAAHAAAAAAABAAcAAAAHAAAAAAAAAAgAAAAHAAAAAAABAAgAAAAHAAAAAAAAAAkAAAAHAAAAAAABAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAABAAoAAAAHAAAAAAACAAoAAAAHAAAAAAADAAoAAAAHAAAAAAAEAAoAAAAHAAAAAAAFAAoAAAAHAAAAAAAGAAoAAAAHAAAAAAAHAAoAAAAHAAAAAAAIAAoAAAAHAAAAAAANAAoAAAAHAAAAAAAOAAoAAAAHAAAAAAAPAAoAAAAHAAAAAAAQAAoAAAAHAAAAAAARAAoAAAAFAAAAAAASAAoAAAAFAAAAAAATAAoAAAAHAAAAAAA=")
-tile_set = ExtResource("3_ql0oj")
+tile_set = ExtResource("3_0pbcr")
 
-[node name="Lantern" type="Node2D" parent="." unique_id=169518620]
+[node name="Lantern" type="Node2D" parent="." unique_id=1972164289]
 position = Vector2(40, 160)
-script = ExtResource("4_or5cc")
+script = ExtResource("4_ql0oj")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=401664786]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=328736302]
 position = Vector2(72, 151)
-script = ExtResource("5_kpmvk")
+script = ExtResource("5_or5cc")
 
-[node name="Elda" parent="." unique_id=2003363756 instance=ExtResource("7_wph7a")]
+[node name="Elda" parent="." unique_id=1554093620 instance=ExtResource("6_kpmvk")]
 position = Vector2(248, 152)
 dialogue_pages = Array[String](["Odboj tě posílá? Pak neseš špatné zprávy pozdě. Korporace dnes ráno spustila vrt přímo pod vesnicí.", "Do Parního města vede jen stará horská stezka nad zvonicí. Jestli se svah utrhne, zůstanou jen útesy.", "Lez, dítě. My ostatní... my to tu nějak vydržíme."])
 repeat_dialogue_pages = Array[String](["Stezka nad zvonicí. Lez!"])
 
-[node name="Blight" type="Node2D" parent="." unique_id=173633844]
+[node name="Blight" type="Node2D" parent="." unique_id=317911073]
 position = Vector2(280, 160)
-script = ExtResource("4_or5cc")
+script = ExtResource("4_ql0oj")
 kind = 4

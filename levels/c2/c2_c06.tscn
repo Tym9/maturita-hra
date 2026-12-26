@@ -7,55 +7,58 @@
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="5_4kdf1"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_xmr46"]
 
-[node name="c2_c06" type="Node2D" unique_id=1967197156]
+[node name="c2_c06" type="Node2D" unique_id=586176584]
 script = ExtResource("1_h0688")
 room_id = "c2_c06"
 
-[node name="Background" type="ColorRect" parent="." unique_id=1565879600]
+[node name="Background" type="ColorRect" parent="." unique_id=822333043]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=503550090]
+[node name="Decor" type="Node2D" parent="." unique_id=2029503080]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
 script = ExtResource("2_uk5vt")
 style = 1
 altitude = true
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1557622954]
+[node name="Back" type="TileMapLayer" parent="." unique_id=990056945]
 z_index = -2
 tile_set = ExtResource("3_pnwi2")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=427503430]
-tile_map_data = PackedByteArray("AAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAASAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAA=")
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=956269425]
+tile_map_data = PackedByteArray("AAANAAAAAAAAAAIAAAAOAAAAAAAAAAIAAAAPAAAAAAAAAAIAAAAQAAAAAAAAAAIAAAARAAAAAAAAAAIAAAASAAAAAAAAAAIAAAATAAAAAAAAAAIAAAAPAAEAAAAAAAIAAAAQAAEAAAAAAAIAAAARAAEAAAAAAAIAAAASAAEAAAAAAAIAAAATAAEAAAAAAAIAAAAQAAIAAAAAAAIAAAARAAIAAAAAAAIAAAASAAIAAAAAAAIAAAATAAIAAAAAAAIAAAARAAMAAAAAAAIAAAASAAMAAAAAAAIAAAATAAMAAAAAAAIAAAASAAQAAAAAAAIAAAATAAQAAAAAAAIAAAATAAUAAAAAAAIAAAAAAAcAAAAGAAAAAAAAAAgAAAAAAAIAAAABAAgAAAAGAAAAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAAGAAoAAAAGAAAAAAAHAAoAAAAGAAAAAAAIAAoAAAAGAAAAAAAJAAoAAAAGAAAAAAAKAAoAAAAGAAAAAAALAAoAAAAGAAAAAAAMAAoAAAAGAAAAAAANAAoAAAAGAAAAAAAOAAoAAAAGAAAAAAAPAAoAAAAGAAAAAAAQAAoAAAAGAAAAAAARAAoAAAAGAAAAAAASAAoAAAAGAAAAAAATAAoAAAAGAAAAAAA=")
 tile_set = ExtResource("3_pnwi2")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1947410916]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=788600771]
 position = Vector2(120, 151)
 script = ExtResource("4_h5ncc")
 
-[node name="Event" parent="." unique_id=20928428 instance=ExtResource("5_4kdf1")]
+[node name="Event" parent="." unique_id=2137950856 instance=ExtResource("5_4kdf1")]
 position = Vector2(152, 128)
 speaker_name = "Otřesy"
 dialogue_pages = Array[String](["Hora se otřese. Hluboko pod vesnicí řve korporátní vrták a celý svah se dává do pohybu."])
 
-[node name="DeadTree" type="Node2D" parent="." unique_id=201285755]
+[node name="DeadTree" type="Node2D" parent="." unique_id=1111180145]
 position = Vector2(184, 160)
 script = ExtResource("6_xmr46")
 kind = 3
 
-[node name="Blight" type="Node2D" parent="." unique_id=624371727]
+[node name="Blight" type="Node2D" parent="." unique_id=1845801945]
 position = Vector2(200, 160)
 script = ExtResource("6_xmr46")
 kind = 4
 
-[node name="Pylon" type="Node2D" parent="." unique_id=1409520990]
+[node name="Pylon" type="Node2D" parent="." unique_id=1398979579]
 position = Vector2(232, 160)
 script = ExtResource("6_xmr46")
 kind = 5
 
-[node name="Lantern" type="Node2D" parent="." unique_id=1176281022]
+[node name="Lantern" type="Node2D" parent="." unique_id=1204521827]
 position = Vector2(280, 160)
 script = ExtResource("6_xmr46")

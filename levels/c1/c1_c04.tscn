@@ -9,68 +9,68 @@
 [ext_resource type="PackedScene" path="res://enemies/guard_captain.tscn" id="7_siwai"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="8_jnq38"]
 
-[node name="c1_c04" type="Node2D" unique_id=27339854]
+[node name="c1_c04" type="Node2D" unique_id=2000567626]
 script = ExtResource("1_vvian")
 room_id = "c1_c04"
 
-[node name="Background" type="ColorRect" parent="." unique_id=1672490195]
+[node name="Background" type="ColorRect" parent="." unique_id=22206792]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=2116202681]
+[node name="Decor" type="Node2D" parent="." unique_id=1161315707]
 process_mode = 3
 process_priority = 100
 texture_repeat = 2
 script = ExtResource("2_wawva")
 burning = true
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=428915632]
+[node name="Back" type="TileMapLayer" parent="." unique_id=641893217]
 z_index = -2
 tile_map_data = PackedByteArray("AAAGAAQAAAAGAAEAAAAHAAQAAAAGAAEAAAAIAAQAAAAGAAEAAAAJAAQAAAAGAAEAAAAKAAQAAAAGAAEAAAALAAQAAAAGAAEAAAAMAAQAAAAGAAEAAAANAAQAAAAGAAEAAAAOAAQAAAAGAAEAAAAPAAQAAAAGAAEAAAAQAAQAAAAGAAEAAAAGAAUAAAAGAAEAAAAHAAUAAAAGAAEAAAAIAAUAAAAGAAEAAAAJAAUAAAAGAAEAAAAKAAUAAAAGAAEAAAALAAUAAAAGAAEAAAAMAAUAAAAGAAEAAAANAAUAAAAGAAEAAAAOAAUAAAAGAAEAAAAPAAUAAAAGAAEAAAAQAAUAAAAGAAEAAAAGAAYAAAAGAAEAAAAHAAYAAAADAAEAAAAIAAYAAAAGAAEAAAAJAAYAAAAGAAEAAAAKAAYAAAAHAAEAAAALAAYAAAAGAAEAAAAMAAYAAAAGAAEAAAANAAYAAAAGAAEAAAAOAAYAAAADAAEAAAAPAAYAAAAGAAEAAAAQAAYAAAAGAAEAAAAGAAcAAAAGAAEAAAAHAAcAAAAGAAEAAAAIAAcAAAAGAAEAAAAJAAcAAAAGAAEAAAAKAAcAAAAGAAEAAAALAAcAAAAGAAEAAAAMAAcAAAAGAAEAAAANAAcAAAAGAAEAAAAOAAcAAAAGAAEAAAAPAAcAAAAGAAEAAAAQAAcAAAAGAAEAAAA=")
 tile_set = ExtResource("3_smjxg")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=628474777]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=423362502]
 tile_map_data = PackedByteArray("AAATAAAAAAADAAAAAAATAAEAAAADAAAAAAATAAIAAAADAAAAAAAGAAMAAAACAAAAAAAHAAMAAAACAAAAAAAIAAMAAAACAAAAAAAOAAMAAAACAAAAAAAPAAMAAAACAAAAAAAQAAMAAAACAAAAAAATAAMAAAADAAAAAAATAAQAAAADAAAAAAAAAAgAAAAGAAAAAAABAAgAAAAGAAAAAAACAAgAAAAGAAAAAAADAAgAAAAGAAAAAAAEAAgAAAAGAAAAAAAFAAgAAAAGAAAAAAAGAAgAAAAGAAAAAAAHAAgAAAAGAAAAAAAIAAgAAAAGAAAAAAAJAAgAAAAGAAAAAAAKAAgAAAAGAAAAAAALAAgAAAAGAAAAAAAMAAgAAAAGAAAAAAANAAgAAAAGAAAAAAAOAAgAAAAGAAAAAAAPAAgAAAAGAAAAAAAQAAgAAAAGAAAAAAARAAgAAAAGAAAAAAASAAgAAAAGAAAAAAATAAgAAAAGAAAAAAAAAAkAAAADAAAAAAABAAkAAAADAAAAAAACAAkAAAADAAAAAAADAAkAAAADAAAAAAAEAAkAAAADAAAAAAAFAAkAAAADAAAAAAAGAAkAAAADAAAAAAAHAAkAAAADAAAAAAAIAAkAAAADAAAAAAAJAAkAAAADAAAAAAAKAAkAAAADAAAAAAALAAkAAAADAAAAAAAMAAkAAAADAAAAAAANAAkAAAADAAAAAAAOAAkAAAADAAAAAAAPAAkAAAADAAAAAAAQAAkAAAADAAAAAAARAAkAAAADAAAAAAASAAkAAAADAAAAAAATAAkAAAADAAAAAAAAAAoAAAADAAAAAAABAAoAAAADAAAAAAACAAoAAAADAAAAAAADAAoAAAADAAAAAAAEAAoAAAADAAAAAAAFAAoAAAADAAAAAAAGAAoAAAADAAAAAAAHAAoAAAADAAAAAAAIAAoAAAADAAAAAAAJAAoAAAADAAAAAAAKAAoAAAADAAAAAAALAAoAAAADAAAAAAAMAAoAAAADAAAAAAANAAoAAAADAAAAAAAOAAoAAAADAAAAAAAPAAoAAAADAAAAAAAQAAoAAAADAAAAAAARAAoAAAADAAAAAAASAAoAAAADAAAAAAATAAoAAAADAAAAAAA=")
 tile_set = ExtResource("3_smjxg")
 
-[node name="ArenaGate" type="StaticBody2D" parent="." unique_id=369256064]
+[node name="ArenaGate" type="StaticBody2D" parent="." unique_id=33636923]
 position = Vector2(64, 0)
 script = ExtResource("4_ba7m4")
 size = Vector2(16, 128)
 arena = true
 
-[node name="ArenaGate2" type="StaticBody2D" parent="." unique_id=66850443]
+[node name="ArenaGate2" type="StaticBody2D" parent="." unique_id=1071274257]
 position = Vector2(304, 80)
 script = ExtResource("4_ba7m4")
 arena = true
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=559533743]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=2060053759]
 position = Vector2(24, 119)
 script = ExtResource("5_cxv1r")
 
-[node name="Brann" parent="." unique_id=1861567229 instance=ExtResource("6_b7my6")]
+[node name="Brann" parent="." unique_id=215064234 instance=ExtResource("6_b7my6")]
 position = Vector2(40, 120)
 dialogue_pages = Array[String](["Tábor je ztracený... ale lidi stihli utéct do skal.", "Jenže v síni za mnou čeká Kapitán hlídky. Štít drží jen vepředu: přeskoč ho a vraž mu hasák do zad.", "A když se rozběhne a narazí do zdi, je chvíli omráčený. Pak ho klidně mlať, i shora.", "Pak jdi do Smallville. Starostka Elda ví, kudy do Parního města. Řekni jí, že tě posílá odboj."])
 repeat_dialogue_pages = Array[String](["Štít má jen vepředu. Do zad, nebo když narazí do zdi!"])
 
-[node name="Captain" parent="." unique_id=1616578286 instance=ExtResource("7_siwai")]
+[node name="Captain" parent="." unique_id=1077603607 instance=ExtResource("7_siwai")]
 position = Vector2(168, 112)
 
-[node name="DeadTree" type="Node2D" parent="." unique_id=262960274]
+[node name="DeadTree" type="Node2D" parent="." unique_id=1205062558]
 position = Vector2(248, 128)
 script = ExtResource("8_jnq38")
 kind = 3
 
-[node name="Antenna" type="Node2D" parent="." unique_id=498667783]
+[node name="Antenna" type="Node2D" parent="." unique_id=1578022432]
 position = Vector2(264, 128)
 script = ExtResource("8_jnq38")
 kind = 2
 
-[node name="Blight" type="Node2D" parent="." unique_id=111316838]
+[node name="Blight" type="Node2D" parent="." unique_id=1766645489]
 position = Vector2(280, 128)
 script = ExtResource("8_jnq38")
 kind = 4

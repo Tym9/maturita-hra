@@ -316,7 +316,7 @@ static func build_room(id: String, room_data: Dictionary, path: String, overwrit
 						var cells: Array[Vector2i] = []
 						terrain_cells[key] = cells
 					terrain_cells[key].append(cell)
-				elif e.has("cap") and not _solid_tile(rows, cell + Vector2i.UP):
+				elif e.has("cap") and cell.y > 0 and not _solid_tile(rows, cell + Vector2i.UP): # horní řádek = strop, skála pokračuje nad obraz
 					tiles.set_cell(cell, 0, e["cap"])
 				else:
 					tiles.set_cell(cell, 0, e["tile"])
@@ -334,10 +334,10 @@ static func build_room(id: String, room_data: Dictionary, path: String, overwrit
 				if e.get("hidden", false):
 					fake_cells.append(cell)
 					spawned[ch].back().z_index = -1 # pod dlaždicemi: záře nepřesahuje přes okolní zeď
-	for y in rows.size(): # za blokem / polem pokračuje zadní stěna, která je nad ním (zhasnutý rytmický blok by v ní byl díra)
+	for y in rows.size(): # za blokem / polem i za celou řadou bodáků nebo roštů pokračuje zadní stěna, která je nad ním (zhasnutý rytmický blok by v ní byl díra)
 		for x in rows[y].length():
 			var bch := rows[y][x]
-			if LEGEND.get(bch, {}).get("bbox", false) and y > 0:
+			if (LEGEND.get(bch, {}).get("bbox", false) or used.has(Vector2i(x, y))) and y > 0 and back.get_cell_source_id(Vector2i(x, y)) == -1:
 				var above := back.get_cell_atlas_coords(Vector2i(x, y - 1))
 				if above != Vector2i(-1, -1):
 					back.set_cell(Vector2i(x, y), 0, LEGEND["q"]["tile"] if above == LEGEND["o"]["tile"] else above)
@@ -353,7 +353,7 @@ static func build_room(id: String, room_data: Dictionary, path: String, overwrit
 					tile_of[c] = region[1]
 			var t: Vector2i = tile_of[cell]
 			if t == LEGEND["J"]["tile"] and not _solid_tile(rows, cell + Vector2i.UP):
-				t = LEGEND["J"]["cap"] # i falešná skála má navrchu sníh jako okolí
+				t = LEGEND["j" if "j" in "".join(PackedStringArray(rows)) else "J"]["cap"] # i falešná skála má navrchu trávu nebo sníh jako okolí
 			fake.set_cell(cell, 0, t)
 	for key in terrain_cells:
 		tiles.set_cells_terrain_connect(terrain_cells[key], key.x, key.y)
@@ -402,7 +402,7 @@ static func _build_depth_layer(room: Node2D, rows: PackedStringArray, is_back: b
 				continue
 			var e: Dictionary = LEGEND[ch]
 			if e.has("tile"):
-				tiles.set_cell(cell, 0, e["cap"] if e.has("cap") and not _solid_tile(rows, cell + Vector2i.UP) else e["tile"])
+				tiles.set_cell(cell, 0, e["cap"] if e.has("cap") and cell.y > 0 and not _solid_tile(rows, cell + Vector2i.UP) else e["tile"])
 				continue
 			if not spawned.has(ch):
 				spawned[ch] = []

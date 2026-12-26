@@ -8,47 +8,47 @@
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="6_pbayl"]
 [ext_resource type="PackedScene" path="res://mechanics/crumbling_platform.tscn" id="7_xh1p7"]
 
-[node name="c0_a09" type="Node2D" unique_id=1714813764]
+[node name="c0_a09" type="Node2D" unique_id=424764783]
 script = ExtResource("1_ad4gf")
 room_id = "c0_a09"
 screens = Vector2i(2, 1)
 
-[node name="Background" type="ColorRect" parent="." unique_id=857780750]
+[node name="Background" type="ColorRect" parent="." unique_id=479255943]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=1083520137]
+[node name="Decor" type="Node2D" parent="." unique_id=685599562]
 process_mode = 3
 process_priority = 100
 texture_repeat = 2
 script = ExtResource("2_015bi")
 style = 7
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1316055204]
+[node name="Back" type="TileMapLayer" parent="." unique_id=1907036723]
 z_index = -2
 tile_set = ExtResource("3_180fm")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=642647483]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1165006569]
 tile_map_data = PackedByteArray("AAAOAAIAAAAGAAAAAAAPAAIAAAAGAAAAAAANAAMAAAAGAAAAAAAOAAMAAAAAAAIAAAAPAAMAAAAAAAIAAAAQAAMAAAAGAAAAAAANAAQAAAAAAAIAAAAOAAQAAAAAAAIAAAAPAAQAAAAAAAIAAAAQAAQAAAAAAAIAAAANAAUAAAAAAAIAAAAOAAUAAAAAAAIAAAAPAAUAAAAAAAIAAAAQAAUAAAAAAAIAAAAgAAUAAAAGAAAAAAAhAAUAAAAGAAAAAAAiAAUAAAAGAAAAAAAjAAUAAAAGAAAAAAAkAAUAAAAGAAAAAAAlAAUAAAAGAAAAAAAmAAUAAAAGAAAAAAAnAAUAAAAGAAAAAAAAAAYAAAAGAAAAAAABAAYAAAAGAAAAAAACAAYAAAAGAAAAAAADAAYAAAAGAAAAAAAEAAYAAAAGAAAAAAAJAAYAAAAGAAAAAAAKAAYAAAAGAAAAAAANAAYAAAAAAAIAAAAOAAYAAAAAAAIAAAAPAAYAAAAAAAIAAAAQAAYAAAAAAAIAAAAfAAYAAAAGAAAAAAAgAAYAAAAAAAIAAAAhAAYAAAAAAAIAAAAiAAYAAAAAAAIAAAAjAAYAAAAAAAIAAAAkAAYAAAAAAAIAAAAlAAYAAAAAAAIAAAAmAAYAAAAAAAIAAAAnAAYAAAAAAAIAAAAAAAcAAAAAAAIAAAABAAcAAAAAAAIAAAACAAcAAAAAAAIAAAADAAcAAAAAAAIAAAAEAAcAAAAAAAIAAAAJAAcAAAAAAAIAAAAKAAcAAAAAAAIAAAANAAcAAAAAAAIAAAAOAAcAAAAAAAIAAAAPAAcAAAAAAAIAAAAfAAcAAAAAAAIAAAAgAAcAAAAAAAIAAAAhAAcAAAAAAAIAAAAiAAcAAAAAAAIAAAAjAAcAAAAAAAIAAAAkAAcAAAAAAAIAAAAlAAcAAAAAAAIAAAAmAAcAAAAAAAIAAAAnAAcAAAAAAAIAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAIAAAACAAgAAAAAAAIAAAADAAgAAAAAAAIAAAAJAAgAAAAAAAIAAAAKAAgAAAAAAAIAAAANAAgAAAAAAAIAAAAOAAgAAAAAAAIAAAAPAAgAAAAAAAIAAAAgAAgAAAAAAAIAAAAhAAgAAAAAAAIAAAAiAAgAAAAAAAIAAAAjAAgAAAAAAAIAAAAkAAgAAAAAAAIAAAAlAAgAAAAAAAIAAAAmAAgAAAAAAAIAAAAnAAgAAAAAAAIAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAACAAkAAAAAAAIAAAADAAkAAAAAAAIAAAAJAAkAAAAAAAIAAAANAAkAAAAAAAIAAAAOAAkAAAAAAAIAAAAPAAkAAAAAAAIAAAAgAAkAAAAAAAIAAAAhAAkAAAAAAAIAAAAiAAkAAAAAAAIAAAAjAAkAAAAAAAIAAAAkAAkAAAAAAAIAAAAlAAkAAAAAAAIAAAAmAAkAAAAAAAIAAAAnAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAAJAAoAAAAAAAIAAAANAAoAAAAAAAIAAAAOAAoAAAAAAAIAAAAhAAoAAAAAAAIAAAAiAAoAAAAAAAIAAAAjAAoAAAAAAAIAAAAkAAoAAAAAAAIAAAAlAAoAAAAAAAIAAAAmAAoAAAAAAAIAAAAnAAoAAAAAAAIAAAA=")
 tile_set = ExtResource("3_180fm")
 
-[node name="Crystal" parent="." unique_id=1982520043 instance=ExtResource("4_13k5j")]
+[node name="Crystal" parent="." unique_id=1268449824 instance=ExtResource("4_13k5j")]
 position = Vector2(376, 40)
 
-[node name="Lantern" type="Node2D" parent="." unique_id=925711473]
+[node name="Lantern" type="Node2D" parent="." unique_id=1661142116]
 position = Vector2(616, 80)
 script = ExtResource("5_kjsxp")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=228391477]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1225817742]
 position = Vector2(24, 87)
 script = ExtResource("6_pbayl")
 
-[node name="Grate" parent="." unique_id=60919987 instance=ExtResource("7_xh1p7")]
+[node name="Grate" parent="." unique_id=1857794197 instance=ExtResource("7_xh1p7")]
 position = Vector2(352, 85)
 
-[node name="Grate2" parent="." unique_id=1299963188 instance=ExtResource("7_xh1p7")]
+[node name="Grate2" parent="." unique_id=891926164 instance=ExtResource("7_xh1p7")]
 position = Vector2(448, 85)

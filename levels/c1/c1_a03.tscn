@@ -11,70 +11,70 @@
 [ext_resource type="PackedScene" path="res://enemies/patrol_guard.tscn" id="9_7x6uj"]
 [ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="10_61n1b"]
 
-[node name="c1_a03" type="Node2D" unique_id=1070218804]
+[node name="c1_a03" type="Node2D" unique_id=1877071636]
 script = ExtResource("1_n1edy")
 room_id = "c1_a03"
 screens = Vector2i(2, 1)
 
-[node name="Background" type="ColorRect" parent="." unique_id=646047859]
+[node name="Background" type="ColorRect" parent="." unique_id=1480060828]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=1357046946]
+[node name="Decor" type="Node2D" parent="." unique_id=1771577820]
 process_mode = 3
 process_priority = 100
 texture_repeat = 2
 script = ExtResource("2_ah33i")
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1173744920]
+[node name="Back" type="TileMapLayer" parent="." unique_id=466007774]
 z_index = -2
 tile_map_data = PackedByteArray("AAAFAAQAAAAAAAEAAAAGAAQAAAAAAAEAAAAHAAQAAAACAAEAAAAIAAQAAAAAAAEAAAAJAAQAAAAAAAEAAAAKAAQAAAAAAAEAAAAFAAUAAAAAAAEAAAAGAAUAAAAAAAEAAAAHAAUAAAAAAAEAAAAIAAUAAAAAAAEAAAAJAAUAAAAAAAEAAAAKAAUAAAAAAAEAAAAFAAYAAAAAAAEAAAAGAAYAAAAAAAEAAAAHAAYAAAAAAAEAAAAIAAYAAAAAAAEAAAAJAAYAAAAEAAEAAAAKAAYAAAAAAAEAAAA=")
 tile_set = ExtResource("3_incca")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1774119093]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=17632486]
 tile_map_data = PackedByteArray("AAAFAAIAAAAEAAAAAAAGAAIAAAAEAAAAAAAHAAIAAAAEAAAAAAAIAAIAAAAEAAAAAAAJAAIAAAAEAAAAAAAKAAIAAAAEAAAAAAAEAAMAAAAEAAAAAAAFAAMAAAAEAAAAAAAGAAMAAAAEAAAAAAAHAAMAAAAEAAAAAAAIAAMAAAAEAAAAAAAJAAMAAAAEAAAAAAAKAAMAAAAEAAAAAAALAAMAAAAEAAAAAAAjAAUAAAAGAAAAAAAkAAUAAAAGAAAAAAAlAAUAAAAGAAAAAAAmAAUAAAAGAAAAAAAnAAUAAAAGAAAAAAAiAAYAAAAGAAAAAAAjAAYAAAAAAAIAAAAkAAYAAAAAAAIAAAAlAAYAAAAAAAIAAAAmAAYAAAAAAAIAAAAnAAYAAAAAAAIAAAAAAAcAAAAGAAAAAAABAAcAAAAGAAAAAAACAAcAAAAGAAAAAAADAAcAAAAGAAAAAAAEAAcAAAAGAAAAAAAFAAcAAAAGAAAAAAAGAAcAAAAGAAAAAAAHAAcAAAAGAAAAAAAIAAcAAAAGAAAAAAAJAAcAAAAGAAAAAAAKAAcAAAAGAAAAAAALAAcAAAAGAAAAAAAMAAcAAAAGAAAAAAAYAAcAAAAGAAAAAAAZAAcAAAAGAAAAAAAaAAcAAAAGAAAAAAAbAAcAAAAGAAAAAAAiAAcAAAAAAAIAAAAjAAcAAAAAAAIAAAAkAAcAAAAAAAIAAAAlAAcAAAAAAAIAAAAmAAcAAAAAAAIAAAAnAAcAAAAAAAIAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAIAAAACAAgAAAAAAAIAAAADAAgAAAAAAAIAAAAEAAgAAAAAAAIAAAAFAAgAAAAAAAIAAAAGAAgAAAAAAAIAAAAHAAgAAAAAAAIAAAAIAAgAAAAAAAIAAAAJAAgAAAAAAAIAAAAKAAgAAAAAAAIAAAALAAgAAAAAAAIAAAAMAAgAAAAAAAIAAAANAAgAAAAGAAAAAAAXAAgAAAAGAAAAAAAYAAgAAAAAAAIAAAAZAAgAAAAAAAIAAAAaAAgAAAAAAAIAAAAbAAgAAAAAAAIAAAAjAAgAAAAAAAIAAAAkAAgAAAAAAAIAAAAlAAgAAAAAAAIAAAAmAAgAAAAAAAIAAAAnAAgAAAAAAAIAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAACAAkAAAAAAAIAAAADAAkAAAAAAAIAAAAEAAkAAAAAAAIAAAAFAAkAAAAAAAIAAAAGAAkAAAAAAAIAAAAHAAkAAAAAAAIAAAAIAAkAAAAAAAIAAAAJAAkAAAAAAAIAAAAKAAkAAAAAAAIAAAALAAkAAAAAAAIAAAAMAAkAAAAAAAIAAAANAAkAAAAAAAIAAAAXAAkAAAAAAAIAAAAYAAkAAAAAAAIAAAAZAAkAAAAAAAIAAAAaAAkAAAAAAAIAAAAbAAkAAAAAAAIAAAAjAAkAAAAAAAIAAAAkAAkAAAAAAAIAAAAlAAkAAAAAAAIAAAAmAAkAAAAAAAIAAAAnAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAADAAoAAAAAAAIAAAAEAAoAAAAAAAIAAAAFAAoAAAAAAAIAAAAGAAoAAAAAAAIAAAAHAAoAAAAAAAIAAAAIAAoAAAAAAAIAAAAJAAoAAAAAAAIAAAAKAAoAAAAAAAIAAAALAAoAAAAAAAIAAAAMAAoAAAAAAAIAAAANAAoAAAAAAAIAAAAOAAoAAAAGAAAAAAAPAAoAAAAGAAAAAAAQAAoAAAAGAAAAAAARAAoAAAAGAAAAAAASAAoAAAAGAAAAAAATAAoAAAAGAAAAAAAUAAoAAAAGAAAAAAAVAAoAAAAGAAAAAAAWAAoAAAAGAAAAAAAXAAoAAAAAAAIAAAAYAAoAAAAAAAIAAAAZAAoAAAAAAAIAAAAaAAoAAAAAAAIAAAAbAAoAAAAAAAIAAAAcAAoAAAAFAAAAAAAdAAoAAAAFAAAAAAAeAAoAAAAFAAAAAAAfAAoAAAAFAAAAAAAgAAoAAAAFAAAAAAAhAAoAAAAFAAAAAAAiAAoAAAAFAAAAAAAjAAoAAAAAAAIAAAAkAAoAAAAAAAIAAAAlAAoAAAAAAAIAAAAmAAoAAAAAAAIAAAAnAAoAAAAAAAIAAAA=")
 tile_set = ExtResource("3_incca")
 
-[node name="Antenna" type="Node2D" parent="." unique_id=241835498]
+[node name="Antenna" type="Node2D" parent="." unique_id=1280439387]
 position = Vector2(120, 32)
 script = ExtResource("4_4n8kl")
 kind = 2
 
-[node name="Lantern" type="Node2D" parent="." unique_id=79246844]
+[node name="Lantern" type="Node2D" parent="." unique_id=1937661672]
 position = Vector2(600, 80)
 script = ExtResource("4_4n8kl")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1063837816]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=378770761]
 position = Vector2(24, 103)
 script = ExtResource("5_tv843")
 
-[node name="Chest" parent="." unique_id=203231356 instance=ExtResource("6_4fpiq")]
+[node name="Chest" parent="." unique_id=125290707 instance=ExtResource("6_4fpiq")]
 position = Vector2(104, 102)
 initial_items = Array[String](["wrench", "health_pack"])
 
-[node name="Lantern2" type="Node2D" parent="." unique_id=1456953192]
+[node name="Lantern2" type="Node2D" parent="." unique_id=1770687008]
 position = Vector2(200, 112)
 script = ExtResource("4_4n8kl")
 
-[node name="Spring" parent="." unique_id=188169108 instance=ExtResource("7_eao60")]
+[node name="Spring" parent="." unique_id=825016924 instance=ExtResource("7_eao60")]
 position = Vector2(424, 112)
 
-[node name="Crystal" parent="." unique_id=135957549 instance=ExtResource("8_odmge")]
+[node name="Crystal" parent="." unique_id=350353765 instance=ExtResource("8_odmge")]
 position = Vector2(520, 120)
 
-[node name="Blight" type="Node2D" parent="." unique_id=1291481276]
+[node name="Blight" type="Node2D" parent="." unique_id=1295571537]
 position = Vector2(264, 160)
 script = ExtResource("4_4n8kl")
 kind = 4
 
-[node name="Guard" parent="." unique_id=967247751 instance=ExtResource("9_7x6uj")]
+[node name="Guard" parent="." unique_id=2099067052 instance=ExtResource("9_7x6uj")]
 position = Vector2(312, 148)
 
-[node name="Spikes" type="Area2D" parent="." unique_id=920495193]
+[node name="Spikes" type="Area2D" parent="." unique_id=1908779663]
 position = Vector2(448, 160)
 script = ExtResource("10_61n1b")
 count = 7

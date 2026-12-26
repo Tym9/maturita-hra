@@ -12,76 +12,76 @@
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="10_s6p2b"]
 [ext_resource type="PackedScene" path="res://level_end.tscn" id="11_gg8p2"]
 
-[node name="c1_c05" type="Node2D" unique_id=1997289552]
+[node name="c1_c05" type="Node2D" unique_id=1059753297]
 script = ExtResource("1_r1rcp")
 room_id = "c1_c05"
 screens = Vector2i(2, 1)
 
-[node name="Background" type="ColorRect" parent="." unique_id=623211794]
+[node name="Background" type="ColorRect" parent="." unique_id=78579116]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=1541749055]
+[node name="Decor" type="Node2D" parent="." unique_id=1720127842]
 process_mode = 3
 process_priority = 100
 texture_repeat = 2
 script = ExtResource("2_ublg2")
 burning = true
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=439785893]
+[node name="Back" type="TileMapLayer" parent="." unique_id=507976905]
 z_index = -2
 tile_map_data = PackedByteArray("AAAXAAIAAAAAAAEAAAAYAAIAAAAAAAEAAAAXAAMAAAAAAAEAAAAXAAQAAAAAAAEAAAAbAAUAAAAAAAEAAAAeAAUAAAAAAAEAAAAiAAUAAAAAAAEAAAAMAAYAAAACAAEAAAAXAAYAAAADAAEAAAAbAAYAAAAAAAEAAAAeAAYAAAAAAAEAAAAiAAYAAAAAAAEAAAAbAAcAAAAAAAEAAAAeAAcAAAAAAAEAAAAiAAcAAAAAAAEAAAAGAAgAAAACAAEAAAANAAgAAAADAAEAAAAXAAgAAAACAAEAAAAbAAgAAAAAAAEAAAAeAAgAAAAAAAEAAAA=")
 tile_set = ExtResource("3_y0pii")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=93002561]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1822268709]
 tile_map_data = PackedByteArray("AAAXAAEAAAACAAAAAAAYAAEAAAACAAAAAAAZAAEAAAACAAAAAAAaAAQAAAACAAAAAAAbAAQAAAACAAAAAAAcAAQAAAACAAAAAAAdAAQAAAACAAAAAAAeAAQAAAACAAAAAAAhAAQAAAACAAAAAAAiAAQAAAACAAAAAAAjAAQAAAACAAAAAAAkAAQAAAACAAAAAAAKAAUAAAAEAAAAAAALAAUAAAAEAAAAAAAMAAUAAAAEAAAAAAANAAUAAAAEAAAAAAAOAAUAAAAEAAAAAAAPAAUAAAAEAAAAAAAVAAUAAAAEAAAAAAAWAAUAAAAEAAAAAAAXAAUAAAAEAAAAAAAYAAUAAAAEAAAAAAAZAAUAAAAEAAAAAAAaAAUAAAAEAAAAAAAKAAYAAAADAAAAAAALAAYAAAADAAAAAAANAAYAAAADAAAAAAAOAAYAAAADAAAAAAAPAAYAAAADAAAAAAAVAAYAAAADAAAAAAAWAAYAAAADAAAAAAAYAAYAAAADAAAAAAAZAAYAAAADAAAAAAAaAAYAAAADAAAAAAAEAAcAAAAEAAAAAAAFAAcAAAAEAAAAAAAGAAcAAAAEAAAAAAAHAAcAAAAEAAAAAAAKAAcAAAADAAAAAAALAAcAAAADAAAAAAAMAAcAAAADAAAAAAANAAcAAAADAAAAAAAOAAcAAAADAAAAAAAPAAcAAAADAAAAAAAVAAcAAAADAAAAAAAWAAcAAAADAAAAAAAXAAcAAAADAAAAAAAYAAcAAAADAAAAAAAZAAcAAAADAAAAAAAaAAcAAAADAAAAAAAAAAgAAAAGAAAAAAABAAgAAAAGAAAAAAACAAgAAAAGAAAAAAADAAgAAAAGAAAAAAAEAAgAAAADAAAAAAAFAAgAAAADAAAAAAAHAAgAAAADAAAAAAAKAAgAAAADAAAAAAALAAgAAAADAAAAAAAMAAgAAAADAAAAAAAOAAgAAAADAAAAAAAPAAgAAAADAAAAAAAVAAgAAAADAAAAAAAWAAgAAAADAAAAAAAYAAgAAAADAAAAAAAZAAgAAAADAAAAAAAaAAgAAAADAAAAAAAhAAgAAAAGAAAAAAAiAAgAAAAGAAAAAAAjAAgAAAAGAAAAAAAkAAgAAAAGAAAAAAAlAAgAAAAGAAAAAAAmAAgAAAAGAAAAAAAnAAgAAAAGAAAAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAACAAkAAAAAAAIAAAADAAkAAAAAAAIAAAAEAAkAAAADAAAAAAAFAAkAAAADAAAAAAAGAAkAAAADAAAAAAAHAAkAAAADAAAAAAAKAAkAAAADAAAAAAALAAkAAAADAAAAAAAMAAkAAAADAAAAAAANAAkAAAADAAAAAAAOAAkAAAADAAAAAAAPAAkAAAADAAAAAAAVAAkAAAADAAAAAAAWAAkAAAADAAAAAAAXAAkAAAADAAAAAAAYAAkAAAADAAAAAAAZAAkAAAADAAAAAAAaAAkAAAADAAAAAAAiAAkAAAAAAAIAAAAjAAkAAAAAAAIAAAAkAAkAAAAAAAIAAAAlAAkAAAAAAAIAAAAmAAkAAAAAAAIAAAAnAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAADAAoAAAAAAAIAAAAEAAoAAAADAAAAAAAFAAoAAAADAAAAAAAGAAoAAAADAAAAAAAHAAoAAAADAAAAAAAKAAoAAAADAAAAAAALAAoAAAADAAAAAAAMAAoAAAADAAAAAAANAAoAAAADAAAAAAAOAAoAAAADAAAAAAAPAAoAAAADAAAAAAAVAAoAAAADAAAAAAAWAAoAAAADAAAAAAAXAAoAAAADAAAAAAAYAAoAAAADAAAAAAAZAAoAAAADAAAAAAAaAAoAAAADAAAAAAAiAAoAAAAAAAIAAAAjAAoAAAAAAAIAAAAkAAoAAAAAAAIAAAAlAAoAAAAAAAIAAAAmAAoAAAAAAAIAAAAnAAoAAAAAAAIAAAA=")
 tile_set = ExtResource("3_y0pii")
 
-[node name="Rock" parent="." unique_id=1826635243 instance=ExtResource("4_eu2fb")]
+[node name="Rock" parent="." unique_id=2143326086 instance=ExtResource("4_eu2fb")]
 position = Vector2(392, 32)
 
-[node name="Fire" type="Node2D" parent="." unique_id=396169074]
+[node name="Fire" type="Node2D" parent="." unique_id=976695833]
 position = Vector2(456, 64)
 script = ExtResource("5_sy8bb")
 kind = 6
 
-[node name="Crystal" parent="." unique_id=1208051427 instance=ExtResource("6_y2thq")]
+[node name="Crystal" parent="." unique_id=985033886 instance=ExtResource("6_y2thq")]
 position = Vector2(568, 56)
 
-[node name="Guard" parent="." unique_id=1159064460 instance=ExtResource("7_x0owb")]
+[node name="Guard" parent="." unique_id=524849309 instance=ExtResource("7_x0owb")]
 position = Vector2(200, 68)
 
-[node name="Fire2" type="Node2D" parent="." unique_id=82390658]
+[node name="Fire2" type="Node2D" parent="." unique_id=1288804097]
 position = Vector2(232, 80)
 script = ExtResource("5_sy8bb")
 kind = 6
 
-[node name="Vent" parent="." unique_id=1425579509 instance=ExtResource("8_u7bvl")]
+[node name="Vent" parent="." unique_id=811105605 instance=ExtResource("8_u7bvl")]
 position = Vector2(88, 112)
 
-[node name="Grate" parent="." unique_id=270876807 instance=ExtResource("9_l5ktq")]
+[node name="Grate" parent="." unique_id=633651781 instance=ExtResource("9_l5ktq")]
 position = Vector2(288, 101)
 
-[node name="Grate2" parent="." unique_id=405091768 instance=ExtResource("9_l5ktq")]
+[node name="Grate2" parent="." unique_id=1182691094 instance=ExtResource("9_l5ktq")]
 position = Vector2(528, 101)
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=532927231]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=183123402]
 position = Vector2(24, 119)
 script = ExtResource("10_s6p2b")
 
-[node name="Lantern" type="Node2D" parent="." unique_id=1822437730]
+[node name="Lantern" type="Node2D" parent="." unique_id=1998030383]
 position = Vector2(56, 128)
 script = ExtResource("5_sy8bb")
 
-[node name="Lantern2" type="Node2D" parent="." unique_id=1049874952]
+[node name="Lantern2" type="Node2D" parent="." unique_id=1239948381]
 position = Vector2(584, 128)
 script = ExtResource("5_sy8bb")
 
-[node name="LevelEnd" parent="." unique_id=1406560734 instance=ExtResource("11_gg8p2")]
+[node name="LevelEnd" parent="." unique_id=1302738477 instance=ExtResource("11_gg8p2")]
 position = Vector2(616, 120)
 stage_title = "KAPITOLA 1: ZÁKLADNA ODBOJE"
 max_stage_crystals = 7

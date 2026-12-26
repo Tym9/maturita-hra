@@ -8,47 +8,47 @@
 [ext_resource type="Script" path="res://mechanics/guidepost.gd" id="6_ai7tx"]
 [ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="7_5vn65"]
 
-[node name="c0_a02" type="Node2D" unique_id=2020528282]
+[node name="c0_a02" type="Node2D" unique_id=491221463]
 script = ExtResource("1_ggvs3")
 room_id = "c0_a02"
 
-[node name="Background" type="ColorRect" parent="." unique_id=233999973]
+[node name="Background" type="ColorRect" parent="." unique_id=1493594293]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=2132673405]
+[node name="Decor" type="Node2D" parent="." unique_id=50030943]
 process_mode = 3
 process_priority = 100
 texture_repeat = 2
 script = ExtResource("2_korlb")
 style = 7
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1391807749]
+[node name="Back" type="TileMapLayer" parent="." unique_id=817669385]
 z_index = -2
 tile_set = ExtResource("3_hjwvq")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1733742066]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=77694890]
 tile_map_data = PackedByteArray("AAAOAAUAAAAGAAAAAAAPAAUAAAAGAAAAAAAQAAUAAAAGAAAAAAARAAUAAAAGAAAAAAASAAUAAAAGAAAAAAATAAUAAAAGAAAAAAAAAAYAAAAGAAAAAAABAAYAAAAGAAAAAAACAAYAAAAGAAAAAAADAAYAAAAGAAAAAAAEAAYAAAAGAAAAAAAIAAYAAAAGAAAAAAAJAAYAAAAGAAAAAAAKAAYAAAAGAAAAAAAOAAYAAAAAAAIAAAAPAAYAAAAAAAIAAAAQAAYAAAAAAAIAAAARAAYAAAAAAAIAAAASAAYAAAAAAAIAAAATAAYAAAAAAAIAAAAAAAcAAAAAAAIAAAABAAcAAAAAAAIAAAACAAcAAAAAAAIAAAADAAcAAAAAAAIAAAAEAAcAAAAAAAIAAAAIAAcAAAAAAAIAAAAJAAcAAAAAAAIAAAAKAAcAAAAAAAIAAAAOAAcAAAAAAAIAAAAPAAcAAAAAAAIAAAAQAAcAAAAAAAIAAAARAAcAAAAAAAIAAAASAAcAAAAAAAIAAAATAAcAAAAAAAIAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAIAAAACAAgAAAAAAAIAAAADAAgAAAAAAAIAAAAEAAgAAAAAAAIAAAAIAAgAAAAAAAIAAAAJAAgAAAAAAAIAAAAKAAgAAAAAAAIAAAALAAgAAAAGAAAAAAAMAAgAAAAGAAAAAAANAAgAAAAGAAAAAAAOAAgAAAAAAAIAAAAPAAgAAAAAAAIAAAAQAAgAAAAAAAIAAAARAAgAAAAAAAIAAAASAAgAAAAAAAIAAAATAAgAAAAAAAIAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAACAAkAAAAAAAIAAAADAAkAAAAAAAIAAAAJAAkAAAAAAAIAAAAKAAkAAAAAAAIAAAALAAkAAAAAAAIAAAAMAAkAAAAAAAIAAAANAAkAAAAAAAIAAAAOAAkAAAAAAAIAAAAPAAkAAAAAAAIAAAAQAAkAAAAAAAIAAAARAAkAAAAAAAIAAAASAAkAAAAAAAIAAAATAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAAJAAoAAAAAAAIAAAAKAAoAAAAAAAIAAAALAAoAAAAAAAIAAAAMAAoAAAAAAAIAAAANAAoAAAAAAAIAAAAOAAoAAAAAAAIAAAAPAAoAAAAAAAIAAAAQAAoAAAAAAAIAAAARAAoAAAAAAAIAAAASAAoAAAAAAAIAAAATAAoAAAAAAAIAAAA=")
 tile_set = ExtResource("3_hjwvq")
 
-[node name="DeadTree" type="Node2D" parent="." unique_id=664267874]
+[node name="DeadTree" type="Node2D" parent="." unique_id=580109750]
 position = Vector2(248, 80)
 script = ExtResource("4_ph207")
 kind = 3
 
-[node name="Lantern" type="Node2D" parent="." unique_id=1076283276]
+[node name="Lantern" type="Node2D" parent="." unique_id=449065853]
 position = Vector2(296, 80)
 script = ExtResource("4_ph207")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=725504797]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1860510606]
 position = Vector2(24, 87)
 script = ExtResource("5_8y5b5")
 
-[node name="Sign" type="Node2D" parent="." unique_id=1708598464]
+[node name="Sign" type="Node2D" parent="." unique_id=1430863302]
 position = Vector2(56, 96)
 script = ExtResource("6_ai7tx")
 key_text = "!"
@@ -58,7 +58,7 @@ pad_key = "!"
 pad_text = "Propast i BODÁKY zabíjejí.
 Začneš znovu na kraji místnosti."
 
-[node name="Spikes" type="Area2D" parent="." unique_id=1403371009]
+[node name="Spikes" type="Area2D" parent="." unique_id=1650691010]
 position = Vector2(176, 128)
 script = ExtResource("7_5vn65")
 count = 3

@@ -8,54 +8,57 @@
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="6_oa6sh"]
 [ext_resource type="PackedScene" path="res://mechanics/crystal_spikes.tscn" id="7_v2v86"]
 
-[node name="c2_a03" type="Node2D" unique_id=1790905299]
+[node name="c2_a03" type="Node2D" unique_id=110093486]
 script = ExtResource("1_jrbog")
 room_id = "c2_a03"
 
-[node name="Background" type="ColorRect" parent="." unique_id=827327123]
+[node name="Background" type="ColorRect" parent="." unique_id=219346365]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=57097062]
+[node name="Decor" type="Node2D" parent="." unique_id=522926910]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
 script = ExtResource("2_c2kct")
 style = 1
 altitude = true
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=713428961]
+[node name="Back" type="TileMapLayer" parent="." unique_id=2098269651]
 z_index = -2
 tile_set = ExtResource("3_0sqq2")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=20330145]
-tile_map_data = PackedByteArray("AAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAALAAcAAAAGAAAAAAAMAAcAAAAGAAAAAAANAAcAAAAGAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAAJAAkAAAAGAAAAAAAKAAkAAAAGAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAFAAAAAAAPAAoAAAAFAAAAAAAQAAoAAAAFAAAAAAARAAoAAAAFAAAAAAASAAoAAAAFAAAAAAATAAoAAAAFAAAAAAA=")
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1054835682]
+tile_map_data = PackedByteArray("AAARAAAAAAAAAAIAAAASAAAAAAAAAAIAAAATAAAAAAAAAAIAAAARAAEAAAAAAAIAAAASAAEAAAAAAAIAAAATAAEAAAAAAAIAAAAAAAIAAAAGAAAAAAASAAIAAAAAAAIAAAATAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAASAAMAAAAAAAIAAAATAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAABAAQAAAAGAAAAAAATAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAABAAUAAAAAAAIAAAAAAAYAAAAAAAIAAAABAAYAAAAAAAIAAAACAAYAAAAGAAAAAAAAAAcAAAAAAAIAAAABAAcAAAAAAAIAAAACAAcAAAAAAAIAAAALAAcAAAAGAAAAAAAMAAcAAAAGAAAAAAANAAcAAAAGAAAAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAIAAAALAAgAAAAAAAIAAAAMAAgAAAAAAAIAAAANAAgAAAAAAAIAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAAIAAkAAAAGAAAAAAAJAAkAAAAGAAAAAAAKAAkAAAAGAAAAAAALAAkAAAAAAAIAAAAMAAkAAAAAAAIAAAANAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAGAAAAAAAGAAoAAAAGAAAAAAAHAAoAAAAGAAAAAAAIAAoAAAAAAAIAAAAJAAoAAAAAAAIAAAAKAAoAAAAAAAIAAAALAAoAAAAAAAIAAAAMAAoAAAAAAAIAAAANAAoAAAAAAAIAAAAOAAoAAAAFAAAAAAAPAAoAAAAFAAAAAAAQAAoAAAAFAAAAAAARAAoAAAAFAAAAAAASAAoAAAAFAAAAAAATAAoAAAAFAAAAAAA=")
 tile_set = ExtResource("3_0sqq2")
 
-[node name="Lantern" type="Node2D" parent="." unique_id=1955546237]
-position = Vector2(168, 144)
+[node name="Lantern" type="Node2D" parent="." unique_id=1157590699]
+position = Vector2(152, 144)
 script = ExtResource("4_hxv6k")
 
-[node name="DeadTree" type="Node2D" parent="." unique_id=271167029]
+[node name="DeadTree" type="Node2D" parent="." unique_id=275368847]
 position = Vector2(40, 160)
 script = ExtResource("4_hxv6k")
 kind = 3
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1084025513]
-position = Vector2(120, 151)
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=107838372]
+position = Vector2(104, 151)
 script = ExtResource("5_xjd7b")
 
-[node name="Event" parent="." unique_id=30498907 instance=ExtResource("6_oa6sh")]
-position = Vector2(136, 128)
+[node name="Event" parent="." unique_id=2048600191 instance=ExtResource("6_oa6sh")]
+position = Vector2(120, 128)
 speaker_name = "Zpěv krystalů"
 dialogue_pages = Array[String](["Z praskliny zní tichá melodie. Je slabá, jako by šla z velké hloubky.", "Tu písničku znáš. Zpívala ti ji Nela."])
 
-[node name="CrystalSpikes" parent="." unique_id=33851298 instance=ExtResource("7_v2v86")]
+[node name="CrystalSpikes" parent="." unique_id=730614272 instance=ExtResource("7_v2v86")]
 position = Vector2(264, 160)
 count = 3
 
-[node name="Blight" type="Node2D" parent="." unique_id=990186489]
+[node name="Blight" type="Node2D" parent="." unique_id=141376861]
 position = Vector2(296, 160)
 script = ExtResource("4_hxv6k")
 kind = 4

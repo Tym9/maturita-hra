@@ -1,62 +1,60 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://mechanics/room.gd" id="1_1phch"]
-[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_t71tm"]
-[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_ega5b"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_il4nv"]
-[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_1os75"]
-[ext_resource type="PackedScene" path="res://npc/tobi.tscn" id="6_k4eie"]
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_t1dyp"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_1phch"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_t71tm"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_ega5b"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_il4nv"]
+[ext_resource type="PackedScene" path="res://npc/tobi.tscn" id="6_1os75"]
 
-[node name="c2_a07" type="Node2D" unique_id=195579345]
-script = ExtResource("1_1phch")
+[node name="c2_a07" type="Node2D" unique_id=387119790]
+script = ExtResource("1_t1dyp")
 room_id = "c2_a07"
 
-[node name="Background" type="ColorRect" parent="." unique_id=2102930270]
+[node name="Background" type="ColorRect" parent="." unique_id=1865390767]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=1925424338]
-script = ExtResource("2_t71tm")
+[node name="Decor" type="Node2D" parent="." unique_id=1824718063]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
+script = ExtResource("2_1phch")
 style = 1
 altitude = true
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=687876673]
+[node name="Back" type="TileMapLayer" parent="." unique_id=1277849757]
 z_index = -2
 tile_map_data = PackedByteArray("AAAKAAYAAAAAAAEAAAALAAYAAAAAAAEAAAAMAAYAAAAAAAEAAAANAAYAAAAAAAEAAAAOAAYAAAAAAAEAAAAPAAYAAAAAAAEAAAAQAAYAAAAAAAEAAAAKAAcAAAAAAAEAAAALAAcAAAAAAAEAAAAMAAcAAAADAAEAAAANAAcAAAAAAAEAAAAOAAcAAAAAAAEAAAAPAAcAAAACAAEAAAAQAAcAAAAAAAEAAAAKAAgAAAAAAAEAAAALAAgAAAADAAEAAAAMAAgAAAAAAAEAAAANAAgAAAAAAAEAAAAOAAgAAAAAAAEAAAAPAAgAAAAAAAEAAAAQAAgAAAAAAAEAAAAJAAkAAAAAAAEAAAAKAAkAAAAAAAEAAAALAAkAAAAAAAEAAAAMAAkAAAAAAAEAAAANAAkAAAAAAAEAAAAOAAkAAAAEAAEAAAAPAAkAAAAAAAEAAAAQAAkAAAAAAAEAAAA=")
-tile_set = ExtResource("3_ega5b")
+tile_set = ExtResource("3_t71tm")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1744871961]
-tile_map_data = PackedByteArray("AAAQAAIAAAAHAAAAAAAMAAMAAAAEAAAAAAANAAMAAAAEAAAAAAAOAAMAAAAEAAAAAAAQAAMAAAAHAAAAAAAAAAQAAAAAAAAAAAALAAQAAAAEAAAAAAAMAAQAAAAEAAAAAAANAAQAAAAEAAAAAAAOAAQAAAAEAAAAAAAPAAQAAAAEAAAAAAAQAAQAAAAHAAAAAAAAAAUAAAAAAAAAAAAJAAUAAAAEAAAAAAAKAAUAAAAEAAAAAAALAAUAAAAEAAAAAAAMAAUAAAAEAAAAAAANAAUAAAAEAAAAAAAOAAUAAAAEAAAAAAAPAAUAAAAEAAAAAAAQAAUAAAAEAAAAAAARAAUAAAAEAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAFAAAAAAARAAoAAAAFAAAAAAASAAoAAAAFAAAAAAATAAoAAAAAAAAAAAA=")
-tile_set = ExtResource("3_ega5b")
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1489017653]
+tile_map_data = PackedByteArray("AAAQAAIAAAAHAAAAAAAMAAMAAAAEAAAAAAANAAMAAAAEAAAAAAAOAAMAAAAEAAAAAAAQAAMAAAAHAAAAAAAAAAQAAAAGAAAAAAALAAQAAAAEAAAAAAAMAAQAAAAEAAAAAAANAAQAAAAEAAAAAAAOAAQAAAAEAAAAAAAPAAQAAAAEAAAAAAAQAAQAAAAHAAAAAAAAAAUAAAAAAAIAAAABAAUAAAAGAAAAAAAJAAUAAAAEAAAAAAAKAAUAAAAEAAAAAAALAAUAAAAEAAAAAAAMAAUAAAAEAAAAAAANAAUAAAAEAAAAAAAOAAUAAAAEAAAAAAAPAAUAAAAEAAAAAAAQAAUAAAAEAAAAAAARAAUAAAAEAAAAAAAAAAYAAAAAAAIAAAABAAYAAAAAAAIAAAAAAAcAAAAAAAIAAAAAAAgAAAAAAAIAAAAAAAkAAAAAAAIAAAABAAkAAAAGAAAAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAGAAAAAAAGAAoAAAAGAAAAAAAHAAoAAAAGAAAAAAAIAAoAAAAGAAAAAAAJAAoAAAAGAAAAAAAKAAoAAAAGAAAAAAALAAoAAAAGAAAAAAAMAAoAAAAGAAAAAAANAAoAAAAGAAAAAAAOAAoAAAAGAAAAAAAPAAoAAAAFAAAAAAAQAAoAAAAFAAAAAAARAAoAAAAFAAAAAAASAAoAAAAGAAAAAAATAAoAAAAGAAAAAAA=")
+tile_set = ExtResource("3_t71tm")
 
-[node name="Blight" type="Node2D" parent="." unique_id=970635829]
-position = Vector2(24, 160)
-script = ExtResource("4_il4nv")
-kind = 4
-
-[node name="DeadTree" type="Node2D" parent="." unique_id=480914824]
+[node name="DeadTree" type="Node2D" parent="." unique_id=984818717]
 position = Vector2(40, 160)
-script = ExtResource("4_il4nv")
+script = ExtResource("4_ega5b")
 kind = 3
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=307645644]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1343052774]
 position = Vector2(120, 151)
-script = ExtResource("5_1os75")
+script = ExtResource("5_il4nv")
 
-[node name="Tobi" parent="." unique_id=607220811 instance=ExtResource("6_k4eie")]
+[node name="Tobi" parent="." unique_id=1949617304 instance=ExtResource("6_1os75")]
 position = Vector2(136, 152)
 dialogue_pages = Array[String](["Ty nejsi od korporace? Uf... Táta říkal, ať nikomu neotvírám.", "Ulice jsou zavalené krystaly a hlídají je stráže. Nahoru se dostaneš jen po střechách!", "Babička Elda je úplně nahoře ve zvonici. Ta ví, kudy dál na horu."])
 repeat_dialogue_pages = Array[String](["Po střechách nahoru! A pozor na komíny, ty syčí."])
 
-[node name="Blight2" type="Node2D" parent="." unique_id=36978919]
+[node name="Blight" type="Node2D" parent="." unique_id=1431783901]
 position = Vector2(152, 160)
-script = ExtResource("4_il4nv")
+script = ExtResource("4_ega5b")
 kind = 4
 
-[node name="Lantern" type="Node2D" parent="." unique_id=883665928]
+[node name="Lantern" type="Node2D" parent="." unique_id=808197987]
 position = Vector2(296, 160)
-script = ExtResource("4_il4nv")
+script = ExtResource("4_ega5b")

@@ -5,7 +5,8 @@ The mountain begins above the resistance ravine. Smallville clings to its lower 
 - **Kit:** run, jump, double jump (DJ), wall climb/jump (8 s stamina), wrench. No dash, no hook.
 - **New here:** crystal spikes (a03), drone (d02). Develops: grates (hay bales, crumbling roofs, beams), falling rocks (cliffs, chimneys), steam vents (chimneys), guards, turrets, springs (rare: a DIY hay-cart catapult at most).
 - **Signature:** **the climb.** Travel is ↑ and →: rooms are entered from the bottom or the left and left through the top or the right. Wall climbing and wall jumps are the core verb, then roof-to-roof jumps and beams.
-- **Look:** terraces and cliffs `#` stone, `_` ground, `%` blight soil; houses `W` planks, `R` roofs, `&` brick (chimneys, church), back facades `w q o b d` (`b` boarded often), `k` dark rock behind cliffs. Decor `y` dead trees, `x` blight crystals, `p` corp pylons, `l` lanterns (few, dim). Leave air `.` where the sky should show — the backdrop sinks as you climb (altitude), so high rooms are mostly sky. Every room shows the damage.
+- **Redrawn (2026-12-26, user request):** same rooms, exits, story and crystals, new shapes in the c4+ style: natural rock `j` with overhangs instead of stone slabs, open sky, houses cut open (back walls inside, solid roof and front wall) instead of solid plank blocks, `k` back rock in every cellar.
+- **Look:** terraces and cliffs `j` natural rock (`#` only for dry-stone walls and gravestones), `%` blight soil; houses `W` planks, `R` roofs, `&` brick (chimneys, church), back facades `w q o b d` (`b` boarded often), `k` dark rock behind cliffs. Decor `y` dead trees, `x` blight crystals, `p` corp pylons, `l` lanterns (few, dim). Leave air `.` where the sky should show — the backdrop sinks as you climb (altitude), so high rooms are mostly sky. Every room shows the damage.
 - **Rules:** LEVEL_DESIGN §1–2, §5, ASCII format §6. Crystals: 12, route types never repeat back to back.
 
 ## Celeste rules for this chapter (read before drawing)
@@ -115,184 +116,184 @@ Travel: ↑ and → only; the chapter climbs 20 screens.
 ### c2_a01 — foot of the mountain
 ```
    0123456789012345678901234567890123456789
-10 ........................................
- 9 ........................................
- 8 ........................................
- 7 #.......................................
- 6 #.......................................
- 5 ##......................................
- 4 ##....................y.................
- 3 ##........y.........______..............
- 2 #......._____.......######..............
- 1 #l@.y.!.#####..x..__######_____.x.xl.p..
- 0 ________#####_____#############%%%%_____
+10 jjj............................jjjjjjjjj
+ 9 jjj..............................jjjjjjj
+ 8 jj................................jjjjjj
+ 7 j....................................jjj
+ 6 ........................................
+ 5 .........................y..............
+ 4 ........................jjjjj...........
+ 3 .............y........jjjjjjjjj.........
+ 2 ...........#jjjj#....jjjjjjjjjjj........
+ 1 .l@.y.!....#jjjj#..x.jjjjjjjjjjjj..xl.p.
+ 0 jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj%%%jjj
 ```
 ```props
 room checkpoint = true
 ! speaker_name = "Úpatí hory"
 ! dialogue_pages = Array[String](["Stezka z rokle se zvedá do svahů hory. Na terasách nad námi leží Smallville — a ještě výš, schované ve smogu, Parní město korporace.", "Pole jsou šedá a mrtvá. Z prasklin v kamenných zídkách prorůstají fialové krystaly."])
 ```
-- Start ledge cols 0-7 h1 (`@` col 2); terraces h3 (cols 8-12), h4 (cols 20-25), h2 (cols 26-30): every rise is 1-2, one drop of 2-3. Exit R at h1 (rows 1-4 open) onto the far ledge cols 31-39 (blight patch, pylon).
-- Open sky above; dead orchard (`y`), blight (`%`, `x`) and a corp pylon show the damage.
+- First terraces: a dry-stone field, then the first real rock; every rise is 1-2. Exit R at h1.
 
 ### c2_a02 — terrace climb
 ```
    01234567890123456789
-21 ###...##############
-20 ##...............###
-19 ...................#
-18 ................C..#
-17 .....l.......#######
-16 ________.....#######
-15 ########...........#
-14 ########............
-13 ########............
-12 ########....p....x..
-11 ########...____%%%%#
-10 ########...#########
- 9 ########...#########
- 8 ########...#########
- 7 .kkkkkkk...#########
- 6 .kkkkkkk.xx#########
- 5 .kkkkkkk___#########
- 4 .kkkkkkk############
- 3 .kkkkkkk############
- 2 .kkkkk==############
- 1 .l@kykkk############
- 0 ####################
+21 jjj...jjjjjjjjjjjjjj
+20 jj......jjjjjjjjjjjj
+19 jj................jj
+18 j................C.j
+17 j...............jjjj
+16 jj.l...........jjjjj
+15 jjjjjjj.........jjjj
+14 jjjjjj..............
+13 jjjjjj..............
+12 jjjjjj.......p...x..
+11 jjjjjj.....jjjj%%%%%
+10 jjjjj......jjjjjjjjj
+ 9 jjjj........jjjjjjjj
+ 8 jjjj.........jjjjjjj
+ 7 jjj....y......jjjjjj
+ 6 jjj...jjjjjjjjjjjjjj
+ 5 .......jjjjjjjjjjjjj
+ 4 ........jjjjjjjjjjjj
+ 3 ..........jjjjjjjjjj
+ 2 ...jjj......jjjjjjjj
+ 1 .@.jjj..l...jjjjjjjj
+ 0 jjjjjjjjjjjjjjjjjjjj
 ```
-- Entry L at h1 (alcove cols 0-7, hay grate step at h3), exit through the top row cols 3-5 (a03 floor hole cols 3-5). Climb: face col 8 up to T1 h6 (cols 8-10, wall-jump shaft cols 8-10), C face up to T2 h12 (cols 11-14 rest), leap left onto B face col 7, T3 h17 (cols 0-7) under the hole. A fall always lands on T1/T2/floor, never on spikes.
-- Skill crystal: the shelf (cols 13-19, h18) overhangs T2; from T2 col 12 double-jump up the shelf end and climb its 2-row face. Visible from T2.
+- Rock step h3, hanging ledge h7, terrace h12, leap left to the ledge h16 under the hole (cols 3-5). Every fall lands on an earlier ledge, never on spikes.
+- Skill crystal: the lip over the terrace (h18): double-jump at its nose, grab and climb, or leap from the last ledge.
+- Exit R at h12 = second way `c2_a02b`.
 
 ### c2_a02b — root cellar
 ```
    01234567890123456789
-10 ####...#############
- 9 #.........O........#
- 8 #..................#
- 7 #..................#
- 6 #.......____.......#
- 5 #.......####.......#
- 4 #............==....#
- 3 ...................#
- 2 .................__#
- 1 .@l..III...III...###
- 0 ____________________
+10 jjjjkkkjjjjjjjjjjjjj
+ 9 jjjkkkkkkkOkkkjjjjjj
+ 8 jjkkkkkkkkkkkkkkjjjj
+ 7 jkkkkkkkkkkkkkkkkjjj
+ 6 jkkkkkkkjjjjkkkkkkjj
+ 5 jjkkkkkkkjjjkkkkkkjj
+ 4 jkkkkkkkkkkk==kkkkkj
+ 3 kkkkkkkkkkkkkkkkkkkj
+ 2 kkkkkkkkkkkkkkkkjjjj
+ 1 k@lkkIIIkkkIIIkjjjjj
+ 0 jjjjjjjjjjjjjjjjjjjj
 ```
-- Second way a02 -> a04 (skips the furrow): crate, grate, ledge, hole.
+- Second way a02 -> a04 (skips the furrow): rock steps, grate, ledge, hole.
 
 ### c2_a03 — the furrow
 ```
    01234567890123456789
-10 .................###
- 9 .................###
- 8 #.................##
- 7 #.................##
- 6 ##................##
- 5 ##.................#
- 4 ##..................
- 3 ##.........___......
- 2 ##........l###......
- 1 ##y....@!__###.IIIx.
- 0 ###...########%%%%%%
+10 .................jjj
+ 9 .................jjj
+ 8 j.................jj
+ 7 j.................jj
+ 6 jj.................j
+ 5 jj..................
+ 4 jjj.................
+ 3 jjj........jjj......
+ 2 jj.......l.jjj......
+ 1 jjy...@!jjjjjj.IIIx.
+ 0 jjj...jjjjjjjj%%%%%%
 ```
 ```props
 ! speaker_name = "Zpěv krystalů"
 ! dialogue_pages = Array[String](["Z praskliny zní tichá melodie. Je slabá, jako by šla z velké hloubky.", "Tu písničku znáš. Zpívala ti ji Nela."])
 ```
-- Arrival: floor hole cols 3-5, ledge cols 6-8 h1 (`@` col 7), step h2, wall h4 (cols 11-13) as the safe vantage over the furrow; the blight patch `III` (cols 15-17, zone cols 14-18) is 3 below it.
-- Teach: drop to col 14 (safe tile), spikes burst after 0.4 s, wait out 2 s out + 0.25 retract, cross the 5-tile zone in the 1 s cooldown (~0.55 s). Jumping straight over fails (warn 0.4 s). Exit R at h1, cols 14-19 floor.
+- The rock h4 is the safe vantage over the furrow; `III` (cols 15-17) three tiles below it.
+- Teach: drop to col 14 (safe), spikes burst after 0.4 s, wait them out, cross in the 1 s cooldown. Exit R at h1.
 
 ### c2_a04 — cliff orchard
 ```
    01234567890123456789
-21 ################...#
-20 ####......O.O......#
-19 ###................#
-18 ##.................#
-17 ##...........x.II.p#
-16 ##...........__%%___
-15 ###..........#######
-14 ####.........#######
-13 ####.........#######
-12 ###..........#######
-11 ###..........#######
-10 ####....x....#######
- 9 ####...___...#######
- 8 ####...###...#######
- 7 ####...###...#######
- 6 ####...###...#######
- 5 ####...###...#######
- 4 .......###...#######
- 3 .......###...FFFF###
- 2 .......###...FFcF###
- 1 .@y....###..lFFFF###
- 0 ####...#############
+21 jjjjjjjjjjjjjjjj...j
+20 jjjjjj....O..O.....j
+19 jjjj...............j
+18 jjj................j
+17 jj...........x.II.pj
+16 jj..........jj%%%%jj
+15 jjj.........jjjjjjjj
+14 jjjj........jjjjjjjj
+13 jjjjj.....jjjjjjjjjj
+12 jjjj.......jjjjjjjjj
+11 jjjj........jjjjjjjj
+10 jjjj....y...jjjjjjjj
+ 9 jjjj...jjj..jjjjjjjj
+ 8 jjjj...jjj...jjjjjjj
+ 7 jjjj...jjj...jjjjjjj
+ 6 jjjj...jjjj..jjjjjjj
+ 5 jjjj...jjj...jjjjjjj
+ 4 ......jjjj...jjjjjjj
+ 3 .......jjj...FFFjjjj
+ 2 .......jjj...FFcFjjj
+ 1 .@y....jjj..lFFFFjjj
+ 0 jjjj...jjjjjjjjjjjjj
 ```
-- Entry L at h1 (corridor cols 0-3, `@` col 1), 3-wide wall-jump chimney cols 4-6 (wall face col 3 vs boulder column cols 7-9) up to R1 h10; leap the 3-wide cleft (cols 10-12, falling rocks at cols 10 and 12 row 20) and climb the terrace face (col 13) to T2 h17; blight patch `II` cols 15-16 on T2, exit through the top row cols 16-18 (a05 floor hole cols 16-18).
-- Secret: the cleft floor (cols 10-12, row 0) is a dead-end shelf that runs straight into the terrace wall; the pocket cols 13-16, h1-h3 is all `F`, crystal `c` at col 15 h3. A lantern on the shelf (col 12) is the only hint; return by wall jumps up the 3-wide cleft.
+- Wall jumps up the 3-wide cleft to the boulder (h10), over to the nose h14 and the terrace h17; two rocks shake loose above, blight patch `II` before the hole (cols 16-18).
+- Secret: the floor of the second cleft runs straight into the terrace wall (`F` + `c`); a lone lantern is the only hint, return by wall jumps.
 
 ### c2_a05 — windmill terraces
 ```
    0123456789012345678901234567890123456789
-10 ............................WWWW.......#
- 9 ............................WWWWw......#
- 8 ..............................O.ww.....#
- 7 .................................wRRRR.#
- 6 #.................................WWWW.#
- 5 #.................................WWWW.#
- 4 #.p.y..x......................G...WWWW..
- 3 #_________..................______WWWW..
- 2 ##########................==######WWWW..
- 1 ##########l.@........x.II.x.######WWWW..
- 0 ################...####%%#########WWWW##
+10 ...............................RRRRRRR..
+ 9 jj.........................WWWWwwwwww...
+ 8 jjj..........................O..wwoww...
+ 7 jjj.............................wwwww...
+ 6 jj..............................wwdww...
+ 5 j..............................jjjjjj...
+ 4 j.p..y..x..................G...jjjjjjj..
+ 3 jjjjjjjjj.................jjjjjjjjjjjj..
+ 2 jjjjjjjjjj.............===.jjjjjjjjjj...
+ 1 jjjjjjjjjjl@.........II...x.jjjjjjjjj...
+ 0 jjjjjjjjjjjjjjjj...jjj%%%%jjjjjjjjjjjjjj
 ```
-- Arrival: floor hole cols 16-18, ledge cols 10-15 h1 (`@` col 12). Crystal-spike patch `II` cols 23-24 (zone 22-25; safe cols 19-21), hay grate step h3 (cols 26-27), guard terrace h4 (cols 28-33) under the broken sail (planks cols 28-31) that sheds a rock (col 30), tower h8 (cols 34-37; climb its face col 34, 4 rows), drop to the exit R at h1 (rows 1-4 open, cols 38-39).
-- Windmill tower is planks `W` with a broken-sail roof `R`; sky stays open above it. Wall-jump/climb is not timed; the guard turns at the terrace ends.
+- Hole cols 16-18, blight patch `II` (cols 21-22), hay grates h3, guard terrace h4 under the broken sail that sheds a rock, the windmill on the top h6, drop to the exit R at h1.
 
 ### c2_a06 — dry well and fence
 ```
    01234567890123456789
-21 ###...##############
-20 #...............####
-19 ..................##
-18 .....l..x...........
-17 __________..........
-16 ##########..........
-15 ##########.......WWW
-14 ##########==.....WWW
-13 ##########.......L.#
-12 ##########....px.LC#
-11 ##########....WWWWWW
-10 ##########....WWWWWW
- 9 ##########....WWWWWW
- 8 ##............WWWWWW
- 7 ##............WWWWWW
- 6 ##....x.......WWWWWW
- 5 ##...___....__######
- 4 .....###....########
- 3 .....###....########
- 2 .....###....########
- 1 .y@l.###^^.K########
- 0 ####################
+21 jjj...jjjjjjjjjjjjjj
+20 jj.........jjjjjjjjj
+19 j..............jjjjj
+18 ...l...x............
+17 jjjjjjjj............
+16 jjjjjjjj............
+15 jjjjjjjj.........WWW
+14 jjjjjjjj.==......WWW
+13 jjjjjjjj.........L.j
+12 jjjjjjj.......px.LCj
+11 jjjjjjj.......jjjjjj
+10 jjjjjjjj......jjjjjj
+ 9 jjjjjjj.......jjjjjj
+ 8 jj............jjjjjj
+ 7 j.............jjjjjj
+ 6 .....x........jjjjjj
+ 5 .....jjj....jjjjjjjj
+ 4 .....jjj....jjjjjjjj
+ 3 .....jjj....jjjjjjjj
+ 2 .....jjj....jjjjjjjj
+ 1 .y@l.jjj^^.Kjjjjjjjj
+ 0 jjjjjjjjjjjjjjjjjjjj
 ```
-- Entry L at h1 (cols 0-4, `@` col 2), climb the well drum face col 5 (h6), cross the 4-wide hollow (key `K` col 11, spikes cols 8-9 on its floor; leave by climbing the right rim face) to the plank fence face col 14 -> T2 h12 (cols 14-16), leap left to the cliff face col 9 (rest on the hay grate h15, cols 10-11) -> T3 h18 under the top hole cols 3-5 (a07 floor hole cols 3-5).
-- Key/backtrack: caged crystal `C` col 18 h12 behind key block `L` (col 17, h12-13) under a plank slab; bring the key from the well. Falling from the fence drops into the shaft/hollow right half (safe), spikes only on the left half.
+- Over the well drum (h6), right rim, up the cliff face to T2 (h12), leap left over the hay grate h15 to T3 (h18) under the hole (cols 3-5).
+- Key/backtrack: key at the bottom of the well (spikes only on its left half), cage under the plank fence on T2.
+- Exit R at h16 over the fence = second way `c2_a06b`.
 
 ### c2_a06b — under the street
 ```
    01234567890123456789
-10 ###...##############
- 9 ##.......O.O......##
- 8 #..................#
- 7 .._____............#
- 6 ...................#
- 5 .@l.........II.....#
- 4 WWW...___..____....#
- 3 ###...###..####....#
- 2 ###...###..####...##
- 1 ###^^^###^^####^^^##
- 0 ####################
+10 jjjkkkjjjjjjjjjjjjjj
+ 9 jjkkkkkkOkOkkkkkjjjj
+ 8 jkkkkkkkkkkkkkkkkkjj
+ 7 kkjjjjjkkkkkkkkkkkkj
+ 6 kkkkkkkkkkkkkkkkkkkj
+ 5 k@lkkkkkkkkkIIkkkkkj
+ 4 jjjkkkjjjkkjjjjkkkkj
+ 3 jjjkkkjjjkkjjjjkkkjj
+ 2 jjjkkkjjjkkjjjjkkkjj
+ 1 jjj^^^jjj^^jjjj^^^jj
+ 0 jjjjjjjjjjjjjjjjjjjj
 ```
 - Second way a06 -> b01: from the fence into the cellar, back over the entrance and up into the street.
 
@@ -303,72 +304,70 @@ room checkpoint = true
  9 ....................
  8 ................&...
  7 ............RRR.&...
- 6 #..........RRRRR&...
- 5 #........RRRRRRRRR..
- 4 ##........wwwwwww...
- 3 ##........wwbwwow...
- 2 #.........wbwwwww...
- 1 #xy....@5xwwwwdww.l.
- 0 ###...##########%%%#
+ 6 j..........RRRRR&...
+ 5 jj.......RRRRRRRRR..
+ 4 jj........wwwwwww...
+ 3 j.........wwbwwow...
+ 2 j.........wbwwwww...
+ 1 jjy....@5xwwwwdww.l.
+ 0 jjj...jjjjjjjjj%%%jj
 ```
 ```props
 5 dialogue_pages = Array[String](["Ty nejsi od korporace? Uf... Táta říkal, ať nikomu neotvírám.", "Ulice jsou zavalené krystaly a hlídají je stráže. Nahoru se dostaneš jen po střechách!", "Babička Elda je úplně nahoře ve zvonici. Ta ví, kudy dál na horu."])
 5 repeat_dialogue_pages = Array[String](["Po střechách nahoru! A pozor na komíny, ty syčí."])
 ```
-- Arrival: floor hole cols 3-5, ledge cols 6-9 h1 (`@` col 7, Tobi col 8). Boarded cottage (roof row 5) and a crumbling chimney; blight under the roof edge.
-- Exit R at h1 (row 0 solid, rows 1-4 open at col 19) into b01, framed by a lantern.
+- Breather: Tobi, a boarded cottage, blight under the roof edge. Exit R at h1.
 
-### c2_b01 - lowest street
+### c2_b01 — lowest street
 ```
    0123456789012345678901234567890123456789
-10 ...............RRRRRRRR#####...#########
- 9 ........RRRRRRR.wwwwwww.........&&######
- 8 .........wwwww..wbwwwww..........&######
- 7 .........wwwow..wwwwwbw....l...l.&######
- 6 .........wbwww..wwwGwxw.RRRRRRRRRR######
- 5 .........wwwpw..RRRRRRR.WWWWWWWWWW######
- 4 ........xRRRRR..WWWWWWW.WWWWWWWWWW######
- 3 ........%WWWWW..WWWWWWW.WWWWWWWWWW######
- 2 .......%%WWWWW..WWWWWWW.WWWWWWWWWW######
- 1 ..@...%%%WWWWW^^WWWWWWW.WWWWWWWWWW######
- 0 ___...%%%____%%%_______%________________
+10 .......................jjjjj...jjjjjjjjj
+ 9 .........................jjj.....jjjjjjj
+ 8 ......RRRRRRRR....................jjjjjj
+ 7 .....RRRRRRRRRR............l...l..jjjjjj
+ 6 .......wwwwww.....G....jjjjjjjjjjjjjjjjj
+ 5 .......wowwbw..jjjjjjjjjjjjjjjjjjjjjjjjj
+ 4 .......wwwwww...jjjjjjkkkkkjjjjjjjjjjjjj
+ 3 .......wwwwdw....jjjkkkkkkkkjjjjjkkkjjjj
+ 2 ......%jjjjjj...jjjjkkkkkkkjjjjjkkkkkjjj
+ 1 ..@...%jjjjjj^^jjjjjjkxkkjjjjjjjjkkkjjjj
+ 0 jjj...%%jjjjjjjjjjjjjjjjjjjjjjjjjjjjjjjj
 ```
 ```props
 room checkpoint = true
 ```
-- Entry left h1 (rows 1-4), checkpoint @ on the 6-tile street. Blight stair h2-h4 (cols 6-8) -> house L roof h5 -> spiked gap (cols 14-15) -> house M roof h6 (guard) -> house N terrace h7 (cols 24-33), lamps frame the up-exit hole cols 28-30.
-- Gaps 2, 2 and 1 tiles, rises 1-2; the street itself is walled off by the houses.
+- The street is torn open (cols 3-5 = up from `c2_a06b`). Through the open house, over the spiked gap to the terrace with the guard, up to the terrace h7; two lanterns frame the hole cols 28-30.
 
-### c2_b02 - between the houses
+### c2_b02 — between the houses
 ```
    01234567890123456789
 21 ....................
-20 ........www.........
-19 ...&....www.........
-18 ...&.p..wow.........
-17 RRRRRRRRwww.........
-16 WWWWWWWWwww.........
-15 WWWWWWWWwww.........
-14 WWWWWWWWwbw.........
-13 WWWWWWWWwww.........
-12 WWWWWWWWwww...xy.l..
-11 WWWWWWWWwwwRRRRRRRRR
-10 WWWWWWWWwww<WWWWWWWW
- 9 WWWWWWWWwbw<WWWWWWWW
- 8 WWWWWWW>www<WWWWWWWW
- 7 WWWWWWW>wwwWWWWWWWWW
- 6 WWWWWWW>wwwWWWWWWWWW
- 5 WWWWWWWWwwwWWWWWWWWW
- 4 WWWWWWWW............
- 3 WWWWWWWW............
- 2 WWWWWWWW...........#
- 1 WWWWWWWW....l.@.x.##
- 0 ########...#########
+20 ....................
+19 ...&................
+18 ...&.p..............
+17 RRRRRRRR............
+16 WWWWWWWW............
+15 wwwwwwWW............
+14 wwowwwWW............
+13 wwwwwwWW............
+12 wwwwwwWW......y..l..
+11 WWWWWWWW...RRRRRRRRR
+10 WWWWWWWW...<WWWWWWWW
+ 9 wwwwwwWW...<WWwwwwww
+ 8 wwwwwWW>...<WWwowwww
+ 7 wwowwWW>...WWWwwwwbw
+ 6 wwwwwWW>...WWWwwwwww
+ 5 WWWWWWWW...WWWWWWWWW
+ 4 jjjjjjjj............
+ 3 jjjjjjj.............
+ 2 jjjjjjj............j
+ 1 jjjjjjjj...l.@.x..jj
+ 0 jjjjjjjj...jjjjjjjjj
 ```
-- Arrive through the floor hole (cols 8-10), ledge @ cols 11-18 under the arch. Chimney gap cols 8-10: left face spiked at h7-h9 (rows 6-8), right face spiked h9-h11 (rows 8-10) - zig-zag with one wall jump; a fall drops back to b01.
-- Roof of the right house (row 11, h12) is the rest ledge; exit right at rows 12-15 (b03 h1-h4).
+- Two houses cut open like a doll's house; wall jumps up the gap between them. Left face spiked h6-h8, right face h8-h10: zig-zag; a fall drops back to b01.
+- Roof of the right house (h12) is the exit R into b03.
 
-### c2_b03 - crumbling roofs
+### c2_b03 — crumbling roofs
 ```
    01234567890123456789
 10 ....................
@@ -379,12 +378,12 @@ room checkpoint = true
  5 ..........R====R....
  4 ..........Wwbwo.....
  3 .....====.WwCww...p.
- 2 ..........WWWWWW..WW
- 1 .@.W.IIII^WWWWWWIIWW
- 0 ____%____%______%%__
+ 2 ..........WWWWWW..jj
+ 1 .@.j.IIII^WWWWWWIIjj
+ 0 jjjjj%%%%jjjjjjj%%jj
 ```
-- Entry h1 -> crate h2 -> grate h4 over crystal spikes (cols 5-8) -> attic roof grates h6 (cols 11-14) -> over the spiked pit to exit ledge h3 (cols 18-19). Keep moving: grates fall 0.5 s after landing.
-- Crystal in the attic (col 12, h3): intended = stop on the roof grates and drop in; the broken gable (col 15, rows 3-4) is the side gap for the checker and the way out.
+- Rock h2 -> grate h4 over crystal spikes -> attic roof grates h6 -> over the spiked pit to the ledge h3. Keep moving.
+- Crystal in the attic: stop on the roof grates and drop in; the broken gable is the way out.
 
 ### c2_b04 - eviction attic
 ```
@@ -407,22 +406,22 @@ room checkpoint = true
 ```
 - Entry ledge h3 (cols 0-4, @, notice), attic floor h2; two crumbling beams (h5, h7) to the roof hatch cols 12-15. Falling is harmless.
 
-### c2_b05 - market roofs
+### c2_b05 — market roofs
 ```
    0123456789012345678901234567890123456789
-10 ..RRRRRRR...............WWW....WWWWWWWWW
- 9 RRRRRRRRRRR......................O......
- 8 .wwwwwwwww..............................
- 7 .wwwwwwwww........................&&....
- 6 .wwwwwwwww................l....lG.&&....
- 5 .wwwwowwww...............RRRRRRRRRRR..p.
- 4 .wwwwwwwww........x.G....WWWWWWWWWWWRRRR
- 3 .wwbwwwwbw......RRRRRRRR.WWWWWWWWWWWWWWW
- 2 .wwwwwwwww......WWWWWWWW.WWWWWWWWWWWWWWW
- 1 .wpwwxw@wwWW....WWWWWWWWxWWWWWWWWWWWWWWW
- 0 #___________....________%_______________
+10 ..RRRRRRR................jj....jjjjjjjjj
+ 9 .RRRRRRRRR...............j......O..jjjj.
+ 8 ..wwwwwww...............................
+ 7 ..wowwwbw......................&&.......
+ 6 ..wwwwwww.................l..G.&&.......
+ 5 ..wwwwwww...............RRRRRRRRRR...p..
+ 4 ..wwwwwww..........G....wwwwwwwwwjjjjjjj
+ 3 j.wwwwwww......RRRRRRRR.wwowwbwwwjjjjjjj
+ 2 j.wwwwwww.......wwwwww..wwwwwwwwjjjjjjjj
+ 1 jj.pwd@w.l......wwbwww..jjjjjjjjjjjjjjjj
+ 0 jjjjjjjjjjjj....jjjjjjjjjjjjjjjjjjjjjjjj
 ```
-- Arrive through hole cols 12-15, ledge cols 1-11 (@). Roof 1 h4 (guard), roof 2 h6 (guard, lamps frame the ceiling hole cols 27-30 up to b05b), chimney h8 (rock above), roof 4 h5 -> exit right rows 5-8 (b06 h5).
+- Hole cols 12-15. Stall roof h4 (guard), market hall roof h6 (guard, lanterns frame the ceiling hole cols 27-30 up to b05b), over the chimney under a loose rock, exit R at h5.
 
 ### c2_b05b - clock attic
 ```
@@ -441,51 +440,51 @@ room checkpoint = true
 ```
 - Side gauntlet 4/5: hole cols 7-10 up from b05, ledge cols 1-6 (@). Low passage under the leaning block (crystal spikes), shaft cols 15-18 with spiked faces (left rows 3-4, right rows 5-6) - wall-jump up, then crystal spikes before the crystal (col 11, h8). Return: step left into the hole. Outer walls closed.
 
-### c2_b06 - chimney stack
+### c2_b06 — chimney stack
 ```
    01234567890123456789
-21 ##....##############
-20 #...............####
-19 ..................##
-18 ...p....V..x........
-17 RRRRRRRRRRRRRR...&&&
-16 WWWWWWWWWWWWWW...&&&
-15 WWWWWWWWWWWWWW...&&&
-14 WWWWWWWWWWWWWW...FF&
-13 WWWWWWWWWWWWWW..lFc&
-12 WWWWWWWWWWWWWW.WW&&&
-11 .................&&&
-10 .................&&&
+21 jj....jjjjjjjjjjjjjj
+20 j.............jjjjjj
+19 ................jjjj
+18 ...p....V..x.....jjj
+17 jjjjjjj&&&jjjj...&&&
+16 jjjjjjj&&&jjjj...&&&
+15 jjjjjjjjjjjjjj...&&&
+14 jjjjjjjjjjjjjj...FF&
+13 jjjjjjjjjjjjjj..lFc&
+12 jjjjjjjjjjjjjj.WW&&&
+11 ..jjjjjjjjjj.....&&&
+10 .....jjjj........&&&
  9 ............V....&&&
  8 ...........&&&...&&&
  7 .......V...&&&...&&&
  6 ......&&&..&&&...&&&
  5 ..@...&&&..&&&...&&&
  4 RRRR..&&&..&&&...&&&
- 3 WWWW..&&&..&&&...&&&
- 2 WWWW..&&&x.&&&...&&&
- 1 WWWW..&&&..&&&...&&&
- 0 ####################
+ 3 wwww..&&&..&&&...&&&
+ 2 wwow..&&&..&&&...&&&
+ 1 wwww..&&&x.&&&...&&&
+ 0 jjjjjjjjjjjjjjjjjjjj
 ```
-- Enter left h5 (@ cols 0-3), vent-topped stacks (h7, h9: pass in the idle window), 3-wide shaft cols 14-16 up the house face to the roof (h18) with one more vent, hole cols 2-5 at the top. Top-screen left wall closed.
-- Secret (c2_b06 crystal): 2x2 `F` pocket in the right stack at rows 13-14, reached from the dead-end shelf (cols 15-16, h13) with a lone lantern facing a blank wall; nothing else marks it.
+- Vent-topped stacks (h7, h9: pass in the idle window), then wall jumps between the overhanging rock and the great chimney up to h18, one more vent, hole cols 2-5.
+- Secret: `F` pocket in the great chimney, reached from the dead-end plank (h13) with a lone lantern facing a blank wall.
 
-### c2_b07 - churchyard
+### c2_b07 — churchyard
 ```
    01234567890123456789
 10 .................&&.
  9 .................&&.
  8 ..............T..&&.
- 7 ..............RRRRRR
+ 7 .............RRRRRRR
  6 ..............&&&&&&
- 5 ..............&&&&&&
- 4 .........##....qqbq.
- 3 #........##....oqqo.
- 2 #........##.#..qdqq.
- 1 #p.....@.##x#.lqdqq.
- 0 ##....##############
+ 5 ..........p...&&&&&&
+ 4 .........jj...qqbqq.
+ 3 j........jjj..oqqoq.
+ 2 jj.......jj.#.qdqqq.
+ 1 jj.....@.jjx#.lqdqq.
+ 0 jj....jjjjjjjjjjjjjj
 ```
-- Arrive through the hole cols 2-5, ledge cols 6-8 (@) is hidden from the turret by the wall (cols 9-10, h5). Turret on the church cantilever (col 14, h8) covers the yard; gravestone col 12 as cover, portico under the overhang is safe. Exit right h1 (rows 1-4).
+- The rock (h5) hides `@` from the turret on the church eaves; gravestone as cover, the portico is safe. Exit R at h1.
 
 ### c2_c01 — church nave (miniboss arena: Matka dronů)
 ```
@@ -572,65 +571,64 @@ room checkpoint = true
 ### c2_c04 — roof ridge and spire
 ```
    0123456789012345678901234567890123456789
-10 ....................##########....######
- 9 ......................##kkkkkkkkkkkkLkk#
- 8 ........................kkkkkkkkxkkkLCk#
- 7 ................K............###########
- 6 ...............WWW...........###########
- 5 ...............w.w...........###########
- 4 ...............w.w....&&...#############
- 3 ...............w.w..x.&&...#############
- 2 ...............w.x.RRR&&..x#############
- 1 ..@..l..........RRRRRR&&################
- 0 RRRRRRR...====RRRRRRRR&&################
+10 ....................jjjjjjjjjj....jjjjjj
+ 9 ......................jjj...........L.jj
+ 8 .......................j........x...LC.j
+ 7 ................K............jjjjjjjjjjj
+ 6 ...............WWW...........jjjjjjjjjjj
+ 5 ...............w.w...........jjjjjjjjjjj
+ 4 ...............w.w....&&....jjjjjjjjjjjj
+ 3 ...............w.w..x.&&...jjjjjjjjjjjjj
+ 2 ...............w.x.RRR&&..xjjjjjjjjjjjjj
+ 1 ..@..l..........RRRRRR&&..jjjjjjjjjjjjjj
+ 0 RRRRRRR...====RRRRRRRR&&...jjjjjjjjjjjjj
 ```
-- Enter L at h1 (belfry roof cols 0-6, `@`). Pit 3 (cols 7-9, deadly), crumbling slates (cols 10-13), ridge stepping up h1-h3 (cols 14-21), spire (cols 22-23, top h5), leap 2 to the cliff foot h2 -> step h5 -> wall climb/jump up the ledge face to h8 (cols 29-39), exit through the top at cols 30-33 (c05 floor hole cols 10-13). Floor gaps are deadly (no room below).
-- Key detour: `K` on the weathervane plank h7 (cols 15-17), reached from the spire top with a double jump; a fall lands safely on the ridge. Cage: one key block `L` (col 36, h8-h9) closes the nook (cols 37-39) with the crystal; the ledge before it (cols 33-35) is safe.
+- Pit 3 (deadly), crumbling slates, ridge h1-h3, spire h5, leap to the cliff and up its steps to h8; hole cols 30-33.
+- Key detour: weathervane plank h7 from the spire; one key block `L` closes the nook with the crystal.
 
 ### c2_c05 — cliff face
 ```
    01234567890123456789
-10 ##....##############
- 9 ##kkkkkkOkkkkkkkk###
- 8 ##kkkkkkkkkkkkkkk###
- 7 #####kkkkkkkkkkkk###
- 6 #####kIIkkkkkkkkk###
- 5 #####k####kkkkkkk###
- 4 #####k####kkkkkkk###
- 3 #####k####kkkkkkk###
- 2 #####k####kkkkkkkFFF
- 1 #####k####kkxkk@lFcF
- 0 ##########....######
+10 jj....jjjjjjjjjjjjjj
+ 9 j.......O.......jjjj
+ 8 .................jjj
+ 7 jjjjj.............jj
+ 6 jjjjjjII..........jj
+ 5 jjjjjjjjjj.......jjj
+ 4 jjjjjjjjjj......jjjj
+ 3 jjjjjjjjjj.......jjj
+ 2 jjjjjjjjjj.......FFF
+ 1 jjjjjjjjjj....x@lFcF
+ 0 jjjjjjjjjj....jjjjjj
 ```
-- Arrive through the floor hole (cols 10-13), `@` ledge cols 14-16. Grab the pillar face (col 9) right beside the hole, climb to the rest ledge h6 (cols 6-9; crystal spikes on cols 6-7: bait, step back, cross in the cooldown; a falling rock hangs over col 8), hop 2 left-up to the h8 shelf (cols 0-4) and out through the top at cols 2-5. Falling returns to the floor or into c04.
-- Secret: the ledge by the hole runs straight into a tall rock mass at the right edge (cols 17-19) with a lone lantern; the whole pocket (cols 17-18, h1-h2) is fake rock (`F`), crystal at col 18. Nothing differs visually.
-- Big crystal: the secret pocket goes on: col 19 (h1-h2) is fake too, so whoever keeps walking past the small crystal finds the big one. It leads to `c2_c05h`.
+- Hole cols 10-13, climb the face to the ledge h6 (crystal spikes, a loose rock over col 8), h8, out at cols 2-5.
+- Secret: the ledge by the hole runs into the rock with a lone lantern (`F` + `c`); col 19 is fake too = big crystal `c2_c05h`.
 
 ### c2_c05h — the singing well (big crystal)
 ```
    01234567890123456789
-21 ####################
-20 ####################
-19 ####################
-18 ####################
-17 ########kkkkkkkk####
-16 #####kkkkkkkkkkkkk##
-15 ##kkkkkkkkkkkkkkkkk#
-14 #kkkkkkkkkkkkkkkkkk#
-13 kkkkkkkkkkkkkkkkkkk#
-12 k@klkkkIIkkkkkkkkkk#
-11 ############kkkkkkk#
-10 ############kkkkkkk#
- 9 ############kkkkkkk#
- 8 ############^^kkkk<#
- 7 ##############kkkk<#
- 6 ############kkkkkkk#
- 5 ############kkkkkkk#
- 4 ############kkkk^^^#
- 3 #kkkkkkkkkkkkkkk####
- 2 #kkkkkkkkkkkkkkkkkk#
- 1 #xkCkkkIIkkkk@klkkk#
- 0 ####################
+21 jjjjjjjjjjjjjjjjjjjj
+20 jjjjjjjjjjjjjjjjjjjj
+19 jjjjjjjjjjjjjjjjjjjj
+18 jjjjjjjjjjjjjjjjjjjj
+17 jjjjjjjjkkkkkkkkjjjj
+16 jjjjjkkkkkkkkkkkkkjj
+15 jjkkkkkkkkkkkkkkkkkj
+14 jkkkkkkkkkkkkkkkkkkj
+13 kkkkkkkkkkkkkkkkkkkj
+12 k@klkkkIIkkkkkkkkkkj
+11 jjjjjjjjjjjjkkkkkkkj
+10 jjjjjjjjjjjjkkkkkkkj
+ 9 jjjjjjjjjjjjkkkkkkkj
+ 8 jjjjjjjjjjjj^^kkkk<j
+ 7 jjjjjjjjjjjjjjkkkk<j
+ 6 jjjjjjjjjjjjkkkkkkkj
+ 5 jjjjjjjjjjjjkkkkkkkj
+ 4 jjjjjjjjjjjjkkkk^^^j
+ 3 jkkkkkkkkkkkkkkkjjjj
+ 2 jkkkkkkkkkkkkkkkkkkj
+ 1 jxkCkkkIIkkkk@klkkkj
+ 0 jjjjjjjjjjjjjjjjjjjj
 ```
 ```props
 C variant = 3
@@ -641,114 +639,113 @@ C message = Array[String](["Dneska jsme zpívali celou šichtu. Krystaly to po n
 ### c2_c06 — lookout ledge
 ```
    01234567890123456789
-10 ...............#####
- 9 .................###
- 8 .................###
- 7 ..................##
- 6 ..................##
- 5 ..................##
+10 .............jjjjjjj
+ 9 ...............jjjjj
+ 8 ................jjjj
+ 7 .................jjj
+ 6 ..................jj
+ 5 ...................j
  4 ....................
- 3 ....................
- 2 #...................
- 1 ##.....@.!.yx.p..l..
- 0 ##....##############
+ 3 j...................
+ 2 jj..................
+ 1 jj.....@.!.yx.p..l..
+ 0 jj....jjjjjjjjjjjjjj
 ```
 ```props
 ! speaker_name = "Otřesy"
 ! dialogue_pages = Array[String](["Hora se otřese. Hluboko pod vesnicí řve korporátní vrták a celý svah se dává do pohybu."])
 ```
-- Arrive through the floor hole (cols 2-5) beside the left wall; long safe ledge h1 (cols 6-19, `@`), `!` Otřesy at col 9, dead tree, blight crystal and a corp pylon on the ledge; rock overhang above. Exit R at h1 (rows 1-4 open) marked by a lantern.
+- Breather with the view: `!` Otřesy, dead tree, blight, corp pylon under the overhang. Exit R at h1.
 
 ### c2_d01 — rockfall trail
 ```
    0123456789012345678901234567890123456789
-10 ###############################.........
- 9 ###############################.........
- 8 #kkkkk#########kkkkkkkkkkkkkkO..........
- 7 #kkkkk#########kkkkkkkkkkkkkkkk.........
- 6 #kkkkk#########kkkkkkkkkkkkkkkk.........
- 5 #kkkkk..O...O..kkkkkkkkkkkkkkkkk........
- 4 ...............kkxkkkkkkkkkkkkxk........
- 3 ................###========#####..III.l.
- 2 ................###........#############
- 1 ..@.py..$.....#####.IIIIII.#############
- 0 ________%%%%________________%%%_________
+10 ..jjjjjjjjjjjjj.........jjjjjjjj........
+ 9 ...jjjjjjjjjjjj.........jjjjjjj.........
+ 8 ....jjjjjjjjjj...........jjjjjj.........
+ 7 .....jjjjjjjjj.............jjjj.........
+ 6 ......jjjjjjj................O..........
+ 5 .......O...O............................
+ 4 ........................................
+ 3 ................jjj========jjjjj..III.l.
+ 2 ................jjj........jjjjjjjjjjjjj
+ 1 ..@.py..$.....jjjjj.IIIIII.jjjjjjjjjjjjj
+ 0 jjjjjjj%%%%jjjjjjjjj%%%%%%jjjjjjjjjjjjjj
 ```
 ```props
 room checkpoint = true
 $ dialogue_pages = Array[String](["Zase já! O vašem táboře jsem slyšel. Taková škoda, byli to dobří zákazníci.", "Než se ta suť sesype úplně, vezmi si něco na cestu.", "Nově vedu parní stimulant od odboje: [R] a pár vteřin běžíš jako vítr. Po účinku přijde dojezd, chvíli budeš pomalejší a na zdi vydržíš míň.", "A pozor, je to jed. Každá pilulka přidá toxicitu: nad polovinou ti ubírá životy, plná tě zabije. Jedna je v pohodě, tři ne."])
 $ stock = Array[String](["health_pack", "stim_pill"])
 ```
-- Entry h1 (floor cols 0-5, `@` col 2, row 0 solid / rows 1-4 open). Beat 1: low overhang (cols 6-14) with two scree rocks that shake loose when you walk under (keep moving). Beat 2: step to h4, then a 8-tile crumbling bridge (grates h4, cols 19-26) over a trench of erupting crystal spikes (cols 20-25): cross at a run, the grates drop 0.5 s after landing. A fall lands on the trench floor (h1, cols 19 and 26 are free of spikes) and the h4 ledge is a DJ/wall jump away.
-- Beat 3: ledge h4 with one more rock (col 29), then a step down to h3 and a 3-wide crystal-spike patch (cols 34-36) on the trail: bait it, wait out the 2 s retract, or double jump over. Exit R at h3 (rows 3-7 open, cols 37-39 safe floor, lamp col 38) into d02.
+- Beat 1: two loose rocks under the overhang, keep moving. Beat 2: 8 crumbling grates over erupting crystal spikes; a fall lands in the trench, both ends are free of spikes. Beat 3: one more rock, blight patch on the trail. Exit R at h3.
 
 ### c2_d02 — survey drone
 ```
    01234567890123456789
-10 #############.....##
- 9 ####............l.##
- 8 #kkkkkkkkkkkk..#####
- 7 kkkkkkkkkDkkk..#####
- 6 kkkk###kkkkkk#######
- 5 kkkk###kkkkkk#######
- 4 kkkk###kkkk#########
- 3 k@ky###kkkx#########
- 2 #######..###########
- 1 #######.x###########
- 0 #######%%#########__
+10 jjjjjjjjjjjjj.....jj
+ 9 jjjjjjj..........ljj
+ 8 jjj.............jjjj
+ 7 .........D....jjjjjj
+ 6 ....jjj......jjjjjjj
+ 5 ...jjjjj....jjjjjjjj
+ 4 ....jjj...jjjjjjjjjj
+ 3 .@y.jjj...x.jjjjjjjj
+ 2 jjjjjjj..jjjjjjjjjjj
+ 1 jjjjjj.x.jjjjjjjjjjj
+ 0 jjjjjjjjjjjjjjjjjjjj
 ```
 ```props
 D patrol_distance = 24.0
 ```
-- Entry h3 (plate cols 0-3, `@` col 1, rows 3-8 open at col 0) from d01. The boulder (cols 4-6, h7) hides the plate from the drone (col 9, h7, patrol +-24 px): climb it and the eye locks (0.5 s red sight); drop back left behind the boulder and the charge flies into its right face (stun 1 s) - then step off the boulder onto it to stomp (bounce + refill), or just run past while it is stunned. Falling only reaches the gully floor (h1).
-- Scree stairs h3 -> h5 -> h7 -> h9 (cols 9-17, rises 2); the top ledge (cols 15-17, h9) sits under the 5-wide hole (cols 13-17, row 10) with the lamp: jump + double jump out of it into d03 (its floor is ~h12.7 in d02 units, apex from h9 is ~h14.5). Right wall closed.
+- The boulder (h7) hides the entry from the drone. Climb it, the eye locks (0.5 s), drop back: the charge flies into the boulder (stun 1 s), stomp it or run past. A fall only reaches the gully.
+- Rock stairs h5-h9 to the 5-wide hole (cols 13-17).
 
 ### c2_d03 — collapsing switchbacks
 ```
    01234567890123456789
-21 ####################
-20 ########Okk####O...#
-19 #####...kkk####....#
-18 #####C..kkk####.....
-17 ########kkk####.....
-16 ########kkkkOkk.....
-15 ########kkkkkkk..l..
-14 ########kkkkkkk.####
-13 ########kkkkkkkp####
-12 #kkkkkkkkkkkkkk#####
-11 #kkkkkkkkkykGkk#####
-10 #kkkkkkkk###########
- 9 #kkkkkkkk###########
- 8 #kkkk====###########
- 7 #kxkkkkkkkkkkkk....#
- 6 ####kkkkkkkkkkk....#
- 5 ####kkkkkkkkkkk....#
- 4 #######kkkkkkkk.....
- 3 #######kkkkkkkk.....
- 2 ##########kkkkk.....
- 1 ##########k@kkk...##
- 0 _%%%%#####___.....##
+21 ...jjjjjjjj...jjjjjj
+20 ....jjjjO......Ojjjj
+19 ..................jj
+18 .....C..............
+17 ...jjjjj............
+16 ....jjjj............
+15 ....jjj..........l..
+14 .....jj.........jjjj
+13 ....jjj........pjjjj
+12 ...jjjj........jjjjj
+11 ....jjj...y.G.jjjjjj
+10 .........jjjjjjjjjjj
+ 9 ..........jjjjjjjjjj
+ 8 .....====...jjjjjjjj
+ 7 .x............jjjjjj
+ 6 jjjj............jjjj
+ 5 jjjjj.............jj
+ 4 jjjjjjj.............
+ 3 jjjjjjjj............
+ 2 jjjjjjjjjj..........
+ 1 jjjjjjjjjj.@......jj
+ 0 jjjjjjjjjjjjj.....jj
 ```
-- Arrive through the floor hole (cols 13-17, from d02); floor ledge cols 10-12 with `@` (col 11). Switchback 1 climbs left: A h3 -> B h5 -> C h7 (cols 7-9 / 4-6 / 1-3), switchback 2 returns right over crumbling grates (h9, cols 5-8) onto the guard shelf (h11, cols 9-14, guard patrols it, a rock hangs over it at col 12). Falling off the grates drops onto B (safe).
-- Main path: shelf -> F (h13, cols 15-19) -> exit plate G (h15, cols 16-19), a rock over F (col 15). Exit R at h15 (rows 15-18 open) into d04's plate at h4 (same row).
-- Skill detour (crystal visible in the notch, h18 cols 5-7): from the shelf's left end climb the face (col 7, h13-h17) in the shaft cols 8-10 and mantle onto the notch; a rock at the ceiling (col 8) shakes loose while you climb - step off or time it. Dead end, drop back down.
+- Hole cols 13-17. Switchback left h3-h5-h7, back right over crumbling grates h9 onto the guard shelf h11, h13, exit R at h15. A fall off the grates lands on the first switchback.
+- Skill crystal on top of the hanging rock (h18): from the shelf's left end grab its face and climb; a rock shakes loose beside it.
+- Exit R at h2 = second way `c2_d03b`.
 
 ### c2_d03b — shepherd's cellar
 ```
    01234567890123456789
-10 ##############...###
- 9 ##.................#
- 8 #..................#
- 7 #.............S....#
- 6 #..........____....#
- 5 #.....==...####....#
- 4 ...........####....#
- 3 ....##.....####....#
- 2 .@l.##.II..####Hxp.#
- 1 ______%%%%%____%%%%#
- 0 ####################
+10 jjjjjjjjjjjjjjkkkjjj
+ 9 jjjjkkkkkkkkkkkkkkjj
+ 8 jjkkkkkkkkkkkkkkkkkj
+ 7 jkkkkkkkkkkkkkSkkkkj
+ 6 jjkkkkkkkkkjjjjkkkkj
+ 5 jkkkkk==kkkjjjjkkkkj
+ 4 kkkkkkkkkkkjjjjkkkkj
+ 3 kkkkjjkkkkkkjjjkkkkj
+ 2 k@lkjjkIIkkjjjjHxpkj
+ 1 jjjjjj%%%%%jjjj%%%%j
+ 0 jjjjjjjjjjjjjjjjjjjj
 ```
-- Second way d03 -> d04: up through the floor of the hut.
+- Second way d03 -> d04: up through the floor of the hut. Health pack in the pit behind the spring.
 
 ### c2_d04 — shepherd's hut
 ```
@@ -760,70 +757,69 @@ D patrol_distance = 24.0
  6 ...wwbwwwwwoww......
  5 ...wwwwdwwwwww......
  4 .@.wwwwdw5wwww...p..
- 3 ______________...%__
- 2 ##############...###
- 1 ##############...###
- 0 ##############...###
+ 3 jjjjjjjjjjjjjj...%jj
+ 2 jjjjjjjjjjjjj....jjj
+ 1 jjjjjjjjjjjjj....jjj
+ 0 jjjjjjjjjjjjjj...jjj
 ```
 ```props
 5 dialogue_pages = Array[String](["Ty lezeš taky až sem? Znám zkratku, kudy chodí kozy... Jenže babička zůstala ve zvonici!", "Vrátím se pro ni. Ty lez dál a řekni odboji, že Smallville se nevzdá!"])
 5 repeat_dialogue_pages = Array[String](["Lez! Já se vrátím pro babičku."])
 ```
-- Breather: no hazards. Flat floor h4 (entry from d03's plate, rows 4-8 open at col 0, `@` col 1), a caved-in shepherd's hut (roof gap cols 8-9, boarded window) with Tobi (col 9); blight crystals and a pylon crowd the exit.
-- Exit R at h4 (rows 4-8 open at col 19). d05's entry plate is one tile higher (h5): a plain hop up.
+- Breather: Tobi in the caved-in hut on the ridge. Exit R at h4.
 
 ### c2_d05 — scree chute
 ```
    01234567890123456789
-21 ########...#########
-20 ####.............###
-19 ####.......l.....###
-18 ####...######....###
-17 ####......O......###
-16 #######..........###
-15 ####.............###
-14 ####.....###....<###
-13 ####............<###
-12 #######........C<###
-11 ####.........D..<###
-10 ####.....###....<###
- 9 ####............<###
- 8 ....###..........###
- 7 .....O...x.II.l..###
- 6 ........############
- 5 ........############
- 4 ..@.....############
- 3 #####...############
- 2 #####...############
- 1 #####.II############
- 0 #####%__#########___
+21 jjjjjjjj...jjjjjjjjj
+20 jjjj............jjjj
+19 jjj........l.....jjj
+18 jjj....jjjjjj.....jj
+17 jjjj....jjO.......jj
+16 jjjjjjj...........jj
+15 jjjjj............jjj
+14 jjjj.....jjjj...jjjj
+13 jjjj......jj...<jjjj
+12 jjjjjjj.......C<jjjj
+11 jjjjj........D.<jjjj
+10 jjjj.....jjj...<jjjj
+ 9 jjj.......j....<jjjj
+ 8 ....jjj.........jjjj
+ 7 .....O...x.II.l..jjj
+ 6 ........jjjjjjjjjjjj
+ 5 .........jjjjjjjjjjj
+ 4 ..@.....jjjjjjjjjjjj
+ 3 jjjjj..jjjjjjjjjjjjj
+ 2 jjjjj...jjjjjjjjjjjj
+ 1 jjjjj.IIjjjjjjjjjjjj
+ 0 jjjjj%%%jjjjjjjjjjjj
 ```
 ```props
 D patrol_distance = 12.0
 ```
-- Entry from d04 at h4, flush with d04's floor (plate cols 0-4, `@` col 2; rows 5-8 open at col 0, left wall of the top screen closed). Zigzag of scree stones, rises 2: heap R1 (h7, cols 8-16, crystal spikes cols 11-12, wall spikes cols 16 h10-15), L2 h9, A h11, B h13, C h15, D h17 (stones cols 4-6 / 9-11), then the top slab S (h19, cols 7-12) under the 3-wide hole (cols 8-10). Falls end on the trench (h1, spikes cols 6-7) or an earlier stone; rocks hang under L2 (col 5) and S (col 10) and shake when you stand below.
-- Trick crystal (col 15, h12, visible): the drone hovers over the heap (col 13, h11, +-12 px). Easy way: let it charge, stomp it for a bounce + refill and reach the crystal. Hard line without it: run along the heap past the spikes and double jump from its right end or a long jump from stone A. Wall climbing to it is blocked by the spike strip on the right wall.
+- Zigzag over rocks stuck in the chute, rises 2: heap h7, h9, h11, h13, h15, h17, slab h19 under the hole (cols 8-10). Two of them shed a rock when you stand below.
+- Trick crystal: the drone hovers in front of it; stomp it for a bounce + refill, or a long double jump. The right wall is spiked.
 
 ### c2_d06 — corp checkpoint
 ```
    0123456789012345678901234567890123456789
-10 ..............###############...........
- 9 ............####################........
- 8 .............kkkkkkkkkkkkkkkkk..........
- 7 ..............kkkkkkkkkkkkkkkk..........
- 6 .............kkkkkkkkkkkkkkkkkk..T......
- 5 .............kkkkkkkkkkkkkkkkkkkkBBBBBBB
- 4 ZZZ..........kkkkkkkkkkkkkWWkkkkk.......
- 3 Z.L.........kkkkkkkkkkkkkkWWkkkkk.......
- 2 ZCL........kkkkZZkkkkkkkkWWWWkkkk.......
- 1 Z.L.l@.....kgpkZZkkkGkxkWWWWWWkVk..V.K..
- 0 ZZZ_____..._____________________________
+10 ..............jjjjjjjjjjjjj.............
+ 9 ................jjjjjjjjj...............
+ 8 ..................jjjj..................
+ 7 ........................................
+ 6 .................................T......
+ 5 ................................BBBBBBB.
+ 4 ZZZ.......................jj....z.....z.
+ 3 Z.L......................jjjj...z.....z.
+ 2 ZCL............ZZ.......jjjjj...z.....z.
+ 1 Z.L.l@......gp.ZZ...G..jjjjjjj.Vz..V.Kz.
+ 0 jjjjjjjj...jjjjjjjjjjjjjjjjjjjjjjjjjjjjj
 ```
 ```props
 V2 offset = 1.0
 ```
-- Arrive up through the floor hole (cols 8-10 from d05), ledge cols 3-7 with `@` (col 5). Corp container (cols 0-2) with the crystal behind a single key block `L` (col 2, h2-h4): visible at once, locked. Road east: scrap barricade (h3, cols 15-16), guard on cols 17-23, crate hump (peak h5, cols 26-27) = cover.
-- Turret on the brass catwalk (col 33, h6, standing on the slab, sees 13 tiles): from the hump shadow run cols 28-32 (vent at col 31, `V2 offset = 1.0`), then you are under the catwalk out of its sight. Key `K` on the floor by the exit (h1, col 37) under the catwalk, vent at col 35; walk through it, backtrack west to the container (the block touched first frees the crystal), come back for the exit. Exit R at h1 (rows 1-4 open).
+- Hole cols 8-10. Barricade, guard, rock hump = cover from the turret on the brass catwalk; past the vent you are under it, out of its sight.
+- Key/backtrack: key under the catwalk behind the second vent, container with the crystal back at the start. Exit R at h1.
 
 ### c2_d07 — old mountain road
 ```
@@ -836,9 +832,9 @@ V2 offset = 1.0
  5 ..........qqqqqqqqq&
  4 ..........qqqbqqqqq&
  3 ..........x........&
- 2 .........###.......&
- 1 ..@.p.######..gl.El&
- 0 ____________________
+ 2 .........jjj.......&
+ 1 ..@.p.jjjjjjj.gl.El&
+ 0 jjjjjjjjjjjjjjjjjjjj
 ```
 ```props
 E next_level = "res://levels/c3/chapter3.tscn"
@@ -846,4 +842,4 @@ E stage_title = "KAPITOLA 2: SMALLVILLE"
 E stage_index = 2
 E max_stage_crystals = 12
 ```
-- Entry h1 (floor cols 0-5, `@` col 2, rows 1-4 open at col 0); rubble steps h2 (cols 6-8) and h3 (cols 9-11, blight crystal), then the road h1 again (cols 12-19). Steam City's lit walls fill the back; lamps frame `E` (col 17). Right wall and top closed.
+- Rubble steps, then the road; Steam City's lit walls fill the back, lanterns frame `E`.
