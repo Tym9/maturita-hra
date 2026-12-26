@@ -6,9 +6,10 @@ Hledá nejbezpečnější cestu (Dijkstra) přes stejné pohyby jako level_check
 (postoj o pár px a odraz, délka stisku, otočka a dvojskok o několik snímků vedle) a spočítá, jak často skončí smrtí místo na cíli.
 100 % = opatrný hráč nemusí umřít, 50 % = v průměru jedna smrt na průchod.
 Druhé číslo = kolik procent všech skoků, které se v místnosti dají udělat, zabije (jak draho stojí chyba).
---kit: u každého vybavení kapitoly zkusí projít místnost bez něj („nutné“ = člověk to skoro nedá, „zbytečné“ = je tam jen na okrasu).
+--kit: u každého vybavení kapitoly zkusí projít místnost bez něj („nutné“ = člověk to skoro nedá, „zbytečné“ = je tam jen na okrasu;
+„nic z toho: nutné“ = bez vybavení to nejde, ale stačí jedno z nich).
 shortcut: nevidí nepřátele, páru, vítr, kameny, lisy ani krystalové bodce a zachycení háku bere jako jisté (chyba je až v odrazu z lana); doplnit, až budou čísla neodpovídat testerům."""
-import heapq, random, re, sys, time
+import heapq, math, random, re, sys, time
 from multiprocessing import Pool
 import level_check as L
 
@@ -97,24 +98,27 @@ def dashes(k, p, w, stand, drift, j, late):
     return out
 
 
-def room_chance(md, rid, nxt, spawn=0, without=None):
-    """(šance, podíl smrtících skoků); without = vybavení, které hráč nemá."""
+def room_chance(md, rid, nxt, spawn=0, without=()):
+    """(šance, podíl smrtících skoků); without = vybavení, které hráč nemá (n-tice)."""
     random.seed(1)
     datas, layout = L.parse_doc(open(md, encoding="utf-8").read())
     pos = {r: (x, y) for r, x, y in layout["rooms"]}
     rooms = [L.Room(r, datas[r], *pos[r]) for r in (rid, nxt) if r]
     w, room = L.World(rooms), rooms[0]
     w.goals, w.hooked, w.near_goals = [], set(), {}
-    w.kit_dash, w.kit_hook, w.kit_drill = (i in layout.get("kit", ()) and i != without for i in KIT)
+    w.kit_dash, w.kit_hook, w.kit_drill = (i in layout.get("kit", ()) and i not in without for i in KIT)
     key = lambda kind, s, si: L.key_of(kind, s, si) + (s.br, s.side, s.arch)
     dies = lambda q: q.dead or w.deadly(q.x, q.y, q.room)
     start = L.P(*room.respawns[spawn])
     start.side = room.side_at(start.x, start.y)
     total = deaths = 0
     danger = lambda: deaths / max(total, 1)
-    best, done, heap, n, t0 = {}, set(), [(-1.0, 0, key("floor", start, None), start)], 0, time.time()
+    # s hákem je stavů mnohonásobně víc: při stejné šanci nejdřív stavy blíž k cíli
+    goal = (rooms[1].ox + rooms[1].w * 8, rooms[1].oy + rooms[1].h * 8) if nxt and w.kit_hook and room.anchors else None
+    order = lambda s: math.hypot(s.x - goal[0], s.y - goal[1]) if goal else 0
+    best, done, heap, n, t0 = {}, set(), [(-1.0, 0, 0, key("floor", start, None), start)], 0, time.time()
     while heap:
-        chance, _, k, p = heapq.heappop(heap)
+        chance, _, _, k, p = heapq.heappop(heap)
         if k in done:
             continue
         done.add(k)
@@ -130,9 +134,11 @@ def room_chance(md, rid, nxt, spawn=0, without=None):
             if a - L.HW < p.x < c + L.HW and abs(p.y + L.HH - b) < 3:
                 q = L.rest(p)
                 q.x, q.y = p.x + dx, p.y + dy
-                res = L.simulate(w, q, L.walk_plan(0), set())
-                if res:
-                    found.append((1.0, *res))
+                q.floor, q.coyote = False, L.COYOTE
+                for m in L.FLOOR_MACROS:
+                    res = L.simulate(w, q.copy(), L.floor_plan(*m), set())
+                    if res:
+                        found.append((1.0, *res))
         if k[0] == "W":  # lezení po zdi
             for dy in (-6, 6):
                 c = p.copy()
@@ -166,7 +172,7 @@ def room_chance(md, rid, nxt, spawn=0, without=None):
             nk = key(kind, s, si)
             if nk not in done and -chance * c > best.get(nk, 0.0):
                 best[nk], n = -chance * c, n + 1
-                heapq.heappush(heap, (chance * c, n, nk, s))
+                heapq.heappush(heap, (chance * c, order(s), n, nk, s))
     return 0.0, danger()
 
 
@@ -174,12 +180,13 @@ def job(a):
     """Místnost s víc respawny (vchody): počítá se ten nejtěžší."""
     datas, layout = L.parse_doc(open(a[0], encoding="utf-8").read())
     kit = a[3]
-    n, use, a = len(L.Room(a[1], datas[a[1]]).respawns), "", a[:3]
+    room = L.Room(a[1], datas[a[1]])
+    n, use, a = len(room.respawns), "", a[:3]
     if kit:
-        for i in KIT:
-            if i in layout.get("kit", ()):
-                c = room_chance(*a, 0, i)[0]
-                use += f"  {i}: " + ("?" if c is None else "nutné" if c < 0.3 else f"zbytečné (bez něj {c * 100:.0f} %)")
+        has = [i for i in KIT if i in layout.get("kit", ()) and {"dash": True, "hook": room.anchors, "drill": room.rocks}[i]]
+        for i in has + (["nic z toho"] if len(has) > 1 else []):
+            c = room_chance(*a, 0, KIT if i == "nic z toho" else (i,))[0]
+            use += f"  {i}: " + ("?" if c is None else "nutné" if c < 0.3 else f"zbytečné (bez něj {c * 100:.0f} %)")
     return a[1], use, min((room_chance(*a, i) for i in range(n)), key=lambda r: (r[0] is not None, r[0] or 0.0, -r[1]))
 
 

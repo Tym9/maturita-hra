@@ -269,4 +269,7 @@
 - 2026-12-26 changed (user approved PLAN_EXTRAS §9-10): precision pass on 18 rooms of c4; playtest log per room (`mechanics/room_log.gd` -> `prubeh_hry.csv`, test build only); the meter knows dash, hook, drill, gravity and `--kit` (is the equipment really needed?).
 - files touched: LEVEL_c4.md + levels/c4, mechanics/{room_log,chapter}.gd, test/test_room_log.gd, tools/level_difficulty.py, docs
 - what to test: c4_c03 ice wall (redrawn), c4_a05 chimney, c4_b03 and c4_c01 in the wind, c4_d03 spire.
-- 2026-12-26 CONTINUE FROM: `PLAN_EXTRAS.md` §9: c5 next (rooms where `--kit` says the dash is not needed first), then c6, c7; then §10 pill combinations; then a new tester build.
+- 2026-12-26 changed: precision pass on 14 rooms of c5, the dash is now really needed in every room about it (was 6 of 20); pill combinations (stim+vision slows everything on `BeatClock`, vision+damp hides from drones and turrets, stim+damp no knockback and higher stomp), Kvido hints at the first in c4_b01; the meter also knows mine carts and "none of the equipment".
+- files touched: LEVEL_c5.md + levels/c5, LEVEL_c4.md + c4_b01, player.gd, autoload/beat_clock.gd, enemies/{drone,shooter,enemy_contact}.gd, ui/hearts_ui.gd, test/test_pills.gd, tools/level_difficulty.py, docs
+- what to test: c5_c06 and c5_c05 (hardest dashes), c5_a03, c5_b01; whether players find the pill combinations and whether 50 % world speed is too strong.
+- 2026-12-26 CONTINUE FROM: `PLAN_EXTRAS.md` §9: c6 next (`--kit` first: which rooms do not need the hook or drill), then c7; then §10 steps 2-4; then a new tester build.

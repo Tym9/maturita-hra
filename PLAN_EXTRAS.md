@@ -265,8 +265,8 @@ Projít přitom i zbytek, co kreslí kód a není v seznamu (ohně při náletu,
 | c2 | ostnaté hrany, komín s bodáky, dopad na strážného | 11–35 % | `DONE (2026-12-26)` |
 | c3 | totéž v rytmu lisů a pásů | 6–22 % + načasování lisů | `DONE (2026-12-26)` |
 | c4 | řetězy skoků bez odpočinku ve větru, drolící se rošty | 9–38 % | `DONE (2026-12-26)` |
-| c5 | dash na přesný dopad, dash mezi dvěma bodáky | 25–40 % | další na řadě |
-| c6 | hák ze švihu na malý dopad, vrták jako jediná cesta | 25–45 % | čeká |
+| c5 | dash na přesný dopad, dash mezi dvěma bodáky | 9–31 % (dash nutný ve všech místnostech, kde má co dělat; předtím v 6 z 20) | `DONE (2026-12-26)` |
+| c6 | hák ze švihu na malý dopad, vrták jako jediná cesta | 25–45 % | další na řadě |
 | c7 | gravitace + všechno dohromady | 30–50 % | čeká |
 
 - Měřič nevidí lisy, páru ani nepřátele. Skoky v c3 jsou proto podle čísel o něco mírnější než v c2; jestli to rytmus lisů vyrovná, ukážou testeři.

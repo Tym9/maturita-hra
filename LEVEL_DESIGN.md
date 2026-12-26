@@ -25,8 +25,9 @@
 - Never pinch: two barbed lips facing each other, or a lip right under another ledge, close the way (c3_d02). Keep 3 free tiles above a barbed lip.
 - Timed hazards (presses, vents) next to a precise jump: at least 2 safe tiles between them and nothing solid right behind a press. The checker does not see timing, try it in the engine.
 - Never blind: no spikes where a spring, a hole or a room exit throws the player before they see the room (test_loops catches it).
+- Equipment is needed or it is decoration: `--kit` must say "nutné" for the item the room is about. Usual ways round it: wall jump off the wall behind the start, the roof of the room below, dropping past the ledge, a pit floor to climb out of. Close them with rock, not only with spikes.
 - One question per room, not the same one twice in a row; breathers stay free of danger.
-- Measure with `python tools/level_difficulty.py LEVEL_cN.md [room...]` (c0-c4): *projde* = chance that a careful player with human timing errors gets through without dying, *smrtících skoků* = how many of all possible jumps kill. Main path now: c1 100-75 % / 7-25 %, c2 100-70 % / 11-35 %, c3 100-64 % / 6-22 % (its presses, vents and enemies are not in the number), c4 100 % / 9-38 % (plus wind); later chapters more; below 50 % only on crystal routes. Before: 100 % / 0-16 % everywhere, c1 to c4 the same.
+- Measure with `python tools/level_difficulty.py LEVEL_cN.md [--kit] [room...]`: *projde* = chance that a careful player with human timing errors gets through without dying, *smrtících skoků* = how many of all possible jumps kill. Main path now: c1 100-75 % / 7-25 %, c2 100-70 % / 11-35 %, c3 100-64 % / 6-22 % (its presses, vents and enemies are not in the number), c4 100 % / 9-38 % (plus wind), c5 100-75 % / 9-31 % (one dash per flight); later chapters more; below 50 % only on crystal routes. Before: 100 % / 0-16 % everywhere, c1 to c4 the same.
 
 **Readability**
 - Main path always readable: exits framed by brass lamps/arches; dead ends look closed.
