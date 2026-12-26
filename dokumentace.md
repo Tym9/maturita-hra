@@ -365,10 +365,13 @@ Hlavní postavou je **Robin**. Hledá sestru Nelu, hornici ze směny 3, kterou k
 
 1. Místnost se nakreslí znaky do `LEVEL_cN.md`; jeden znak je jedna dlaždice.
 2. `tools/level_check.py` simuluje pohyb hráče podle hodnot z `player.gd` a hledá cestu k východům i ke všem krystalům. Zohledňuje výbavu, kterou hráč v dané části má.
-3. `tools/room_lint.py` najde chyby, které simulace nepozná, například předměty visící ve vzduchu.
-4. `tools/ascii_room_builder.gd` vytvoří z plánu scény Godotu.
-5. `tools/exit_test_cli.gd` ověří východy přímo v enginu.
-6. Následuje ruční hraní a úpravy plánu.
+3. `tools/level_difficulty.py` změří obtížnost. Každý skok zkusí i s lidskou nepřesností (postoj o pár pixelů vedle, stisk až o 67 ms jinak) a spočítá šanci na průchod a podíl skoků, které zabijí.
+4. `tools/room_lint.py` najde chyby, které simulace nepozná, například předměty visící ve vzduchu.
+5. `tools/ascii_room_builder.gd` vytvoří z plánu scény Godotu.
+6. `tools/exit_test_cli.gd` ověří východy přímo v enginu.
+7. Následuje ruční hraní a úpravy plánu.
+
+První hráči řekli, že kapitoly 1 až 3 jsou jednotvárné. Měření to potvrdilo: ve všech místnostech kapitol 1 až 4 měl opatrný hráč stoprocentní šanci a chyba zabila nejvýš v 16 % skoků, takže obtížnost vůbec nerostla. Důvodem bylo automatické chytání zdí, protože bok plošiny zachránil každý nepovedený skok. Místnosti proto dostaly dopady zarovnané s bodáky, ostnaté hrany a komíny s bodáky na střídavých stěnách.
 
 Díky tomu jde celou kapitolu po změně znovu zkontrolovat během chvíle a úroveň nemůže zůstat neprůchodná kvůli přehlédnuté dlaždici. Simulace nezohledňuje tesla oblouky, ozvěnu ani pilulky; ty se zkoušejí ručně a testy.
 

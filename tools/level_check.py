@@ -23,6 +23,7 @@ Blok ```back = druhá vrstva místnosti (pozadí): stejný znak v obou mřížk�
 S --room se hlásí i propad dnem (B<sloupec>): výstup do místnosti pod ní, nebo jáma."""
 import math, re, sys, os
 from collections import deque
+from multiprocessing import Pool
 
 DT = 1 / 60
 G, SPEED, ACC, FRIC = 980.0, 150.0, 800.0, 1000.0
@@ -232,9 +233,29 @@ class Room:
         return self.ox <= px < self.ox + self.screens[0] * SCREEN_W and self.oy <= py < self.oy + self.screens[1] * SCREEN_H
 
 
+def buckets(rects):
+    """Rozdělí obdélníky (x0, y0, x1, y1) do čtverců 16 px podle středu hráče, který se jich může dotýkat: čtverec -> indexy."""
+    out = {}
+    for i, (a, b, c, d) in enumerate(rects):
+        for bx in range(int((a - HW) // TILE), int((c + HW) // TILE) + 1):
+            for by in range(int((b - HH) // TILE), int((d + HH) // TILE) + 1):
+                out.setdefault((bx, by), []).append(i)
+    return out
+
+
 class World:
     def __init__(self, rooms):
         self.rooms = rooms
+        # Rychlé hledání dlaždic: buňka 16 x 4 px (místnosti jsou svisle posunuté po 4 px) -> True = vždy pevná, False = zeptat se solid()
+        self.cells = {}
+        for r in rooms:
+            for y in range(r.h):
+                for x in range(r.w):
+                    c = r.at(x, y)
+                    if r.solid[y][x] or (r.back and r.back.solid[y][x]):
+                        key = (r.ox // TILE + x) * 65536 + (r.oy + y * TILE) // 4
+                        for i in range(4):
+                            self.cells[key + i] = not r.back and c not in "rLn"
         self.cell = {}
         for r in rooms:
             for i in range(r.screens[0]):
@@ -246,6 +267,9 @@ class World:
         self.spikes = [s for r in rooms for s in r.spikes]
         self.back_spikes = [s for r in rooms for s in (r.back or r).spikes]
         self.side = 0  # vrstva hráče, který se právě simuluje (P.side)
+        self.near_spikes, self.near_back = buckets(self.spikes), buckets(self.back_spikes)
+        self.near_springs = buckets([(x - 7, y - 10, x + 7, y - 2) for x, y, *_ in self.springs])
+        self.near_goals = {}  # plní search() podle goals
         self.shards = [s for r in rooms for s in r.shards]
         self.anchors = [a for r in rooms for a in r.anchors]
         n = 0
@@ -306,13 +330,23 @@ class World:
         return r.oy + int((py - r.oy) // TILE) * TILE
 
     def hits(self, x, y):
-        s = self.solid
-        x0, x1, y0, y1 = x - HW, x + HW - 0.01, y - HH, y + HH - 0.01
-        return s(x0, y0) or s(x1, y0) or s(x0, y) or s(x1, y) or s(x0, y1) or s(x1, y1)
+        x0, x1, get = x - HW, x + HW - 0.01, self.cells.get
+        a, b = int(x0 // TILE) * 65536, int(x1 // TILE) * 65536
+        for py in (y - HH, y, y + HH - 0.01):
+            cy = int(py // 4)
+            v = get(a + cy)
+            if v or (v is False and self.solid(x0, py)):
+                return True
+            v = get(b + cy)
+            if v or (v is False and self.solid(x1, py)):
+                return True
+        return False
 
     def deadly(self, x, y, room=None):
         x0, x1, y0, y1 = x - HW, x + HW, y - HH, y + HH
-        for a, b, c, d in self.back_spikes if self.side else self.spikes:
+        rects = self.back_spikes if self.side else self.spikes
+        for i in (self.near_back if self.side else self.near_spikes).get((int(x // TILE), int(y // TILE)), ()):
+            a, b, c, d = rects[i]
             if x0 < c and x1 > a and y0 < d and y1 > b:
                 return True
         if self.room_at(x, y) is not None:
@@ -487,7 +521,8 @@ def touch(w, p):
     """Pružina -> ("spring", i); krystal dashe, který dash opravdu obnoví -> ("shard", i); jinak None."""
     p.cool -= DT
     if p.cool <= 0:
-        for i, (sx, sy, dx, dy, st, lock) in enumerate(w.springs):
+        for i in w.near_springs.get((int(p.x // TILE), int(p.y // TILE)), ()):
+            sx, sy = w.springs[i][:2]
             if p.x - HW < sx + 7 and p.x + HW > sx - 7 and p.y - HH < sy - 2 and p.y + HH > sy - 10:
                 return ("spring", i)
     if w.kit_dash and not p.dash and p.dt <= 0:
@@ -500,7 +535,8 @@ def touch(w, p):
 
 
 def touch_goals(w, p, goals):
-    for gi, g in enumerate(w.goals):
+    for gi in w.near_goals.get((int(p.x // TILE), int(p.y // TILE)), ()):
+        g = w.goals[gi]
         if (g[0] - p.x) ** 2 + (g[1] - p.y) ** 2 < 144 if len(g) == 2 else (p.x - HW < g[2] and p.x + HW > g[0] and p.y - HH < g[3] and p.y + HH > g[1]):
             goals.add(gi)
 
@@ -774,6 +810,7 @@ def search(w, starts, allow=None, stop=None, budget=10 ** 9):
     """BFS. allow(room)->bool omezí rozbalování; stop(state)->bool ukončí. Vrací (navštívené stavy, dotčené cíle)."""
     seen, goals, q = {}, set(), deque()
     w.hooked = set()
+    w.near_goals = buckets([g if len(g) == 4 else (g[0] - 12, g[1] - 12, g[0] + 12, g[1] + 12) for g in w.goals])
     for p in starts:
         p.side = (w.room_at(p.x, p.y) or w.rooms[0]).side_at(p.x, p.y)
         k = key_of("floor", p) + (p.br, p.side, p.arch)
@@ -959,6 +996,32 @@ def render(path, w, seen, goals, k=4):
     print("mapa:", path)
 
 
+def _pool_init(*args):
+    global _ctx
+    _ctx = args
+
+
+def _pool_task(task):
+    """("full", otevřené zámky) -> hledání přes celou kapitolu; (místnost, číslo respawnu) -> vede respawn dál?"""
+    world, ordered, names, keep = _ctx
+    rid, j = task
+    world.open_locks = rid == "full" and j
+    if rid == "full":
+        seen, goals, _ = search(world, [P(*ordered[0].respawns[0])])
+        visited = {r.id for r in (world.room_at(s.x, s.y) for s in seen.values()) if r}
+        return len(seen), goals, visited, seen if keep and not j else None
+    r = next(r for r in world.rooms if r.id == rid)
+    if r not in ordered:  # z větve (c1_c02b) se musí jít vrátit
+        stop = lambda s: world.room_at(s.x, s.y) not in (r, None)
+    elif r is not ordered[-1]:  # každý respawn musí vést dál (do další místnosti hlavní cesty, v poslední na E)
+        nxt = ordered[ordered.index(r) + 1]
+        stop = lambda s: nxt.contains(s.x, s.y)
+    else:
+        stop = lambda s: any(s.x - HW < e[2] and s.x + HW > e[0] and s.y - HH < e[3] and s.y + HH > e[1] for e in r.ends)
+    _, g, hit = search(world, [P(*r.respawns[j])], allow=lambda rr: rr is r, stop=stop)
+    return hit is not None or (r is ordered[-1] and any(names[k].startswith("E@") for k in g))
+
+
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     args = sys.argv[1:]
@@ -1016,47 +1079,32 @@ def main():
             render(map_path, world, seen, goals, scale)
         return 1 if errors else 0
 
-    start = ordered[0].respawns[0]
-    seen, goals, _ = search(world, [P(*start)])
-    world.open_locks = True
-    if any(n.startswith("K@") for n in (names[g] for g in goals)):
-        _, goals2, _ = search(world, [P(*start)])
-        goals |= goals2
-    world.open_locks = False
+    # Celá kapitola a jednotlivé respawny na sobě nezávisí: běží ve 3 procesech
+    tasks = [("full", False), ("full", True)] + [(r.id, j) for r in world.rooms for j in range(len(r.respawns))]
+    with Pool(3, _pool_init, (world, ordered, names, bool(map_path))) as pool:
+        res = dict(zip(tasks, pool.map(_pool_task, tasks, chunksize=1)))
+    count, goals, visited, seen = res[("full", False)]
+    if any(names[g].startswith("K@") for g in goals):
+        goals |= res[("full", True)][1]
     reached = sorted(names[g] for g in goals)
     total_c = sum(len(r.crystals) for r in world.rooms)
     got_c = sum(1 for n in reached if n.startswith("C@"))
     end_ok = any(n.startswith("E@") for n in reached)
-    print(f"Start {ordered[0].id}: stavů {len(seen)}, konec (E) {'ANO' if end_ok else 'NE'}, krystaly {got_c}/{total_c}")
+    print(f"Start {ordered[0].id}: stavů {count}, konec (E) {'ANO' if end_ok else 'NE'}, krystaly {got_c}/{total_c}")
     missing = [names[i] for i in range(len(names)) if i not in goals]
     if missing:
         print("  nedosažené:", ", ".join(missing))
     if not end_ok:
         errors += 1
-    visited = {world.room_at(s.x, s.y).id for s in seen.values() if world.room_at(s.x, s.y)}
     for r in world.rooms:
         if r.id not in visited:
             print(f"  místnost {r.id} se z hlavní cesty nedá navštívit")
-    # Každý respawn musí vést dál (do další místnosti hlavní cesty, v poslední na E)
-    for i, r in enumerate(ordered):
-        nxt = ordered[i + 1] if i + 1 < len(ordered) else None
-        for j, (x, y) in enumerate(r.respawns):
-            if nxt:
-                stop = lambda s, nxt=nxt: nxt.contains(s.x, s.y)
-            else:
-                stop = lambda s, r=r: any(s.x - HW < e[2] and s.x + HW > e[0] and s.y - HH < e[3] and s.y + HH > e[1] for e in r.ends)
-            _, g, hit = search(world, [P(x, y)], allow=lambda rr, r=r: rr is r, stop=stop)
-            if hit is None and not (nxt is None and any(names[k].startswith("E@") for k in g)):
-                print(f"  CHYBA {r.id} @{j + 1}: z respawnu se nedá dostat do {nxt.id if nxt else 'E'}")
-                errors += 1
-    for r in world.rooms: # z větve (c1_c02b) se musí jít vrátit
-        if r in ordered:
-            continue
-        for j, (x, y) in enumerate(r.respawns):
-            _, _, hit = search(world, [P(x, y)], allow=lambda rr, r=r: rr is r, stop=lambda s, r=r: world.room_at(s.x, s.y) not in (r, None))
-            if hit is None:
-                print(f"  CHYBA {r.id} @{j + 1}: z větve se nedá vrátit do jiné místnosti")
-                errors += 1
+    for (rid, j), ok in res.items():
+        if rid != "full" and not ok:
+            i = next((i for i, r in enumerate(ordered) if r.id == rid), None)
+            where = "z větve se nedá vrátit do jiné místnosti" if i is None else f"z respawnu se nedá dostat do {ordered[i + 1].id if i + 1 < len(ordered) else 'E'}"
+            print(f"  CHYBA {rid} @{j + 1}: {where}")
+            errors += 1
     if map_path:
         render(map_path, world, seen, goals, scale)
     print("OK" if errors == 0 else f"{errors} chyb")
