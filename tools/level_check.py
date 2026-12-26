@@ -12,7 +12,7 @@ mřížky se berou jako pevné; KeyBlock (L) se pro krystaly bere jako otevřen�
 Dash (8 směrů, 400 px/s na 0.2 s, obnova na zemi / pružinou / krystalem dashe `*`) jen s `kit dash`
 v bloku ```layout nebo s přepínačem --dash (--nodash ho vypne: okřídlené krystaly). Hák (`kit hook` / --hook / --nohook): kotvy `+`,
 dosah 88 px na dohled, lano s houpáním a navíjením (hook_swings zkouší pár způsobů), odraz skokem s hybností; obnoví dvojskok.
-Dash má po použití 5 s nabíjení: ve vzduchu tedy jeden (další jen krystal `*`, pružina, anomální zeď), na pevném místě se počítá, že hráč počká.
+Dash má po použití 7 s nabíjení: ve vzduchu tedy jeden (další jen krystal `*`, pružina, anomální zeď), na pevném místě se počítá, že hráč počká.
 Vrták (`kit drill` / --drill): hráč se u vrtatelné skály `r` zastaví a provrtá ji (bere se jako volná).
 Komplex (c7): `:` gravitační pole (obdélník kolem souvislé skupiny; uvnitř gravitace vzhůru), `-` tlumicí pole (bez dashe a háku),
 `n` anomální zeď (pevná; dash jí proletí rovně 300 px/s a vrátí dash i dvojskok, zablokovaný průlet = smrt),
@@ -31,7 +31,7 @@ SLIDE, CLIMB, COYOTE, CUT, STAMINA = 50.0, 60.0, 0.1, 0.5, 8.0
 HW, HH = 7.0, 9.0
 TILE, SW, SH, SCREEN_W, SCREEN_H = 16, 20, 11, 320, 180
 TOP_OVER = 24.0  # chapter.gd TOP_OVERSHOOT: nad otevřený strop jen kousek
-DASH_SPEED, DASH_TIME, DASH_COOL = 400.0, 0.2, 5.0  # player.gd DASH_*
+DASH_SPEED, DASH_TIME, DASH_COOL = 400.0, 0.2, 7.0  # player.gd DASH_*
 DIRS8 = ((1, 0), (-1, 0), (0, -1), (0, 1), (1, -1), (-1, -1), (1, 1), (-1, 1))
 HOOK_RANGE, ROPE_MIN, ROPE_REEL, SWING_ACC, SWING_MAX, SWING_DRAG = 88.0, 18.0, 300.0, 450.0, 430.0, 230.0  # player.gd GRAPPLE_RANGE, ROPE_*, SWING_*
 DRILL_RANGE = 28.0  # player.gd DRILL_RANGE

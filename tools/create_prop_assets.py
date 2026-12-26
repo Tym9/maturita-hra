@@ -341,6 +341,25 @@ for y in range(12):
 save("props/crusher_head.png", px)
 save("props/crusher_lamp.png", beside(art("..KKKK..\n.KYBBbK.\nKYrrrrbK\nKBrORrbK\nKBrRrrbK\nKBrrrrbK\n.KbbbbK.\n..KKKK.."), art("..KKKK..\n.KYBBbK.\nKYRRRRbK\nKBRwwRbK\nKBRwORbK\nKBRRRRbK\n.KbbbbK.\n..KKKK..")))
 
+# --- Pila 24x24: 8 snímků po 11.25° (8 zahnutých zubů, 4 otvory v kotouči), zub míří po směru hodin; zarážka kolejnice 9x9 ---
+frames = []
+for n in range(8):
+    px = blank(24, 24)
+    for y in range(24):
+        for x in range(24):
+            dx, dy = x - 11.5, y - 11.5
+            d, turn = math.hypot(dx, dy), math.degrees(math.atan2(dy, dx)) - n * 11.25
+            rim = 7.0 + 3.8 * (turn % 45.0) / 45.0
+            hole = math.hypot(dx - 4.6 * math.cos(math.radians(n * 11.25 + 90 * round(turn / 90))), dy - 4.6 * math.sin(math.radians(n * 11.25 + 90 * round(turn / 90))))
+            if d <= rim:
+                lit = dx + dy < 0
+                c = ("O" if d > rim - 1.2 else "R") if d > 6.6 else "K" if d > 5.9 or hole < 1.1 or d < 1.0 else ("Y" if lit else "B") if d < 2.6 else "L" if lit else "s"
+                px[y][x] = PAL[c]
+    outline(px)
+    frames.append(px)
+save("props/saw.png", beside(*frames))
+save("props/saw_stop.png", art("..KKKKK..\n.KYYYBBK.\nKYYBBBBbK\nKYBKKKBbK\nKYBKsKBbK\nKBBKKKBbK\nKBBBBBbbK\n.KBbbbbK.\n..KKKKK.."))
+
 # --- Pás: rám 32x16 (levý kraj 8, střed 16, pravý kraj 8) a posuvný vzor 32x16 (řádek 0 doprava, 1 doleva) ---
 px = blank(32, 16)
 for y in range(16):

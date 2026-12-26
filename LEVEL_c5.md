@@ -24,7 +24,7 @@ A room edge with **no neighbouring room** is an invisible wall (left, right, top
 
 ## Element rules
 
-- **Dash cooldown 5 s** (2026-12-26): the coil recharges 5 s after every dash (faster only by a shard, spring, stomp or anomaly wall; respawn starts charged). One dash per flight, on a safe ledge the player waits: never require a second dash from a grate, a belt or under a falling hazard. The slag flood (d06) is slower (22 px/s) to leave room for it.
+- **Dash cooldown 7 s** (2026-12-26): the coil recharges 7 s after every dash (faster only by a shard, spring, stomp or anomaly wall; respawn starts charged). One dash per flight, on a safe ledge the player waits: never require a second dash from a grate, a belt or under a falling hazard. The slag flood (d06) is slower (22 px/s) to leave room for it.
 - **Dash** (new): `Mezerník` + direction, 8 directions, ~5 tiles (400 px/s for 0.2 s, no gravity), then the speed carries: a horizontal dash from a run covers ~8–9 tiles before you land from floor height; dash + jump ~13 across, ~16 with DJ; ~10 up (jump + dash up + DJ). Recharges **only on the ground**, on a spring, or from a dash shard — one dash per airtime otherwise. No dash down from standing (crouch).
   - Teach (a01): the first gap that needs a dash has a **safe floor ~4 tiles below** with steps back up (failure = climb out and retry) and a low ceiling (3 tiles of air) so a plain jump falls short. a02 adds stakes. Before a01's chest the path must not need a dash.
   - Size gaps so a plain running jump + DJ **fails** where a dash is meant: **13–14 tiles** between floors (checker: jump + DJ + a wall grab on the far face clears ≤12 in the open, ≤11 under a 3-tile ceiling; a dash clears ≤17, so 15+ is too tight).
@@ -41,7 +41,7 @@ A room edge with **no neighbouring room** is an invisible wall (left, right, top
 
 ## Dialogue (place via props, text verbatim)
 
-- **a01** `1` (Otis) `dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Pak se pět vteřin nabíjí, tak si ji šetři.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])`, `repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Pak se cívka pět vteřin nabíjí. Úlomky krystalů ve vzduchu ji nabijí hned."])`
+- **a01** `1` (Otis) `dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Pak se sedm vteřin nabíjí, tak si ji šetři.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])`, `repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Pak se cívka sedm vteřin nabíjí. Úlomky krystalů ve vzduchu ji nabijí hned."])`
 - **a01** `X` `initial_items = Array[String](["gravity_coil"])`
 - **a07** `!` speaker_name `"Pohled do propasti"`, dialogue_pages `Array[String](["Šachta padá stovky metrů do tmy. Ve stěnách hoří patra pecí a po skále stéká struska.", "Někde hluboko dole hučí reaktor."])`
 - **b01** `!` speaker_name `"Hlas Korporace"`, dialogue_pages `Array[String](["Směna slévárny, pozor. Kvóta cívek pro reaktor se zvyšuje o třetinu.", "Kdo se dotkne strusky, nebude odškodněn. Korporace děkuje za vaši obětavost."])`
@@ -153,8 +153,8 @@ Travel: ↓ and →; the chapter descends 23 screens to the crystal mines.
 ```
 ```props
 room checkpoint = true
-1 dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Pak se pět vteřin nabíjí, tak si ji šetři.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])
-1 repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Pak se cívka pět vteřin nabíjí. Úlomky krystalů ve vzduchu ji nabijí hned."])
+1 dialogue_pages = Array[String](["Robin! Vážně hlavní branou? Vítej ve starých dílnách. Korporace je zazdila, když prorazila velkou šachtu.", "Pod námi je slévárna. Tam taví krystaly ze Smallville na cívky pro reaktor. Jednu jsem jim ukradl z vagonu.", "Gravitační cívka. Stiskni [Mezerník] se směrem a vyrazíš kamkoli, i ve vzduchu. Pak se sedm vteřin nabíjí, tak si ji šetři.", "Vezmi si ji z truhly. A pak dolů, šachta vede až k jádru.", "Jen pozor: plán se mění. Kdyby reaktor vybuchl, spadne celá hora i s lidmi. Musíme ho zastavit, ne zničit. Vesper už hledá jak."])
+1 repeat_dialogue_pages = Array[String](["Dash: [Mezerník] + směr. Pak se cívka sedm vteřin nabíjí. Úlomky krystalů ve vzduchu ji nabijí hned."])
 X initial_items = Array[String](["gravity_coil", "stim_pill"])
 ```
 

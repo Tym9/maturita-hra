@@ -263,12 +263,12 @@ Hráč je `CharacterBody2D`, logika je v `player.gd`.
 | Skok po opuštění hrany (coyote time) | 0,1 s |
 | Skluz po zdi / lezení | 50 px/s / 60 px/s |
 | Výdrž na zdi | 8 s |
-| Dash | 400 px/s po dobu 0,2 s, bez gravitace; cívka se pak 5 s nabíjí |
+| Dash | 400 px/s po dobu 0,2 s, bez gravitace; cívka se pak 7 s nabíjí |
 | Hák | dosah 88 px, lano se navíjí 300 px/s, houpání nejvýš 430 px/s |
 | Nezranitelnost po zásahu | 1 s |
 
 - **Krátký skok:** puštění klávesy zmenší stoupání na polovinu.
-- **Obnovení pohybu:** dvojskok se vrací na zemi, dupnutím na nepřítele, pružinou a hákem. Dash potřebuje dotyk země a nabitou cívku (5 s); hned ji nabije dash krystal, pružina, dupnutí a průlet anomální zdí, po smrti začíná hráč s nabitou. Zbývající sekundy ukazuje ikona cívky ve slotu.
+- **Obnovení pohybu:** dvojskok se vrací na zemi, dupnutím na nepřítele, pružinou a hákem. Dash potřebuje dotyk země a nabitou cívku (7 s); hned ji nabije dash krystal, pružina, dupnutí a průlet anomální zdí, po smrti začíná hráč s nabitou. Zbývající sekundy ukazuje ikona cívky ve slotu.
 - **Švy místností:** schod nižší než 12 px se přejde chůzí. Místnosti mají 176 px na obrazovku vysokou 180 px, takže na švech malé schody vznikají.
 
 ### 4.6 Hák a gravitace

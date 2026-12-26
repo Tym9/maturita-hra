@@ -89,7 +89,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [MÁ] Parní tryska (klid, syčení – varování, výtrysk páry 4 dlaždice vysoký)
 [MÁ]  Drolící mříž / shnilé prkno 32×16 (hazards/crumble.png) (klid, třes, zřícení, návrat)
 [MÁ] Lis / píst (těleso 32×16, tyč, hlava; rudé varovné světlo, úder)
-[KÓD] Ozubená pila + kolejnice
+[MÁ] Ozubená pila + kolejnice
 [KÓD] Teslova cívka ×2 + výboj mezi nimi (klid, rozzáření, výboj)
 [MÁ] Padající kámen (visí, prach + třes, pád, rozpad)
 [MÁ] Roztavená struska (hladina animovaná, bubliny, stoupání)

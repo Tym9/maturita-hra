@@ -6,6 +6,9 @@ extends Node2D
 ## hodin (BeatClock). Kolejnice je vidět celá; na každém konci pila 0.4 s stojí, roztáčí se a jiskří,
 ## než se rozjede zpět. Zabíjí při každém dotyku.
 
+const BLADE := preload("res://assets/props/saw.png") # 8 snímků po 1/32 otáčky, kreslené pro poloměr 10
+const STOP := preload("res://assets/props/saw_stop.png")
+const INK := Color("16111a")
 const HITBOX_MARGIN := 3.0
 
 ## Body kolejnice relativně k uzlu
@@ -64,7 +67,6 @@ func _physics_process(delta):
 			revving = true
 	blade.position = point_at(s)
 	spin += delta * (30.0 if revving else 12.0)
-	blade.rotation = spin
 	HazardKill.check(blade)
 	blade.queue_redraw()
 
@@ -87,28 +89,24 @@ func point_at(s: float) -> Vector2:
 	return pts[-1]
 
 func _draw():
-	# Kolejnice: mosazná dráha s jemnou září, aby byla cesta pily čitelná dopředu
+	# Kolejnice: ocelový žlab s drážkou, zarážky v bodech, aby byla cesta pily čitelná dopředu
 	var pts := rail.duplicate()
 	if loop and pts.size() > 1:
 		pts.append(pts[0])
 	if pts.size() > 1:
-		draw_polyline(pts, Color(1.0, 0.55, 0.2, 0.25), 5.0)
-		draw_polyline(pts, Color(0.55, 0.4, 0.2), 2.0)
+		draw_polyline(pts, INK, 6.0)
+		draw_polyline(pts, Color("54525f"), 4.0)
+		draw_polyline(pts, INK, 2.0)
 	for pt in rail:
-		draw_circle(pt, 2.0, Color(0.85, 0.65, 0.28))
+		draw_texture(STOP, pt - Vector2(4.5, 4.5).floor())
 	if Engine.is_editor_hint() and rail.size() > 0:
 		draw_circle(rail[0], radius, Color(0.9, 0.3, 0.15, 0.6))
 
 func _draw_blade():
-	var teeth := PackedVector2Array()
-	for i in 24:
-		var a := i * TAU / 24.0
-		teeth.append(Vector2.RIGHT.rotated(a) * (radius if i % 2 == 0 else radius - 3.0))
-	blade.draw_colored_polygon(teeth, Color(0.9, 0.35, 0.15))
-	blade.draw_circle(Vector2.ZERO, radius * 0.45, Color(0.3, 0.25, 0.25))
-	blade.draw_circle(Vector2.ZERO, 2.0, Color(0.85, 0.65, 0.28))
-	# Jiskry: víc při roztáčení na konci kolejnice
-	for i in (6 if revving else 2):
-		var a := randf() * TAU
-		var from := Vector2.RIGHT.rotated(a) * radius
-		blade.draw_line(from, from + Vector2.RIGHT.rotated(a + randf_range(-0.5, 0.5)) * randf_range(3.0, 7.0), Color(1.0, 0.85, 0.4), 1.0)
+	blade.draw_set_transform(-blade.position + blade.position.round(), 0.0, Vector2.ONE * radius / 10.0)
+	blade.draw_texture_rect_region(BLADE, Rect2(-12, -12, 24, 24), Rect2(24 * (int(spin * 32.0 / TAU) % 8), 0, 24, 24))
+	# Jiskry odletují po směru zubů, při roztáčení na konci kolejnice jich je víc
+	for i in (5 if revving else 1):
+		var out := Vector2.RIGHT.rotated(randf() * TAU)
+		var at := (out * randf_range(11.0, 15.0) + out.orthogonal() * -4.0).round()
+		blade.draw_rect(Rect2(at, Vector2.ONE * (2.0 if i % 2 == 0 else 1.0)), Color("ffb35c") if i % 3 else Color("fff0cc"))

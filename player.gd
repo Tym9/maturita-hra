@@ -15,7 +15,7 @@ const CLIMB_SPEED = 60.0
 
 const DASH_SPEED = 400.0
 const DASH_DURATION = 0.2
-const DASH_COOLDOWN = 5.0 # cívka se nabíjí; krystal dashe, pružina a dupnutí ji nabijí hned
+const DASH_COOLDOWN = 7.0 # cívka se nabíjí; krystal dashe, pružina a dupnutí ji nabijí hned
 const DASH_MIN_GAP = 0.4 # mezi dvěma dashi (stimulant, cheaty)
 
 # Dvojskok: kolik skoků navíc má hráč ve vzduchu
