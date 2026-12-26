@@ -36,7 +36,7 @@ var pills: Array = [] # aktivní účinky a dojezd: [ikona nebo null, text], pod
 var frame := PropArt.bar(BossBar.FRAME, 2, 2)
 
 ## Stav pilulek od hráče (každý snímek, dokud nějaký účinek nebo toxicita trvá).
-func set_pills(tox: float, stim: float, vision: float, comedown: float, damp: float = 0.0):
+func set_pills(tox: float, stim: float, vision: float, comedown: float, damp: float = 0.0, combos: Array = []):
 	toxicity = tox
 	pills.clear()
 	for p in [["stim_pill", stim], ["vision_pill", vision], ["damp_pill", damp]]:
@@ -44,6 +44,8 @@ func set_pills(tox: float, stim: float, vision: float, comedown: float, damp: fl
 			pills.append([ItemData.create(p[0]).icon, "%d s" % ceili(p[1])])
 	if comedown > 0.0:
 		pills.append([null, "dojezd %d s" % ceili(comedown)])
+	for combo in combos:
+		pills.append([null, combo])
 	queue_redraw()
 
 func set_hearts(current: int, maximum: int):

@@ -2,7 +2,7 @@ extends SceneTree
 
 ## Pilulky (PLAN_EXTRAS D): stimulant (rychlost, dash navíc, dojezd), Krystalový prach (falešné zdi, krystaly
 ## prosvítají, šipka k nejbližšímu krystalu), toxicita (držení do konce účinku + 10 s, pokles, poškození nad 50,
-## smrt na 100), smrt vše vynuluje; sortiment Kvida v c3. Časovače se krokují ručně po 0.25 s (přesné v binárce).
+## smrt na 100), kombinace dvou pilulek, smrt vše vynuluje; sortiment Kvida v c3. Časovače se krokují ručně po 0.25 s (přesné v binárce).
 ## Zálohuje a vrací user://save.json a progress.json.
 ## Spuštění: godot --headless --path . -s res://test/test_pills.gd
 
@@ -121,6 +121,40 @@ func _run():
 	player.invulnerable_timer = 0.0
 	player.take_damage(25)
 	_ok(player.health == 75, "Bez tlumiče zase plný zásah 25")
+	player.invulnerable_timer = 0.0
+	player.clear_pills()
+
+	# --- Kombinace ---
+	var clock = root.get_node("BeatClock")
+	player.take_pill("stim_pill")
+	_ok(player.active_combos().is_empty() and player.world_speed() == 1.0, "Jedna pilulka: žádná kombinace")
+	player.take_pill("vision_pill")
+	_ok(player.active_combos() == (["Pomalý tep"] as Array[String]), "Stimulant + prach = %s" % [player.active_combos()])
+	clock.time = 0.0
+	clock._physics_process(1.0)
+	_ok(is_equal_approx(clock.time, 0.5), "Pomalý tep: hodiny strojů jdou napůl (%.2f)" % clock.time)
+	player.clear_pills()
+	clock.time = 0.0
+	clock._physics_process(1.0)
+	_ok(is_equal_approx(clock.time, 1.0), "Po smrti jdou hodiny zase naplno")
+	var seen := false
+	for drone in get_nodes_in_group("enemies").filter(func(e): return e.has_method("_sees")):
+		for offset in [Vector2(40, 0), Vector2(-40, 0), Vector2(0, 40), Vector2(0, -40)]:
+			player.global_position = drone.global_position + offset
+			if not seen and drone._sees(player):
+				seen = true
+				player.take_pill("vision_pill")
+				player.take_pill("damp_pill")
+				_ok(not drone._sees(player) and player.active_combos() == (["Duch"] as Array[String]), "Prach + tlumič = Duch: dron hráče nevidí")
+				player.clear_pills()
+				_ok(drone._sees(player), "Bez Ducha ho zase vidí")
+	_ok(seen, "Test Ducha našel dron s výhledem na hráče")
+	player.take_pill("stim_pill")
+	player.take_pill("damp_pill")
+	player.velocity = Vector2.ZERO
+	player.health = 100
+	player.take_damage(25, player.global_position + Vector2(10, 0))
+	_ok(player.stomp_power() > 1.0 and player.velocity == Vector2.ZERO, "Stimulant + tlumič = Parní píst: silnější odraz, zásah neodhodí")
 	player.invulnerable_timer = 0.0
 	player.clear_pills()
 

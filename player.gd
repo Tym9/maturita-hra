@@ -157,6 +157,9 @@ const DAMP_TIME: float = 8.0
 const DAMP_TOX: float = 25.0
 const DAMP_SPEED: float = 0.75
 const DAMP_DAMAGE: float = 0.5
+# Kombinace (PLAN_EXTRAS 10): dvě různé pilulky najednou, dokud obě působí. Hráč je objevuje sám, jednu naznačí Kvido (c4).
+const COMBO_WORLD: float = 0.5 # stimulant + prach „Pomalý tep“: rychlost všeho, co jde podle BeatClock
+const COMBO_STOMP: float = 1.4 # stimulant + tlumič „Parní píst“: síla odrazu od nepřítele (a žádné odhození)
 const CrystalCompass = preload("res://ui/crystal_compass.gd")
 const PILL_SHADER := """
 shader_type canvas_item;
@@ -397,8 +400,31 @@ func use_pill(item_id: String) -> bool:
 	_show_missing_item_popup("Chybí %s!" % ItemData.create(item_id).name)
 	return false
 
+## Stimulant + Krystalový prach: lisy, pily, bloky, pára, vítr a posuvné kotvy běží pomaleji.
+func world_speed() -> float:
+	return COMBO_WORLD if stim_timer > 0.0 and vision_timer > 0.0 else 1.0
+
+## Krystalový prach + Tlumič: drony a věže hráče nevidí (minibossové ano).
+func is_ghost() -> bool:
+	return vision_timer > 0.0 and damp_timer > 0.0
+
+## Stimulant + Tlumič: vyšší odraz od nepřítele, zásah neodhodí.
+func stomp_power() -> float:
+	return COMBO_STOMP if stim_timer > 0.0 and damp_timer > 0.0 else 1.0
+
+func active_combos() -> Array[String]:
+	var out: Array[String] = []
+	if world_speed() < 1.0:
+		out.append("Pomalý tep")
+	if is_ghost():
+		out.append("Duch")
+	if stomp_power() > 1.0:
+		out.append("Parní píst")
+	return out
+
 ## Účinek pilulky: stejný druh během účinku začne znovu na plnou délku, toxicita se přičte vždy.
 func take_pill(item_id: String):
+	var before := active_combos()
 	if item_id == "stim_pill":
 		stim_timer = STIM_TIME
 		stim_air_dashes = 1
@@ -416,6 +442,9 @@ func take_pill(item_id: String):
 	else:
 		return
 	Audio.play("pill")
+	for combo in active_combos():
+		if combo not in before:
+			_show_popup(combo, Color(0.45, 1.0, 0.9))
 	tox_hold_timer = TOX_HOLD
 	_update_pill_hud()
 	if toxicity >= TOX_MAX:
@@ -504,7 +533,9 @@ func clear_pills():
 
 func _update_pill_hud():
 	if hearts_ui and hearts_ui.has_method("set_pills"):
-		hearts_ui.set_pills(toxicity, stim_timer, vision_timer, comedown_timer, damp_timer)
+		hearts_ui.set_pills(toxicity, stim_timer, vision_timer, comedown_timer, damp_timer, active_combos())
+	if sprite:
+		sprite.self_modulate.a = 0.45 if is_ghost() else 1.0
 	var mat := pill_filter.material as ShaderMaterial
 	pill_filter.visible = stim_timer > 0.0 or vision_timer > 0.0 or comedown_timer > 0.0 or damp_timer > 0.0
 	if mat and pill_filter.visible:
@@ -1174,7 +1205,9 @@ func take_damage(amount: int = HIT_DAMAGE, from_pos: Vector2 = Vector2.ZERO):
 		hearts_ui.set_hearts(health, max_health)
 		
 	# Knockback od zdroje poškození
-	if from_pos != Vector2.ZERO:
+	if stomp_power() > 1.0:
+		pass # Parní píst: rána hráče neodhodí
+	elif from_pos != Vector2.ZERO:
 		var to_player = (global_position - from_pos).normalized()
 		if to_player == Vector2.ZERO:
 			to_player = Vector2.UP
@@ -1231,10 +1264,14 @@ func _play_crystal_pickup_fx():
 
 func _show_missing_item_popup(msg: String):
 	Audio.play("error")
+	_show_popup("⚠️ " + Pad.text(msg), Color(1.0, 0.35, 0.25))
+
+## Krátký nápis, který vyletí nad hráčem.
+func _show_popup(msg: String, color: Color):
 	var float_label = Label.new()
-	float_label.text = "⚠️ " + Pad.text(msg)
+	float_label.text = msg
 	float_label.position = Vector2(-36, -30)
-	float_label.modulate = Color(1.0, 0.35, 0.25, 1.0)
+	float_label.modulate = color
 	float_label.set("theme_override_font_sizes/font_size", 8)
 	add_child(float_label)
 	

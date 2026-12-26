@@ -76,7 +76,9 @@ func _physics_process(delta):
 				state_timer = lock_time
 		State.LOCK:
 			velocity = Vector2.ZERO
-			if player:
+			if player is Player and player.is_ghost():
+				state = State.PATROL
+			elif player:
 				charge_target = player.global_position
 			state_timer -= delta
 			if state_timer <= 0.0:
@@ -128,6 +130,8 @@ func _patrol():
 
 ## Hráč v dohledu a nic mezi nimi (paprsek jen proti pevné geometrii).
 func _sees(player: Node2D) -> bool:
+	if player is Player and player.is_ghost():
+		return false
 	if sight_range <= 0.0 or global_position.distance_to(player.global_position) > sight_range:
 		return false
 	var query := PhysicsRayQueryParameters2D.create(global_position, player.global_position, 1, [get_rid(), player.get_rid()])

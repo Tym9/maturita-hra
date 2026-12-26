@@ -283,10 +283,10 @@ Záznam smrtí a času po místnostech `DONE (2026-12-26)`: `mechanics/room_log.
 
 **Myšlenka:** tělo hráče je stroj s několika ukazateli, které na sebe působí, a hra na ně reaguje. Pravidlo z §2 platí dál: hlavní cesta nesmí pilulku vyžadovat.
 
-1. **Kombinace** (doporučuju začít tady, časovače už existují): dvě pilulky najednou dají nový účinek.
-   - stimulant + prach: čas světa (lisy, bloky, pára) běží na 70 %, hráč normálně
-   - prach + tlumič: „duch“, hlídky a věže hráče nevidí
-   - stimulant + tlumič: zásah neodhodí a skok na nepřítele vynese výš
+1. **Kombinace** `DONE (2026-12-26)`: dvě pilulky najednou dají nový účinek.
+   - stimulant + prach: „Pomalý tep“: lisy, pily, bloky, pára, vítr a posuvné kotvy běží na 50 % (na 70 % by se to za tu toxicitu nevyplatilo)
+   - prach + tlumič: „Duch“: drony a věže hráče nevidí (strážní se jen procházejí, minibossové vidí dál)
+   - stimulant + tlumič: „Parní píst“: zásah neodhodí a skok na nepřítele vynese výš
 2. **Toxicita jako stupně, ne jen trest:**
    - 0–25 čistý: beze změny
    - 25–50 rozjetý: delší výdrž na zdi, ale kratší varování na obrazovce

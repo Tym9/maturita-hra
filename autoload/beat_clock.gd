@@ -10,7 +10,8 @@ func _ready():
 	Global.room_reset.connect(func(): time = 0.0)
 
 func _physics_process(delta):
-	time += delta
+	var player := get_tree().get_first_node_in_group("player") as Player
+	time += delta * (player.world_speed() if player else 1.0) # kombinace pilulek „Pomalý tep“
 
 ## Čas uvnitř cyklu délky `period` posunutého o `offset` (0 .. period).
 func phase(period: float, offset: float = 0.0) -> float:

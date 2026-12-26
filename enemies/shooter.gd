@@ -60,7 +60,8 @@ func _physics_process(delta):
 
 	if is_instance_valid(player):
 		var dist_to_player = global_position.distance_to(player.global_position)
-		var can_see_player = dist_to_player <= detection_range and _clear_line(player)
+		var ghost: bool = player is Player and player.is_ghost()
+		var can_see_player = not ghost and dist_to_player <= detection_range and _clear_line(player)
 		
 		# Otočení k hráči při detekci
 		if can_see_player:
@@ -85,7 +86,9 @@ func _physics_process(delta):
 				aim_target_pos = player.global_position # Sleduje hráče při míření
 				queue_redraw()
 				
-				if aim_timer <= 0:
+				if ghost: # hráč zmizel: přestane mířit
+					current_state = State.PATROL
+				elif aim_timer <= 0:
 					_shoot(aim_target_pos)
 					current_state = State.COOLDOWN
 					cooldown_timer = shoot_cooldown_time

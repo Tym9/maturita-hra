@@ -17,7 +17,7 @@ static func resolve(enemy: Node2D, area: Area2D, stomp_normal: Vector2 = Vector2
 	var stompable := stomp_normal == Vector2.ZERO or stomp_normal.dot(Vector2(0.0, -g)) > 0.7
 	var falling_onto: bool = player.velocity.y * g > 0.0 and (enemy.global_position.y - player.global_position.y) * g > 4.0
 	if stompable and falling_onto:
-		player.launch(Vector2(player.velocity.x, -STOMP_BOUNCE * g))
+		player.launch(Vector2(player.velocity.x, -STOMP_BOUNCE * g * player.stomp_power()))
 		player.refill_dash()
 		return STOMP
 	if not harmful:
