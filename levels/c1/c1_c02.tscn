@@ -1,70 +1,76 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://mechanics/room.gd" id="1_xt6gh"]
-[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_7mkmv"]
-[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_blxr2"]
-[ext_resource type="PackedScene" path="res://enemies/shooter.tscn" id="4_07n0u"]
-[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_87f4t"]
-[ext_resource type="PackedScene" path="res://mechanics/pressure_spring.tscn" id="6_wfywr"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="7_vwnho"]
-[ext_resource type="PackedScene" path="res://enemies/patrol_guard.tscn" id="8_abpjy"]
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_7mkmv"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_blxr2"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_07n0u"]
+[ext_resource type="PackedScene" path="res://enemies/shooter.tscn" id="4_87f4t"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_wfywr"]
+[ext_resource type="PackedScene" path="res://mechanics/pressure_spring.tscn" id="6_vwnho"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="7_abpjy"]
+[ext_resource type="PackedScene" path="res://enemies/patrol_guard.tscn" id="8_s0nnw"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="9_61l47"]
 
-[node name="c1_c02" type="Node2D" unique_id=1788273202]
-script = ExtResource("1_xt6gh")
+[node name="c1_c02" type="Node2D" unique_id=1879581099]
+script = ExtResource("1_7mkmv")
 room_id = "c1_c02"
 
-[node name="Background" type="ColorRect" parent="." unique_id=1798246165]
+[node name="Background" type="ColorRect" parent="." unique_id=1073109457]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=1887771273]
+[node name="Decor" type="Node2D" parent="." unique_id=596848419]
 process_mode = 3
 process_priority = 100
 texture_repeat = 2
-script = ExtResource("2_7mkmv")
+script = ExtResource("2_blxr2")
 burning = true
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1188963883]
+[node name="Back" type="TileMapLayer" parent="." unique_id=1402792334]
 z_index = -2
 tile_map_data = PackedByteArray("AAAPAAQAAAABAAEAAAAPAAUAAAABAAEAAAAPAAYAAAABAAEAAAAOAAcAAAABAAEAAAAPAAcAAAABAAEAAAA=")
-tile_set = ExtResource("3_blxr2")
+tile_set = ExtResource("3_07n0u")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1880468503]
-tile_map_data = PackedByteArray("AAAPAAMAAAABAAAAAAAQAAMAAAABAAAAAAARAAMAAAABAAAAAAASAAMAAAABAAAAAAATAAMAAAABAAAAAAAAAAYAAAAGAAAAAAABAAYAAAAGAAAAAAACAAYAAAAGAAAAAAADAAYAAAAGAAAAAAAHAAYAAAADAAAAAAAIAAYAAAADAAAAAAAJAAYAAAADAAAAAAAAAAcAAAAAAAIAAAABAAcAAAAAAAIAAAACAAcAAAAAAAIAAAADAAcAAAAAAAIAAAAHAAcAAAADAAAAAAAIAAcAAAADAAAAAAAJAAcAAAADAAAAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAIAAAACAAgAAAAAAAIAAAADAAgAAAAAAAIAAAAEAAgAAAAGAAAAAAAFAAgAAAAGAAAAAAAGAAgAAAAGAAAAAAAHAAgAAAAAAAIAAAAIAAgAAAAAAAIAAAAJAAgAAAAAAAIAAAAKAAgAAAAGAAAAAAAOAAgAAAAGAAAAAAAPAAgAAAAGAAAAAAAQAAgAAAAGAAAAAAARAAgAAAAGAAAAAAASAAgAAAAGAAAAAAATAAgAAAAGAAAAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAACAAkAAAAAAAIAAAADAAkAAAAAAAIAAAAEAAkAAAAAAAIAAAAFAAkAAAAAAAIAAAAGAAkAAAAAAAIAAAAHAAkAAAAAAAIAAAAIAAkAAAAAAAIAAAAJAAkAAAAAAAIAAAAOAAkAAAAAAAIAAAAPAAkAAAAAAAIAAAAQAAkAAAAAAAIAAAARAAkAAAAAAAIAAAASAAkAAAAAAAIAAAATAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAADAAoAAAAAAAIAAAAEAAoAAAAAAAIAAAAFAAoAAAAAAAIAAAAGAAoAAAAAAAIAAAAHAAoAAAAAAAIAAAAIAAoAAAAAAAIAAAAJAAoAAAAAAAIAAAAOAAoAAAAAAAIAAAAPAAoAAAAAAAIAAAAQAAoAAAAAAAIAAAARAAoAAAAAAAIAAAASAAoAAAAAAAIAAAATAAoAAAAAAAIAAAA=")
-tile_set = ExtResource("3_blxr2")
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1656694933]
+tile_map_data = PackedByteArray("AAAPAAMAAAABAAAAAAAQAAMAAAABAAAAAAARAAMAAAABAAAAAAASAAMAAAABAAAAAAATAAMAAAABAAAAAAAAAAYAAAAGAAAAAAABAAYAAAAGAAAAAAACAAYAAAAGAAAAAAAHAAYAAAADAAAAAAAIAAYAAAADAAAAAAAAAAcAAAAAAAIAAAABAAcAAAAAAAIAAAACAAcAAAAAAAIAAAAHAAcAAAADAAAAAAAIAAcAAAADAAAAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAIAAAACAAgAAAAAAAIAAAAHAAgAAAADAAAAAAAIAAgAAAADAAAAAAAOAAgAAAAGAAAAAAAPAAgAAAAGAAAAAAAQAAgAAAAGAAAAAAARAAgAAAAGAAAAAAASAAgAAAAGAAAAAAATAAgAAAAGAAAAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAACAAkAAAAAAAIAAAADAAkAAAAGAAAAAAAEAAkAAAAGAAAAAAAFAAkAAAAGAAAAAAAGAAkAAAAGAAAAAAAHAAkAAAAAAAIAAAAIAAkAAAAAAAIAAAAJAAkAAAAGAAAAAAAOAAkAAAAAAAIAAAAPAAkAAAAAAAIAAAAQAAkAAAAAAAIAAAARAAkAAAAAAAIAAAASAAkAAAAAAAIAAAATAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAADAAoAAAAAAAIAAAAEAAoAAAAAAAIAAAAFAAoAAAAAAAIAAAAGAAoAAAAAAAIAAAAHAAoAAAAAAAIAAAAIAAoAAAAAAAIAAAAJAAoAAAAAAAIAAAAOAAoAAAAAAAIAAAAPAAoAAAAAAAIAAAAQAAoAAAAAAAIAAAARAAoAAAAAAAIAAAASAAoAAAAAAAIAAAATAAoAAAAAAAIAAAA=")
+tile_set = ExtResource("3_07n0u")
 
-[node name="Turret" parent="." unique_id=355659349 instance=ExtResource("4_07n0u")]
+[node name="Turret" parent="." unique_id=2105196604 instance=ExtResource("4_87f4t")]
 position = Vector2(264, 40)
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=259734466]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=798601027]
 position = Vector2(24, 87)
-script = ExtResource("5_87f4t")
+script = ExtResource("5_wfywr")
 
-[node name="Spring" parent="." unique_id=345338365 instance=ExtResource("6_wfywr")]
+[node name="Spring" parent="." unique_id=670243040 instance=ExtResource("6_vwnho")]
 position = Vector2(136, 96)
 
-[node name="Fire" type="Node2D" parent="." unique_id=634764579]
-position = Vector2(88, 128)
-script = ExtResource("7_vwnho")
-kind = 6
+[node name="Spikes" type="Area2D" parent="." unique_id=1126025035]
+position = Vector2(112, 96)
+script = ExtResource("7_abpjy")
+count = 2
+orientation = 2
 
-[node name="Blight" type="Node2D" parent="." unique_id=1205777370]
-position = Vector2(168, 128)
-script = ExtResource("7_vwnho")
-kind = 4
-
-[node name="Guard" parent="." unique_id=34556474 instance=ExtResource("8_abpjy")]
+[node name="Guard" parent="." unique_id=619232749 instance=ExtResource("8_s0nnw")]
 position = Vector2(232, 116)
 
-[node name="Fire2" type="Node2D" parent="." unique_id=1638525580]
+[node name="Fire" type="Node2D" parent="." unique_id=24168976]
 position = Vector2(280, 128)
-script = ExtResource("7_vwnho")
+script = ExtResource("9_61l47")
 kind = 6
 
-[node name="Lantern" type="Node2D" parent="." unique_id=226397701]
+[node name="Lantern" type="Node2D" parent="." unique_id=1732094482]
 position = Vector2(296, 128)
-script = ExtResource("7_vwnho")
+script = ExtResource("9_61l47")
+
+[node name="Spikes2" type="Area2D" parent="." unique_id=881403512]
+position = Vector2(48, 144)
+script = ExtResource("7_abpjy")
+count = 4
+
+[node name="Spikes3" type="Area2D" parent="." unique_id=1770310106]
+position = Vector2(144, 144)
+script = ExtResource("7_abpjy")

@@ -51,22 +51,22 @@ c1_c05 15 -2
 | id | size | from → to | challenge | crystal | CP |
 |---|---|---|---|---|---|
 | c1_a01 | 1×1 | start (L) → a03 (R) | **Spring** intro at the scrap wall; the hollow before it is safe | — | ✔ |
-| c1_a03 | 2×1 | a01 (L) → a05 (R) | Wrench in the shed, first **guard** in a safe sunken yard, spring over a spike bed | **Skill**: over the spikes, late DJ, climb the wall | — |
-| c1_a05 | 1×1 | a03 (L) → a07 (R) | Torn catwalk over the ravine: grate, guard on a brass beam | **Secret**: hollow scrap box over the gate | — |
-| c1_a07 | 1×2 | a05 (L bottom) → b01 (R top) | Wall tower: spring onto a floating rock (guard), jump to the gate | **Key/backtrack**: key on the left shelf, cage on the roof | — |
+| c1_a03 | 2×1 | a01 (L) → a05 (R) | Wrench in the shed, first **guard** in a safe sunken yard, then the first level pad: a two-tile rock in the spikes carries the spring | **Skill**: over the spikes, late DJ, climb the wall | — |
+| c1_a05 | 1×1 | a03 (L) → a07 (R) | Torn catwalk over the ravine: one grate, then a guard on a two-tile post | **Secret**: hollow scrap box over the gate | — |
+| c1_a07 | 1×2 | a05 (L bottom) → b01 (R top) | Wall tower: spring onto a hanging rock (guard), one committed double jump to a gate with a spiked face | **Key/backtrack**: key on the left shelf, cage on the roof | — |
 | c1_b01 | 1×1 | a07 (L) → b02 (R) | Breather: Otis, Kvido | — | ✔ |
 | c1_b02 | 1×1 | b01 (L) → b03 (R) | Breather: Mira's briefing at the tent | — | — |
 | c1_b02b | 2×1 | b03 (ceiling) → b05 (roof hole) | Second way over the camp roofs: guard, grates, spikes between the houses | — | — |
-| c1_b03 | 1×1 | b02 (L) → b05 (R), b02b (up) | **Steam vents** with a crate as refuge | **Trick**: sideways spring into the loft | — |
+| c1_b03 | 1×1 | b02 (L) → b05 (R), b02b (up) | **Steam vents**: a safe one first, then one on a two-tile boiler level with the spikes | **Trick**: sideways spring into the loft | — |
 | c1_b05 | 1×1 | b03 (L) → b06 (R) | Breather: Brann, health pack | **Secret**: fake wall in the loft | — |
-| c1_b06 | 1×2 | b05 (L bottom) → c01 (R top) | Watchtower: springs, one vent floor, rock ledges, lookout event | big crystal behind the fake wall (`c1_b06h`) | — |
-| c1_c01 | 2×1 | b06 (L) → c02 (R) | The raid: **falling debris** over a safe roof, then over the ravine | — | ✔ |
-| c1_c02 | 1×1 | c01 (L) → c03 (R), c02b (up), c02c (down) | **Steam turret** sees the square, blocks are the cover | — | — |
+| c1_b06 | 1×2 | b05 (L bottom) → c01 (R top) | Watchtower: springs, a three-tile vent floor, every edge barbed, lookout event | big crystal behind the fake wall (`c1_b06h`) | — |
+| c1_c01 | 2×1 | b06 (L) → c02 (R) | The raid: **falling debris** over a safe roof, then a barbed two-tile chimney and a collapsing roof over the ravine | — | ✔ |
+| c1_c02 | 1×1 | c01 (L) → c03 (R), c02b (up), c02c (down) | **Steam turret** sees the square: two jumps under fire over burning spikes | — | — |
 | c1_c02b | 1×1 | c02 ↔ c02 | Burning attic: debris, grate, spikes | **Side gauntlet** | — |
 | c1_c02c | 2×1 | c02 (hole) → c03 (up) | Cellars: **conveyor** with a guard, vent, spring; health pack in the store | — | — |
-| c1_c03 | 1×1 | c02 (L) → c04 (R) | Two scaffolds, two guards, debris; the gap drops into the cellars | — | — |
+| c1_c03 | 1×1 | c02 (L) → c04 (R) | Two scaffolds, two guards (one owns a two-tile landing), debris; the gap drops into the cellars | — | — |
 | c1_c04 | 1×1 | c03 (L) → c05 (R) | Brann, then the **miniboss Kapitán hlídky** (`9`) in the burnt hall, arena gates `|` | — | — |
-| c1_c05 | 2×1 | c04 (L) → E (R) | Finale over the roofs, no floor: vent, guard, grates, debris | **Skill**: high planks and one long jump | — |
+| c1_c05 | 2×1 | c04 (L) → E (R) | Finale over the roofs, no floor, barbed eaves: vent, guard, debris, one long leap to a grate | **Skill**: high planks and one long jump | — |
 
 Enemies: guards a03, a05, a07, b02b, c02, c02c, c03 ×2, c05 = 9; turret c02.
 
@@ -102,18 +102,18 @@ room checkpoint = true
  8 .....RRRRRR.............................
  7 ....RRRRRRRR............................
  6 .....wwowww..........................l..
- 5 .....wwwwww........................jjjjj
- 4 .@...wXwwdw.l.............S.......jjjjjj
- 3 jjjjjjjjjjjjj...........jjjj....C.jjjjjj
- 2 jjjjjjjjjjjjjj.........jjjjj.......jjjjj
- 1 jjjjjjjjjjjjjj..x..G...jjjjj^^^^^^^jjjjj
- 0 jjjjjjjjjjjjjjjjjjjjjjjjjjjj%%%%%%%jjjjj
+ 5 .....wwwwww.......................Cjjjjj
+ 4 .@...wXwwdw.l................S.....jjjjj
+ 3 jjjjjjjjjjjjj..........jj^^^jj^^^^^jjjjj
+ 2 jjjjjjjjjjjjjj........jjj%%%jj%%%%%jjjjj
+ 1 jjjjjjjjjjjjjj..x..G..jjj%%%jj%%%%%jjjjj
+ 0 jjjjjjjjjjjjjjjjjjjjjjjjj%%%jj%%%%%jjjjj
 ```
 ```props
 X initial_items = Array[String](["wrench", "health_pack"])
 ```
 - Wrench in the shed, then the first **guard** in a sunken yard with nothing deadly: hop it, stomp it or hit it.
-- Spring over a 7-wide spike bed to the ledge h5. Crystal: two tiles above the spikes by the far wall; fall toward it, double jump late, climb the wall.
+- First precise landing: a two-tile rock level with the spikes carries the spring that throws you to the ledge h5. Crystal: just above the spikes by the far wall; fall toward it, double jump late, climb the wall.
 
 ### c1_a05 — the torn catwalk
 ```
@@ -122,16 +122,16 @@ X initial_items = Array[String](["wrench", "health_pack"])
  9 ................FFcZ
  8 ...............ZZZZZ
  7 ...............zzzz.
- 6 .@y........G...zzzz.
- 5 jjjj.==...BBBBBzzzz.
- 4 jjjj......z...zzzzlz
- 3 jjj.......z...z.jjjj
- 2 jjj.......z...z.jjjj
- 1 jj........z...z.jjjj
- 0 jj........z...z..jjj
+ 6 .@y............zzzz.
+ 5 jjj....==......zzzz.
+ 4 jjj....z....G..zzzlz
+ 3 jj.....z...BB...jjjj
+ 2 jj.....z...z....jjjj
+ 1 jj.....z...z....jjjj
+ 0 j......z...z.....jjj
 ```
-- Over the ravine: grate, brass catwalk with a guard, drop to the tower gate. No floor under it.
-- Secret: the scrap box over the gate is hollow (`F` + `c`), the catwalk's end points at it.
+- Over the ravine, no floor: four tiles to a grate that will not hold, then a two-tile brass post with a guard on it. Stomping him is the bounce that carries you to the gate.
+- Secret: the scrap box over the gate is hollow (`F` + `c`).
 
 ### c1_a07 — the wall tower
 ```
@@ -145,21 +145,21 @@ X initial_items = Array[String](["wrench", "health_pack"])
 15 jjjjjj...........z.z
 14 jjjjj............zlz
 13 jjjj...........WWWWW
-12 jjj............ZZZZZ
-11 jjj......y.G....ZZZZ
-10 jj...jjjjjjjjj..ZZZZ
- 9 jj...jjjjjjjjj..ZZZZ
- 8 j.....jjjjjjj...ZZZZ
- 7 j......jjjjj....ZZZZ
- 6 ........jjj......ZZZ
- 5 ..................ZZ
- 4 .@..S.........p...ZZ
+12 jjj...........<ZZZZZ
+11 jjj.....G.....<ZZZZZ
+10 jj...jjjjj.....<ZZZZ
+ 9 jj...jjjjj.....<ZZZZ
+ 8 j.....jjj......<ZZZZ
+ 7 j......j.......<ZZZZ
+ 6 ................ZZZZ
+ 5 ................ZZZZ
+ 4 .@..S.........p.ZZZZ
  3 jjjjjjj.....jjjjjjjj
  2 jjjjjj.......jjjjjjj
  1 jjjjj........jjjjjjj
  0 jjjjj.........jjjjjj
 ```
-- Spring past the hanging rock onto its back (guard), then jump to the tower gate h13. The gap is the ravine.
+- Spring past the hanging rock onto its back (guard), then one committed double jump to the tower gate h13: the tower face is spiked, so a short jump cannot be saved by climbing.
 - Key/backtrack: key on the rock shelf on the left (climb), cage on the tower roof over the gate.
 
 ### c1_b01 — the camp gate
@@ -232,10 +232,10 @@ $ dialogue_pages = Array[String](["Hej, ty z odboje! Jsem Kvido, potulný kramá
  7 ........S.......kkkR
  6 ......RRRRR.....WWWW
  5 ......wwwww.....z..z
- 4 ...WW.wbwow.....z..z
- 3 .@.WW.wwwww.V.WWzV.z
- 2 jjjjjjjjjjjjjjjjjjjj
- 1 jjjjjjjjjjjjjjjjjjjj
+ 4 ...WW.wbwow..V..z..z
+ 3 .@.WW.wVww^^^&&^.zlz
+ 2 jjjjjjjjjj%%%&&%jjjj
+ 1 jjjjjjjjjj%%%&&%jjjj
  0 jjjjjjjjjjjjjjjjjjjj
 ```
 ```props
@@ -243,7 +243,7 @@ S direction = Vector2(1, 0)
 V idle_time = 1.4
 V2 offset = 0.7
 ```
-- **Steam vents**: 1 s blast, 1.4 s idle; the crate between them is the refuge. A hit costs health, not the run.
+- **Steam vents**: the first one stands in the house on solid floor and costs only health; the second sits on a two-tile boiler level with the spikes, so you land on its cold half or wait for the pause.
 - Split: crate -> boiler house roof -> up through the gap over it to `c1_b02b`.
 - Crystal (trick): the sideways spring on the roof flings you across into the loft.
 
@@ -275,30 +275,30 @@ V2 offset = 0.7
 20 ..........RRRRRRRR..
 19 ...........w....w...
 18 ...........w.!..w.l.
-17 .........WWWWWWWWWWW
-16 .........Zzz..zZZZZZ
+17 .........<WWWWWWWWWW
+16 .........<ZZ..zZZZZZ
 15 ..........z...z.ZZZZ
 14 jj........z...z..ZZZ
 13 jjj.......z...z..<ZZ
-12 jjj..S....z...z..<ZZ
-11 jjjjjjj...z...z..<ZZ
-10 jjjjjj....z.V.z..<ZZ
- 9 jjjjj.....WWWWW..<ZZ
- 8 jjjj......z...z..<ZZ
+12 jjj.S.....z...z..<ZZ
+11 jjjjjj>...z...z..<ZZ
+10 jjjjj>....zV..z..<ZZ
+ 9 jjjj>.....<WWW...<ZZ
+ 8 jjjj>.....z...z..<ZZ
  7 jjj.......z...z..<ZZ
  6 ..........z...z...ZZ
  5 ..........z...z...ZZ
  4 ..........z...z....Z
  3 .@.y...S..z...z....Z
- 2 jjjjj.jjj.z...z....F
- 1 jjjjj^jjj^^^^^^^^^.F
+ 2 jjjjj^^jj.z...z....F
+ 1 jjjjj%%jj^^^^^^^^^.F
  0 jjjjjjjjjjjjjjjjjjZZ
 ```
 ```props
 ! speaker_name = "Hlídková věž"
 ! dialogue_pages = Array[String](["Na obzoru se zvedá prach. Kolona korporátních strojů míří přímo k táboru!", "Stráže už jsou u brány. Někdo nás prozradil..."])
 ```
-- Two springs, one plank floor with a vent, one rock ledge; the lookout waits under the tower roof.
+- Two springs, one three-tile floor with a vent, one rock ledge; every edge you jump at is spiked, so you land on top or not at all. The lookout waits under the tower roof.
 - Big crystal: the spike row stops one tile short of the right wall (col 18 is safe) and the wall there (col 19, h1-h2) is fake. It leads to `c1_b06h`.
 
 ### c1_b06h — smugglers' cellar (big crystal)
@@ -326,16 +326,16 @@ C message = Array[String](["Zkouška, zkouška. Tady Nela, směna 3. Rusty tvrd�
 ```
    0123456789012345678901234567890123456789
 10 ........................................
- 9 ..............................WWWW......
- 8 ...............WWW............wO.w......
- 7 .@!.a..........wO.............w..w......
- 6 jjjjj.....h....w.....==...==.RRRRRR.....
- 5 jjjjj....RRRRRRRRR...........ZZZZZZ..h.l
- 4 jjjjjj...ZZoZZbZZZ...........ZZbZZZ.jjjj
- 3 jjjjjjj..ZZZZZZZZZ...........ZZZZZZ.jjjj
- 2 jjjjjjj^^ZZZZZdZZZ...........ZZZZZZ.jjjj
- 1 jjjjjjjjjjjjjjjjjjjjj........ZZZZZZ.jjjj
- 0 jjjjjjjjjjjjjjjjjjjjj........jjjjj..jjjj
+ 9 ..............................WWW.......
+ 8 ...............WWW............wOw.......
+ 7 .@!.a..........wO.............w.w.......
+ 6 jjjjj.....h....w......<&&>..<RRRRR......
+ 5 jjjjj....RRRRRRRRR....<&&>..<ZZZZZ...l..
+ 4 jjjjjj...ZZoZZbZZZ.....&&....ZZbZZ..jjjj
+ 3 jjjjjjj..ZZZZZZZZZ.....&&....ZZZZZ..jjjj
+ 2 jjjjjjj^^ZZZZZdZZZ.....&&....ZZZZZ..jjjj
+ 1 jjjjjjjjjjjjjjjjjj.....&&....ZZZZZ...jjj
+ 0 jjjjjjjjjjjjjjjjj......&&....ZZZZZ...jjj
 ```
 ```props
 decor burning = true
@@ -344,7 +344,7 @@ room checkpoint = true
 ! speaker_name = "Mira (vysílačka)"
 ! dialogue_pages = Array[String](["Robin! Prorazili bránu. Nečekej na nás — utíkej po střechách k cestě do Smallville!"])
 ```
-- **Falling debris** over a safe roof first; then the same over the ravine: two grates between the burning houses, no floor under them.
+- **Falling debris** over a safe roof first; then a barbed chimney two tiles wide, the next roof with barbed eaves and debris over it, and off it before it comes down. No floor under any of it.
 
 ### c1_c02 — the turret square
 ```
@@ -355,16 +355,16 @@ room checkpoint = true
  7 ...............BBBBB
  6 ...............z....
  5 .@......S......z....
- 4 jjjj...ZZZ.....z....
- 3 jjjj.h.ZZZx...Gz.hl.
- 2 jjjjjjjjjjj...jjjjjj
+ 4 jjj...<ZZ......z....
+ 3 jjj...<ZZ.....Gz.hl.
+ 2 jjj^^^^ZZ^....jjjjjj
  1 jjjjjjjjjj....jjjjjj
  0 jjjjjjjjjj....jjjjjj
 ```
 ```props
 decor burning = true
 ```
-- **Steam turret** on the gantry sees the whole square; the scrap block and the gantry's own shadow are the cover.
+- **Steam turret** on the gantry sees the whole square: two jumps under fire, over burning spikes to a two-tile block and over the torn street into the gantry's shadow.
 - Splits: spring on the block up into `c1_c02b`, the hole in the street down into `c1_c02c`.
 
 ### c1_c02b — burning attic (side gauntlet)
@@ -408,21 +408,21 @@ decor burning = true
 ```
    01234567890123456789
 10 ....................
- 9 ....WWW.............
- 8 ....wO..............
- 7 ....w.........G.....
- 6 ....w.......WWWWW...
- 5 ....w.Gh.....w.w....
- 4 ...WWWWWW....w.w....
- 3 .@..w..w.....w.w.fl.
- 2 jjj.w..w.....w.jjjjj
- 1 jjj^^^^^^....^^jjjjj
- 0 jjjjjjjjj....jjjjjjj
+ 9 ...WWW..............
+ 8 ...wO...............
+ 7 ...w..........G.....
+ 6 ...w.........WW.....
+ 5 ...w.G.......ww.....
+ 4 ...WWWW......ww.....
+ 3 .@.w..w......ww..fl.
+ 2 jjjw..w......ww.jjjj
+ 1 jjj^^^^......ww^jjjj
+ 0 jjjjjjjj....jjjjjjjj
 ```
 ```props
 decor burning = true
 ```
-- Two scaffolds, two guards, debris over the first. The gap between them drops into the cellars, not into death.
+- Two scaffolds, two guards, debris over the first. The second one is two tiles wide and the guard owns it (no barbs here: the spring from the cellars throws you up right beside it): stomp him or knock him off first. The gap between them drops into the cellars, not into death.
 
 ### c1_c04 — ashes (miniboss arena: Kapitán hlídky)
 ```
@@ -452,16 +452,16 @@ decor burning = true
 ```
    0123456789012345678901234567890123456789
 10 ........................................
- 9 .......................WWW..............
- 8 .......................wO...............
- 7 .......................w....h......C....
- 6 ............G.h........w..WWWWW..WWWW...
- 5 ..........RRRRRR.....RRRRRRw..w...w.....
- 4 .....V....ZZoZZZ.==..ZZbZZZw..w.==w.....
- 3 .@.lRRRR..ZZZZZZ.....ZZZZZZw..w...w.l.E.
- 2 jjjjZZoZ..ZZZbZZ.....ZZoZZZw..w..jjjjjjj
- 1 jjjjZZZZ..ZZZZZZ.....ZZZZZZ.......jjjjjj
- 0 jjjjZZZZ..ZZZZZZ.....ZZZZZZ.......jjjjjj
+ 9 ........................WWW.............
+ 8 ........................wO..............
+ 7 ........................w..........C....
+ 6 .................h......w..WWW....WW....
+ 5 ..............<RRRR>..<RRRRw.w....w.....
+ 4 .....V....G...<ZZoZ>...ZZbZw.w....w.....
+ 3 .@.lRRR.<RRR>..ZZZZ....ZZZZw.w.==.w.l.E.
+ 2 jjjjZoZ.<ZZZ>..ZZbZ....ZZoZw.w.w..jjjjjj
+ 1 jjj.ZZZ..ZZZ...ZZZZ....ZZZZ....w...jjjjj
+ 0 jjj.ZZZ..ZZZ...ZZZZ....ZZZZ....w...jjjjj
 ```
 ```props
 decor burning = true
@@ -470,5 +470,6 @@ E stage_title = "KAPITOLA 1: ZÁKLADNA ODBOJE"
 E stage_index = 1
 E max_stage_crystals = 7
 ```
-- Finale: vent roof, guard roof, grate, debris roof, grate, the cliff road. No floor: it burns behind you.
+- Finale: vent roof, guard roof, the burning roof two tiles higher, the roof under falling debris, one long leap to a grate and the cliff road. The eaves are barbed: you land on a roof or you fall. No floor, it burns behind you.
 - Crystal: from the third roof up the high planks and one long jump.
+
