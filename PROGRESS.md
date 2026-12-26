@@ -263,3 +263,4 @@
 - 2026-12-26 changed (user request): chapter 2 redrawn in the c4+ style (27 of 32 rooms; c2_b04, b05b, c01, c02, c03 as before): natural rock instead of stone slabs, open sky, houses cut open; same ids, exits, dialogues, crystals and miniboss arena. Builder: rock in the top row is a ceiling (no grass/snow cap), the back wall continues behind whole rows of spikes and grates.
 - files touched: LEVEL_c2.md, levels/c0-c2, tools/ascii_room_builder.gd, docs
 - what to test: c2_a02 crystal on the nose, c2_a04 wall jumps, c2_b01 through the house, c2_d03 crystal on the hanging rock, c2_d05 drone bounce.
+- 2026-12-26 CONTINUE FROM: `PLAN_EXTRAS.md` section 9 (higher difficulty: harder main path in c5-c7, optional difficulty-5 rooms, puzzles from existing elements). Ask first about the per-room death/time log + new tester build (proposed, not answered). Pushed to maturita/feat/extras up to 7a88b15.

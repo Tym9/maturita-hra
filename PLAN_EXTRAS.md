@@ -252,3 +252,14 @@ Bloky, pozadí, nepřátelé, minibossové, Správce, bodáky a drolící ploši
 Pozor u bodu 13: stání, chůzi, skok a lezení nakreslil Matěj sám v Aseprite a dokumentace to tak uvádí. Originály v `assets/aseprite/` nepřepisovat, nové snímky dát vedle a v dokumentaci (§4.17) upravit autorství.
 `HOTOVO 2026-12-25`: body 1–13 a navíc oheň (dekorace při náletu) a láva (`molten_slag.gd`), obojí přidal Matěj během práce. Bod 13: NPC, portréty i hlavní postava (styl Celeste, `tools/create_player_art.py` → `assets/player/`, originály beze změny); dekorace, cedule, lampy, vozík, světlo u cíle a sloty v HUD jsou hotové taky (`tools/create_decor_assets.py`); postaru vypadá pila, tesla, brána s pákou, měchy a gravitační a tlumicí pole.
 Projít přitom i zbytek, co kreslí kód a není v seznamu (ohně při náletu, sloup páry, pila, tesla, vozík, brána, lampy, korouhve), a ukázat Matějovi, co ještě vyčnívá.
+
+## 9. Vyšší obtížnost (Matěj 2026-12-26, příště)
+
+Matějovi přijde hra pořád lehká, chce víc náročného skákání a hádanek. Sám ji ale zná nazpaměť, takže o síle úprav rozhodnou testeři.
+Odhady v tabulkách LEVEL_c2–c7: žádná místnost nemá obtížnost 5, čtyřek je 1–4 na kapitolu a poměr se od c3 do c7 skoro nemění.
+
+1. **Hlavní cesta**: ztížit hlavně c5–c7, kde hráč umí všechno a místnosti po něm chtějí málo věcí najednou. Podle výsledků testerů.
+2. **Nepovinné těžké místnosti** (obtížnost 5) v každé kapitole, něco jako B-strany v Celeste. Hlavní cestu nemění, dají se začít i bez testerů.
+3. **Hádanky** z toho, co už ve hře je a používá se málo: dvě vrstvy místnosti, páky ve větvích, rytmické bloky, gravitační pole.
+
+Navrženo, Matěj zatím neodpověděl: před testováním přidat záznam smrtí a času po místnostech do souboru, který tester pošle (dnes se počítá jen za celou kapitolu), a udělat nový build pro testery.
