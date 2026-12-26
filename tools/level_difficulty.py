@@ -6,7 +6,7 @@ Hledá nejbezpečnější cestu (Dijkstra) přes stejné pohyby jako level_check
 (postoj o pár px a odraz, délka stisku, otočka a dvojskok o několik snímků vedle) a spočítá, jak často skončí smrtí místo na cíli.
 100 % = opatrný hráč nemusí umřít, 50 % = v průměru jedna smrt na průchod.
 Druhé číslo = kolik procent všech skoků, které se v místnosti dají udělat, zabije (jak draho stojí chyba).
---kit: u každého vybavení kapitoly zkusí projít místnost bez něj („nutné“ = nejde to, „zbytečné“ = je tam jen na okrasu).
+--kit: u každého vybavení kapitoly zkusí projít místnost bez něj („nutné“ = člověk to skoro nedá, „zbytečné“ = je tam jen na okrasu).
 shortcut: nevidí nepřátele, páru, vítr, kameny, lisy ani krystalové bodce a zachycení háku bere jako jisté (chyba je až v odrazu z lana); doplnit, až budou čísla neodpovídat testerům."""
 import heapq, random, re, sys, time
 from multiprocessing import Pool
@@ -98,7 +98,7 @@ def dashes(k, p, w, stand, drift, j, late):
 
 
 def room_chance(md, rid, nxt, spawn=0, without=None):
-    """(šance, podíl smrtících skoků); without = vybavení, které hráč nemá: jen zkusí, zda se dá projít, bez nepřesnosti."""
+    """(šance, podíl smrtících skoků); without = vybavení, které hráč nemá."""
     random.seed(1)
     datas, layout = L.parse_doc(open(md, encoding="utf-8").read())
     pos = {r: (x, y) for r, x, y in layout["rooms"]}
@@ -154,7 +154,7 @@ def room_chance(md, rid, nxt, spawn=0, without=None):
             if nk in done or best.get(nk, 0.0) >= -chance:
                 continue
             hit = dead = 0
-            for _ in range(0 if without or (k[0] == "F" and i < 2) else TRIES):
+            for _ in range(0 if k[0] == "F" and i < 2 else TRIES):
                 q, plan = move(True)
                 r = L.simulate(w, q, plan, set())
                 if r is None:
@@ -178,7 +178,8 @@ def job(a):
     if kit:
         for i in KIT:
             if i in layout.get("kit", ()):
-                use += f"  {i}: {({None: '?', 0.0: 'nutné'}).get(room_chance(*a, 0, i)[0], 'zbytečné')}"
+                c = room_chance(*a, 0, i)[0]
+                use += f"  {i}: " + ("?" if c is None else "nutné" if c < 0.3 else f"zbytečné (bez něj {c * 100:.0f} %)")
     return a[1], use, min((room_chance(*a, i) for i in range(n)), key=lambda r: (r[0] is not None, r[0] or 0.0, -r[1]))
 
 

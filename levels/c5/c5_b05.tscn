@@ -5,73 +5,86 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_5q8a5"]
 [ext_resource type="PackedScene" path="res://enemies/drone.tscn" id="4_btfih"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_ql7ec"]
-[ext_resource type="PackedScene" path="res://mechanics/conveyor_belt.tscn" id="6_7er66"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="7_201yp"]
-[ext_resource type="PackedScene" path="res://mechanics/crystal.tscn" id="8_8pb7h"]
-[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="9_5rhgn"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="6_7er66"]
+[ext_resource type="PackedScene" path="res://mechanics/conveyor_belt.tscn" id="7_201yp"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="8_8pb7h"]
+[ext_resource type="PackedScene" path="res://mechanics/crystal.tscn" id="9_5rhgn"]
 [ext_resource type="PackedScene" path="res://mechanics/molten_slag.tscn" id="10_75les"]
 [ext_resource type="Script" path="res://mechanics/fake_wall.gd" id="11_wx1qp"]
 
-[node name="c5_b05" type="Node2D" unique_id=329382835]
+[node name="c5_b05" type="Node2D" unique_id=1998601742]
 script = ExtResource("1_s1w0q")
 room_id = "c5_b05"
 screens = Vector2i(1, 2)
 
-[node name="Background" type="ColorRect" parent="." unique_id=160873087]
+[node name="Background" type="ColorRect" parent="." unique_id=1809995524]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=23806214]
+[node name="Decor" type="Node2D" parent="." unique_id=1435242673]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
 script = ExtResource("2_68ihy")
 style = 4
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1491147619]
+[node name="Back" type="TileMapLayer" parent="." unique_id=600928694]
 z_index = -2
 tile_set = ExtResource("3_5q8a5")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1774530398]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=446151657]
 tile_map_data = PackedByteArray("AAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAKAAcAAAACAAIAAAALAAcAAAACAAIAAAAMAAcAAAACAAIAAAANAAcAAAACAAIAAAAOAAcAAAACAAIAAAAPAAcAAAACAAIAAAAQAAcAAAACAAIAAAARAAcAAAACAAIAAAASAAcAAAACAAIAAAATAAcAAAACAAIAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAKAAgAAAACAAIAAAALAAgAAAACAAIAAAAMAAgAAAACAAIAAAANAAgAAAACAAIAAAAOAAgAAAACAAIAAAAPAAgAAAACAAIAAAAQAAgAAAACAAIAAAARAAgAAAACAAIAAAASAAgAAAACAAIAAAATAAgAAAACAAIAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAKAAkAAAACAAIAAAALAAkAAAACAAIAAAAMAAkAAAACAAIAAAANAAkAAAACAAIAAAAOAAkAAAACAAIAAAAPAAkAAAACAAIAAAAQAAkAAAACAAIAAAARAAkAAAACAAIAAAASAAkAAAACAAIAAAATAAkAAAACAAIAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAKAAoAAAACAAIAAAALAAoAAAACAAIAAAAMAAoAAAACAAIAAAANAAoAAAACAAIAAAAOAAoAAAACAAIAAAAPAAoAAAACAAIAAAAQAAoAAAACAAIAAAARAAoAAAACAAIAAAASAAoAAAACAAIAAAATAAoAAAACAAIAAAAAAA0AAAACAAIAAAABAA0AAAACAAIAAAACAA0AAAACAAIAAAAKAA0AAAACAAIAAAALAA0AAAACAAIAAAAMAA0AAAACAAIAAAANAA0AAAACAAIAAAAAAA4AAAACAAIAAAABAA4AAAACAAIAAAACAA4AAAACAAIAAAADAA4AAAACAAIAAAAEAA4AAAACAAIAAAAFAA4AAAACAAIAAAAGAA4AAAACAAIAAAAHAA4AAAACAAIAAAAIAA4AAAACAAIAAAAJAA4AAAACAAIAAAAKAA4AAAACAAIAAAALAA4AAAACAAIAAAAMAA4AAAACAAIAAAANAA4AAAACAAIAAAAAAA8AAAACAAIAAAABAA8AAAACAAIAAAACAA8AAAACAAIAAAADAA8AAAACAAIAAAAEAA8AAAACAAIAAAAFAA8AAAACAAIAAAAGAA8AAAACAAIAAAAHAA8AAAACAAIAAAAIAA8AAAACAAIAAAAJAA8AAAACAAIAAAAKAA8AAAACAAIAAAALAA8AAAACAAIAAAAMAA8AAAACAAIAAAANAA8AAAACAAIAAAARAA8AAAAAAAAAAAASAA8AAAAAAAAAAAATAA8AAAAAAAAAAAATABAAAAAAAAAAAAATABEAAAAAAAAAAAAOABIAAAAAAAAAAAAPABIAAAAAAAAAAAAQABIAAAAAAAAAAAARABIAAAAAAAAAAAASABIAAAAAAAAAAAATABIAAAAAAAAAAAAOABMAAAAAAAAAAAAPABMAAAAAAAAAAAAQABMAAAAAAAAAAAARABMAAAAAAAAAAAASABMAAAAAAAAAAAATABMAAAAAAAAAAAAAABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAASABQAAAAAAAAAAAATABQAAAAAAAAAAAAAABUAAAAAAAAAAAAEABUAAAAAAAAAAAAFABUAAAAAAAAAAAAGABUAAAAAAAAAAAAHABUAAAAAAAAAAAAIABUAAAAAAAAAAAAJABUAAAAAAAAAAAAKABUAAAAAAAAAAAALABUAAAAAAAAAAAAMABUAAAAAAAAAAAANABUAAAAAAAAAAAAOABUAAAAAAAAAAAAPABUAAAAAAAAAAAAQABUAAAAAAAAAAAARABUAAAAAAAAAAAASABUAAAAAAAAAAAATABUAAAAAAAAAAAA=")
 tile_set = ExtResource("3_5q8a5")
 
-[node name="Drone" parent="." unique_id=610778743 instance=ExtResource("4_btfih")]
+[node name="Drone" parent="." unique_id=1983749013 instance=ExtResource("4_btfih")]
 position = Vector2(152, 40)
 patrol_distance = 24.0
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1356104483]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1509043930]
 position = Vector2(24, 103)
 script = ExtResource("5_ql7ec")
 
-[node name="RespawnPoint2" type="Marker2D" parent="." unique_id=1460139512]
+[node name="RespawnPoint2" type="Marker2D" parent="." unique_id=1939481589]
 position = Vector2(280, 103)
 script = ExtResource("5_ql7ec")
 
-[node name="Belt" parent="." unique_id=2144429346 instance=ExtResource("6_7er66")]
+[node name="Spikes" type="Area2D" parent="." unique_id=2079119304]
+position = Vector2(96, 128)
+script = ExtResource("6_7er66")
+orientation = 3
+
+[node name="Spikes2" type="Area2D" parent="." unique_id=1809288743]
+position = Vector2(160, 160)
+script = ExtResource("6_7er66")
+orientation = 2
+
+[node name="Belt" parent="." unique_id=971074129 instance=ExtResource("7_201yp")]
 position = Vector2(48, 208)
 width = 7
 
-[node name="Lantern" type="Node2D" parent="." unique_id=1298446127]
+[node name="Lantern" type="Node2D" parent="." unique_id=1220157624]
 position = Vector2(248, 288)
-script = ExtResource("7_201yp")
+script = ExtResource("8_8pb7h")
 
-[node name="Crystal" parent="." unique_id=2119195355 instance=ExtResource("8_8pb7h")]
+[node name="Crystal" parent="." unique_id=662792499 instance=ExtResource("9_5rhgn")]
 z_index = -1
 position = Vector2(296, 280)
 
-[node name="Spikes" type="Area2D" parent="." unique_id=509494330]
+[node name="Spikes3" type="Area2D" parent="." unique_id=1467500773]
 position = Vector2(224, 288)
-script = ExtResource("9_5rhgn")
+script = ExtResource("6_7er66")
 count = 2
 orientation = 2
 
-[node name="Slag" parent="." unique_id=1407217482 instance=ExtResource("10_75les")]
+[node name="Slag" parent="." unique_id=163974908 instance=ExtResource("10_75les")]
 position = Vector2(144, 323)
 size = Vector2(160, 13)
 
-[node name="FakeWall" type="TileMapLayer" parent="." unique_id=1515788430]
+[node name="FakeWall" type="TileMapLayer" parent="." unique_id=1523650293]
 tile_map_data = PackedByteArray("AAARABAAAAAAAAAAAAASABAAAAAAAAAAAAARABEAAAAAAAAAAAASABEAAAAAAAAAAAA=")
 tile_set = ExtResource("3_5q8a5")
 script = ExtResource("11_wx1qp")
