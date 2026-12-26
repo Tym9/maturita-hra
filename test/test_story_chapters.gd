@@ -1,11 +1,12 @@
 extends Node2D
 
-## Test příběhových kapitol c1 Základna, c2 Smallville, c3 Parní město, c4 Severní stěna, c5 Slévárna, c6 Krystalové doly a c7 Těžební komplex (scény z LEVEL_c1–c7.md):
+## Test příběhových kapitol c0 Prolog, c1 Základna, c2 Smallville, c3 Parní město, c4 Severní stěna, c5 Slévárna, c6 Krystalové doly a c7 Těžební komplex (scény z LEVEL_c0–c7.md):
 ## počet místností, respawny, překryvy, napojení LevelEnd, krystaly, checkpointy, pozadí, dialogy postav.
 ## Průchodnost řeší tools/level_check.py. Spuštění: godot --headless --path . res://test/test_story_chapters.tscn
 
 const CHAPTERS := [
-	{"path": "res://levels/c1/chapter1.tscn", "rooms": 23, "next": "res://levels/c2/chapter2.tscn", "index": 1, "style": RoomDecor.STYLE_OUTPOST, "crystals": 7, "checkpoints": 3},
+	{"path": "res://levels/c0/chapter0.tscn", "rooms": 10, "next": "res://levels/c1/chapter1.tscn", "index": 0, "style": RoomDecor.STYLE_SURFACE, "last_style": RoomDecor.STYLE_OUTPOST, "crystals": 3, "checkpoints": 2},
+	{"path": "res://levels/c1/chapter1.tscn", "rooms": 18, "next": "res://levels/c2/chapter2.tscn", "index": 1, "style": RoomDecor.STYLE_OUTPOST, "crystals": 7, "checkpoints": 3},
 	{"path": "res://levels/c2/chapter2.tscn", "rooms": 32, "next": "res://levels/c3/chapter3.tscn", "index": 2, "style": RoomDecor.STYLE_VILLAGE, "crystals": 12, "checkpoints": 4},
 	{"path": "res://levels/c3/chapter3.tscn", "rooms": 37, "next": "res://levels/c4/chapter4.tscn", "index": 3, "style": RoomDecor.STYLE_CITY, "crystals": 12, "checkpoints": 5},
 	{"path": "res://levels/c4/chapter4.tscn", "rooms": 32, "next": "res://levels/c5/chapter5.tscn", "index": 4, "style": RoomDecor.STYLE_MOUNTAIN, "crystals": 12, "checkpoints": 4},
@@ -42,7 +43,8 @@ func _ready():
 		var bad_rooms: Array[String] = []
 		for i in chapter.rooms.size():
 			var r: Room = chapter.rooms[i]
-			if r.room_id != r.name or r.nearest_respawn(r.bounds().get_center()) == null or not (r.get_node_or_null("Decor") is RoomDecor) or r.get_node("Decor").style != spec.style:
+			var style: int = spec.get("last_style", spec.style) if i == chapter.rooms.size() - 1 else spec.style
+			if r.room_id != r.name or r.nearest_respawn(r.bounds().get_center()) == null or not (r.get_node_or_null("Decor") is RoomDecor) or r.get_node("Decor").style != style:
 				bad_rooms.append(r.room_id)
 			for j in range(i + 1, chapter.rooms.size()):
 				if r.bounds().intersection(chapter.rooms[j].bounds()).get_area() > 0.0:

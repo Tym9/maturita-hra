@@ -13,7 +13,7 @@ const SILENT_DB := -40.0
 ## Hudba podle scény. Scéna, která tu není (testovací úrovně, okna), hudbu nemění.
 const SCENE_MUSIC := {
 	"res://main_menu.tscn": "menu",
-	"res://tutorial_level.tscn": "c1",
+	"res://levels/c0/chapter0.tscn": "c1",
 	"res://levels/c1/chapter1.tscn": "c1",
 	"res://levels/c2/chapter2.tscn": "c2",
 	"res://levels/c3/chapter3.tscn": "c3",

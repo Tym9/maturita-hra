@@ -19,8 +19,9 @@ const MOTES := {
 	RoomDecor.STYLE_FOUNDRY: [Color(0.85, 0.7, 0.55, 0.35), Vector2(4, -20), 16],
 	RoomDecor.STYLE_MINES: [Color(0.7, 0.62, 1.0, 0.45), Vector2(2, -4), 12],
 	RoomDecor.STYLE_REACTOR: [Color(0.68, 0.55, 1.0, 0.45), Vector2(0, -12), 14],
+	RoomDecor.STYLE_SURFACE: [Color(0.95, 0.88, 0.72, 0.4), Vector2(-14, 5), 12],
 }
-const OUTDOOR := [RoomDecor.STYLE_OUTPOST, RoomDecor.STYLE_VILLAGE, RoomDecor.STYLE_CITY, RoomDecor.STYLE_MOUNTAIN]
+const OUTDOOR := [RoomDecor.STYLE_OUTPOST, RoomDecor.STYLE_VILLAGE, RoomDecor.STYLE_CITY, RoomDecor.STYLE_MOUNTAIN, RoomDecor.STYLE_SURFACE]
 
 static var _colors := {} # nejčastější barva dlaždice atlasu (nádech úlomků na hraně)
 static var _glow: GradientTexture2D = null
@@ -308,7 +309,7 @@ class Surface extends Node2D:
 			var h := RoomLife._hash(c.x * 6.0 + i, c.y + 40.0)
 			var x := i * 3.0 - 1.0 + floorf(h * 3.0)
 			match style:
-				RoomDecor.STYLE_OUTPOST, RoomDecor.STYLE_VILLAGE:
+				RoomDecor.STYLE_OUTPOST, RoomDecor.STYLE_VILLAGE, RoomDecor.STYLE_SURFACE:
 					if h > 0.45:
 						draw_rect(Rect2(o + Vector2(x, -1.0 - floorf(h * 3.0)), Vector2(1, 2.0 + floorf(h * 3.0))), Color(0.42, 0.4, 0.28) if h < 0.8 else Color(0.5, 0.46, 0.34))
 				RoomDecor.STYLE_MOUNTAIN:

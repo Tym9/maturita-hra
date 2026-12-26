@@ -7,8 +7,8 @@ extends SceneTree
 ## [z místnosti, do místnosti, sloupec, řádek (jako v LEVEL_cN.md), počáteční rychlost, držený směr; u východu stropem sloupec, kam v cíli doskočit]
 const UP := Vector2(0, -300)
 const CASES := [
-	["c1_b02", "c1_b02b", 27, 10, UP, 4], ["c1_b02b", "c1_b04", 42, 0, Vector2.ZERO, 0],
-	["c1_c02", "c1_c02c", 17, 1, Vector2.ZERO, 0], ["c1_c02c", "c1_c03", 54, 9, Vector2(0, -470), 37],
+	["c1_b03", "c1_b02b", 4, 10, UP, 1], ["c1_b02b", "c1_b05", 37, 0, Vector2.ZERO, 0], ["c1_c02", "c1_c02b", 8, 10, Vector2(0, -470), 5],
+	["c1_c02", "c1_c02c", 12, 1, Vector2.ZERO, 0], ["c1_c02c", "c1_c03", 30, 9, Vector2(0, -470), 16],
 	["c2_a02", "c2_a02b", 19, 12, Vector2.ZERO, 1], ["c2_a02b", "c2_a04", 5, 10, UP, 2],
 	["c2_a06", "c2_a06b", 18, 16, Vector2.ZERO, 1], ["c2_a06b", "c2_b01", 4, 10, UP, 1],
 	["c2_d03", "c2_d03b", 18, 2, Vector2.ZERO, 1], ["c2_d03b", "c2_d04", 15, 9, Vector2(0, -470), 18],
@@ -68,6 +68,7 @@ func _case(c: Array):
 	player.health = player.max_health
 	player.global_position = room.global_position + Vector2(c[2] * 16 + 8, (rows - 1 - c[3]) * 16 + 7)
 	player.velocity = c[4]
+	root.get_node("BeatClock").time = 0.0 # vítr a rytmus vždy od začátku, ať výsledek nezávisí na pořadí případů
 	var key := "move_right" if c[5] > 0 else "move_left"
 	var up: bool = c[4].y < 0.0 and c[4].x == 0.0 # východ stropem: směr až po přechodu, pak dvojskok nebo šplh po zdi
 	if c[5] != 0 and not up:

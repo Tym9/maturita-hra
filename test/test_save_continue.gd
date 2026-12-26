@@ -5,7 +5,7 @@ extends SceneTree
 ## Batoh se sám neplní: startovní předměty kapitoly leží v truhle. Zálohuje a vrací user://save.json a progress.json.
 ## Spuštění: godot --headless --path . -s res://test/test_save_continue.gd
 
-const SCENES := ["res://tutorial_level.tscn", "res://levels/c1/chapter1.tscn", "res://levels/c3/chapter3.tscn",
+const SCENES := ["res://levels/c0/chapter0.tscn", "res://levels/c1/chapter1.tscn", "res://levels/c3/chapter3.tscn",
 	"res://levels/c5/chapter5.tscn", "res://levels/c6/chapter6.tscn", "res://levels/c7/chapter7.tscn", "res://level1.tscn", "res://level2.tscn", "res://level3.tscn"]
 
 var fails := 0
@@ -54,11 +54,25 @@ func _run():
 	var progress_backup := _read(SaveManager.PROGRESS_PATH)
 	for path in SCENES:
 		await _check(path)
+	await _check_old_scene()
 	await _check_stats()
 	_restore(SaveManager.SAVE_PATH, save_backup)
 	_restore(SaveManager.PROGRESS_PATH, progress_backup)
 	print("FAILS: ", fails)
 	quit(1 if fails else 0)
+
+## Uložená hra ze scény, která už ve hře není (starý tutoriál): Pokračovat začne na startu prologu, stav hráče zůstane.
+func _check_old_scene():
+	var save := FileAccess.open(SaveManager.SAVE_PATH, FileAccess.WRITE)
+	save.store_string(JSON.stringify({"current_scene": "res://tutorial_level.tscn", "room_id": "", "player": {"health": 60, "max_health": 100, "crystals": 2,
+		"spawn_point_x": 3240.0, "spawn_point_y": 130.0}}))
+	save.close()
+	change_scene_to_file("res://main_menu.tscn")
+	await _load("res://main_menu.tscn")
+	current_scene._on_continue_pressed()
+	await _load("res://levels/c0/chapter0.tscn")
+	_ok(current_scene.name == "Chapter0" and current_scene.current == current_scene.rooms[0], "starý tutoriál: Pokračovat začne na startu prologu")
+	_ok(current_scene.get_node("Player").health == 60, "starý tutoriál: stav hráče zůstal")
 
 ## Závěrečná tabulka po vypnutí hry: čas, dokončené kapitoly i rozehraná kapitola se vrátí z uložené hry.
 func _check_stats():

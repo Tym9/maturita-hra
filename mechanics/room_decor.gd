@@ -11,11 +11,12 @@ const STYLE_CITY = 2 # Parní město: továrny, kopule, hodinová věž, vzducho
 const STYLE_MOUNTAIN = 3 # Severní stěna: štíty nad mořem mraků, lanovka, výš hvězdy a polární záře
 const STYLE_MINES = 5 # Krystalové doly: vrstvy sloje, ústí štol s výdřevou, shluky krystalů
 const STYLE_REACTOR = 6 # Těžební komplex: ocelové pláty, trubice s fialovou anomálií, průzory do jádra
+const STYLE_SURFACE = 7 # horská cesta nad roklí (prolog)
 const STYLE_FOUNDRY = 4 # Slévárna: stěna velké šachty s pecemi, potrubí, kola a řetězy; hlouběji je tepleji
 
 const BLIGHT = Color(0.62, 0.36, 1.0)
 
-@export_enum("Outpost", "Village", "City", "Mountain", "Foundry", "Mines", "Reactor") var style: int = STYLE_OUTPOST:
+@export_enum("Outpost", "Village", "City", "Mountain", "Foundry", "Mines", "Reactor", "Surface") var style: int = STYLE_OUTPOST:
 	set(val):
 		style = val
 		queue_redraw()
@@ -54,4 +55,4 @@ func _draw():
 		STYLE_MINES: _draw_cave(&"mines")
 		STYLE_REACTOR: _draw_cave(&"reactor")
 		_:
-			_draw_land([&"outpost", &"village", &"city", &"mountain"][style], maxf(0.0, -global_position.y) * 0.035 if altitude else 0.0, burning)
+			_draw_land({STYLE_OUTPOST: &"outpost", STYLE_VILLAGE: &"village", STYLE_CITY: &"city", STYLE_MOUNTAIN: &"mountain", STYLE_SURFACE: &"surface"}[style], maxf(0.0, -global_position.y) * 0.035 if altitude else 0.0, burning)

@@ -6,7 +6,7 @@ extends Node2D
 
 # [kapitola, start (svět, stojí na podlaze), směr, místnost za švem, rozdíl podlah]
 const CASES := [
-	["res://levels/c1/chapter1.tscn", Vector2(1240, -61), 1.0, "c1_a06", "+4 px"],
+	["res://levels/c1/chapter1.tscn", Vector2(1240, 103), 1.0, "c1_a07", "+4 px"],
 	["res://levels/c2/chapter2.tscn", Vector2(4120, -1893), 1.0, "c2_c02", "+8 px"],
 	["res://levels/c3/chapter3.tscn", Vector2(5800, -2733), -1.0, "c3_d01", "+12 px"],
 	["res://levels/c2/chapter2.tscn", Vector2(6360, -3137), 1.0, "c2_d05", "dřív 1 dlaždice, teď +4 px"],
@@ -55,7 +55,7 @@ func _ready():
 		var smooth := await _walk(player, c[2], 60)
 		await _frames(25) # přechodové zmrazení 0.3 s
 		_ok(chapter.current.room_id == c[3] and smooth and not player.is_dying, "%s → %s: šev %s se přejde chůzí bez skoku (je v %s)" % [start.room_id, c[3], c[4], chapter.current.room_id])
-		if c == CASES[0]:
+		if c == CASES[-1]: # tady za švem nic hráče neodhodí
 			# Kontrola: celá dlaždice (16 px) na rovné podlaze dál blokuje
 			var block := StaticBody2D.new()
 			var shape := CollisionShape2D.new()

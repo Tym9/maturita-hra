@@ -13,7 +13,7 @@ extends EditorScript
 ##                          (sx, sy v obrazovkách 320x180; první místnost = start hráče)
 
 ## Kapitoly k sestavení: [blueprint .md, složka místností]
-const CHAPTERS := [["res://LEVEL_c1.md", "res://levels/c1/"], ["res://LEVEL_c2.md", "res://levels/c2/"], ["res://LEVEL_c3.md", "res://levels/c3/"], ["res://LEVEL_c4.md", "res://levels/c4/"], ["res://LEVEL_c5.md", "res://levels/c5/"], ["res://LEVEL_c6.md", "res://levels/c6/"], ["res://LEVEL_c7.md", "res://levels/c7/"]]
+const CHAPTERS := [["res://LEVEL_c0.md", "res://levels/c0/"], ["res://LEVEL_c1.md", "res://levels/c1/"], ["res://LEVEL_c2.md", "res://levels/c2/"], ["res://LEVEL_c3.md", "res://levels/c3/"], ["res://LEVEL_c4.md", "res://levels/c4/"], ["res://LEVEL_c5.md", "res://levels/c5/"], ["res://LEVEL_c6.md", "res://levels/c6/"], ["res://LEVEL_c7.md", "res://levels/c7/"]]
 const ONLY_ROOMS := [] # prázdné = všechny místnosti v souboru, jinak např. ["c1_a02"]
 const OVERWRITE := false # true přepíše existující .tscn (ruční úpravy v nich se ztratí)
 
@@ -28,7 +28,7 @@ const DEPTH_LAYER_SCRIPT := preload("res://mechanics/depth_layer.gd")
 const PLAYER_SCENE := "res://player.tscn"
 const AIR := ". "
 ## Styl pozadí (RoomDecor) podle předpony room_id; přebije ho "decor style = ..." v props
-const DECOR_STYLE := {"c1": RoomDecor.STYLE_OUTPOST, "c2": RoomDecor.STYLE_VILLAGE, "c3": RoomDecor.STYLE_CITY, "c4": RoomDecor.STYLE_MOUNTAIN, "c5": RoomDecor.STYLE_FOUNDRY, "c6": RoomDecor.STYLE_MINES, "c7": RoomDecor.STYLE_REACTOR}
+const DECOR_STYLE := {"c0": RoomDecor.STYLE_SURFACE, "c1": RoomDecor.STYLE_OUTPOST, "c2": RoomDecor.STYLE_VILLAGE, "c3": RoomDecor.STYLE_CITY, "c4": RoomDecor.STYLE_MOUNTAIN, "c5": RoomDecor.STYLE_FOUNDRY, "c6": RoomDecor.STYLE_MINES, "c7": RoomDecor.STYLE_REACTOR}
 ## Horské kapitoly (stoupání): pozadí s výškou (RoomDecor.altitude); v sestupu (c5+) pozadí podle hloubky samo
 const ALTITUDE_CHAPTERS := ["c2", "c3", "c4"]
 
@@ -56,6 +56,7 @@ const LEGEND := {
 	"_": {"tile": Vector2i(6, 0)}, # hlína se suchou trávou
 	"&": {"tile": Vector2i(7, 0)}, # cihly
 	"J": {"tile": Vector2i(0, 2), "cap": Vector2i(1, 2)}, # horská skála, navrchu sníh
+	"j": {"tile": Vector2i(0, 2), "cap": Vector2i(6, 0)}, # skála bez sněhu, navrchu hlína s trávou
 	"U": {"tile": Vector2i(2, 2)}, # čedič stěn šachty (slévárna)
 	"Y": {"tile": Vector2i(3, 2)}, # žhavá skála se struskou v puklinách
 	# zadní vrstva bez kolize (fasády domů)
@@ -79,6 +80,7 @@ const LEGEND := {
 	"g": {"type": "Node2D", "script": "res://mechanics/decor_prop.gd", "anchor": "floor", "props": {"kind": DecorProp.Kind.CORP_BANNER}, "name": "CorpBanner"},
 	"\\": {"type": "Node2D", "script": "res://mechanics/decor_prop.gd", "props": {"kind": DecorProp.Kind.CLOCK}, "name": "Clock"}, # věžní hodiny (střed; props "\\ period = 4.0" = perioda bloků)
 	# hra
+	"Č": {"type": "Node2D", "script": "res://mechanics/guidepost.gd", "anchor": "floor", "name": "Sign"}, # cedule s klávesou (prolog)
 	"@": {"type": "Marker2D", "script": "res://mechanics/respawn_point.gd", "anchor": "floor", "offset": Vector2(0, -9), "name": "RespawnPoint"},
 	"^": {"type": "Area2D", "script": "res://mechanics/grid_spikes.gd", "run": "h", "count_prop": "count", "anchor": "bottom_left", "props": {"orientation": GridSpikes.ORIENTATION_UP}, "name": "Spikes"},
 	"v": {"type": "Area2D", "script": "res://mechanics/grid_spikes.gd", "run": "h", "count_prop": "count", "anchor": "top_left", "props": {"orientation": GridSpikes.ORIENTATION_DOWN}, "name": "Spikes"},

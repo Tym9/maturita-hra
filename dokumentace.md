@@ -49,12 +49,12 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Pohybové a plošinové překážky | 3 typy | propasti, drolící se plošiny, pružiny, dopravníky, důlní vozíky, horský vítr, kotvy háku, gravitační pole, anomální zdi, rytmické bloky a další |
 | Způsoby útoku | 2 | hasák (zblízka), hák (na dálku), dash s cívkou, dupnutí |
 | Typy nepřátel | 3 | 6: strážný, parní věž, dron, tlaková mina, jeskynní lezec, anomální ozvěna |
-| Rozmístění nepřátelé | 10 | 105 v kapitolách 1–7 (bez bossů) |
+| Rozmístění nepřátelé | 10 | 101 v kapitolách 1–7 (bez bossů) |
 | Boss | 2 útoky nebo fáze | Správce reaktoru: 2 útoky, 2 fáze, obracení gravitace; navíc 7 minibossů |
 | Hrozby prostředí | 3 typy | bodáky, parní trysky, lisy, pily, struska, tesla oblouky, padající kameny, krystalové bodce |
-| Úrovně | 3 | prolog, 7 kapitol (228 místností) a aréna bosse |
+| Úrovně | 3 | prolog (10 místností), 7 kapitol (223 místností) a aréna bosse |
 | NPC | 3 | 9: Otis, Mira, Brann, Elda, Tobi, Vesper, Hron, Rusty, Kvido; v epilogu navíc Nela |
-| Dialogové scény a události | 5 | 49 spouštěčů událostí a 20 setkání s NPC |
+| Dialogové scény a události | 5 | 50 spouštěčů událostí a 20 setkání s NPC |
 | Předměty | 3 typy | 4 nástroje, lékárnička, klíč, 3 druhy pilulek, krystaly |
 | Zobrazení předmětů | UI nebo inventář | batoh 6 × 4, dva sloty nástrojů, počítadlo krystalů |
 | Hlavní menu | hra, pokračování, konec | Pokračovat, Nová hra, Výběr kapitoly, Nastavení, Ukončit |
@@ -199,11 +199,11 @@ Hra se vykresluje v rozlišení 320 × 180 px a zvětšuje na velikost obrazovky
 | `enemies/` | nepřátelé, minibossové a Správce reaktoru |
 | `npc/` | postavy a kramář |
 | `ui/` | HUD, batoh, krám, dialogy, pauza, obrazovky statistik |
-| `levels/c1` až `levels/c7`, `levels/boss` | místnosti kapitol |
+| `levels/c0` (prolog), `levels/c1` až `levels/c7`, `levels/boss` | místnosti kapitol |
 | `assets/` | grafika a zvuk |
 | `test/` | automatické testy |
 | `tools/` | stavba a kontrola úrovní, generátory grafiky |
-| kořen projektu | hráč (`player.gd`), stav hry (`global.gd`), hlavní menu, prolog |
+| kořen projektu | hráč (`player.gd`), stav hry (`global.gd`), hlavní menu |
 
 Soubory `level1.tscn` až `level3.tscn` jsou starší úrovně mimo kampaň, používají je jen testy. Scény `enemy`, `spikes`, `zip_block` a `moving_platform` v kořeni jsou z prvního prototypu a kampaň je nepoužívá.
 
@@ -335,8 +335,8 @@ Příběh vede nejdřív nahoru na horu (kapitoly 1–4) a pak dovnitř a dolů 
 
 | Část | Místnosti | Krystaly | Nové prvky | Miniboss |
 |---|---|---|---|---|
-| Prolog: Na povrchu | 6 | 3 | běh, dvojskok, lezení | – |
-| 1 Základna odboje | 23 | 7 | hasák, pružiny, strážní, pára, dopravník | Kapitán hlídky |
+| Prolog: Na povrchu | 10 | 3 | běh, dvojskok, lezení, plazení, odraz od stěny | – |
+| 1 Základna odboje | 18 | 7 | hasák, pružiny, strážní, pára, dopravník | Kapitán hlídky |
 | 2 Smallville | 32 | 12 | krystalové bodce, dron, padající kameny | Matka dronů |
 | 3 Parní město | 37 | 12 | parní lis, dopravníky, výtahy, proměnlivé bloky, dvě vrstvy místnosti, rozcestí | Věžní kanonýr |
 | 4 Severní stěna | 32 | 12 | horský vítr, otevřené místnosti | Lanovková hlídka |
@@ -519,7 +519,7 @@ První tvar platí pro testy, které mají vlastní scénu, druhý pro ostatní.
 | Pohyb a lezení | `test_wall_grab`, `test_elements`, `test_player_anims` |
 | Souboj a nepřátelé | `test_combat_hp`, `test_hook_damage`, `test_enemies`, `test_boss`, `test_mini_bosses`, `test_mini_bosses_fight` |
 | Pasti a klíče | `test_hazards`, `test_celeste_key_hazards` |
-| Místnosti a průchod kampaní | `test_chapter_rooms`, `test_room_seams`, `test_story_chapters`, `test_e2e_progression`, `test_tutorial_playthrough` |
+| Místnosti a průchod kampaní | `test_chapter_rooms`, `test_room_seams`, `test_story_chapters`, `test_e2e_progression`, `test_tutorial`, `test_loops` |
 | Krystaly, inventář, krám, pilulky | `test_crystals_secrets`, `test_inventory_chest`, `test_shop`, `test_pills` |
 | Důlní vozíky v kapitole 6 (bot je projede vstupy hráče) | `test_c6_carts` |
 | Konec hry: ventil, epilog, titulky, souhrn | `test_ending` |

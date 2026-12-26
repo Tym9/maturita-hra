@@ -57,6 +57,7 @@ func _ready():
 			start = rooms[0]
 		_place_player(start)
 	_set_current(start)
+	_unstick.call_deferred()
 
 	debug_overlay.z_index = RenderingServer.CANVAS_ITEM_Z_MAX
 	debug_overlay.visible = false
@@ -68,6 +69,12 @@ func _ready():
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--room="):
 			teleport_to.call_deferred(arg.trim_prefix("--room="))
+
+## Starší uložená pozice může po přestavbě místnosti ležet ve zdi: hráč pak začne na jejím respawnu.
+func _unstick():
+	await get_tree().physics_frame
+	if player.test_move(player.global_transform, Vector2.ZERO):
+		_place_player(current)
 
 func _add_room_label():
 	var layer := CanvasLayer.new()

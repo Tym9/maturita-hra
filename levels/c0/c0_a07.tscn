@@ -1,0 +1,76 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_xvedg"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_a4y77"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_x6gup"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="4_b21jt"]
+[ext_resource type="Script" path="res://mechanics/guidepost.gd" id="5_cviwf"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_qdg5m"]
+[ext_resource type="PackedScene" path="res://mechanics/crumbling_platform.tscn" id="7_x5mkf"]
+
+[node name="c0_a07" type="Node2D" unique_id=952662339]
+script = ExtResource("1_xvedg")
+room_id = "c0_a07"
+screens = Vector2i(2, 1)
+
+[node name="Background" type="ColorRect" parent="." unique_id=617188635]
+z_index = -10
+offset_right = 640.0
+offset_bottom = 180.0
+mouse_filter = 2
+color = Color(0.09, 0.08, 0.11, 1)
+
+[node name="Decor" type="Node2D" parent="." unique_id=1239950270]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
+script = ExtResource("2_a4y77")
+style = 7
+
+[node name="Back" type="TileMapLayer" parent="." unique_id=407152731]
+z_index = -2
+tile_map_data = PackedByteArray("AAAUAAEAAAAAAAEAAAAVAAEAAAAAAAEAAAAUAAIAAAAAAAEAAAAVAAIAAAAAAAEAAAAWAAIAAAAAAAEAAAAUAAMAAAAAAAEAAAAVAAMAAAAAAAEAAAAWAAMAAAAAAAEAAAAXAAMAAAAAAAEAAAATAAQAAAAAAAEAAAAWAAQAAAAAAAEAAAAXAAQAAAAAAAEAAAASAAUAAAABAAEAAAATAAUAAAAAAAEAAAAWAAUAAAAAAAEAAAAXAAUAAAABAAEAAAA=")
+tile_set = ExtResource("3_x6gup")
+collision_enabled = false
+
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=24690654]
+tile_map_data = PackedByteArray("AAATAAEAAAADAAAAAAATAAIAAAADAAAAAAASAAMAAAADAAAAAAATAAMAAAADAAAAAAASAAQAAAADAAAAAAAAAAYAAAAGAAAAAAABAAYAAAAGAAAAAAACAAYAAAAGAAAAAAADAAYAAAAGAAAAAAAEAAYAAAAGAAAAAAAFAAYAAAAGAAAAAAASAAYAAAAGAAAAAAATAAYAAAAGAAAAAAAUAAYAAAAGAAAAAAAVAAYAAAAGAAAAAAAWAAYAAAAGAAAAAAAXAAYAAAAGAAAAAAAiAAYAAAAGAAAAAAAjAAYAAAAGAAAAAAAkAAYAAAAGAAAAAAAlAAYAAAAGAAAAAAAmAAYAAAAGAAAAAAAnAAYAAAAGAAAAAAAAAAcAAAAAAAIAAAABAAcAAAAAAAIAAAACAAcAAAAAAAIAAAADAAcAAAAAAAIAAAAEAAcAAAAAAAIAAAASAAcAAAAAAAIAAAATAAcAAAAAAAIAAAAUAAcAAAAAAAIAAAAVAAcAAAAAAAIAAAAWAAcAAAAAAAIAAAAhAAcAAAAGAAAAAAAiAAcAAAAAAAIAAAAjAAcAAAAAAAIAAAAkAAcAAAAAAAIAAAAlAAcAAAAAAAIAAAAmAAcAAAAAAAIAAAAnAAcAAAAAAAIAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAIAAAACAAgAAAAAAAIAAAADAAgAAAAAAAIAAAAEAAgAAAAAAAIAAAATAAgAAAAAAAIAAAAUAAgAAAAAAAIAAAAVAAgAAAAAAAIAAAAWAAgAAAAAAAIAAAAgAAgAAAAGAAAAAAAhAAgAAAAAAAIAAAAiAAgAAAAAAAIAAAAjAAgAAAAAAAIAAAAkAAgAAAAAAAIAAAAlAAgAAAAAAAIAAAAmAAgAAAAAAAIAAAAnAAgAAAAAAAIAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAACAAkAAAAAAAIAAAADAAkAAAAAAAIAAAATAAkAAAAAAAIAAAAUAAkAAAAAAAIAAAAVAAkAAAAAAAIAAAAgAAkAAAAAAAIAAAAhAAkAAAAAAAIAAAAiAAkAAAAAAAIAAAAjAAkAAAAAAAIAAAAkAAkAAAAAAAIAAAAlAAkAAAAAAAIAAAAmAAkAAAAAAAIAAAAnAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAAUAAoAAAAAAAIAAAAVAAoAAAAAAAIAAAAhAAoAAAAAAAIAAAAiAAoAAAAAAAIAAAAjAAoAAAAAAAIAAAAkAAoAAAAAAAIAAAAlAAoAAAAAAAIAAAAmAAoAAAAAAAIAAAAnAAoAAAAAAAIAAAA=")
+tile_set = ExtResource("3_x6gup")
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1942053763]
+position = Vector2(24, 87)
+script = ExtResource("4_b21jt")
+
+[node name="Sign" type="Node2D" parent="." unique_id=1141929300]
+position = Vector2(56, 96)
+script = ExtResource("5_cviwf")
+key_text = "!"
+text = "ZCHÁTRALÝ MOST:
+po došlapu se rozpadne, nestůj!"
+pad_key = "!"
+pad_text = "ZCHÁTRALÝ MOST:
+po došlapu se rozpadne, nestůj!"
+
+[node name="DeadTree" type="Node2D" parent="." unique_id=47933093]
+position = Vector2(600, 96)
+script = ExtResource("6_qdg5m")
+kind = 3
+
+[node name="Lantern" type="Node2D" parent="." unique_id=1651006620]
+position = Vector2(632, 96)
+script = ExtResource("6_qdg5m")
+
+[node name="Grate" parent="." unique_id=1504352250 instance=ExtResource("7_x5mkf")]
+position = Vector2(112, 101)
+
+[node name="Grate2" parent="." unique_id=1727759128 instance=ExtResource("7_x5mkf")]
+position = Vector2(160, 101)
+
+[node name="Grate3" parent="." unique_id=1533509465 instance=ExtResource("7_x5mkf")]
+position = Vector2(208, 117)
+
+[node name="Grate4" parent="." unique_id=820269368 instance=ExtResource("7_x5mkf")]
+position = Vector2(432, 117)
+
+[node name="Grate5" parent="." unique_id=949608219 instance=ExtResource("7_x5mkf")]
+position = Vector2(464, 133)

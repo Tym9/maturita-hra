@@ -22,9 +22,9 @@ const LEDGE_AT := Vector2(192, 138)
 
 ## Kapitoly v pořadí kampaně. Nová kapitola = nový řádek (prefix = začátek id krystalů, total = počet krystalů).
 const CHAPTERS := [
-	{"scene": "res://tutorial_level.tscn", "tag": "P", "label": "PROLOG", "name": "Na povrchu", "prefix": "crystal_tut", "total": 3,
-		"style": RoomDecor.STYLE_OUTPOST, "burning": false,
-		"desc": "Krajina rozbitá těžbou krystalů. Naučíš se běhat, skákat a šplhat a sestoupíš do staré šachty.",
+	{"scene": "res://levels/c0/chapter0.tscn", "tag": "P", "label": "PROLOG", "name": "Na povrchu", "prefix": "c0_", "total": 3,
+		"style": RoomDecor.STYLE_SURFACE, "burning": false,
+		"desc": "Stará horská cesta přes hřeben. Naučíš se běhat, skákat a šplhat a sestoupíš do rokle, kde se skrývá odboj.",
 		"new": "Běh, skok, dvojskok, šplhání po stěnách"},
 	{"scene": "res://levels/c1/chapter1.tscn", "tag": "1", "label": "KAPITOLA 1", "name": "Základna odboje", "prefix": "c1_", "total": 7,
 		"style": RoomDecor.STYLE_OUTPOST, "burning": true,
@@ -581,7 +581,7 @@ func _on_new_game_pressed():
 	SaveManager.pending_load = false
 	SaveManager.delete_save()
 	SaveManager.reset_progress()
-	_start_level("res://tutorial_level.tscn")
+	_start_level("res://levels/c0/chapter0.tscn")
 
 func _cancel_new_game():
 	if _confirm_new:

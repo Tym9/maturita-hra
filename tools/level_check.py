@@ -37,8 +37,8 @@ HOOK_RANGE, ROPE_MIN, ROPE_REEL, SWING_ACC, SWING_MAX, SWING_DRAG = 88.0, 18.0, 
 DRILL_RANGE = 28.0  # player.gd DRILL_RANGE
 GLIDE_SPEED = 300.0  # anomaly_wall.gd glide_speed
 
-SOLID = set("#BWZR%_&L~=PAJUYrn[],")  # P = těleso lisu (hlava je časovaná, ignoruje se); A sníh, J skála, U čedič, Y žhavá skála
-KNOWN = SOLID | set(". wzobdtqkFlfayxpgh@^v<>SVIOGTDMCc*KHXN!E12345678$}mQu+ej:-i?9|0s;(){/'\"\\")  # 9 / 0 / s / ; / ( / ) / { minibossové c1 / c2 / c5 / c6 / c3 / c4 / c7, | brána arény (začíná otevřená)  # + kotva háku, r vrtatelná skála (pevná bez `kit drill`), e důlní lezec, j výdřeva (zadní vrstva); } vítr, Q pila, u záplava strusky (časované, ignorují se)
+SOLID = set("j#BWZR%_&L~=PAJUYrn[],")  # P = těleso lisu (hlava je časovaná, ignoruje se); A sníh, J skála, U čedič, Y žhavá skála
+KNOWN = SOLID | set("Č. wzobdtqkFlfayxpgh@^v<>SVIOGTDMCc*KHXN!E12345678$}mQu+ej:-i?9|0s;(){/'\"\\")  # 9 / 0 / s / ; / ( / ) / { minibossové c1 / c2 / c5 / c6 / c3 / c4 / c7, | brána arény (začíná otevřená)  # + kotva háku, r vrtatelná skála (pevná bez `kit drill`), e důlní lezec, j výdřeva (zadní vrstva); } vítr, Q pila, u záplava strusky (časované, ignorují se)
 
 
 # ---------- čtení .md (stejná pravidla jako tools/ascii_room_builder.gd) ----------
@@ -95,7 +95,7 @@ def floats(s):
 
 # Co smí být jen v jedné vrstvě: dlaždice, bodáky, respawn, dekorace a časované věci, které simulace stejně ignoruje.
 # shortcut: pružiny, krystaly, kotvy a pole umí checker jen společné pro obě vrstvy; doplnit, až je bude chtít nějaká místnost.
-ONE_LAYER = set("#BWZR%_&~=PAJUY.^v<> @wzobdtqklfayxpghVIOGTDMQ")
+ONE_LAYER = set("j#BWZR%_&~=PAJUY.^v<> @wzobdtqklfayxpghVIOGTDMQ")
 
 
 class Room:
@@ -926,7 +926,7 @@ def render(path, w, seen, goals, k=4):
     X0, Y0 = min(xs), min(ys)
     W, H = (max(xs) - X0) // k, (max(ys) - Y0) // k
     px = [[(12, 12, 16, 255)] * W for _ in range(H)]
-    col = {"#": (90, 96, 120), "A": (225, 230, 240), "J": (110, 100, 95), "B": (200, 160, 70), "W": (130, 85, 50), "Z": (130, 90, 70), "R": (150, 60, 45), "%": (120, 70, 200),
+    col = {"#": (90, 96, 120), "A": (225, 230, 240), "J": (110, 100, 95), "j": (110, 100, 95), "B": (200, 160, 70), "W": (130, 85, 50), "Z": (130, 90, 70), "R": (150, 60, 45), "%": (120, 70, 200),
            "_": (110, 100, 70), "&": (120, 65, 50), "L": (90, 80, 130), "~": (80, 80, 80), "=": (190, 130, 60), "^": (230, 40, 50),
            "v": (230, 40, 50), "<": (230, 40, 50), ">": (230, 40, 50), "S": (60, 220, 200), "C": (120, 240, 255), "G": (230, 80, 230),
            "T": (230, 80, 230), "D": (230, 80, 230), "E": (80, 255, 80), "@": (255, 255, 255), "N": (255, 230, 90), **{d: (255, 230, 90) for d in "12345678$"},

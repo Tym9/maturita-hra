@@ -1,73 +1,80 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://mechanics/room.gd" id="1_my58h"]
-[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_n1edy"]
-[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_ah33i"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_incca"]
-[ext_resource type="PackedScene" path="res://mechanics/crystal.tscn" id="5_4n8kl"]
-[ext_resource type="PackedScene" path="res://mechanics/chest.tscn" id="6_tv843"]
-[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_4fpiq"]
-[ext_resource type="PackedScene" path="res://mechanics/pressure_spring.tscn" id="8_eao60"]
-[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="9_odmge"]
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_n1edy"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_ah33i"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_incca"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_4n8kl"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_tv843"]
+[ext_resource type="PackedScene" path="res://mechanics/chest.tscn" id="6_4fpiq"]
+[ext_resource type="PackedScene" path="res://mechanics/pressure_spring.tscn" id="7_eao60"]
+[ext_resource type="PackedScene" path="res://mechanics/crystal.tscn" id="8_odmge"]
+[ext_resource type="PackedScene" path="res://enemies/patrol_guard.tscn" id="9_7x6uj"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="10_61n1b"]
 
-[node name="c1_a03" type="Node2D" unique_id=521571687]
-script = ExtResource("1_my58h")
+[node name="c1_a03" type="Node2D" unique_id=1070218804]
+script = ExtResource("1_n1edy")
 room_id = "c1_a03"
+screens = Vector2i(2, 1)
 
-[node name="Background" type="ColorRect" parent="." unique_id=7375235]
+[node name="Background" type="ColorRect" parent="." unique_id=646047859]
 z_index = -10
-offset_right = 320.0
+offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=2113126187]
-script = ExtResource("2_n1edy")
+[node name="Decor" type="Node2D" parent="." unique_id=1357046946]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
+script = ExtResource("2_ah33i")
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=859909310]
+[node name="Back" type="TileMapLayer" parent="." unique_id=1173744920]
 z_index = -2
-tile_map_data = PackedByteArray("AAABAAcAAAAAAAEAAAACAAcAAAAAAAEAAAADAAcAAAAAAAEAAAAEAAcAAAAAAAEAAAABAAgAAAAAAAEAAAACAAgAAAACAAEAAAADAAgAAAAAAAEAAAAEAAgAAAADAAEAAAABAAkAAAAAAAEAAAACAAkAAAAAAAEAAAADAAkAAAAEAAEAAAAEAAkAAAAAAAEAAAA=")
-tile_set = ExtResource("3_ah33i")
+tile_map_data = PackedByteArray("AAAFAAQAAAAAAAEAAAAGAAQAAAAAAAEAAAAHAAQAAAACAAEAAAAIAAQAAAAAAAEAAAAJAAQAAAAAAAEAAAAKAAQAAAAAAAEAAAAFAAUAAAAAAAEAAAAGAAUAAAAAAAEAAAAHAAUAAAAAAAEAAAAIAAUAAAAAAAEAAAAJAAUAAAAAAAEAAAAKAAUAAAAAAAEAAAAFAAYAAAAAAAEAAAAGAAYAAAAAAAEAAAAHAAYAAAAAAAEAAAAIAAYAAAAAAAEAAAAJAAYAAAAEAAEAAAAKAAYAAAAAAAEAAAA=")
+tile_set = ExtResource("3_incca")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1744225646]
-tile_map_data = PackedByteArray("AAARAAQAAAACAAAAAAASAAQAAAACAAAAAAATAAQAAAACAAAAAAACAAUAAAAEAAAAAAADAAUAAAAEAAAAAAAEAAUAAAAEAAAAAAARAAUAAAADAAAAAAASAAUAAAADAAAAAAATAAUAAAADAAAAAAABAAYAAAAEAAAAAAACAAYAAAAEAAAAAAADAAYAAAAEAAAAAAAEAAYAAAAEAAAAAAAFAAYAAAAEAAAAAAARAAYAAAADAAAAAAASAAYAAAADAAAAAAATAAYAAAADAAAAAAARAAcAAAADAAAAAAASAAcAAAADAAAAAAATAAcAAAADAAAAAAAAAAgAAAADAAAAAAARAAgAAAADAAAAAAASAAgAAAADAAAAAAATAAgAAAADAAAAAAAAAAkAAAADAAAAAAARAAkAAAADAAAAAAASAAkAAAADAAAAAAATAAkAAAADAAAAAAAAAAoAAAAGAAAAAAABAAoAAAAGAAAAAAACAAoAAAAGAAAAAAADAAoAAAAGAAAAAAAEAAoAAAAGAAAAAAAFAAoAAAAGAAAAAAAGAAoAAAAGAAAAAAAHAAoAAAAGAAAAAAALAAoAAAAGAAAAAAAMAAoAAAAGAAAAAAANAAoAAAAFAAAAAAAOAAoAAAAFAAAAAAAPAAoAAAAFAAAAAAAQAAoAAAAFAAAAAAARAAoAAAADAAAAAAASAAoAAAADAAAAAAATAAoAAAADAAAAAAA=")
-tile_set = ExtResource("3_ah33i")
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1774119093]
+tile_map_data = PackedByteArray("AAAFAAIAAAAEAAAAAAAGAAIAAAAEAAAAAAAHAAIAAAAEAAAAAAAIAAIAAAAEAAAAAAAJAAIAAAAEAAAAAAAKAAIAAAAEAAAAAAAEAAMAAAAEAAAAAAAFAAMAAAAEAAAAAAAGAAMAAAAEAAAAAAAHAAMAAAAEAAAAAAAIAAMAAAAEAAAAAAAJAAMAAAAEAAAAAAAKAAMAAAAEAAAAAAALAAMAAAAEAAAAAAAjAAUAAAAGAAAAAAAkAAUAAAAGAAAAAAAlAAUAAAAGAAAAAAAmAAUAAAAGAAAAAAAnAAUAAAAGAAAAAAAiAAYAAAAGAAAAAAAjAAYAAAAAAAIAAAAkAAYAAAAAAAIAAAAlAAYAAAAAAAIAAAAmAAYAAAAAAAIAAAAnAAYAAAAAAAIAAAAAAAcAAAAGAAAAAAABAAcAAAAGAAAAAAACAAcAAAAGAAAAAAADAAcAAAAGAAAAAAAEAAcAAAAGAAAAAAAFAAcAAAAGAAAAAAAGAAcAAAAGAAAAAAAHAAcAAAAGAAAAAAAIAAcAAAAGAAAAAAAJAAcAAAAGAAAAAAAKAAcAAAAGAAAAAAALAAcAAAAGAAAAAAAMAAcAAAAGAAAAAAAYAAcAAAAGAAAAAAAZAAcAAAAGAAAAAAAaAAcAAAAGAAAAAAAbAAcAAAAGAAAAAAAiAAcAAAAAAAIAAAAjAAcAAAAAAAIAAAAkAAcAAAAAAAIAAAAlAAcAAAAAAAIAAAAmAAcAAAAAAAIAAAAnAAcAAAAAAAIAAAAAAAgAAAAAAAIAAAABAAgAAAAAAAIAAAACAAgAAAAAAAIAAAADAAgAAAAAAAIAAAAEAAgAAAAAAAIAAAAFAAgAAAAAAAIAAAAGAAgAAAAAAAIAAAAHAAgAAAAAAAIAAAAIAAgAAAAAAAIAAAAJAAgAAAAAAAIAAAAKAAgAAAAAAAIAAAALAAgAAAAAAAIAAAAMAAgAAAAAAAIAAAANAAgAAAAGAAAAAAAXAAgAAAAGAAAAAAAYAAgAAAAAAAIAAAAZAAgAAAAAAAIAAAAaAAgAAAAAAAIAAAAbAAgAAAAAAAIAAAAjAAgAAAAAAAIAAAAkAAgAAAAAAAIAAAAlAAgAAAAAAAIAAAAmAAgAAAAAAAIAAAAnAAgAAAAAAAIAAAAAAAkAAAAAAAIAAAABAAkAAAAAAAIAAAACAAkAAAAAAAIAAAADAAkAAAAAAAIAAAAEAAkAAAAAAAIAAAAFAAkAAAAAAAIAAAAGAAkAAAAAAAIAAAAHAAkAAAAAAAIAAAAIAAkAAAAAAAIAAAAJAAkAAAAAAAIAAAAKAAkAAAAAAAIAAAALAAkAAAAAAAIAAAAMAAkAAAAAAAIAAAANAAkAAAAAAAIAAAAXAAkAAAAAAAIAAAAYAAkAAAAAAAIAAAAZAAkAAAAAAAIAAAAaAAkAAAAAAAIAAAAbAAkAAAAAAAIAAAAjAAkAAAAAAAIAAAAkAAkAAAAAAAIAAAAlAAkAAAAAAAIAAAAmAAkAAAAAAAIAAAAnAAkAAAAAAAIAAAAAAAoAAAAAAAIAAAABAAoAAAAAAAIAAAACAAoAAAAAAAIAAAADAAoAAAAAAAIAAAAEAAoAAAAAAAIAAAAFAAoAAAAAAAIAAAAGAAoAAAAAAAIAAAAHAAoAAAAAAAIAAAAIAAoAAAAAAAIAAAAJAAoAAAAAAAIAAAAKAAoAAAAAAAIAAAALAAoAAAAAAAIAAAAMAAoAAAAAAAIAAAANAAoAAAAAAAIAAAAOAAoAAAAGAAAAAAAPAAoAAAAGAAAAAAAQAAoAAAAGAAAAAAARAAoAAAAGAAAAAAASAAoAAAAGAAAAAAATAAoAAAAGAAAAAAAUAAoAAAAGAAAAAAAVAAoAAAAGAAAAAAAWAAoAAAAGAAAAAAAXAAoAAAAAAAIAAAAYAAoAAAAAAAIAAAAZAAoAAAAAAAIAAAAaAAoAAAAAAAIAAAAbAAoAAAAAAAIAAAAcAAoAAAAFAAAAAAAdAAoAAAAFAAAAAAAeAAoAAAAFAAAAAAAfAAoAAAAFAAAAAAAgAAoAAAAFAAAAAAAhAAoAAAAFAAAAAAAiAAoAAAAFAAAAAAAjAAoAAAAAAAIAAAAkAAoAAAAAAAIAAAAlAAoAAAAAAAIAAAAmAAoAAAAAAAIAAAAnAAoAAAAAAAIAAAA=")
+tile_set = ExtResource("3_incca")
 
-[node name="Pylon" type="Node2D" parent="." unique_id=1724841166]
-position = Vector2(280, 64)
-script = ExtResource("4_incca")
-kind = 5
-
-[node name="Lantern" type="Node2D" parent="." unique_id=1835521093]
-position = Vector2(296, 64)
-script = ExtResource("4_incca")
-
-[node name="Antenna" type="Node2D" parent="." unique_id=2022521766]
-position = Vector2(56, 80)
-script = ExtResource("4_incca")
+[node name="Antenna" type="Node2D" parent="." unique_id=241835498]
+position = Vector2(120, 32)
+script = ExtResource("4_4n8kl")
 kind = 2
 
-[node name="Crystal" parent="." unique_id=481658865 instance=ExtResource("5_4n8kl")]
-position = Vector2(248, 136)
+[node name="Lantern" type="Node2D" parent="." unique_id=79246844]
+position = Vector2(600, 80)
+script = ExtResource("4_4n8kl")
 
-[node name="Chest" parent="." unique_id=379735834 instance=ExtResource("6_tv843")]
-position = Vector2(40, 150)
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1063837816]
+position = Vector2(24, 103)
+script = ExtResource("5_tv843")
+
+[node name="Chest" parent="." unique_id=203231356 instance=ExtResource("6_4fpiq")]
+position = Vector2(104, 102)
 initial_items = Array[String](["wrench", "health_pack"])
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1699946706]
-position = Vector2(104, 151)
-script = ExtResource("7_4fpiq")
+[node name="Lantern2" type="Node2D" parent="." unique_id=1456953192]
+position = Vector2(200, 112)
+script = ExtResource("4_4n8kl")
 
-[node name="Blight" type="Node2D" parent="." unique_id=229137480]
-position = Vector2(120, 160)
-script = ExtResource("4_incca")
+[node name="Spring" parent="." unique_id=188169108 instance=ExtResource("7_eao60")]
+position = Vector2(424, 112)
+
+[node name="Crystal" parent="." unique_id=135957549 instance=ExtResource("8_odmge")]
+position = Vector2(520, 120)
+
+[node name="Blight" type="Node2D" parent="." unique_id=1291481276]
+position = Vector2(264, 160)
+script = ExtResource("4_4n8kl")
 kind = 4
 
-[node name="Spring" parent="." unique_id=241677756 instance=ExtResource("8_eao60")]
-position = Vector2(200, 160)
+[node name="Guard" parent="." unique_id=967247751 instance=ExtResource("9_7x6uj")]
+position = Vector2(312, 148)
 
-[node name="Spikes" type="Area2D" parent="." unique_id=981360284]
-position = Vector2(208, 160)
-script = ExtResource("9_odmge")
-count = 4
+[node name="Spikes" type="Area2D" parent="." unique_id=920495193]
+position = Vector2(448, 160)
+script = ExtResource("10_61n1b")
+count = 7

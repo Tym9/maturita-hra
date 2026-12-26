@@ -153,7 +153,7 @@ func _process(delta):
 func _on_scene_changed(path: String):
 	Audio.on_scene(path)
 	match path:
-		"res://tutorial_level.tscn":
+		"res://levels/c0/chapter0.tscn":
 			start_stage(0, "PROLOG: NA POVRCHU", 3)
 		"res://levels/c1/chapter1.tscn":
 			start_stage(1, "KAPITOLA 1: ZÁKLADNA ODBOJE", 7)

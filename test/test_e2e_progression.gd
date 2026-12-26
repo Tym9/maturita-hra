@@ -17,24 +17,24 @@ func _init():
 
 func _start_test():
 	# 1. Spustime tutorial level
-	print(">>> 1. Nacteni tutorial_level.tscn")
-	change_scene_to_file("res://tutorial_level.tscn")
+	print(">>> 1. Nacteni prologu")
+	change_scene_to_file("res://levels/c0/chapter0.tscn")
 	await process_frame
 	await process_frame
 	await process_frame
 	
-	assert(current_scene != null and current_scene.name == "TutorialLevel", "TutorialLevel musi byt nacten")
+	assert(current_scene != null and current_scene.name == "Chapter0", "Chapter0 musi byt nacten")
 	print("  ✓ PASS: Tutorial level nacten (", current_scene.name, ")")
 	
 	var player = current_scene.get_node_or_null("Player")
-	var level_end = current_scene.get_node_or_null("LevelEnd")
+	var level_end = current_scene.find_child("LevelEnd", true, false)
 	assert(player != null, "Player nenalezen v tutorialu")
 	assert(level_end != null, "LevelEnd nenalezen v tutorialu")
 	
 	# Simulujeme sebrani krystalu v tutorialu
 	player.crystals = 2
-	player.collected_crystal_ids.append("crystal_tut_1")
-	player.collected_crystal_ids.append("crystal_tut_2")
+	player.collected_crystal_ids.append("c0_a04_1")
+	player.collected_crystal_ids.append("c0_a04_2")
 	
 	# 2. Hrac projde do LevelEnd portalu
 	print(">>> 2. Hrac vstupuje do LevelEnd portalu v tutorialu")
@@ -62,7 +62,7 @@ func _start_test():
 		assert(current_scene != null and current_scene.name == chapter_name, "Musi se nacist " + chapter_name)
 		var ch_player = current_scene.get_node_or_null("Player")
 		assert(ch_player != null and ch_player.crystals == 2, chapter_name + ": hrac s krystaly z tutorialu")
-		assert(ch_player.collected_crystal_ids.has("crystal_tut_1"), chapter_name + ": hrac ma ID sebranych krystalu")
+		assert(ch_player.collected_crystal_ids.has("c0_a04_1"), chapter_name + ": hrac ma ID sebranych krystalu")
 		var ch_end = current_scene.find_child("LevelEnd", true, false)
 		assert(ch_end != null, chapter_name + ": LevelEnd musi existovat")
 		print("  ✓ PASS: ", chapter_name, " nactena, hrac prevzal stav")

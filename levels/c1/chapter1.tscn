@@ -1,101 +1,81 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://mechanics/chapter.gd" id="1_ra7n1"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_a01.tscn" id="2_0467q"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_a02.tscn" id="3_g231w"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_a03.tscn" id="4_ycb6l"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_a04.tscn" id="5_egj4c"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_a05.tscn" id="6_0dvy2"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_a06.tscn" id="7_pajen"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_a07.tscn" id="8_1fxlo"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_a08.tscn" id="9_xmv5j"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_b01.tscn" id="10_r2vch"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_b02.tscn" id="11_klwhb"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_b02b.tscn" id="12_bk2mt"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_b03.tscn" id="13_lpghx"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_b04.tscn" id="14_veq0i"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_b05.tscn" id="15_208bm"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_b06.tscn" id="16_u4grs"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_b06h.tscn" id="17_1h0er"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_c01.tscn" id="18_ghj3p"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_c02.tscn" id="19_ur2ls"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_c02b.tscn" id="20_8wcdv"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_c02c.tscn" id="21_sskv5"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_c03.tscn" id="22_afkh4"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_c04.tscn" id="23_qr7pe"]
-[ext_resource type="PackedScene" path="res://levels/c1/c1_c05.tscn" id="24_c2wvm"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="25_fx0ua"]
+[ext_resource type="Script" path="res://mechanics/chapter.gd" id="1_jnh8k"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_a01.tscn" id="2_25a3a"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_a03.tscn" id="3_ll2ry"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_a05.tscn" id="4_p337y"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_a07.tscn" id="5_au1on"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_b01.tscn" id="6_ra7n1"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_b02.tscn" id="7_0467q"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_b02b.tscn" id="8_g231w"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_b03.tscn" id="9_ycb6l"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_b05.tscn" id="10_egj4c"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_b06.tscn" id="11_0dvy2"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_b06h.tscn" id="12_pajen"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_c01.tscn" id="13_1fxlo"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_c02.tscn" id="14_xmv5j"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_c02b.tscn" id="15_r2vch"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_c02c.tscn" id="16_klwhb"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_c03.tscn" id="17_bk2mt"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_c04.tscn" id="18_lpghx"]
+[ext_resource type="PackedScene" path="res://levels/c1/c1_c05.tscn" id="19_veq0i"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="20_208bm"]
 
-[node name="Chapter1" type="Node2D" unique_id=1231378624]
-script = ExtResource("1_ra7n1")
+[node name="Chapter1" type="Node2D" unique_id=1625809275]
+script = ExtResource("1_jnh8k")
 
-[node name="c1_a01" parent="." unique_id=2019091053 instance=ExtResource("2_0467q")]
+[node name="c1_a01" parent="." unique_id=1723144749 instance=ExtResource("2_25a3a")]
 
-[node name="c1_a02" parent="." unique_id=1962568904 instance=ExtResource("3_g231w")]
+[node name="c1_a03" parent="." unique_id=1070218804 instance=ExtResource("3_ll2ry")]
 position = Vector2(320, 0)
 
-[node name="c1_a03" parent="." unique_id=521571687 instance=ExtResource("4_ycb6l")]
-position = Vector2(320, -180)
+[node name="c1_a05" parent="." unique_id=1568586180 instance=ExtResource("4_p337y")]
+position = Vector2(960, 0)
 
-[node name="c1_a04" parent="." unique_id=1965495399 instance=ExtResource("5_egj4c")]
-position = Vector2(640, -180)
+[node name="c1_a07" parent="." unique_id=1417405457 instance=ExtResource("5_au1on")]
+position = Vector2(1280, -180)
 
-[node name="c1_a05" parent="." unique_id=1497663504 instance=ExtResource("6_0dvy2")]
-position = Vector2(960, -180)
+[node name="c1_b01" parent="." unique_id=314126585 instance=ExtResource("6_ra7n1")]
+position = Vector2(1600, -180)
 
-[node name="c1_a06" parent="." unique_id=480360707 instance=ExtResource("7_pajen")]
-position = Vector2(1280, -360)
+[node name="c1_b02" parent="." unique_id=1698593737 instance=ExtResource("7_0467q")]
+position = Vector2(1920, -180)
 
-[node name="c1_a07" parent="." unique_id=1865027079 instance=ExtResource("8_1fxlo")]
-position = Vector2(1280, -540)
+[node name="c1_b02b" parent="." unique_id=1851239453 instance=ExtResource("8_g231w")]
+position = Vector2(2240, -360)
 
-[node name="c1_a08" parent="." unique_id=668389030 instance=ExtResource("9_xmv5j")]
-position = Vector2(1920, -540)
+[node name="c1_b03" parent="." unique_id=1292352837 instance=ExtResource("9_ycb6l")]
+position = Vector2(2240, -180)
 
-[node name="c1_b01" parent="." unique_id=1379680077 instance=ExtResource("10_r2vch")]
-position = Vector2(2240, -540)
+[node name="c1_b05" parent="." unique_id=1747539664 instance=ExtResource("10_egj4c")]
+position = Vector2(2560, -180)
 
-[node name="c1_b02" parent="." unique_id=139231638 instance=ExtResource("11_klwhb")]
-position = Vector2(2880, -540)
+[node name="c1_b06" parent="." unique_id=1783926457 instance=ExtResource("11_0dvy2")]
+position = Vector2(2880, -360)
 
-[node name="c1_b02b" parent="." unique_id=1876621345 instance=ExtResource("12_bk2mt")]
-position = Vector2(3200, -720)
+[node name="c1_b06h" parent="." unique_id=1465598783 instance=ExtResource("12_pajen")]
+position = Vector2(3200, -180)
 
-[node name="c1_b03" parent="." unique_id=824558280 instance=ExtResource("13_lpghx")]
-position = Vector2(3520, -540)
+[node name="c1_c01" parent="." unique_id=1340504719 instance=ExtResource("13_1fxlo")]
+position = Vector2(3200, -360)
 
-[node name="c1_b04" parent="." unique_id=788689321 instance=ExtResource("14_veq0i")]
+[node name="c1_c02" parent="." unique_id=1949797451 instance=ExtResource("14_xmv5j")]
+position = Vector2(3840, -360)
+
+[node name="c1_c02b" parent="." unique_id=1912577453 instance=ExtResource("15_r2vch")]
 position = Vector2(3840, -540)
 
-[node name="c1_b05" parent="." unique_id=728297065 instance=ExtResource("15_208bm")]
-position = Vector2(4480, -540)
+[node name="c1_c02c" parent="." unique_id=885284477 instance=ExtResource("16_klwhb")]
+position = Vector2(3840, -180)
 
-[node name="c1_b06" parent="." unique_id=1543622060 instance=ExtResource("16_u4grs")]
-position = Vector2(4800, -720)
+[node name="c1_c03" parent="." unique_id=2010971149 instance=ExtResource("17_bk2mt")]
+position = Vector2(4160, -360)
 
-[node name="c1_b06h" parent="." unique_id=1276715432 instance=ExtResource("17_1h0er")]
-position = Vector2(5120, -540)
+[node name="c1_c04" parent="." unique_id=27339854 instance=ExtResource("18_lpghx")]
+position = Vector2(4480, -360)
 
-[node name="c1_c01" parent="." unique_id=2051480315 instance=ExtResource("18_ghj3p")]
-position = Vector2(5120, -720)
+[node name="c1_c05" parent="." unique_id=1997289552 instance=ExtResource("19_veq0i")]
+position = Vector2(4800, -360)
 
-[node name="c1_c02" parent="." unique_id=1221055051 instance=ExtResource("19_ur2ls")]
-position = Vector2(5760, -720)
-
-[node name="c1_c02b" parent="." unique_id=138601082 instance=ExtResource("20_8wcdv")]
-position = Vector2(5760, -900)
-
-[node name="c1_c02c" parent="." unique_id=763206821 instance=ExtResource("21_sskv5")]
-position = Vector2(5760, -540)
-
-[node name="c1_c03" parent="." unique_id=1418182736 instance=ExtResource("22_afkh4")]
-position = Vector2(6080, -720)
-
-[node name="c1_c04" parent="." unique_id=1829682244 instance=ExtResource("23_qr7pe")]
-position = Vector2(6720, -720)
-
-[node name="c1_c05" parent="." unique_id=321398137 instance=ExtResource("24_c2wvm")]
-position = Vector2(7040, -720)
-
-[node name="Player" parent="." unique_id=1839640464 instance=ExtResource("25_fx0ua")]
-position = Vector2(40, 119)
+[node name="Player" parent="." unique_id=1984209121 instance=ExtResource("20_208bm")]
+position = Vector2(24, 119)

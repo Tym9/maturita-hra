@@ -106,6 +106,9 @@ func continue_game():
 	if data.is_empty():
 		return
 	var target_scene = data.get("current_scene", "res://level1.tscn")
+	if not ResourceLoader.exists(target_scene): # uložená scéna už ve hře není (starý tutoriál): na začátek prologu, batoh zůstává
+		target_scene = "res://levels/c0/chapter0.tscn"
+		data.get("player", {}).erase("spawn_point_x")
 	pending_load = true
 	Global.has_persistent_player = false # uložená hra má přednost před stavem přeneseným z minulé kapitoly
 	get_tree().change_scene_to_file(target_scene)
