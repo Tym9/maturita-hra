@@ -158,6 +158,19 @@ func _run():
 	player.invulnerable_timer = 0.0
 	player.clear_pills()
 
+	# --- Stupně toxicity a přelud ---
+	var mirage = load("res://mechanics/mirage.tscn").instantiate()
+	player.get_parent().add_child(mirage)
+	mirage.global_position = player.global_position + Vector2(400, 0) # hráč v něm nestojí
+	var got := []
+	for tox in [0.0, 30.0, 60.0, 80.0]:
+		player.toxicity = tox
+		mirage._physics_process(DT)
+		got.append([player.tox_stage(), mirage.solid, is_equal_approx(player.grip_drain(), 1.0), player.pill_speed_multiplier()])
+	_ok(got == [[0, false, true, 1.0], [1, false, false, 1.0], [2, true, false, 1.0], [3, true, false, player.EDGE_SPEED]], "Stupně toxicity: výdrž na zdi od 25, pevný přelud nad 50, rychlost od 75 %s" % [got])
+	mirage.queue_free()
+	player.clear_pills()
+
 	# --- Z batohu ---
 	player.clear_pills()
 	player.grid_inventory.clear()

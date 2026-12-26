@@ -66,6 +66,21 @@ func _run():
 	_ok(old_name == 0, "V kapitolách nikdo neříká Matěj")
 	_ok("KVIDO, OBCHOD" in FileAccess.get_file_as_string("res://levels/c7/c7_c07.tscn") and "klíč od ventilu" in FileAccess.get_file_as_string("res://levels/c7/c7_d01.tscn"), "Kniha je v c7_c07 a přiznání v c7_d01")
 
+	# Následky: pilulky a zabité stráže mění epilog a Kvidovy ceny
+	var global = root.get_node("Global")
+	var epilogue = load("res://ui/epilogue.gd")
+	var shop = load("res://ui/shop_window.gd")
+	var seen := []
+	for state in [[0, 8], [3, 50], [12, 90]]:
+		global.pill_count = state[0]
+		global.kill_count = state[1]
+		seen.append([epilogue.consequences().size(), epilogue.scenes().size(), shop.price_of("stim_pill"), shop.price_of("health_pack")])
+	_ok(seen == [[2, 5, 4, 3], [0, 5, 4, 3], [2, 5, 5, 3]], "Čistý i závislý hráč slyší v epilogu věty navíc, stálý zákazník platí za pilulku víc %s" % [seen])
+	global.load_stats({"pills": 7})
+	_ok(global.pill_count == 7 and global.stats_to_save().pills == 7, "Počet pilulek přežije uložení")
+	global.reset_all_stats()
+	_ok(global.pill_count == 0, "Nová hra začíná s nulou pilulek")
+
 	var valve = await _beat_boss()
 	_ok(valve != null and _path() == "res://boss_room.tscn", "Po Správci se objeví ventil a hra čeká")
 	var player = current_scene.get_node("Player")
@@ -91,7 +106,8 @@ func _run():
 			await _key(KEY_X)
 		await process_frame
 	Engine.time_scale = 1.0
-	_ok(speakers == ["Reaktor", "Rusty", "Nela", "Tobi", "Elda", "Mira", "Otis", "Hron", "Kvido"], "Epilog odehraje všechny obrazy %s" % [speakers])
+	# "Brann" = věta navíc za málo zabitých stráží (v testu jen Správce)
+	_ok(speakers == ["Reaktor", "Rusty", "Nela", "Tobi", "Elda", "Mira", "Otis", "Brann", "Hron", "Kvido"], "Epilog odehraje všechny obrazy %s" % [speakers])
 	_ok(await _wait_scene(SUMMARY, 60), "Po titulcích přijde závěrečná tabulka")
 	var stages: Array = root.get_node("Global").completed_stages
 	_ok(stages.any(func(s): return s.stage_index == 8), "Sál reaktoru je v tabulce")

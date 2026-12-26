@@ -31,6 +31,25 @@ const GRAND_SCENE := {"style": RoomDecor.STYLE_MOUNTAIN, "cast": [["robin", 140]
 	["Nela", "nela", ["Počkej, ty máš všech sedm? I ten o šále?", "Tak to už víš všechno. Až na poslední sloku. Tu jsem si nechala na cestu domů."]],
 	["Krystaly", "", ["Velké krystaly se rozezní všechny naráz. Poprvé zpívají přesně, ne o půl tónu níž."]]]}
 
+## Věty navíc podle toho, jak hráč hrál (Global.pill_count, kill_count): [obraz ve SCENES, řádek].
+static func consequences() -> Array:
+	var out := []
+	if Global.pill_count == 0:
+		out.append([1, ["Nela", "nela", ["Celou cestu bez jediné pilulky? Kvido z tebe musí být nešťastný."]]])
+	elif Global.pill_count >= Global.PILLS_HOOKED:
+		out.append([1, ["Nela", "nela", ["Počkej. Máš úplně fialové oči.", "Tohle už nikdy, slyšíš? Ten prach je ze stejných krystalů, co nás drželi dole."]]])
+	if Global.kill_count <= Global.KILLS_PEACEFUL:
+		out.append([3, ["Brann", "brann", ["Hlídky se po kapitulaci hlásily skoro všechny. Prý kolem nich jen někdo proběhl."]]])
+	elif Global.kill_count >= Global.KILLS_RUTHLESS:
+		out.append([3, ["Brann", "brann", ["Počítali jsme rozbité stráže. U osmdesáté jsem přestal.", "Vyhráli jsme. Jen nevím, jestli se mi líbí ten zvuk, když je takové ticho."]]])
+	return out
+
+static func scenes() -> Array:
+	var out := SCENES.duplicate(true)
+	for c in consequences():
+		out[c[0]].lines.append(c[1])
+	return out
+
 const CREDITS := "STEAMPUNK ODYSSEY\n\nAutor\nMatěj Kročil\n\nHudba\nJuhani Junkala (SubspaceAudio)\n\nZvukové efekty\nKenney\n\nVytvořeno v Godot Engine\n\nMaturitní práce\n\n\nDěkuji za hraní"
 
 var decor := RoomDecor.new()
@@ -58,7 +77,7 @@ func _ready():
 	_play(ui)
 
 func _play(ui: CanvasLayer):
-	for spec in SCENES + ([GRAND_SCENE] if SaveManager.progress.grand.size() >= SaveManager.GRAND_TOTAL else []):
+	for spec in scenes() + ([GRAND_SCENE] if SaveManager.progress.grand.size() >= SaveManager.GRAND_TOTAL else []):
 		_stage(spec)
 		await create_tween().tween_property(fade, "color:a", 0.0, FADE).finished
 		for line in spec.lines:

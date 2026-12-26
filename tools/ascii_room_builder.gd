@@ -114,6 +114,7 @@ const LEGEND := {
 	"n": {"scene": "res://mechanics/anomaly_wall.tscn", "bbox": true, "name": "AnomalyWall"},
 	"[": {"scene": "res://mechanics/rhythm_block.tscn", "bbox": true, "size_tiles": true, "name": "RhythmA"},
 	"]": {"scene": "res://mechanics/rhythm_block.tscn", "bbox": true, "size_tiles": true, "props": {"set_b": true}, "name": "RhythmB"},
+	"Ř": {"scene": "res://mechanics/mirage.tscn", "bbox": true, "size_tiles": true, "name": "Mirage"},
 	"i": {"scene": "res://mechanics/tesla_arc.tscn", "run": "hv", "span_prop": "length", "dir_prop": "direction", "anchor": "top_left", "offset": Vector2(8, 8), "name": "Tesla"}, # počátek = první cívka (střed první buňky běhu)
 	"A": {"scene": "res://enemies/reactor_warden.tscn", "name": "Warden"}, # boss: Správce reaktoru
 	# minibossové (PLAN_EXTRAS E): aréna mezi branami | (od podlahy ke stropu; zavřou se, když hráč vejde mezi ně)

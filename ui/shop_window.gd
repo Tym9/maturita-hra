@@ -39,9 +39,13 @@ func _ready():
 	_refresh()
 	_say("Vyber zboží. Platí se krystaly, sbírka ti zůstane.", DIM)
 
+## Cena kusu: kdo spolkl hodně pilulek, je stálý zákazník a za každou platí o krystal víc.
+static func price_of(item_id: String) -> int:
+	return PRICES.get(item_id, 0) + (1 if item_id.ends_with("_pill") and Global.pill_count >= Global.PILLS_REGULAR else 0)
+
 ## Koupí jeden kus; vrací false (a napíše proč), když je v batohu už limit kusů, chybí krystaly nebo místo.
 func buy(item_id: String) -> bool:
-	var price: int = PRICES.get(item_id, 0)
+	var price := price_of(item_id)
 	var item = ItemData.create(item_id)
 	if _at_limit(item_id):
 		_say("%s: v batohu už máš %d, víc ti Kvido neprodá." % [item.name, LIMITS[item_id]], BAD)
@@ -75,7 +79,7 @@ func _unhandled_input(event):
 func _refresh():
 	_wallet.text = "Krystaly k utracení: %d" % SaveManager.wallet()
 	for i in _rows.size():
-		var ok: bool = SaveManager.wallet() >= PRICES.get(stock[i], 0) and not _at_limit(stock[i])
+		var ok: bool = SaveManager.wallet() >= price_of(stock[i]) and not _at_limit(stock[i])
 		_rows[i].modulate.a = 1.0 if ok else 0.55
 
 func _at_limit(item_id: String) -> bool:
@@ -126,7 +130,7 @@ func _build():
 		price.offset_right = -12
 		price.alignment = BoxContainer.ALIGNMENT_END
 		price.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		price.add_child(_label(str(PRICES.get(id, 0)), ""))
+		price.add_child(_label(str(price_of(id)), ""))
 		price.add_child(_gem())
 		b.add_child(price)
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT

@@ -530,13 +530,14 @@ D patrol_distance = 24.0
  6 ........*....*......
  5 ....................
  4 ..@................C
- 3 ##Y...............Y#
+ 3 ##Y...ŘŘŘ...ŘŘŘ...Y#
  2 ###...............##
  1 ###mmmmmmmmmmmmmmm##
  0 ####################
 ```
 ```props
 ```
+- **Mirage `Ř`:** platforms that only a poisoned player (toxicity over 50) can stand on, a shorter way to the crystal. The room must work without them.
 
 ### c5_b06 — ingot conveyors
 ```
@@ -577,7 +578,7 @@ D patrol_distance = 24.0
 room checkpoint = true
 Q rail = PackedVector2Array(0, 0, 192, 0)
 Q period = 4.0
-$ dialogue_pages = Array[String](["Ve slévárně je horko i na obchod. Kupuj, dokud se mi krosna nerozteče."])
+$ dialogue_pages = Array[String](["Ve slévárně je horko i na obchod. Kupuj, dokud se mi krosna nerozteče.", "Jeden havíř to s pilulkami přehnal a tvrdil, že chodí po fialových plošinách. Ostatní viděli jen vzduch. Došel ale dál než oni."])
 $ stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
 ```
 

@@ -73,7 +73,7 @@ func _physics_process(delta):
 			_patrol()
 			if player and _sees(player):
 				state = State.LOCK
-				state_timer = lock_time
+				state_timer = lock_time * (player.warning_scale() if player is Player else 1.0)
 		State.LOCK:
 			velocity = Vector2.ZERO
 			if player is Player and player.is_ghost():

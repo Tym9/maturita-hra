@@ -113,7 +113,8 @@ func _draw():
 		if toxicity > TOX_LIMIT and sin(pulse_time * 10.0) > 0.0:
 			tox_col = tox_col.lightened(0.45)
 		draw_rect(Rect2(o.x, ty, BAR_W * minf(toxicity, 100.0) / 100.0, 2), tox_col)
-		draw_rect(Rect2(o.x + BAR_W * TOX_LIMIT / 100.0, ty - 1, 1, 4), COL_FRAME)
+		for mark in [Player.TOX_WIRED, TOX_LIMIT, Player.TOX_EDGE]:
+			draw_rect(Rect2(o.x + BAR_W * mark / 100.0, ty - 1, 1, 4), COL_FRAME)
 	var x := 59.0 # vlevo je počet krystalů
 	for p in pills:
 		if p[0]:

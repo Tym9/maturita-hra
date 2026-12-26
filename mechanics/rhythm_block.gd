@@ -55,16 +55,20 @@ func _ready():
 func _physics_process(_delta):
 	if Engine.is_editor_hint():
 		return
-	var half := period / 2.0
-	var p := BeatClock.phase(period, offset)
-	var should_be_solid := (p < half) != set_b
-	warning = fmod(p, half) > half - warn_time
+	var should_be_solid := _wants_solid()
 	if should_be_solid and not solid and HazardKill.player_in(overlap):
 		should_be_solid = false # počká, až hráč odejde
 	if should_be_solid != solid:
 		solid = should_be_solid
 		col.disabled = not solid
 	queue_redraw()
+
+## Má být blok teď pevný? Nastaví i varování (přelud v mirage.gd si to řídí jinak).
+func _wants_solid() -> bool:
+	var half := period / 2.0
+	var p := BeatClock.phase(period, offset)
+	warning = fmod(p, half) > half - warn_time
+	return (p < half) != set_b
 
 func _draw():
 	var px := Vector2(size) * TILE

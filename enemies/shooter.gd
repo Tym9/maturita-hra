@@ -76,7 +76,7 @@ func _physics_process(delta):
 					sprite.frame = 0
 				if can_see_player and cooldown_timer <= 0:
 					current_state = State.AIMING
-					aim_timer = aim_duration
+					aim_timer = aim_duration * (player.warning_scale() if player is Player else 1.0)
 					aim_target_pos = player.global_position
 					queue_redraw()
 					

@@ -21,6 +21,12 @@ var kill_count: int = 0:
 			stage_kills += (val - kill_count)
 		kill_count = val
 
+var pill_count: int = 0 # spolknuté pilulky za celou hru: Kvidovy ceny, epilog, souhrn (PLAN_EXTRAS 10)
+const PILLS_REGULAR := 5 # od kolika je hráč Kvidův stálý zákazník (a platí víc)
+const PILLS_HOOKED := 12 # od kolika si toho v epilogu všimne Nela
+const KILLS_PEACEFUL := 20 # do kolika prošel hráč hlídkami potichu (sedm minibossů a Správce padnout musí)
+const KILLS_RUTHLESS := 80
+
 var total_time: float = 0.0
 
 # Přenášení stavu hráče a inventáře mezi kapitolami
@@ -206,6 +212,7 @@ func stats_to_save() -> Dictionary:
 	return {
 		"deaths": death_count,
 		"kills": kill_count,
+		"pills": pill_count,
 		"total_time": total_time,
 		"completed_stages": completed_stages,
 		"stage": {"index": current_stage_index, "time": stage_time, "deaths": stage_deaths, "kills": stage_kills}
@@ -215,6 +222,7 @@ func stats_to_save() -> Dictionary:
 func load_stats(stats: Dictionary):
 	death_count = int(stats.get("deaths", 0))
 	kill_count = int(stats.get("kills", 0))
+	pill_count = int(stats.get("pills", 0))
 	total_time = float(stats.get("total_time", 0.0))
 	completed_stages.assign(stats.get("completed_stages", []))
 	resumed_stage = stats.get("stage", {})
@@ -304,6 +312,7 @@ func format_time(seconds: float) -> String:
 func reset_all_stats():
 	death_count = 0
 	kill_count = 0
+	pill_count = 0
 	total_time = 0.0
 	current_stage_index = 1
 	current_stage_title = "ETAPA 1: STARÉ DÍLNY"

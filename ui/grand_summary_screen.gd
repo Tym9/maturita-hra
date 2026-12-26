@@ -5,7 +5,7 @@ extends Control
 ## - Celkový herní čas
 ## - Celkový počet sebraných krystalů (X / součet dohraných kapitol)
 ## - Celkový počet úmrtí hráče
-## - Celkový počet eliminovaných nepřátel
+## - Celkový počet eliminovaných nepřátel a spolknutých pilulek (obojí mění epilog)
 ## - Detailní rozpad statistik po jednotlivých etapách (prolog, kapitoly 1–7, boss)
 ## - Tlačítko pro návrat do hlavního menu.
 ## Otevře ji poražený Správce reaktoru (reactor_warden.gd, end_scene).
@@ -42,6 +42,13 @@ func _populate_grand_summary():
 		total_deaths_val.text = str(Global.death_count)
 	if total_kills_val:
 		total_kills_val.text = str(Global.kill_count)
+		var icon := TextureRect.new()
+		icon.texture = ItemData.create("stim_pill").icon
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+		var pills := total_kills_val.duplicate()
+		pills.text = str(Global.pill_count)
+		total_kills_val.add_sibling(icon)
+		icon.add_sibling(pills)
 		
 	# Vyplnění řádků pro jednotlivé etapy
 	if stage_rows_container:

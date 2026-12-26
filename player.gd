@@ -149,6 +149,13 @@ const TOX_DECAY: float = 4.0 # za sekundu
 const TOX_TICK: float = 2.0
 const TOX_LIMIT: float = 50.0
 const TOX_MAX: float = 100.0
+# Stupně toxicity se sčítají: Rozjetý (výdrž na zdi, ale nepřátelé míří rychleji), Otrávený (ubývá zdraví, přeludy jsou pevné), Na hraně (rychlost)
+const TOX_STAGES: Array[String] = ["", "Rozjetý", "Otrávený", "Na hraně"]
+const TOX_WIRED: float = 25.0
+const TOX_EDGE: float = 75.0
+const WIRED_GRIP: float = 0.6 # úbytek výdrže na zdi
+const WIRED_WARNING: float = 0.6 # délka varování dronů a věží
+const EDGE_SPEED: float = 1.2
 const STIM_SPEED: float = 1.4
 const COMEDOWN_SPEED: float = 0.7
 const COMEDOWN_STAMINA: float = 0.5
@@ -422,6 +429,19 @@ func active_combos() -> Array[String]:
 		out.append("Parní píst")
 	return out
 
+func tox_stage() -> int:
+	if toxicity >= TOX_EDGE:
+		return 3
+	if toxicity > TOX_LIMIT:
+		return 2
+	return 1 if toxicity >= TOX_WIRED else 0
+
+func grip_drain() -> float:
+	return WIRED_GRIP if tox_stage() > 0 else 1.0
+
+func warning_scale() -> float:
+	return WIRED_WARNING if tox_stage() > 0 else 1.0
+
 ## Účinek pilulky: stejný druh během účinku začne znovu na plnou délku, toxicita se přičte vždy.
 func take_pill(item_id: String):
 	var before := active_combos()
@@ -442,6 +462,7 @@ func take_pill(item_id: String):
 	else:
 		return
 	Audio.play("pill")
+	Global.pill_count += 1
 	for combo in active_combos():
 		if combo not in before:
 			_show_popup(combo, Color(0.45, 1.0, 0.9))
@@ -489,13 +510,15 @@ func _process_pills(delta: float):
 		tox_tick_timer = 0.0
 	_update_pill_hud()
 
-## Násobič rychlosti běhu: stimulant 1,4, dojezd 0,7, tlumič 0,75 (tlumič se se stimulantem násobí).
+## Násobič rychlosti běhu: stimulant 1,4, dojezd 0,7, na hraně 1,2, tlumič 0,75 (tlumič se se stimulantem násobí).
 func pill_speed_multiplier() -> float:
 	var m := 1.0
 	if stim_timer > 0.0:
 		m = STIM_SPEED
 	elif comedown_timer > 0.0:
 		m = COMEDOWN_SPEED
+	if tox_stage() == 3:
+		m *= EDGE_SPEED
 	return m * (DAMP_SPEED if damp_timer > 0.0 else 1.0)
 
 ## Toxicita nad 50 ubírá životy mimo take_damage: bez odhození a bez neviditelnosti, jen bliknutí.
@@ -533,7 +556,10 @@ func clear_pills():
 
 func _update_pill_hud():
 	if hearts_ui and hearts_ui.has_method("set_pills"):
-		hearts_ui.set_pills(toxicity, stim_timer, vision_timer, comedown_timer, damp_timer, active_combos())
+		var labels := active_combos()
+		if tox_stage() > 0:
+			labels.append(TOX_STAGES[tox_stage()])
+		hearts_ui.set_pills(toxicity, stim_timer, vision_timer, comedown_timer, damp_timer, labels)
 	if sprite:
 		sprite.self_modulate.a = 0.45 if is_ghost() else 1.0
 	var mat := pill_filter.material as ShaderMaterial
@@ -769,7 +795,7 @@ func _physics_process(delta):
 			else:
 				velocity.y = 0.0
 			
-			stamina -= delta
+			stamina -= delta * grip_drain()
 			if stamina < 0:
 				stamina = 0.0
 			if stamina_bar:

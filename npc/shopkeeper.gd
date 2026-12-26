@@ -7,6 +7,8 @@ extends NPCBase
 
 @export var stock: Array[String] = ["health_pack"]
 
+const REGULAR_PAGE := "Tebe už poznám podle kroku. Pro stálé zákazníky mám na pilulky novou cenu. Vyšší. Stejně si je koupíš."
+
 var window: ShopWindow = null
 
 func _ready():
@@ -33,7 +35,10 @@ func talk():
 	if has_talked or dialogue_pages.is_empty():
 		open_shop()
 		return
-	DialogueManager.start_dialogue(npc_name, npc_title, dialogue_pages, portrait_texture, func():
+	var pages := dialogue_pages.duplicate()
+	if Global.pill_count >= Global.PILLS_REGULAR:
+		pages.append(REGULAR_PAGE)
+	DialogueManager.start_dialogue(npc_name, npc_title, pages, portrait_texture, func():
 		has_talked = true
 		open_shop.call_deferred()) # až po klávese, která dialog zavřela (jinak by okno hned zavřela)
 
