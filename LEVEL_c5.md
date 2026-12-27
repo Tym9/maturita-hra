@@ -25,7 +25,7 @@ A room edge with **no neighbouring room** is an invisible wall (left, right, top
 
 ## Element rules
 
-- **Dash cooldown 7 s** (2026-12-26): the coil recharges 7 s after every dash (faster only by a shard, spring, stomp or anomaly wall; respawn starts charged). One dash per flight, on a safe ledge the player waits: never require a second dash from a grate, a belt or under a falling hazard. The slag flood (d06) is slower (22 px/s) to leave room for it.
+- **Dash cooldown 7 s** (2026-12-26): the coil recharges 7 s after every dash (faster only by a shard, spring, stomp or anomaly wall; respawn starts charged). One dash per flight, on a safe ledge the player waits: never require a second dash from a grate, a belt or under a falling hazard. In the slag flood (d06) a shard lies on every landing instead, so nobody waits for the coil there.
 - **Dash** (new): `Mezerník` + direction, 8 directions, ~5 tiles (400 px/s for 0.2 s, no gravity), then the speed carries: a horizontal dash from a run covers ~8–9 tiles before you land from floor height; dash + jump ~13 across, ~16 with DJ; ~10 up (jump + dash up + DJ). Recharges **only on the ground**, on a spring, or from a dash shard — one dash per airtime otherwise. No dash down from standing (crouch).
   - Teach (a01): the first gap that needs a dash has a **safe floor ~4 tiles below** with steps back up (failure = climb out and retry) and a low ceiling (3 tiles of air) so a plain jump falls short. a02 adds stakes. Before a01's chest the path must not need a dash.
   - Size gaps so a plain running jump + DJ **fails** where a dash is meant: **13–14 tiles** between floors (checker: jump + DJ + a wall grab on the far face clears ≤12 in the open, ≤11 under a 3-tile ceiling; a dash clears ≤17, so 15+ is too tight).
@@ -861,7 +861,7 @@ Q period = 3.2
 29 UUUU..............UU
 28 UUU...............UU
 27 UUU..........@....UU
-26 UUU.UUUUUUUUUUUUUUUU
+26 UUU..UUUUUUUUUUUUUUU
 25 ........UUUUUUUUUUUU
 24 ................YYYY
 23 ....................
@@ -874,14 +874,14 @@ Q period = 3.2
 16 ....................
 15 ..........*.........
 14 ....................
-13 .....^^^^^^^^^^.....
+13 .....^^^^^^^^^^.*...
 12 Y....UUUUUUUUUUYUUUU
 11 U....UUUUUUUUUUUUUUU
 10 .................UU.
  9 ....................
  8 ...........*........
  7 ....................
- 6 ......^^^^^^^^^^....
+ 6 ...*..^^^^^^^^^^....
  5 UUUUUYUUUUUUUUUU...Y
  4 UUUUUUUUUUUUUUUU...U
  3 UUUUUUUUUUUUUUUU...U
@@ -890,9 +890,13 @@ Q period = 3.2
  0 UUUUUUUUUUUUUUUU...U
 ```
 ```props
-u rise_speed = 22.0
+u rise_speed = 50.0
+u rise_delay = 1.0
 ```
 
+
+- Non-stop: a shard on both landings (h13, h6) recharges the dash. Without them the player stood 6 s twice, so the slag had to crawl (22 px/s) and nobody saw it. Now 50 px/s after 1 s: a clean run takes 6 s, a careful one 9 s, the slag is on screen about half of the time; at 65 px/s nobody gets through. The first hole is two tiles wide, so the automatic wall grab does not catch the player.
+- The slag is drawn only once it pours: from d05 it must not look like a jump into lava.
 
 ### c5_d07 — bottom of the foundry
 ```

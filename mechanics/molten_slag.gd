@@ -80,6 +80,8 @@ func _draw():
 		draw_rect(Rect2(-hw, -max_rise, size.x, max_rise), Color(1.0, 0.45, 0.1, 0.15))
 	var surface := -risen
 	var depth := size.y + risen
+	if depth <= 0.0 and not warning:
+		return # záplava ještě neteče: jinak by bubliny prosvítaly do místnosti nad ní a díra by vypadala jako skok do lávy
 	draw_rect(Rect2(-hw, surface - 10.0, size.x, 10.0), Color(1.0, 0.45, 0.1, 0.10)) # žár nad hladinou
 	draw_rect(Rect2(-hw, surface - 5.0, size.x, 5.0), Color(1.0, 0.5, 0.15, 0.14))
 	var frame := int(anim * (16.0 if warning else 6.0)) % 8
