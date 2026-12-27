@@ -231,7 +231,7 @@ room checkpoint = true
  9 ........................................
  8 ...............^JJ......................
  7 ...............JJJ......................
- 6 .....@.........JJJ...^......^........^..
+ 6 .....@.........JJJ...^......^...........
  5 JJJJJJJJJ.==<JJJJJJJJJ.==<JJJ...==.<JJJJ
  4 JJJJJJJJJ....JJJJJJJJJ....JJJ.......JJJJ
  3 JJJJJJJJJ....JJJJJJJJJ....JJJ.......JJJJ
@@ -242,7 +242,7 @@ room checkpoint = true
 - Enter L at h6 (rows 0-5 solid at col 0, rows 6+ open). `@` col 5; 4+ tiles of floor, then a03's h6 floor downwind. Gust blows left (default). Crossing 1: two grate pieces (cols 9-12, bottomless drop), land on the landing (cols 13-14), hop the boulder (top h9, cols 15-17) and rest behind it in the pocket (cols 18-21): the boulder shelters you from the gust. Crossing 2: grates cols 22-25 to the island (cols 26-28), then a 3-wide jump to the grates cols 32-35 (a short chain, solid cliff from col 36). Move in the lull, 1.5 s per leg.
 - Skill crystal `C` (col 33, h2) on the pier under the last grates, out over the drop: from the island's right edge jump out (2-wide gap) and land on the pier, take the crystal, then wall-jump back up the island's right face (col 28, 5 tiles) while the gust tries to peel you off. Falling in the gap kills. 3-4/5.
 - Exit R at h6 (rows 0-5 solid at col 39, rows 6+ open).
-- **Tightened:** every grate is two tiles in the middle of its gap, barbed lips on the landings, spikes behind the boulder's top and on the island: land short, leave early.
+- **Tightened:** every grate is two tiles in the middle of its gap, barbed lips on the middle landing and the island, a spike on the boulder's top: land short, leave early. The last landing is free: the wind blew the player onto a spike there, two tiles from the exit.
 
 ### c4_a05 — the chimney
 ```

@@ -6,72 +6,75 @@
 [ext_resource type="PackedScene" path="res://mechanics/piston_crusher.tscn" id="4_x5bgb"]
 [ext_resource type="PackedScene" path="res://mechanics/dash_shard.tscn" id="5_7rj6g"]
 [ext_resource type="PackedScene" path="res://enemies/drone.tscn" id="6_s57lj"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="7_ibjav"]
-[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="8_4etgf"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_ibjav"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="8_4etgf"]
 [ext_resource type="PackedScene" path="res://mechanics/conveyor_belt.tscn" id="9_2l6i8"]
 [ext_resource type="PackedScene" path="res://mechanics/molten_slag.tscn" id="10_6xy6d"]
 
-[node name="c5_c03" type="Node2D" unique_id=1509739921]
+[node name="c5_c03" type="Node2D" unique_id=1180913474]
 script = ExtResource("1_liutp")
 room_id = "c5_c03"
 screens = Vector2i(2, 1)
 
-[node name="Background" type="ColorRect" parent="." unique_id=750133796]
+[node name="Background" type="ColorRect" parent="." unique_id=584993739]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=1418506945]
+[node name="Decor" type="Node2D" parent="." unique_id=849301797]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
 script = ExtResource("2_slyyo")
 style = 4
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=2089568839]
+[node name="Back" type="TileMapLayer" parent="." unique_id=1053714269]
 z_index = -2
 tile_set = ExtResource("3_7tdfq")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=243267050]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=680879276]
 tile_map_data = PackedByteArray("AAAAAAAAAAACAAIAAAABAAAAAAACAAIAAAACAAAAAAACAAIAAAADAAAAAAACAAIAAAAEAAAAAAACAAIAAAAFAAAAAAACAAIAAAAGAAAAAAACAAIAAAAHAAAAAAACAAIAAAAIAAAAAAACAAIAAAAJAAAAAAACAAIAAAAKAAAAAAACAAIAAAALAAAAAAACAAIAAAAMAAAAAAACAAIAAAANAAAAAAACAAIAAAAOAAAAAAACAAIAAAAPAAAAAAACAAIAAAAQAAAAAAACAAIAAAARAAAAAAACAAIAAAASAAAAAAACAAIAAAATAAAAAAACAAIAAAAUAAAAAAACAAIAAAAVAAAAAAACAAIAAAAWAAAAAAACAAIAAAAXAAAAAAACAAIAAAAYAAAAAAACAAIAAAAZAAAAAAACAAIAAAAaAAAAAAACAAIAAAAbAAAAAAACAAIAAAAcAAAAAAACAAIAAAAdAAAAAAACAAIAAAAhAAAAAAACAAIAAAAiAAAAAAACAAIAAAAjAAAAAAACAAIAAAAkAAAAAAACAAIAAAAlAAAAAAACAAIAAAAmAAAAAAACAAIAAAAnAAAAAAACAAIAAAAAAAEAAAACAAIAAAABAAEAAAACAAIAAAACAAEAAAACAAIAAAADAAEAAAACAAIAAAAEAAEAAAACAAIAAAAFAAEAAAACAAIAAAAGAAEAAAACAAIAAAAHAAEAAAACAAIAAAAIAAEAAAACAAIAAAAJAAEAAAACAAIAAAAKAAEAAAACAAIAAAALAAEAAAACAAIAAAAMAAEAAAACAAIAAAANAAEAAAACAAIAAAAOAAEAAAACAAIAAAAPAAEAAAACAAIAAAAQAAEAAAACAAIAAAARAAEAAAACAAIAAAASAAEAAAACAAIAAAATAAEAAAACAAIAAAAUAAEAAAACAAIAAAAVAAEAAAACAAIAAAAWAAEAAAACAAIAAAAXAAEAAAACAAIAAAAYAAEAAAACAAIAAAAZAAEAAAACAAIAAAAaAAEAAAACAAIAAAAbAAEAAAACAAIAAAAcAAEAAAACAAIAAAAdAAEAAAACAAIAAAAhAAEAAAACAAIAAAAiAAEAAAACAAIAAAAjAAEAAAACAAIAAAAkAAEAAAACAAIAAAAlAAEAAAACAAIAAAAmAAEAAAACAAIAAAAnAAEAAAACAAIAAAAAAAIAAAACAAIAAAAkAAIAAAACAAIAAAAlAAIAAAACAAIAAAAmAAIAAAACAAIAAAAnAAIAAAACAAIAAAAkAAMAAAACAAIAAAAlAAMAAAACAAIAAAAmAAMAAAACAAIAAAAnAAMAAAACAAIAAAAAAAgAAAACAAIAAAABAAgAAAACAAIAAAACAAgAAAACAAIAAAADAAgAAAACAAIAAAAOAAgAAAACAAIAAAAPAAgAAAACAAIAAAAQAAgAAAACAAIAAAARAAgAAAACAAIAAAASAAgAAAACAAIAAAATAAgAAAADAAIAAAAiAAgAAAADAAIAAAAjAAgAAAACAAIAAAAnAAgAAAACAAIAAAAAAAkAAAACAAIAAAABAAkAAAACAAIAAAACAAkAAAACAAIAAAADAAkAAAACAAIAAAAEAAkAAAACAAIAAAAFAAkAAAACAAIAAAAGAAkAAAACAAIAAAAHAAkAAAACAAIAAAAIAAkAAAACAAIAAAAJAAkAAAACAAIAAAAKAAkAAAACAAIAAAALAAkAAAACAAIAAAAMAAkAAAACAAIAAAANAAkAAAACAAIAAAAOAAkAAAACAAIAAAAPAAkAAAACAAIAAAAQAAkAAAACAAIAAAARAAkAAAACAAIAAAASAAkAAAACAAIAAAATAAkAAAACAAIAAAAUAAkAAAACAAIAAAAVAAkAAAACAAIAAAAWAAkAAAACAAIAAAAXAAkAAAACAAIAAAAYAAkAAAACAAIAAAAZAAkAAAACAAIAAAAaAAkAAAACAAIAAAAbAAkAAAACAAIAAAAcAAkAAAACAAIAAAAdAAkAAAACAAIAAAAeAAkAAAACAAIAAAAfAAkAAAACAAIAAAAgAAkAAAACAAIAAAAhAAkAAAACAAIAAAAiAAkAAAACAAIAAAAjAAkAAAACAAIAAAAnAAkAAAACAAIAAAAAAAoAAAACAAIAAAABAAoAAAACAAIAAAACAAoAAAACAAIAAAADAAoAAAACAAIAAAAEAAoAAAACAAIAAAAFAAoAAAACAAIAAAAGAAoAAAACAAIAAAAHAAoAAAACAAIAAAAIAAoAAAACAAIAAAAJAAoAAAACAAIAAAAKAAoAAAACAAIAAAALAAoAAAACAAIAAAAMAAoAAAACAAIAAAANAAoAAAACAAIAAAAOAAoAAAACAAIAAAAPAAoAAAACAAIAAAAQAAoAAAACAAIAAAARAAoAAAACAAIAAAASAAoAAAACAAIAAAATAAoAAAACAAIAAAAUAAoAAAACAAIAAAAVAAoAAAACAAIAAAAWAAoAAAACAAIAAAAXAAoAAAACAAIAAAAYAAoAAAACAAIAAAAZAAoAAAACAAIAAAAaAAoAAAACAAIAAAAbAAoAAAACAAIAAAAcAAoAAAACAAIAAAAdAAoAAAACAAIAAAAeAAoAAAACAAIAAAAfAAoAAAACAAIAAAAgAAoAAAACAAIAAAAhAAoAAAACAAIAAAAiAAoAAAACAAIAAAAjAAoAAAACAAIAAAAnAAoAAAACAAIAAAA=")
 tile_set = ExtResource("3_7tdfq")
 
-[node name="Crusher" parent="." unique_id=582412349 instance=ExtResource("4_x5bgb")]
+[node name="Crusher" parent="." unique_id=516534276 instance=ExtResource("4_x5bgb")]
 position = Vector2(136, 32)
 reach = 5
 width = 1
 
-[node name="Crusher2" parent="." unique_id=2099656309 instance=ExtResource("4_x5bgb")]
+[node name="Crusher2" parent="." unique_id=382451560 instance=ExtResource("4_x5bgb")]
 position = Vector2(232, 32)
 offset = 0.6
 reach = 5
 width = 1
 
-[node name="Shard" parent="." unique_id=212521106 instance=ExtResource("5_7rj6g")]
+[node name="Shard" parent="." unique_id=1947929832 instance=ExtResource("5_7rj6g")]
 position = Vector2(392, 72)
 
-[node name="Shard2" parent="." unique_id=678301526 instance=ExtResource("5_7rj6g")]
+[node name="Shard2" parent="." unique_id=806802303 instance=ExtResource("5_7rj6g")]
 position = Vector2(472, 72)
 
-[node name="Drone" parent="." unique_id=1650298924 instance=ExtResource("6_s57lj")]
+[node name="Drone" parent="." unique_id=1859949688 instance=ExtResource("6_s57lj")]
 position = Vector2(600, 88)
 
-[node name="Lantern" type="Node2D" parent="." unique_id=1912284048]
-position = Vector2(568, 112)
-script = ExtResource("7_ibjav")
-
-[node name="Lantern2" type="Node2D" parent="." unique_id=1258793691]
-position = Vector2(632, 112)
-script = ExtResource("7_ibjav")
-
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=881831956]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=783148264]
 position = Vector2(40, 119)
+script = ExtResource("7_ibjav")
+
+[node name="Lantern" type="Node2D" parent="." unique_id=10513299]
+position = Vector2(568, 128)
 script = ExtResource("8_4etgf")
 
-[node name="Belt" parent="." unique_id=1564289967 instance=ExtResource("9_2l6i8")]
+[node name="Lantern2" type="Node2D" parent="." unique_id=1051627139]
+position = Vector2(632, 128)
+script = ExtResource("8_4etgf")
+
+[node name="Belt" parent="." unique_id=578496205 instance=ExtResource("9_2l6i8")]
 position = Vector2(64, 128)
 width = 10
 
-[node name="Slag" parent="." unique_id=1394330319 instance=ExtResource("10_6xy6d")]
+[node name="Slag" parent="." unique_id=992865379 instance=ExtResource("10_6xy6d")]
 position = Vector2(432, 131)
 size = Vector2(224, 13)

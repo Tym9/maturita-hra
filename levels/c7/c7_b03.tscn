@@ -6,73 +6,73 @@
 [ext_resource type="PackedScene" path="res://mechanics/crystal.tscn" id="4_4iw4i"]
 [ext_resource type="PackedScene" path="res://mechanics/anomaly_wall.tscn" id="5_8pqgb"]
 [ext_resource type="PackedScene" path="res://mechanics/mirage.tscn" id="6_nji63"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="7_oogc4"]
-[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="8_gem0n"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_oogc4"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="8_gem0n"]
 [ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="9_1k48h"]
 
-[node name="c7_b03" type="Node2D" unique_id=1609481607]
+[node name="c7_b03" type="Node2D" unique_id=1459557598]
 script = ExtResource("1_u6hxk")
 room_id = "c7_b03"
 screens = Vector2i(2, 1)
 
-[node name="Background" type="ColorRect" parent="." unique_id=1607194207]
+[node name="Background" type="ColorRect" parent="." unique_id=376170741]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=735261514]
+[node name="Decor" type="Node2D" parent="." unique_id=1708244903]
 process_mode = 3
 process_priority = 100
 texture_repeat = 2
 script = ExtResource("2_hx2n6")
 style = 6
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=121246420]
+[node name="Back" type="TileMapLayer" parent="." unique_id=503469180]
 z_index = -2
 tile_set = ExtResource("3_ufkio")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1640767622]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=675168497]
 tile_map_data = PackedByteArray("AAAAAAAAAAADAAAAAAABAAAAAAADAAAAAAACAAAAAAADAAAAAAADAAAAAAADAAAAAAAEAAAAAAADAAAAAAAFAAAAAAADAAAAAAAGAAAAAAADAAAAAAAHAAAAAAADAAAAAAAIAAAAAAADAAAAAAAJAAAAAAADAAAAAAAKAAAAAAADAAAAAAARAAAAAAADAAAAAAASAAAAAAADAAAAAAAYAAAAAAADAAAAAAAZAAAAAAADAAAAAAAaAAAAAAADAAAAAAAbAAAAAAADAAAAAAAcAAAAAAADAAAAAAAdAAAAAAADAAAAAAAeAAAAAAADAAAAAAAfAAAAAAADAAAAAAAgAAAAAAADAAAAAAAhAAAAAAADAAAAAAAiAAAAAAADAAAAAAAAAAEAAAADAAAAAAABAAEAAAADAAAAAAACAAEAAAADAAAAAAAJAAEAAAADAAAAAAAKAAEAAAADAAAAAAARAAEAAAADAAAAAAASAAEAAAADAAAAAAAYAAEAAAADAAAAAAAZAAEAAAADAAAAAAAaAAEAAAADAAAAAAAbAAEAAAADAAAAAAAcAAEAAAADAAAAAAAdAAEAAAADAAAAAAAeAAEAAAADAAAAAAAfAAEAAAADAAAAAAAgAAEAAAADAAAAAAAhAAEAAAADAAAAAAAiAAEAAAADAAAAAAAAAAIAAAADAAAAAAABAAIAAAADAAAAAAACAAIAAAADAAAAAAAJAAIAAAADAAAAAAAKAAIAAAADAAAAAAARAAIAAAADAAAAAAASAAIAAAADAAAAAAAYAAIAAAADAAAAAAAZAAIAAAADAAAAAAAdAAIAAAADAAAAAAAAAAMAAAADAAAAAAABAAMAAAADAAAAAAACAAMAAAADAAAAAAAJAAMAAAADAAAAAAAKAAMAAAADAAAAAAARAAMAAAADAAAAAAASAAMAAAADAAAAAAAYAAMAAAADAAAAAAAZAAMAAAADAAAAAAAAAAQAAAADAAAAAAABAAQAAAADAAAAAAACAAQAAAADAAAAAAAAAAUAAAADAAAAAAABAAUAAAADAAAAAAACAAUAAAADAAAAAAAAAAkAAAAHAAAAAAABAAkAAAAHAAAAAAACAAkAAAAHAAAAAAADAAkAAAAHAAAAAAAEAAkAAAAHAAAAAAAFAAkAAAAHAAAAAAAfAAkAAAAHAAAAAAAgAAkAAAAHAAAAAAAhAAkAAAAHAAAAAAAiAAkAAAAHAAAAAAAnAAkAAAAHAAAAAAAAAAoAAAAHAAAAAAABAAoAAAAHAAAAAAACAAoAAAAHAAAAAAADAAoAAAAHAAAAAAAEAAoAAAAHAAAAAAAFAAoAAAAHAAAAAAAGAAoAAAACAAIAAAAHAAoAAAACAAIAAAAIAAoAAAACAAIAAAAJAAoAAAACAAIAAAAKAAoAAAACAAIAAAALAAoAAAACAAIAAAAMAAoAAAACAAIAAAANAAoAAAACAAIAAAAOAAoAAAACAAIAAAAPAAoAAAACAAIAAAAQAAoAAAACAAIAAAARAAoAAAACAAIAAAASAAoAAAACAAIAAAATAAoAAAACAAIAAAAUAAoAAAACAAIAAAAVAAoAAAACAAIAAAAWAAoAAAACAAIAAAAXAAoAAAACAAIAAAAYAAoAAAACAAIAAAAZAAoAAAACAAIAAAAaAAoAAAACAAIAAAAbAAoAAAACAAIAAAAcAAoAAAACAAIAAAAdAAoAAAACAAIAAAAeAAoAAAACAAIAAAAfAAoAAAAHAAAAAAAgAAoAAAAHAAAAAAAhAAoAAAAHAAAAAAAiAAoAAAAHAAAAAAAnAAoAAAAHAAAAAAA=")
 tile_set = ExtResource("3_ufkio")
 
-[node name="Crystal" parent="." unique_id=1556151531 instance=ExtResource("4_4iw4i")]
+[node name="Crystal" parent="." unique_id=2030366821 instance=ExtResource("4_4iw4i")]
 position = Vector2(248, 24)
 
-[node name="AnomalyWall" parent="." unique_id=1657433456 instance=ExtResource("5_8pqgb")]
+[node name="AnomalyWall" parent="." unique_id=979871250 instance=ExtResource("5_8pqgb")]
 position = Vector2(144, 64)
 size = Vector2(32, 64)
 
-[node name="Mirage" parent="." unique_id=99884854 instance=ExtResource("6_nji63")]
+[node name="Mirage" parent="." unique_id=1829072785 instance=ExtResource("6_nji63")]
 position = Vector2(224, 64)
 
-[node name="AnomalyWall2" parent="." unique_id=2029149797 instance=ExtResource("5_8pqgb")]
+[node name="AnomalyWall2" parent="." unique_id=1562179814 instance=ExtResource("5_8pqgb")]
 position = Vector2(272, 64)
 size = Vector2(32, 64)
 
-[node name="AnomalyWall3" parent="." unique_id=1036317665 instance=ExtResource("5_8pqgb")]
+[node name="AnomalyWall3" parent="." unique_id=1929975412 instance=ExtResource("5_8pqgb")]
 position = Vector2(384, 64)
 size = Vector2(32, 64)
 
-[node name="Lantern" type="Node2D" parent="." unique_id=1200201596]
-position = Vector2(72, 112)
-script = ExtResource("7_oogc4")
-
-[node name="Lantern2" type="Node2D" parent="." unique_id=2090979868]
-position = Vector2(536, 112)
-script = ExtResource("7_oogc4")
-
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1672342087]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1918572946]
 position = Vector2(40, 135)
+script = ExtResource("7_oogc4")
+
+[node name="Lantern" type="Node2D" parent="." unique_id=280426191]
+position = Vector2(72, 144)
 script = ExtResource("8_gem0n")
 
-[node name="Mirage2" parent="." unique_id=1232502468 instance=ExtResource("6_nji63")]
+[node name="Mirage2" parent="." unique_id=1286986428 instance=ExtResource("6_nji63")]
 position = Vector2(208, 128)
 size = Vector2i(3, 1)
 
-[node name="Spikes" type="Area2D" parent="." unique_id=11341778]
+[node name="Lantern2" type="Node2D" parent="." unique_id=446131636]
+position = Vector2(536, 144)
+script = ExtResource("8_gem0n")
+
+[node name="Spikes" type="Area2D" parent="." unique_id=2011155864]
 position = Vector2(96, 160)
 script = ExtResource("9_1k48h")
 count = 25

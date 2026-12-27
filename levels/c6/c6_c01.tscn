@@ -4,117 +4,117 @@
 [ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_yj1f4"]
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_lo51p"]
 [ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="4_cuqum"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="5_3prts"]
-[ext_resource type="PackedScene" path="res://mechanics/drillable_rock.tscn" id="6_d2kh5"]
+[ext_resource type="PackedScene" path="res://mechanics/drillable_rock.tscn" id="5_3prts"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_d2kh5"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_ovy0s"]
 [ext_resource type="PackedScene" path="res://mechanics/event_trigger.tscn" id="8_m0ca4"]
 [ext_resource type="PackedScene" path="res://mechanics/chest.tscn" id="9_jp6ju"]
 [ext_resource type="PackedScene" path="res://npc/kvido.tscn" id="10_xqmll"]
 
-[node name="c6_c01" type="Node2D" unique_id=1395692678]
+[node name="c6_c01" type="Node2D" unique_id=921304579]
 script = ExtResource("1_jnogg")
 room_id = "c6_c01"
 screens = Vector2i(2, 1)
 checkpoint = true
 
-[node name="Background" type="ColorRect" parent="." unique_id=395171795]
+[node name="Background" type="ColorRect" parent="." unique_id=439816024]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=1786525180]
+[node name="Decor" type="Node2D" parent="." unique_id=525727176]
 process_mode = 3
 process_priority = 100
 texture_repeat = 2
 script = ExtResource("2_yj1f4")
 style = 5
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=955217279]
+[node name="Back" type="TileMapLayer" parent="." unique_id=345194733]
 z_index = -2
-tile_map_data = PackedByteArray("AAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAADAAYAAAABAAEAAAAEAAYAAAABAAEAAAAFAAYAAAABAAEAAAAGAAYAAAABAAEAAAADAAcAAAABAAEAAAAEAAcAAAABAAEAAAAFAAcAAAABAAEAAAAGAAcAAAABAAEAAAADAAgAAAABAAEAAAAEAAgAAAABAAEAAAAFAAgAAAABAAEAAAAGAAgAAAABAAEAAAAHAAgAAAABAAEAAAA=")
+tile_map_data = PackedByteArray("AAAEAAUAAAABAAEAAAAFAAUAAAABAAEAAAAGAAUAAAABAAEAAAADAAYAAAABAAEAAAAEAAYAAAABAAEAAAAFAAYAAAABAAEAAAAGAAYAAAABAAEAAAADAAcAAAABAAEAAAAEAAcAAAABAAEAAAAFAAcAAAABAAEAAAAGAAcAAAABAAEAAAACAAgAAAABAAEAAAADAAgAAAABAAEAAAAEAAgAAAABAAEAAAAFAAgAAAABAAEAAAAGAAgAAAABAAEAAAAHAAgAAAABAAEAAAA=")
 tile_set = ExtResource("3_lo51p")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1571997541]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=328379814]
 tile_map_data = PackedByteArray("AAAIAAAAAAACAAIAAAAJAAAAAAACAAIAAAAKAAAAAAACAAIAAAALAAAAAAACAAIAAAAMAAAAAAACAAIAAAANAAAAAAACAAIAAAAOAAAAAAACAAIAAAAPAAAAAAACAAIAAAAQAAAAAAACAAIAAAARAAAAAAACAAIAAAASAAAAAAACAAIAAAATAAAAAAACAAIAAAAUAAAAAAACAAIAAAAIAAEAAAACAAIAAAAJAAEAAAACAAIAAAAKAAEAAAACAAIAAAALAAEAAAACAAIAAAAMAAEAAAACAAIAAAANAAEAAAACAAIAAAAOAAEAAAACAAIAAAAPAAEAAAACAAIAAAAQAAEAAAACAAIAAAARAAEAAAACAAIAAAASAAEAAAACAAIAAAATAAEAAAACAAIAAAAUAAEAAAACAAIAAAAVAAEAAAACAAIAAAAWAAEAAAACAAIAAAAIAAIAAAACAAIAAAAJAAIAAAACAAIAAAAKAAIAAAACAAIAAAALAAIAAAACAAIAAAAMAAIAAAACAAIAAAANAAIAAAACAAIAAAAOAAIAAAACAAIAAAAPAAIAAAACAAIAAAAQAAIAAAACAAIAAAARAAIAAAACAAIAAAASAAIAAAACAAIAAAATAAIAAAACAAIAAAAUAAIAAAACAAIAAAAVAAIAAAACAAIAAAAWAAIAAAACAAIAAAAXAAIAAAACAAIAAAAIAAMAAAACAAIAAAAJAAMAAAACAAIAAAAKAAMAAAACAAIAAAALAAMAAAACAAIAAAAMAAMAAAACAAIAAAANAAMAAAACAAIAAAAOAAMAAAACAAIAAAAPAAMAAAACAAIAAAAQAAMAAAACAAIAAAARAAMAAAACAAIAAAASAAMAAAACAAIAAAATAAMAAAACAAIAAAAUAAMAAAACAAIAAAAVAAMAAAACAAIAAAAWAAMAAAACAAIAAAAXAAMAAAACAAIAAAAYAAMAAAACAAIAAAADAAQAAAABAAAAAAAEAAQAAAABAAAAAAAFAAQAAAABAAAAAAAGAAQAAAABAAAAAAAIAAQAAAACAAIAAAAJAAQAAAACAAIAAAAKAAQAAAACAAIAAAALAAQAAAACAAIAAAAMAAQAAAACAAIAAAANAAQAAAACAAIAAAAOAAQAAAACAAIAAAAPAAQAAAACAAIAAAAQAAQAAAACAAIAAAARAAQAAAACAAIAAAASAAQAAAACAAIAAAATAAQAAAACAAIAAAAUAAQAAAACAAIAAAAVAAQAAAACAAIAAAAWAAQAAAACAAIAAAAXAAQAAAACAAIAAAAYAAQAAAACAAIAAAAZAAQAAAACAAIAAAADAAUAAAADAAAAAAAmAAUAAAACAAIAAAAnAAUAAAACAAIAAAAkAAYAAAACAAIAAAAlAAYAAAACAAIAAAAmAAYAAAACAAIAAAAnAAYAAAACAAIAAAAkAAcAAAACAAIAAAAlAAcAAAACAAIAAAAmAAcAAAACAAIAAAAnAAcAAAACAAIAAAAkAAgAAAACAAIAAAAlAAgAAAACAAIAAAAmAAgAAAACAAIAAAAnAAgAAAACAAIAAAAAAAkAAAACAAIAAAABAAkAAAACAAIAAAACAAkAAAACAAIAAAADAAkAAAACAAIAAAAEAAkAAAACAAIAAAAFAAkAAAACAAIAAAAGAAkAAAACAAIAAAAHAAkAAAACAAIAAAAIAAkAAAACAAIAAAAJAAkAAAACAAIAAAAKAAkAAAACAAIAAAALAAkAAAACAAIAAAAMAAkAAAACAAIAAAANAAkAAAACAAIAAAARAAkAAAACAAIAAAASAAkAAAACAAIAAAATAAkAAAACAAIAAAAUAAkAAAACAAIAAAAVAAkAAAACAAIAAAAWAAkAAAACAAIAAAAXAAkAAAACAAIAAAAYAAkAAAACAAIAAAAZAAkAAAACAAIAAAAaAAkAAAACAAIAAAAbAAkAAAACAAIAAAAcAAkAAAACAAIAAAAhAAkAAAACAAIAAAAiAAkAAAACAAIAAAAjAAkAAAACAAIAAAAkAAkAAAACAAIAAAAlAAkAAAACAAIAAAAmAAkAAAACAAIAAAAnAAkAAAACAAIAAAAAAAoAAAACAAIAAAABAAoAAAACAAIAAAACAAoAAAACAAIAAAADAAoAAAACAAIAAAAEAAoAAAACAAIAAAAFAAoAAAACAAIAAAAGAAoAAAACAAIAAAAHAAoAAAACAAIAAAAIAAoAAAACAAIAAAAJAAoAAAACAAIAAAAKAAoAAAACAAIAAAALAAoAAAACAAIAAAAMAAoAAAACAAIAAAANAAoAAAACAAIAAAARAAoAAAACAAIAAAASAAoAAAACAAIAAAATAAoAAAACAAIAAAAUAAoAAAACAAIAAAAVAAoAAAACAAIAAAAWAAoAAAACAAIAAAAXAAoAAAACAAIAAAAYAAoAAAACAAIAAAAZAAoAAAACAAIAAAAaAAoAAAACAAIAAAAbAAoAAAACAAIAAAAcAAoAAAACAAIAAAAhAAoAAAACAAIAAAAiAAoAAAACAAIAAAAjAAoAAAACAAIAAAAkAAoAAAACAAIAAAAlAAoAAAACAAIAAAAmAAoAAAACAAIAAAAnAAoAAAACAAIAAAA=")
 tile_set = ExtResource("3_lo51p")
 
-[node name="Spikes" type="Area2D" parent="." unique_id=1917432696]
+[node name="Spikes" type="Area2D" parent="." unique_id=941694726]
 position = Vector2(128, 0)
 script = ExtResource("4_cuqum")
 count = 5
 orientation = 2
 
-[node name="Lantern" type="Node2D" parent="." unique_id=1518273043]
-position = Vector2(72, 96)
-script = ExtResource("5_3prts")
-
-[node name="DrillRock" parent="." unique_id=186683600 instance=ExtResource("6_d2kh5")]
+[node name="DrillRock" parent="." unique_id=1815805273 instance=ExtResource("5_3prts")]
 position = Vector2(144, 80)
 size = Vector2i(1, 4)
 
-[node name="DrillRock2" parent="." unique_id=1195335644 instance=ExtResource("6_d2kh5")]
+[node name="DrillRock2" parent="." unique_id=1872092080 instance=ExtResource("5_3prts")]
 position = Vector2(160, 80)
 size = Vector2i(1, 4)
 
-[node name="DrillRock3" parent="." unique_id=1374924867 instance=ExtResource("6_d2kh5")]
+[node name="DrillRock3" parent="." unique_id=3763874 instance=ExtResource("5_3prts")]
 position = Vector2(352, 80)
 size = Vector2i(1, 4)
 
-[node name="DrillRock4" parent="." unique_id=704290132 instance=ExtResource("6_d2kh5")]
+[node name="DrillRock4" parent="." unique_id=736291844 instance=ExtResource("5_3prts")]
 position = Vector2(368, 80)
 size = Vector2i(1, 4)
 
-[node name="Lantern2" type="Node2D" parent="." unique_id=317991118]
-position = Vector2(552, 96)
-script = ExtResource("5_3prts")
+[node name="Lantern" type="Node2D" parent="." unique_id=848881684]
+position = Vector2(584, 96)
+script = ExtResource("6_d2kh5")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1757710056]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=646626518]
 position = Vector2(24, 135)
 script = ExtResource("7_ovy0s")
 
-[node name="Event" parent="." unique_id=838915872 instance=ExtResource("8_m0ca4")]
+[node name="Lantern2" type="Node2D" parent="." unique_id=904475571]
+position = Vector2(40, 144)
+script = ExtResource("6_d2kh5")
+
+[node name="Event" parent="." unique_id=381152708 instance=ExtResource("8_m0ca4")]
 position = Vector2(72, 112)
 speaker_name = "Vrtná stanice 7"
 dialogue_pages = Array[String](["Opuštěná stanice. Ve skříni zůstala vrtná hlavice na gravitační cívku.", "Hlavice se nasadí na cívku sama, stačí ji mít v batohu. S ní prorazíš dashem popraskanou skálu a letíš dál."])
 
-[node name="Chest" parent="." unique_id=470380930 instance=ExtResource("9_jp6ju")]
+[node name="Chest" parent="." unique_id=1046152497 instance=ExtResource("9_jp6ju")]
 position = Vector2(88, 134)
 initial_items = Array[String](["drill"])
 
-[node name="Kvido" parent="." unique_id=924112386 instance=ExtResource("10_xqmll")]
+[node name="Kvido" parent="." unique_id=818686540 instance=ExtResource("10_xqmll")]
 position = Vector2(120, 136)
 stock = Array[String](["health_pack", "stim_pill", "vision_pill", "damp_pill"])
 dialogue_pages = Array[String](["I v dolech se dá obchodovat. Krystaly tu leží všude, jen je umět najít.", "Jenže korporace těží čím dál víc a cena krystalu padá. To se mi vůbec nelíbí."])
 
-[node name="Blight" type="Node2D" parent="." unique_id=773272990]
+[node name="Blight" type="Node2D" parent="." unique_id=298818689]
 position = Vector2(200, 144)
-script = ExtResource("5_3prts")
+script = ExtResource("6_d2kh5")
 kind = 4
 
-[node name="Blight2" type="Node2D" parent="." unique_id=2071125683]
+[node name="Blight2" type="Node2D" parent="." unique_id=1820889826]
 position = Vector2(312, 144)
-script = ExtResource("5_3prts")
+script = ExtResource("6_d2kh5")
 kind = 4
 
-[node name="Blight3" type="Node2D" parent="." unique_id=1419049420]
+[node name="Blight3" type="Node2D" parent="." unique_id=305282064]
 position = Vector2(440, 144)
-script = ExtResource("5_3prts")
+script = ExtResource("6_d2kh5")
 kind = 4
 
-[node name="Blight4" type="Node2D" parent="." unique_id=735190778]
+[node name="Blight4" type="Node2D" parent="." unique_id=1704718627]
 position = Vector2(552, 144)
-script = ExtResource("5_3prts")
+script = ExtResource("6_d2kh5")
 kind = 4
 
-[node name="Blight5" type="Node2D" parent="." unique_id=479487538]
+[node name="Blight5" type="Node2D" parent="." unique_id=2120590574]
 position = Vector2(568, 144)
-script = ExtResource("5_3prts")
+script = ExtResource("6_d2kh5")
 kind = 4
 
-[node name="Spikes2" type="Area2D" parent="." unique_id=1804806899]
+[node name="Spikes2" type="Area2D" parent="." unique_id=1683933455]
 position = Vector2(272, 144)
 script = ExtResource("4_cuqum")
 count = 2

@@ -16,6 +16,8 @@ for rid, d in datas.items():
                 out.append(f"{c}({x},{H-1-y}) nemá pod sebou pevnou dlaždici ('{below}')")
             if c in "vO" and above not in SOL:
                 out.append(f"{c}({x},{H-1-y}) nemá nad sebou pevnou dlaždici ('{above}')")
+            if c == "m" and any(b and b != "m" and b not in SOL for b in (at(x - 1, y), at(x + 1, y))):
+                out.append(f"m({x},{H-1-y}) struska nemá břeh (leží nad podlahou nebo vytéká do strany)")
             if c == "<" and at(x + 1, y) not in SOL: out.append(f"<({x},{H-1-y}) nemá vpravo zeď")
             if c == ">" and at(x - 1, y) not in SOL: out.append(f">({x},{H-1-y}) nemá vlevo zeď")
     # dron vidí 120 px: u respawnu by útočil hned po příchodu / po smrti (pokud mezi nimi není zeď)

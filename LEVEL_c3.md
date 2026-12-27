@@ -177,7 +177,7 @@ room checkpoint = true
  4 &qqq...qqqqqqqqqqqq&
  3 &qlq...qqVqqqqqqqqqq
  2 &BBBBBBBqBqqqqqqqqqq
- 1 &qlxqqgqqqq@qqqqqqqq
+ 1 &qqxqqgqqqq@qqqqqqqq
  0 BBBBBBBBBBBBBBB...BB
 ```
 ```props
@@ -496,7 +496,7 @@ P reach = 4
  4 &BB<q.qqqqqqqqq.qqq&
  3 &BB<...qqqqqlq...qq&
  2 &BB<...qqqoqWW...qq&
- 1 &BB<...lq@qqWW...lq&
+ 1 &BB<...lq@qqWW...ql&
  0 &BBBBBBBBBBBBB....B&
 ```
 ```props
@@ -518,12 +518,12 @@ P reach = 3
 14 &qqqqqqqqqqqqqqqq&&&
 13 &qqoqqqqqqqqqqoqq&&&
 12 &qqqqqqqq.qqq.qoq&&&
-11 &qqSqqqq..lq.l.qq&&&
+11 &qqSqqqq..qq...qq&&&
 10 &======q...q...qqFF&
  9 &qqqqqqq...o...lqFc&
  8 &qqoqqqqqqqqqBBBB&&&
  7 &qqqqqoqqqqqqqqqq&&&
- 6 &qqqqqqqlSqVqqqqq&&&
+ 6 &qqqqqqqlSqVqlqqq&&&
  5 &qqq.qq<BBBBBBB.qqq&
  4 .qq...qqqqqqqq...qq&
  3 .qq...qqqqoqqq...qq&
@@ -625,12 +625,12 @@ T detection_range = 160.0
 16 #qqqqq^...qqlqqqg...
 15 #&&&&&&&&&&&&&qqqqq#
 14 #&&&&&&&&&PP&&qqqqq#
-13 .q.oqlqqqq.qqqqqqqq#
+13 .q.oqqqqqq.qqqqqqqq#
 12 ....qqqqq...oqqBBBq#
 11 #...qqq^q...qqqBBBq#
 10 #qqqqq&&&&&&&&&&&&&#
  9 #qqqqq&&&PP&&&&&&&&#
- 8 #qqqqqqqqq.qq.qoqqq#
+ 8 #qqqlqqqqq.qq.qoqqq#
  7 #qBBBqqqq......qqqq#
  6 #qBBBq^qq...l..qgqq#
  5 #&&&&&&&&&&&&&qqqqq#
