@@ -9,69 +9,75 @@
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_dopjj"]
 [ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="8_o7y2q"]
 
-[node name="c6_a02" type="Node2D" unique_id=156840468]
+[node name="c6_a02" type="Node2D" unique_id=275050800]
 script = ExtResource("1_gpsyc")
 room_id = "c6_a02"
 
-[node name="Background" type="ColorRect" parent="." unique_id=220840337]
+[node name="Background" type="ColorRect" parent="." unique_id=1692119802]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=34114314]
+[node name="Decor" type="Node2D" parent="." unique_id=2094450140]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
 script = ExtResource("2_aovxs")
 style = 5
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1269505958]
+[node name="Back" type="TileMapLayer" parent="." unique_id=37446437]
 z_index = -2
 tile_set = ExtResource("3_qorpy")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1068579984]
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAACAAAAAAALAAEAAAACAAAAAAAMAAEAAAACAAAAAAANAAEAAAACAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAOAAUAAAACAAAAAAAPAAUAAAACAAAAAAAQAAUAAAACAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAOAAYAAAACAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAOAAcAAAACAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAOAAgAAAACAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAA=")
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=691279927]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAACAAAAAAALAAEAAAACAAAAAAAMAAEAAAACAAAAAAANAAEAAAACAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAPAAUAAAACAAAAAAAQAAUAAAACAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAPAAYAAAACAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAPAAcAAAACAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAPAAgAAAACAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAA=")
 tile_set = ExtResource("3_qorpy")
 
-[node name="Crystal" parent="." unique_id=176807947 instance=ExtResource("4_ppc1r")]
+[node name="Crystal" parent="." unique_id=945504156 instance=ExtResource("4_ppc1r")]
 position = Vector2(200, 8)
 
-[node name="Anchor2" parent="." unique_id=1259396894 instance=ExtResource("5_ckrvh")]
+[node name="Anchor" parent="." unique_id=2021302699 instance=ExtResource("5_ckrvh")]
 position = Vector2(104, 72)
 
-[node name="Lantern" type="Node2D" parent="." unique_id=98509062]
+[node name="Lantern" type="Node2D" parent="." unique_id=187442756]
 position = Vector2(264, 80)
 script = ExtResource("6_fjp56")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=151156886]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1954281125]
 position = Vector2(24, 87)
 script = ExtResource("7_dopjj")
 
-[node name="Lantern2" type="Node2D" parent="." unique_id=1691196060]
+[node name="Lantern2" type="Node2D" parent="." unique_id=898921564]
 position = Vector2(40, 96)
 script = ExtResource("6_fjp56")
 
-[node name="Spikes" type="Area2D" parent="." unique_id=1408181054]
+[node name="Spikes" type="Area2D" parent="." unique_id=1035300635]
+position = Vector2(240, 80)
+script = ExtResource("8_o7y2q")
+orientation = 2
+
+[node name="Spikes2" type="Area2D" parent="." unique_id=1196206852]
 position = Vector2(64, 128)
 script = ExtResource("8_o7y2q")
-count = 10
+count = 11
 
-[node name="Spikes2" type="Area2D" parent="." unique_id=1508786574]
-position = Vector2(240, 128)
+[node name="Spikes3" type="Area2D" parent="." unique_id=450584838]
+position = Vector2(256, 128)
 script = ExtResource("8_o7y2q")
-count = 2
 
-[node name="Spikes3" type="Area2D" parent="." unique_id=1887052680]
+[node name="Spikes4" type="Area2D" parent="." unique_id=957715096]
 position = Vector2(64, 144)
 script = ExtResource("8_o7y2q")
-count = 10
+count = 11
 
-[node name="Spikes4" type="Area2D" parent="." unique_id=1616765722]
-position = Vector2(240, 144)
+[node name="Spikes5" type="Area2D" parent="." unique_id=1052643780]
+position = Vector2(256, 144)
 script = ExtResource("8_o7y2q")
-count = 2
 
-[node name="Spikes5" type="Area2D" parent="." unique_id=2021029687]
+[node name="Spikes6" type="Area2D" parent="." unique_id=1562797758]
 position = Vector2(64, 160)
 script = ExtResource("8_o7y2q")
 count = 13

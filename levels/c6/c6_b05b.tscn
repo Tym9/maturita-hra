@@ -1,57 +1,70 @@
 [gd_scene format=4]
 
-[ext_resource type="Script" path="res://mechanics/room.gd" id="1_0dn7c"]
-[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_j2bog"]
-[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_887fl"]
-[ext_resource type="PackedScene" path="res://mechanics/crystal.tscn" id="4_bk3c1"]
-[ext_resource type="PackedScene" path="res://mechanics/grapple_point.tscn" id="5_3hloq"]
-[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="6_jn1tn"]
-[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="7_yn1c2"]
-[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="8_0jkl8"]
+[ext_resource type="Script" path="res://mechanics/room.gd" id="1_j2bog"]
+[ext_resource type="Script" path="res://mechanics/room_decor.gd" id="2_887fl"]
+[ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_bk3c1"]
+[ext_resource type="PackedScene" path="res://mechanics/crystal.tscn" id="4_3hloq"]
+[ext_resource type="PackedScene" path="res://mechanics/grapple_point.tscn" id="5_jn1tn"]
+[ext_resource type="PackedScene" path="res://mechanics/mirage.tscn" id="6_yn1c2"]
+[ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_0jkl8"]
+[ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="8_f868u"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="9_obtyq"]
 
-[node name="c6_b05b" type="Node2D" unique_id=813994216]
-script = ExtResource("1_0dn7c")
+[node name="c6_b05b" type="Node2D" unique_id=1658073826]
+script = ExtResource("1_j2bog")
 room_id = "c6_b05b"
 
-[node name="Background" type="ColorRect" parent="." unique_id=1244640916]
+[node name="Background" type="ColorRect" parent="." unique_id=1919768662]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=561104349]
-script = ExtResource("2_j2bog")
+[node name="Decor" type="Node2D" parent="." unique_id=343699027]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
+script = ExtResource("2_887fl")
 style = 5
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1340577468]
+[node name="Back" type="TileMapLayer" parent="." unique_id=625836264]
 z_index = -2
-tile_set = ExtResource("3_887fl")
+tile_set = ExtResource("3_bk3c1")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=478999332]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=673418309]
 tile_map_data = PackedByteArray("AAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAALAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAA=")
-tile_set = ExtResource("3_887fl")
+tile_set = ExtResource("3_bk3c1")
 
-[node name="Crystal" parent="." unique_id=1690566474 instance=ExtResource("4_bk3c1")]
+[node name="Crystal" parent="." unique_id=996028645 instance=ExtResource("4_3hloq")]
 position = Vector2(296, 24)
 
-[node name="Anchor" parent="." unique_id=1192261821 instance=ExtResource("5_3hloq")]
+[node name="Anchor" parent="." unique_id=1426237735 instance=ExtResource("5_jn1tn")]
 position = Vector2(136, 40)
 breakable = true
 
-[node name="Anchor2" parent="." unique_id=1558930104 instance=ExtResource("5_3hloq")]
+[node name="Anchor2" parent="." unique_id=1276025632 instance=ExtResource("5_jn1tn")]
 position = Vector2(232, 40)
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1981689812]
+[node name="Mirage" parent="." unique_id=564447140 instance=ExtResource("6_yn1c2")]
+position = Vector2(208, 64)
+
+[node name="Mirage2" parent="." unique_id=572404709 instance=ExtResource("6_yn1c2")]
+position = Vector2(160, 80)
+
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1687305151]
 position = Vector2(24, 119)
-script = ExtResource("6_jn1tn")
+script = ExtResource("7_0jkl8")
 
-[node name="Lantern" type="Node2D" parent="." unique_id=976997267]
+[node name="Lantern" type="Node2D" parent="." unique_id=506514631]
 position = Vector2(40, 128)
-script = ExtResource("7_yn1c2")
+script = ExtResource("8_f868u")
 
-[node name="Spikes" type="Area2D" parent="." unique_id=121430190]
+[node name="Mirage3" parent="." unique_id=1615827259 instance=ExtResource("6_yn1c2")]
+position = Vector2(96, 112)
+
+[node name="Spikes" type="Area2D" parent="." unique_id=903568730]
 position = Vector2(48, 144)
-script = ExtResource("8_0jkl8")
+script = ExtResource("9_obtyq")
 count = 17

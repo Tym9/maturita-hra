@@ -272,4 +272,13 @@
 - 2026-12-26 changed: precision pass on 14 rooms of c5, the dash is now really needed in every room about it (was 6 of 20); pill combinations (stim+vision slows everything on `BeatClock`, vision+damp hides from drones and turrets, stim+damp no knockback and higher stomp), Kvido hints at the first in c4_b01; the meter also knows mine carts and "none of the equipment".
 - files touched: LEVEL_c5.md + levels/c5, LEVEL_c4.md + c4_b01, player.gd, autoload/beat_clock.gd, enemies/{drone,shooter,enemy_contact}.gd, ui/hearts_ui.gd, test/test_pills.gd, tools/level_difficulty.py, docs
 - what to test: c5_c06 and c5_c05 (hardest dashes), c5_a03, c5_b01; whether players find the pill combinations and whether 50 % world speed is too strong.
-- 2026-12-26 CONTINUE FROM: `PLAN_EXTRAS.md` §9: c6 next (`--kit` first: which rooms do not need the hook or drill), then c7; then §10 steps 2-4; then a new tester build.
+- 2026-12-26 changed: precision pass on 17 rooms of c6 (hook or drill cannot be skipped where the room is about it) and 16 rooms of c7 (ceiling spikes in gravity fields, anomaly walls as real walls, drill plug in b02).
+- files touched: LEVEL_c6.md + levels/c6, LEVEL_c7.md + levels/c7, LEVEL_DESIGN.md (Precision), PLAN_EXTRAS.md §9
+- what to test: c6_a03 and c6_a06 (swing), c6_c05 low roof with crawlers, c6_b06 long swing; c7_b03 three walls in a row, c7_b06 second row of blocks, c7_c06 echo + spikes, c7_d06.
+- 2026-12-26 added: toxicity stages (wired / poisoned / on the edge, effects add up, marks on the bar) and mirage platforms `Ř` for a poisoned player in c4_b05b, c5_b05b, c6_b05b, c7_b03; Kvido hints at them in c5_c01.
+- files touched: player.gd, mechanics/{mirage (new),rhythm_block}.gd, enemies/{drone,shooter}.gd, ui/hearts_ui.gd, tools/{ascii_room_builder.gd,level_check.py}, those rooms, test/test_pills.gd, docs
+- what to test: is it worth taking two pills for the crystal in the side gauntlets; is "poisoned" readable; do drones feel too fast at 25+.
+- 2026-12-26 added: story consequences of pills and kills (Kvido's price and line from 5 pills, Nela and Brann in the epilogue, pill count in the grand summary).
+- files touched: global.gd, player.gd, ui/{shop_window,epilogue,grand_summary_screen}.gd, npc/shopkeeper.gd, test/test_ending.gd, docs
+- what to test: finish the game once without pills and once with many; are the thresholds (5 and 12 pills, 20 and 80 kills) right for a real playthrough.
+- 2026-12-26 CONTINUE FROM: a new tester build (export templates are not installed on this computer, about 1 GB, ask Matěj first); then `PLAN_EXTRAS.md` §10 rest of step 3 (timed gate, steam for the damper) and one hook room in c7.

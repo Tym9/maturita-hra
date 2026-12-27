@@ -8,76 +8,72 @@
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="6_jbnv8"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="7_3ofls"]
 [ext_resource type="PackedScene" path="res://enemies/shooter.tscn" id="8_flom4"]
-[ext_resource type="PackedScene" path="res://mechanics/crystal_spikes.tscn" id="9_xfuem"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="9_xfuem"]
 
-[node name="c6_b06" type="Node2D" unique_id=1107151850]
+[node name="c6_b06" type="Node2D" unique_id=1277474281]
 script = ExtResource("1_ak486")
 room_id = "c6_b06"
 screens = Vector2i(2, 1)
 
-[node name="Background" type="ColorRect" parent="." unique_id=1870946523]
+[node name="Background" type="ColorRect" parent="." unique_id=1259776284]
 z_index = -10
 offset_right = 640.0
 offset_bottom = 180.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=658194670]
+[node name="Decor" type="Node2D" parent="." unique_id=308828949]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
 script = ExtResource("2_md83j")
 style = 5
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=1717914333]
+[node name="Back" type="TileMapLayer" parent="." unique_id=1687974959]
 z_index = -2
 tile_set = ExtResource("3_n01kt")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=1413484315]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1112320151]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAIAAYAAAACAAAAAAAJAAYAAAACAAAAAAAKAAYAAAACAAAAAAALAAYAAAACAAAAAAAMAAYAAAACAAAAAAANAAYAAAACAAAAAAAOAAYAAAACAAAAAAAPAAYAAAACAAAAAAAQAAYAAAACAAAAAAAiAAYAAAADAAAAAAAjAAYAAAADAAAAAAAIAAcAAAACAAAAAAAQAAcAAAACAAAAAAAiAAcAAAADAAAAAAAjAAcAAAADAAAAAAAlAAcAAAADAAAAAAAmAAcAAAADAAAAAAAIAAgAAAACAAAAAAAQAAgAAAACAAAAAAAiAAgAAAADAAAAAAAjAAgAAAADAAAAAAAlAAgAAAADAAAAAAAmAAgAAAADAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAUAAkAAAAAAAAAAAAVAAkAAAAAAAAAAAAWAAkAAAAAAAAAAAAXAAkAAAAAAAAAAAAYAAkAAAAAAAAAAAAZAAkAAAAAAAAAAAAaAAkAAAAAAAAAAAAbAAkAAAAAAAAAAAAcAAkAAAAAAAAAAAAdAAkAAAAAAAAAAAAeAAkAAAAAAAAAAAAfAAkAAAAAAAAAAAAgAAkAAAAAAAAAAAAhAAkAAAAAAAAAAAAiAAkAAAAAAAAAAAAjAAkAAAAAAAAAAAAkAAkAAAAAAAAAAAAlAAkAAAAAAAAAAAAmAAkAAAAAAAAAAAAnAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAUAAoAAAAAAAAAAAAVAAoAAAAAAAAAAAAWAAoAAAAAAAAAAAAXAAoAAAAAAAAAAAAYAAoAAAAAAAAAAAAZAAoAAAAAAAAAAAAaAAoAAAAAAAAAAAAbAAoAAAAAAAAAAAAcAAoAAAAAAAAAAAAdAAoAAAAAAAAAAAAeAAoAAAAAAAAAAAAfAAoAAAAAAAAAAAAgAAoAAAAAAAAAAAAhAAoAAAAAAAAAAAAiAAoAAAAAAAAAAAAjAAoAAAAAAAAAAAAkAAoAAAAAAAAAAAAlAAoAAAAAAAAAAAAmAAoAAAAAAAAAAAAnAAoAAAAAAAAAAAA=")
 tile_set = ExtResource("3_n01kt")
 
-[node name="Anchor2" parent="." unique_id=1594857718 instance=ExtResource("4_8x3oo")]
+[node name="Anchor" parent="." unique_id=1201766037 instance=ExtResource("4_8x3oo")]
 position = Vector2(328, 40)
 
-[node name="Mine" parent="." unique_id=40892935 instance=ExtResource("5_fs66c")]
+[node name="Mine" parent="." unique_id=1361072655 instance=ExtResource("5_fs66c")]
 position = Vector2(376, 72)
 
-[node name="Mine2" parent="." unique_id=167195238 instance=ExtResource("5_fs66c")]
+[node name="Mine2" parent="." unique_id=1162122173 instance=ExtResource("5_fs66c")]
 position = Vector2(472, 72)
 
-[node name="Lantern" type="Node2D" parent="." unique_id=662075421]
+[node name="Lantern" type="Node2D" parent="." unique_id=605880281]
 position = Vector2(168, 96)
 script = ExtResource("6_jbnv8")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=1611194845]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=2042622696]
 position = Vector2(200, 87)
 script = ExtResource("7_3ofls")
 
-[node name="Turret" parent="." unique_id=1279507157 instance=ExtResource("8_flom4")]
+[node name="Turret" parent="." unique_id=671595344 instance=ExtResource("8_flom4")]
 position = Vector2(600, 104)
 
-[node name="Blight" type="Node2D" parent="." unique_id=1706942459]
+[node name="Blight" type="Node2D" parent="." unique_id=264027085]
 position = Vector2(24, 144)
 script = ExtResource("6_jbnv8")
 kind = 4
 
-[node name="Blight2" type="Node2D" parent="." unique_id=645557493]
+[node name="Blight2" type="Node2D" parent="." unique_id=1155324359]
 position = Vector2(56, 144)
 script = ExtResource("6_jbnv8")
 kind = 4
 
-[node name="Blight3" type="Node2D" parent="." unique_id=2038082701]
+[node name="Blight3" type="Node2D" parent="." unique_id=225482137]
 position = Vector2(232, 144)
 script = ExtResource("6_jbnv8")
 kind = 4
 
-[node name="CrystalSpikes" parent="." unique_id=1731451331 instance=ExtResource("9_xfuem")]
-position = Vector2(312, 144)
-count = 3
-
-[node name="CrystalSpikes2" parent="." unique_id=1935747109 instance=ExtResource("9_xfuem")]
-position = Vector2(392, 144)
-count = 3
-
-[node name="CrystalSpikes3" parent="." unique_id=1915998795 instance=ExtResource("9_xfuem")]
-position = Vector2(472, 144)
-count = 3
+[node name="Spikes" type="Area2D" parent="." unique_id=281820455]
+position = Vector2(272, 144)
+script = ExtResource("9_xfuem")
+count = 15

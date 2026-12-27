@@ -266,8 +266,8 @@ Projít přitom i zbytek, co kreslí kód a není v seznamu (ohně při náletu,
 | c3 | totéž v rytmu lisů a pásů | 6–22 % + načasování lisů | `DONE (2026-12-26)` |
 | c4 | řetězy skoků bez odpočinku ve větru, drolící se rošty | 9–38 % | `DONE (2026-12-26)` |
 | c5 | dash na přesný dopad, dash mezi dvěma bodáky | 9–31 % (dash nutný ve všech místnostech, kde má co dělat; předtím v 6 z 20) | `DONE (2026-12-26)` |
-| c6 | hák ze švihu na malý dopad, vrták jako jediná cesta | 25–45 % | další na řadě |
-| c7 | gravitace + všechno dohromady | 30–50 % | čeká |
+| c6 | hák ze švihu na malý dopad, vrták jako jediná cesta | 6–57 % (a03 1 %, ale hák je tam nutný) | `DONE (2026-12-26)` |
+| c7 | gravitace + všechno dohromady | 3–37 %, k tomu oblouky, ozvěna a rytmické bloky, které měřič nevidí | `DONE (2026-12-26)`; hák v c7 zatím nemá místnost |
 
 - Měřič nevidí lisy, páru ani nepřátele. Skoky v c3 jsou proto podle čísel o něco mírnější než v c2; jestli to rytmus lisů vyrovná, ukážou testeři.
 - c4 jde měřit hned. Měřič už umí i dash, hák, vrták a gravitaci (2026-12-26).
@@ -287,13 +287,13 @@ Záznam smrtí a času po místnostech `DONE (2026-12-26)`: `mechanics/room_log.
    - stimulant + prach: „Pomalý tep“: lisy, pily, bloky, pára, vítr a posuvné kotvy běží na 50 % (na 70 % by se to za tu toxicitu nevyplatilo)
    - prach + tlumič: „Duch“: drony a věže hráče nevidí (strážní se jen procházejí, minibossové vidí dál)
    - stimulant + tlumič: „Parní píst“: zásah neodhodí a skok na nepřítele vynese výš
-2. **Toxicita jako stupně, ne jen trest:**
+2. **Toxicita jako stupně, ne jen trest** `DONE (2026-12-26)`, účinky stupňů se sčítají:
    - 0–25 čistý: beze změny
-   - 25–50 rozjetý: delší výdrž na zdi, ale kratší varování na obrazovce
-   - 50–75 otrávený: ubývají životy jako dnes, zato jsou vidět a pevné „přeludy“ (plošiny z krystalového prachu) na zkratkách ke krystalům
+   - 25–50 rozjetý: delší výdrž na zdi, ale drony a věže míří rychleji
+   - 50–75 otrávený: ubývají životy jako dnes, zato jsou vidět a pevné „přeludy“ (plošiny z krystalového prachu) na zkratkách ke krystalům: c4_b05b, c5_b05b, c6_b05b, c7_b03
    - 75–100 na hraně: nejrychlejší pohyb, každou chvíli hrozí smrt
-3. **Místa, kde se to vyplatí:** jedna nepovinná trasa na kapitolu od c4: rychlá brána na čas (stimulant), pára, kterou jde projít (tlumič), přeludy (prach). U každé i těžší cesta bez pilulky.
-4. **Následky v příběhu:** hra počítá spolknuté pilulky, smrti, zabité hlídky a krystaly. Podle nich se mění Kvidovy ceny a řeči, věty horníků a jedna až dvě scény v epilogu. V závěrečném souhrnu je vidět, co rozhodlo.
+3. **Místa, kde se to vyplatí** (přeludy hotové v kroku 2, brána na čas a pára zbývají): jedna nepovinná trasa na kapitolu od c4: rychlá brána na čas (stimulant), pára, kterou jde projít (tlumič), přeludy (prach). U každé i těžší cesta bez pilulky.
+4. **Následky v příběhu** `DONE (2026-12-26)` pilulky a zabité stráže: Kvidovy ceny a řeči, dvě scény epilogu, souhrn; věty horníků a vliv krystalů a smrtí zatím ne. Původní návrh: hra počítá spolknuté pilulky, smrti, zabité hlídky a krystaly. Podle nich se mění Kvidovy ceny a řeči, věty horníků a jedna až dvě scény v epilogu. V závěrečném souhrnu je vidět, co rozhodlo.
 5. **Až nakonec, možná vůbec:** tolerance (každá další stejná pilulka působí kratší dobu). Hráč ji těžko pozná, proto bych ji nedělal první.
 
 **Pořadí:** 1 → 2 → 3 spolu s překreslením c4–c7 → 4. Každý krok je hratelný sám.

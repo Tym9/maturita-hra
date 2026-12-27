@@ -5,74 +5,87 @@
 [ext_resource type="TileSet" path="res://mechanics/room_tileset.tres" id="3_36ufw"]
 [ext_resource type="Script" path="res://mechanics/decor_prop.gd" id="4_qkk4e"]
 [ext_resource type="Script" path="res://mechanics/respawn_point.gd" id="5_gq821"]
-[ext_resource type="PackedScene" path="res://mechanics/crystal_spikes.tscn" id="6_am7f2"]
-[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="7_jio3a"]
+[ext_resource type="Script" path="res://mechanics/grid_spikes.gd" id="6_am7f2"]
+[ext_resource type="PackedScene" path="res://mechanics/crystal_spikes.tscn" id="7_jio3a"]
 
-[node name="c6_a05" type="Node2D" unique_id=915603290]
+[node name="c6_a05" type="Node2D" unique_id=1931297781]
 script = ExtResource("1_3jvsx")
 room_id = "c6_a05"
 screens = Vector2i(1, 2)
 
-[node name="Background" type="ColorRect" parent="." unique_id=1602070219]
+[node name="Background" type="ColorRect" parent="." unique_id=1995552549]
 z_index = -10
 offset_right = 320.0
 offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.09, 0.08, 0.11, 1)
 
-[node name="Decor" type="Node2D" parent="." unique_id=912720299]
+[node name="Decor" type="Node2D" parent="." unique_id=2130831060]
+process_mode = 3
+process_priority = 100
+texture_repeat = 2
 script = ExtResource("2_em5rk")
 style = 5
 
-[node name="Back" type="TileMapLayer" parent="." unique_id=725691089]
+[node name="Back" type="TileMapLayer" parent="." unique_id=877688597]
 z_index = -2
 tile_set = ExtResource("3_36ufw")
 collision_enabled = false
 
-[node name="Tiles" type="TileMapLayer" parent="." unique_id=2093511463]
+[node name="Tiles" type="TileMapLayer" parent="." unique_id=1121015112]
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAwAAAAAAAAAAAALAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAANAAwAAAAAAAAAAAAOAAwAAAAAAAAAAAAPAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAARAAwAAAAAAAAAAAASAAwAAAAAAAAAAAATAAwAAAAAAAAAAAACAA8AAAAAAAAAAAADAA8AAAAAAAAAAAAEAA8AAAAAAAAAAAAFAA8AAAAAAAAAAAAGAA8AAAAAAAAAAAAHAA8AAAAAAAAAAAAIAA8AAAAAAAAAAAAJAA8AAAAAAAAAAAACABAAAAAAAAAAAAADABAAAAAAAAAAAAAEABAAAAAAAAAAAAAFABAAAAAAAAAAAAAGABAAAAAAAAAAAAAHABAAAAAAAAAAAAAIABAAAAAAAAAAAAAJABAAAAAAAAAAAAAAABIAAAAAAAAAAAABABIAAAAAAAAAAAACABIAAAAAAAAAAAADABIAAAAAAAAAAAAEABIAAAAAAAAAAAAFABIAAAAAAAAAAAAGABIAAAAAAAAAAAAHABIAAAAAAAAAAAAIABIAAAAAAAAAAAAJABIAAAAAAAAAAAAKABIAAAAAAAAAAAALABIAAAAAAAAAAAAMABIAAAAAAAAAAAANABIAAAAAAAAAAAAOABIAAAAAAAAAAAAPABIAAAAAAAAAAAAQABIAAAAAAAAAAAARABIAAAAAAAAAAAASABIAAAAAAAAAAAATABIAAAAAAAAAAAAAABMAAAAAAAAAAAABABMAAAAAAAAAAAACABMAAAAAAAAAAAADABMAAAAAAAAAAAAEABMAAAAAAAAAAAAFABMAAAAAAAAAAAAGABMAAAAAAAAAAAAHABMAAAAAAAAAAAAIABMAAAAAAAAAAAAJABMAAAAAAAAAAAAKABMAAAAAAAAAAAALABMAAAAAAAAAAAAMABMAAAAAAAAAAAANABMAAAAAAAAAAAAOABMAAAAAAAAAAAAPABMAAAAAAAAAAAAQABMAAAAAAAAAAAARABMAAAAAAAAAAAASABMAAAAAAAAAAAATABMAAAAAAAAAAAAAABQAAAAAAAAAAAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAAGABQAAAAAAAAAAAAHABQAAAAAAAAAAAAIABQAAAAAAAAAAAAJABQAAAAAAAAAAAAKABQAAAAAAAAAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAASABQAAAAAAAAAAAATABQAAAAAAAAAAAAAABUAAAAAAAAAAAABABUAAAAAAAAAAAACABUAAAAAAAAAAAADABUAAAAAAAAAAAAEABUAAAAAAAAAAAAFABUAAAAAAAAAAAAGABUAAAAAAAAAAAAHABUAAAAAAAAAAAAIABUAAAAAAAAAAAAJABUAAAAAAAAAAAAKABUAAAAAAAAAAAALABUAAAAAAAAAAAAMABUAAAAAAAAAAAANABUAAAAAAAAAAAAOABUAAAAAAAAAAAAPABUAAAAAAAAAAAAQABUAAAAAAAAAAAARABUAAAAAAAAAAAASABUAAAAAAAAAAAATABUAAAAAAAAAAAA=")
 tile_set = ExtResource("3_36ufw")
 
-[node name="Blight" type="Node2D" parent="." unique_id=2061563815]
+[node name="Blight" type="Node2D" parent="." unique_id=1188426392]
 position = Vector2(120, 80)
 script = ExtResource("4_qkk4e")
 kind = 4
 
-[node name="Lantern" type="Node2D" parent="." unique_id=465590405]
+[node name="Lantern" type="Node2D" parent="." unique_id=86352664]
 position = Vector2(136, 80)
 script = ExtResource("4_qkk4e")
 
-[node name="RespawnPoint" type="Marker2D" parent="." unique_id=285608492]
+[node name="RespawnPoint" type="Marker2D" parent="." unique_id=864157499]
 position = Vector2(200, 71)
 script = ExtResource("5_gq821")
 
-[node name="CrystalSpikes" parent="." unique_id=531953318 instance=ExtResource("6_am7f2")]
+[node name="Spikes" type="Area2D" parent="." unique_id=918857937]
+position = Vector2(128, 176)
+script = ExtResource("6_am7f2")
+count = 2
+
+[node name="CrystalSpikes" parent="." unique_id=737055514 instance=ExtResource("7_jio3a")]
 position = Vector2(200, 176)
 count = 3
 
-[node name="Blight2" type="Node2D" parent="." unique_id=1009619746]
+[node name="Spikes2" type="Area2D" parent="." unique_id=1979738881]
+position = Vector2(240, 176)
+script = ExtResource("6_am7f2")
+count = 2
+
+[node name="Blight2" type="Node2D" parent="." unique_id=1422871862]
 position = Vector2(280, 176)
 script = ExtResource("4_qkk4e")
 kind = 4
 
-[node name="CrystalSpikes2" parent="." unique_id=164203451 instance=ExtResource("6_am7f2")]
+[node name="CrystalSpikes2" parent="." unique_id=600620851 instance=ExtResource("7_jio3a")]
 position = Vector2(72, 240)
 count = 3
 
-[node name="Lantern2" type="Node2D" parent="." unique_id=644068050]
+[node name="Lantern2" type="Node2D" parent="." unique_id=751825592]
 position = Vector2(200, 240)
 script = ExtResource("4_qkk4e")
 
-[node name="Spikes" type="Area2D" parent="." unique_id=1114002711]
+[node name="Spikes3" type="Area2D" parent="." unique_id=1950482517]
 position = Vector2(64, 288)
-script = ExtResource("7_jio3a")
+script = ExtResource("6_am7f2")
 count = 2
 
-[node name="CrystalSpikes3" parent="." unique_id=1313812115 instance=ExtResource("6_am7f2")]
+[node name="CrystalSpikes3" parent="." unique_id=304631433 instance=ExtResource("7_jio3a")]
 position = Vector2(168, 288)
 count = 3
 
-[node name="Blight3" type="Node2D" parent="." unique_id=246433431]
-position = Vector2(264, 288)
-script = ExtResource("4_qkk4e")
-kind = 4
+[node name="Spikes4" type="Area2D" parent="." unique_id=128184614]
+position = Vector2(224, 288)
+script = ExtResource("6_am7f2")
+count = 3
