@@ -70,7 +70,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 ### 3.1 Požadavky a spuštění
 
 - Windows 10 nebo novější (64bit), grafika s podporou OpenGL 3.3, klávesnice a myš, nebo ovladač Xbox či PlayStation.
-- Hra se neinstaluje. Rozbalte složku a spusťte `.exe`. **DOPLNIT** název souboru a velikost po exportu.
+- Hra se neinstaluje. Rozbalte ZIP (asi 60 MB) a spusťte `SteampunkOdyssey.exe` (asi 130 MB, 64bitový Windows). Hra není digitálně podepsaná, takže Windows může ukázat varování: *Další informace → Přesto spustit*.
 - Hra běží na celé obrazovce, `F11` přepíná okno.
 
 ### 3.2 Ovládání
@@ -452,7 +452,7 @@ Data jsou ve formátu JSON ve složce `user://` (ve Windows `%APPDATA%\Godot\app
 
 1. Stáhnout Godot 4.6 (standardní verze) a otevřít `project.godot`.
 2. Při prvním otevření počkat na import a spustit klávesou `F5`.
-3. Export: *Projekt → Exportovat → Windows Desktop*; jednou je potřeba stáhnout exportní šablony. **DOPLNIT** po vytvoření exportního nastavení.
+3. Export: *Projekt → Exportovat → Windows Desktop*; jednou je potřeba stáhnout exportní šablony. Nastavení je v `export_presets.cfg` (předvolba *Windows*): jeden soubor `.exe`, bez testů, nástrojů a testovací kapitoly. Výsledek je ve složce `build/`, která není v Gitu.
 
 Projekt nepotřebuje žádné další knihovny. Python je nutný jen pro nástroje ve složce `tools/`.
 
@@ -585,7 +585,6 @@ Výsledkem je hratelná 2D plošinovka s prologem, sedmi kapitolami, sedmi minib
 **Známá omezení:**
 
 - část grafiky je dočasná a kreslená kódem,
-- hra podporuje jen klávesnici a myš,
 - některá gravitační pole v kapitole 7 jde obejít šplháním po zdi.
 
 **Možná rozšíření:** třetí fáze Správce (útěk před struskou), spínače bran (hotové, zatím jen v testovací kapitole).
