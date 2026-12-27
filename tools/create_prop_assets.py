@@ -248,6 +248,39 @@ RUST = [rgb(c) for c in ("#b98a78", "#8a5648", "#563430")]
 TEAL, LIT = [PAL["T"], PAL["t"]], [PAL["a"], PAL["T"]]
 save("props/anchor.png", beside(anchor(BRASS, TEAL), anchor(BRIGHT, LIT), anchor(RUST, TEAL, PAL["K"]), anchor(RUST, [PAL["O"], PAL["R"]], PAL["R"])))
 
+# --- Tesla cívka 16x16, míří doprava (počátek = střed): klid, varování (vinutí se rozžhavuje od patky), výboj ve 2 snímcích ---
+COIL = """
+................
+................
+KKK.............
+KLKKKKKK........
+KsKuuvvK.KKKK...
+KsK1122KKabbaK..
+KsKuuvvKabccbaK.
+KsK1122KbchccbK.
+KsKuuvvKbccccbK.
+KsK1122KabccbaK.
+KSKuuvvKKabbaK..
+KSK1122K.KKKK...
+KSKKKKKK........
+KKK.............
+................
+................
+"""
+COLD, HOT, WHITE = ("#b98a3e", "#5a3a20"), ("#ff8e2e", "#a82a1c"), ("#ffd98a", "#ff8e2e")  # závit a mezera pod ním
+
+
+def coil(near, far, ball):
+    return art(COIL, dict(zip("u1v2abch", map(rgb, (*near, *far, *ball)))))
+
+
+save("props/tesla_coil.png", beside(
+    coil(COLD, COLD, ("#35333f", "#54525f", "#6a1c1c", "#a82a1c")),
+    coil(HOT, COLD, ("#54525f", "#6a1c1c", "#e2501e", "#ffb35c")),
+    coil(WHITE, HOT, ("#6a1c1c", "#e2501e", "#ffb35c", "#fff0cc")),
+    coil(WHITE, WHITE, ("#e2501e", "#ffb35c", "#fff0cc", "#ffffff")),
+    coil(HOT, WHITE, ("#ff8e2e", "#ffd98a", "#ffffff", "#ffffff"))))
+
 # --- Mířidla 17x17: hasák mimo dosah, v dosahu, na nepřítele (i hák); hák mimo dosah, na kotvu ---
 CROSS = """
 .................

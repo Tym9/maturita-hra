@@ -90,7 +90,7 @@ Barvy: smrtící = červená/oranžová, pomocné = tyrkysová/mosazná. Animace
 [MÁ]  Drolící mříž / shnilé prkno 32×16 (hazards/crumble.png) (klid, třes, zřícení, návrat)
 [MÁ] Lis / píst (těleso 32×16, tyč, hlava; rudé varovné světlo, úder)
 [MÁ] Ozubená pila + kolejnice
-[KÓD] Teslova cívka ×2 + výboj mezi nimi (klid, rozzáření, výboj)
+[MÁ] Teslova cívka ×2 (props/tesla_coil.png: klid, 2× rozzáření, 2× výboj); [KÓD] výboj po celých pixelech, 15 snímků/s, při varování se tečkuje dráha
 [MÁ] Padající kámen (visí, prach + třes, pád, rozpad)
 [MÁ] Roztavená struska (hladina animovaná, bubliny, stoupání)
 [MÁ]  Nestabilní krystalové bodce (hazards/crystal_spikes.png, crystal_seeds.png) (prasklina, žhnoucí prasklina, vysunuté bodce)
