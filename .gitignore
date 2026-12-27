@@ -12,3 +12,6 @@ __pycache__/
 
 # Dokumenty jen v počítači (obrázky pro dokumentace.md už v gitu jsou)
 docs/
+
+# Vyexportovaná hra pro testery
+build/
