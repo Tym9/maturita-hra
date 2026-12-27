@@ -78,6 +78,8 @@ var drill_timer: float = 0.0
 var drill_target: DrillableRock = null
 
 var coyote_timer = 0.0
+var wall_coyote := 0.0 # odraz od zdi jde i COYOTE_TIME po puštění (směr pryč člověk stiskne o pár snímků dřív než skok)
+var wall_side := 0.0 # kam mířila normála poslední zdi
 const COYOTE_TIME = 0.1
 # Místnosti mají 11 řad (176 px) na 180px obrazovku: na švu místností různé výšky vznikne schod 4-12 px.
 # Takový schod (menší než dlaždice) se přejde chůzí, skutečné zdi a schody od 16 px dál blokují.
@@ -784,6 +786,9 @@ func _physics_process(delta):
 		Input.is_action_pressed("grab") if Global.grab_mode == Global.GRAB_BUTTON
 		else velocity.y * gravity_dir >= -CLIMB_SPEED)
 	is_grabbing_wall = grabbing
+	wall_coyote = COYOTE_TIME if on_wall else wall_coyote - delta
+	if on_wall:
+		wall_side = signf(wall_normal.x)
 
 	if on_wall:
 		if grabbing:
@@ -871,20 +876,20 @@ func _physics_process(delta):
 			velocity.y = JUMP_VELOCITY * gravity_dir
 			coyote_timer = 0
 			Audio.play("jump")
-		elif (is_on_wall() and not is_on_floor()) and stamina > 0:
+		elif (on_wall or (wall_coyote > 0.0 and direction == wall_side and not is_on_floor())) and stamina > 0:
+			wall_coyote = 0.0
 			stamina -= 0.3
 			if stamina < 0:
 				stamina = 0
-			var wall_normal_jump = get_wall_normal()
 			
-			if direction == -sign(wall_normal_jump.x) or (grabbing and not direction):
+			if direction == -wall_side or (grabbing and not direction):
 				velocity.y = JUMP_VELOCITY * 0.9 * gravity_dir
-				velocity.x = -wall_normal_jump.x * SPEED
+				velocity.x = -wall_side * SPEED
 			else:
-				velocity.x = wall_normal_jump.x * WALL_JUMP_VELOCITY.x
+				velocity.x = wall_side * WALL_JUMP_VELOCITY.x
 				velocity.y = WALL_JUMP_VELOCITY.y * gravity_dir
 				
-			sprite.flip_h = wall_normal_jump.x < 0
+			sprite.flip_h = wall_side < 0
 			air_jumps_left = MAX_AIR_JUMPS
 			Audio.play("wall_jump")
 		elif double_jump_enabled and air_jumps_left > 0 and not is_on_floor() and not _ability_blocked(&"double_jump"):
@@ -1008,6 +1013,7 @@ func launch(v: Vector2, lock_time: float = 0.0):
 	momentum_lock = lock_time
 	can_jump_cut = false
 	coyote_timer = 0.0
+	wall_coyote = 0.0
 	lift_timer = 0.0
 	air_jumps_left = MAX_AIR_JUMPS
 	stamina = stamina_max

@@ -1,6 +1,6 @@
 extends Node2D
 
-## Test držení zdi v obou režimech nastavení (Shift Grab / automaticky).
+## Test držení zdi v obou režimech nastavení (Shift Grab / automaticky) a odrazu od zdi, když směr přijde dřív než skok.
 
 @onready var player = $Player
 var step = 0
@@ -43,6 +43,22 @@ func _physics_process(_delta):
 		assert(player.stamina == 0.0, "Stamina došla")
 		assert(player.velocity.y > player.WALL_SLIDE_SPEED, "Bez staminy hráč padá")
 		print("[TEST_WALL_GRAB] Auto mode: bez staminy padá PASS")
+		player.global_position.y = held_y
+		player.velocity = Vector2.ZERO
+		player.stamina = player.stamina_max
+		Input.action_press("move_right")
+	if step == 145:
+		assert(player.is_grabbing_wall, "Hráč zase visí na zdi")
+		Input.action_release("move_right")
+		Input.action_press("move_left")
+	if step == 148:
+		assert(not player.is_on_wall(), "Směr pryč hráče ze zdi pustil")
+		Input.action_press("jump")
+	if step == 151:
+		assert(player.velocity.x < -player.SPEED and player.air_jumps_left == player.MAX_AIR_JUMPS, "Skok 3 snímky po směru je pořád odraz od zdi, ne dvojskok")
+		print("[TEST_WALL_GRAB] Odraz i kousek po puštění zdi PASS")
+		Input.action_release("move_left")
+		Input.action_release("jump")
 		Global.grab_mode = original_mode
 		print("[TEST_WALL_GRAB] ALL PASSED")
 		get_tree().quit()

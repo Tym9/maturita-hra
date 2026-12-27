@@ -254,12 +254,12 @@ room checkpoint = true
 17 JJJJJJJJ..JJJJJJJJJJ
 16 JJJJJJJJ..OO...JJJJJ
 15 JJJJJJJJ.......JJJJJ
-14 JJJJJJJJ>......JJJJJ
-13 JJJJJJJJ....JJJJJJJJ
-12 JJJJJJJJ....JJJJJJJJ
+14 JJJJJJJJ.......JJJJJ
+13 JJJJJJJJ...<JJJJJJJJ
+12 JJJJJJJJ...<JJJJJJJJ
 11 ....O.......JJJJJJJJ
-10 ...........<JJJJJJJJ
- 9 ...........<JJJJJJJJ
+10 ............JJJJJJJJ
+ 9 ............JJJJJJJJ
  8 ............JJJJJJJJ
  7 ..............FFFFJJ
  6 ..@...........FcFFJJ
@@ -270,10 +270,14 @@ room checkpoint = true
  1 JJJJJJJJJJJJJJJJJJJJ
  0 JJJJJJJJJJJJJJJJJJJJ
 ```
-- Enter L (bottom screen) at h6 (rows 0-5 solid at col 0, rows 6+ open); a low tunnel under the left rock mass, `@` col 2. A falling rock `O` hangs under the mass (col 4): it drops as you walk in. The chimney is the 4-wide crack (cols 8-11) between the left mass and the right wall: wall-jump up it (rise ~6 to the alcove). Rest ledge 1: the alcove in the right wall (h14, cols 12-14). Two more rocks `O` hang under the right wall's lip (cols 10-11, h17): they drop as you climb past. Rest ledge 2: the left mass top (h18, cols 0-7). Longest climb ~3 s. No wind.
+```props
+O trigger_length = 2
+O3 trigger_length = 5
+```
+- Enter L (bottom screen) at h6 (rows 0-5 solid at col 0, rows 6+ open); a low tunnel under the left rock mass, `@` col 2. A falling rock `O` hangs under the mass (col 4): it drops as you walk in. The chimney is the 4-wide crack (cols 8-11) between the left mass and the right wall: wall-jump up it (rise ~6 to the alcove). Rest ledge 1: the alcove in the right wall (h14, cols 12-14). Two more rocks `O` hang under the right wall's lip (cols 10-11, h17): they drop as you pass the alcove (`trigger_length` 2 = only h14-h15; with the default 8 they fell unseen on the wall you start from). Rest ledge 2: the left mass top (h18, cols 0-7). Longest climb ~3 s. No wind.
 - Secret: the dead-end shelf in the right wall at the foot of the chimney (cols 12-13, h6-h7) looks like a nook; the pocket behind it (cols 14-17, rows 6-7, crystal col 15) is `F`; solid rock cols 18-19 between it and the room edge.
 - Exit T: from the left mass top (h18) jump out of the open air above (cols 0-9 reach a06's hole at cols 4-7).
-- **Tightened:** spiked patches on alternating faces of the chimney (right h9-h10, left h14): change walls in time.
+- **Tightened:** one spiked patch on the right face under the alcove (h12-h13): grab the right wall below it (h8-h10), jump across to the left mass (h12+) and climb on to its top. Keep h8-h11 bare: it is the only wall you can start from, and a jump off it rises one tile before it clears a spike above (the first version had spikes at h9-h10, nobody got up, playtest 2026-12-27).
 
 ### c4_a06 — under the overhang
 ```

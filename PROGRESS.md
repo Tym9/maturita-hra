@@ -281,4 +281,7 @@
 - 2026-12-26 added: story consequences of pills and kills (Kvido's price and line from 5 pills, Nela and Brann in the epilogue, pill count in the grand summary).
 - files touched: global.gd, player.gd, ui/{shop_window,epilogue,grand_summary_screen}.gd, npc/shopkeeper.gd, test/test_ending.gd, docs
 - what to test: finish the game once without pills and once with many; are the thresholds (5 and 12 pills, 20 and 80 kills) right for a real playthrough.
+- 2026-12-27 fixed (playtest: c4_a05 impossible): a jump away from a wall works up to 0.1 s after letting go (`Player.wall_coyote`; before, pressing the direction one frame before the jump wasted the double jump instead); c4_a05 chimney: spikes moved from the start wall up under the alcove, rocks drop only at the alcove, left spike removed.
+- files touched: player.gd, LEVEL_c4.md + levels/c4/c4_a05.tscn, test/test_wall_grab.gd, LEVEL_DESIGN.md, GAME_BRIEF.md, dokumentace.md
+- what to test: c4_a05 by hand; do wall jumps feel right everywhere else; c4_a04 (5 deaths at the boulder and grates in the same playtest).
 - 2026-12-26 CONTINUE FROM: a new tester build (export templates are not installed on this computer, about 1 GB, ask Matěj first); then `PLAN_EXTRAS.md` §10 rest of step 3 (timed gate, steam for the damper) and one hook room in c7.

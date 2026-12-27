@@ -261,6 +261,7 @@ Hráč je `CharacterBody2D`, logika je v `player.gd`.
 | Zrychlení / tření | 800 / 1000 px/s² |
 | Počáteční rychlost skoku | 300 px/s |
 | Skok po opuštění hrany (coyote time) | 0,1 s |
+| Odraz po puštění stěny (směr pryč stisknutý dřív než skok) | 0,1 s |
 | Skluz po zdi / lezení | 50 px/s / 60 px/s |
 | Výdrž na zdi | 8 s |
 | Dash | 400 px/s po dobu 0,2 s, bez gravitace; cívka se pak 7 s nabíjí |

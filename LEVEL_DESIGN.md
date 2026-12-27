@@ -24,6 +24,7 @@
   - **enemy on the landing**: a guard on a 2-tile post, the stomp is the way on.
 - Never pinch: two barbed lips facing each other, or a lip right under another ledge, close the way (c3_d02). Keep 3 free tiles above a barbed lip.
 - Timed hazards (presses, vents) next to a precise jump: at least 2 safe tiles between them and nothing solid right behind a press. The checker does not see timing, try it in the engine.
+- Wall climbs: the first wall you can grab needs 3+ bare rows, and a jump off a wall rises one tile before it clears spikes above it. A falling rock (`O`) reacts 8 rows down by default: in a shaft set `trigger_length` so it only drops when it is on screen and not on the wall the player waits on (c4_a05 was impossible; neither tool sees rocks).
 - Never blind: no spikes where a spring, a hole or a room exit throws the player before they see the room (test_loops catches it).
 - Equipment is needed or it is decoration: `--kit` must say "nutné" for the item the room is about. Usual ways round it: wall jump off the wall behind the start, the roof of the room below, dropping past the ledge, a pit floor to climb out of. Close them with rock, not only with spikes.
 - A wall that reaches the top of the room can still be climbed over: the player may leave the frame by 24 px. Barb its face (c6_d03, c6_c01).
