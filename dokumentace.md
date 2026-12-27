@@ -131,7 +131,7 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 
 ![Herní obrazovka](docs/obrazky/hud_hra.png)
 
-*Obrázek 2: Vlevo nahoře zdraví a pod ním toxicita. Níž počet smrtí, dva sloty nástrojů (vybraný je podtržený), lékárničky, krystaly a běžící pilulka. Vpravo nahoře počet poražených nepřátel, vlevo dole nápověda ovládání.*
+*Obrázek 2: Vlevo nahoře zdraví a pod ním toxicita. Níž počet smrtí, dva sloty nástrojů (vybraný je podtržený), lékárničky, běžící pilulka a počet krystalů, který se ukáže jen chvíli po sebrání. Vpravo nahoře počet poražených nepřátel, vlevo dole nápověda ovládání.*
 
 Barvy mají stálý význam: **červená a oranžová zabíjí, tyrkysová a mosazná pomáhá, fialová patří gravitaci.**
 

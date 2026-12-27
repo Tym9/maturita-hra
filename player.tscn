@@ -251,9 +251,9 @@ texture = ExtResource("hud_skull")
 
 [node name="CrystalUI" parent="CanvasLayer" instance=ExtResource("10")]
 offset_left = 10.0
-offset_top = 34.0
+offset_top = 38.0
 offset_right = 60.0
-offset_bottom = 48.0
+offset_bottom = 52.0
 
 [node name="KillLabel" type="Label" parent="CanvasLayer"]
 anchors_preset = 1
