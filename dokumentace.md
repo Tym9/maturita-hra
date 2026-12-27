@@ -49,12 +49,12 @@ Hra má prolog, sedm kapitol a závěrečný souboj. Kapitoly jsou složené z m
 | Pohybové a plošinové překážky | 3 typy | propasti, drolící se plošiny, pružiny, dopravníky, důlní vozíky, horský vítr, kotvy háku, gravitační pole, anomální zdi, rytmické bloky a další |
 | Způsoby útoku | 2 | hasák (zblízka), hák (na dálku), dash s cívkou, dupnutí |
 | Typy nepřátel | 3 | 6: strážný, parní věž, dron, tlaková mina, jeskynní lezec, anomální ozvěna |
-| Rozmístění nepřátelé | 10 | 101 v kapitolách 1–7 (bez bossů) |
+| Rozmístění nepřátelé | 10 | 108 v kapitolách 1–7 (bez bossů) |
 | Boss | 2 útoky nebo fáze | Správce reaktoru: 2 útoky, 2 fáze, obracení gravitace; navíc 7 minibossů |
 | Hrozby prostředí | 3 typy | bodáky, parní trysky, lisy, pily, struska, tesla oblouky, padající kameny, krystalové bodce |
 | Úrovně | 3 | prolog (10 místností), 7 kapitol (223 místností) a aréna bosse |
 | NPC | 3 | 9: Otis, Mira, Brann, Elda, Tobi, Vesper, Hron, Rusty, Kvido; v epilogu navíc Nela |
-| Dialogové scény a události | 5 | 50 spouštěčů událostí a 20 setkání s NPC |
+| Dialogové scény a události | 5 | 53 spouštěčů událostí a 20 setkání s NPC |
 | Předměty | 3 typy | 4 nástroje, lékárnička, klíč, 3 druhy pilulek, krystaly |
 | Zobrazení předmětů | UI nebo inventář | batoh 6 × 4, dva sloty nástrojů, počítadlo krystalů |
 | Hlavní menu | hra, pokračování, konec | Pokračovat, Nová hra, Výběr kapitoly, Nastavení, Ukončit |
@@ -480,7 +480,7 @@ Pravidla, která platí pro všechno níže:
 - **Kramář Kvido (`npc/kvido.tscn`, skript `npc/shopkeeper.gd`, třída `Shopkeeper`):** potulný obchodník s cylindrem a krosnou, stojí v každé kapitole u jednoho checkpointu (c1_b01, c2_d01, c3_d01, c4_b01, c5_c01, c6_c01, c7_d01). Nad hlavou má odznak `[X] Krám`. Při prvním oslovení řekne svou větu pro danou kapitolu, pak (a při každém dalším `[X]`) otevře krám. V ASCII plánech místností je to znak `$`.
 - **Okno krámku (`ui/shop_window.gd`, třída `ShopWindow`):** postavené v kódu ve stylu hlavního menu (mosaz, patkové písmo). Ukazuje peněženku, zboží s cenou a popis. Nákup klikem nebo Enterem: předmět jde do batohu; bez dost krystalů nebo s plným batohem se nic nekoupí a okno napíše proč. Lékárničky prodá Kvido jen do 3 kusů v batohu (`ShopWindow.LIMITS`, počítají se i nalezené), aby bohatý hráč bosse jen nepřetankoval; řádek zboží na limitu zešedne. Hra během nákupu stojí, `[Esc]` / `[X]` / `[E]` / `[Tab]` krám zavře (pauza se tím neotevře).
 - **Zboží a ceny:** lékárnička 3 krystaly, parní stimulant 4 (od c2), Krystalový prach 5 a Tlumič 4 (od c3), klíč 2 (všude: `Shopkeeper` ho přidá ke každému sortimentu); ceny v `ShopWindow.PRICES`, sortiment v props `$ stock` v `LEVEL_cN.md`. Klíč je pro hráče, kteří nenajdou schovaný létající klíč u zamčeného krystalu (15 zámků v kapitolách 1–7, každý má svůj klíč ve stejné místnosti mimo hlavní cestu).
-- **Ekonomika:** všech 79 krystalů (c1 7, c2–c7 po 12, velké se počítají zvlášť) leží na odbočkách, hlavní cesta žádný nedá. Hráč, který jde jen po hlavní cestě, má tedy jen odměny za minibosse (5 za každého). U Kvida má postupně: c1 0, c2 10, c3 10 (po kanonýrovi 15), c4 15, c5 20, c6 25, c7 30 (po Stínu 35). Před Správcem reaktoru je to 35 krystalů = 11 lékárniček, požadavek plánu (aspoň 1–2) je splněný s velkou rezervou; proto limit 3 lékárničky z krámu v batohu. Hráč, který sebere všechno, má 79 + 35 = 114, se sedmi velkými krystaly (po 5) 149. Kromě krámu jsou v kapitolách lékárničky i zdarma (29 na zemi v místnostech + v truhlách).
+- **Ekonomika:** všech 79 krystalů (c1 7, c2–c7 po 12, velké se počítají zvlášť) leží na odbočkách, hlavní cesta žádný nedá. Hráč, který jde jen po hlavní cestě, má tedy jen odměny za minibosse (5 za každého). U Kvida má postupně: c1 0, c2 10, c3 10 (po kanonýrovi 15), c4 15, c5 20, c6 25, c7 30 (po Stínu 35). Před Správcem reaktoru je to 35 krystalů = 11 lékárniček, požadavek plánu (aspoň 1–2) je splněný s velkou rezervou; proto limit 3 lékárničky z krámu v batohu. Hráč, který sebere všechno, má 79 + 35 = 114, se sedmi velkými krystaly (po 5) 149. Kromě krámu jsou v kapitolách lékárničky i zdarma (8 na zemi v místnostech + v truhlách).
 - **Test:** `test/test_shop.gd` (peněženka, Kvido v každé kapitole, dialog → krám, nákup, nedostatek krystalů, limit 3 lékárniček, plný batoh, Esc).
 
 ### 5.3 Pilulky a toxicita
@@ -513,7 +513,7 @@ Pravidla, která platí pro všechno níže:
 
 ### 6.1 Automatické testy
 
-Složka `test/` obsahuje 42 testovacích skriptů, které se spouštějí bez okna hry:
+Složka `test/` obsahuje 46 testovacích skriptů, které se spouštějí bez okna hry:
 
 ```
 godot --headless --path . res://test/<název>.tscn
@@ -587,7 +587,7 @@ Výsledkem je hratelná 2D plošinovka s prologem, sedmi kapitolami, sedmi minib
 - část grafiky je dočasná a kreslená kódem,
 - některá gravitační pole v kapitole 7 jde obejít šplháním po zdi.
 
-**Možná rozšíření:** třetí fáze Správce (útěk před struskou), spínače bran (hotové, zatím jen v testovací kapitole).
+**Možná rozšíření:** třetí fáze Správce (útěk před struskou).
 
 **DOPLNIT:** vlastní zhodnocení autora a poznatky z testování.
 
